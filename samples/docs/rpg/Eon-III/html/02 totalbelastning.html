@@ -1,0 +1,34 @@
+<details open draggable="true">
+    <summary>Total belastning<input type="number" disabled data-formula-selector-value="#total_belastning -> total" data-formula-expression-value="total.value"/></summary>
+    <div class="flex-form">
+        <div>
+            <label>Kläder & Pansar</label>
+            <div>
+                <math>
+                    <mo>x</mo>
+                    <mn>0.5</mn>
+                    <mo>=</mo>
+                </math>
+                <input type="number" id="klader_pansar" data-formula-selector-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input" data-formula-expression-value="(sum input.value) * 0.5"/>
+            </div>
+        </div>
+        <div>
+            <label>Vikt av övrig utrustning</label>
+            <div>
+                <math>
+                    <mo>+</mo>
+                </math>
+                <input type="number" id="ovrig_utrustning" data-formula-selector-value=":is(#narstridsvapen ,#avstandsvapen, #skoldar, #utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input" data-formula-expression-value="sum input.value"/>
+            </div>
+        </div>
+        <div>
+            <label onclick="event.target.closest('details').open = false">Total belastning</label>
+            <div>
+                <math>
+                    <mo>=</mo>
+                </math>
+                <input type="number" id="total_belastning" data-formula-selector-value=":is(#ovrig_utrustning, #klader_pansar) -> total" data-formula-expression-value="sum total.value"/>
+            </div>
+        </div>
+    </div>
+</details>

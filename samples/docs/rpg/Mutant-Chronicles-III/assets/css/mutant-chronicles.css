@@ -16,7 +16,7 @@ div:has(> label + input){
 }
 
 label,
-thead th,
+th,
 .primary-background,
 .attribute {
     background-color: var(--primary-color);
@@ -46,7 +46,7 @@ div:has(>label+textarea) > textarea {
     flex-grow: 1
 }
 
-label+input {
+input {
     padding: 0px;
 }
 
@@ -175,9 +175,14 @@ h3 input,
 
 .header,
 .header::after,
-thead {
+thead,
+th {
     background: var(--primary-color);
     color: var(--secondary-color);
+}
+
+tbody tr th {
+    text-align: left;
 }
 
 #hit-location {

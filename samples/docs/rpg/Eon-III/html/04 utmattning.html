@@ -1,0 +1,27 @@
+<details open draggable="true">
+    <summary>Utmattning</summary>
+    <div id="utmattning">
+        <div>Svårighet</div>
+        <div>FÖR</div>
+        <h3 onclick="event.target.closest('details').open = false">Utmattning</h3>
+        <span style="grid-row-end: span 2; grid-column-end: span 2; visibility: hidden">0</span>
+        <span style="grid-row-end: span 2;">+Ob1T6</span><span style="grid-row-end: span 2;">-1</span>
+        <span style="grid-row-end: span 2;">+Ob2T6</span><span style="grid-row-end: span 2;">-2</span>
+        <span style="grid-row-end: span 2;">+Ob3T6</span><span style="grid-row-end: span 2;">-3</span>
+        <span style="grid-row-end: span 2;">+Ob4T6</span><span style="grid-row-end: span 2;">-4</span>
+        <span>+Ob5T6</span><span>-5</span>
+        <mmr-state-counter max="110" style="grid-area: 2 / 3 / span 11 / span 1;" columns="10">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+</details>

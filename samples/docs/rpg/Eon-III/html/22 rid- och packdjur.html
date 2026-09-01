@@ -1,0 +1,45 @@
+<mmr-resize-handle draggable="true">
+    <details open>
+        <summary>Rid- & packdjur</summary>
+        <mmr-block>
+            <div class="flex-form">
+                <div><label>Namn</label><input></div>
+                <div class="flex-row">
+                    <div><label>BF</label><input type="number"></div>
+                    <div><label>FÖR</label><input type="number"></div>
+                    <div class="flex-row"><label>Kross</label>
+                        <span class="ob-dice">
+                            <input type="number" />
+                            <span>T6+</span>
+                            <input type="number" />
+                        </span>
+                    </div>
+                </div>
+                <label>Specialla tick och egenskaper</label>
+                <mmr-block>
+                    <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
+                </mmr-block>
+                <mmr-table>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Utrustning</th>
+                                <th>Vikt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><mmr-resize-handle><textarea></textarea></mmr-resize-handle></td>
+                                <td><input type="number"></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <td></td>
+                            <td><input type="number" disabled data-formula-selector-value="closest(table) tbody tr input -> rows" data-formula-expression-value="sum rows.value"/></td>
+                        </tfoot>
+                    </table>
+                </mmr-table>
+            </div>
+        </mmr-block>
+    </details>
+</mmr-resize-handle>

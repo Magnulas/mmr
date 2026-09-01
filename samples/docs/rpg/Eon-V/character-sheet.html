@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <title data-formula-text="@DOM('#name').select(value) $ this[0]"></title>
+    <title data-formula-selector-text="#name" data-formula-expression-text="name.value"></title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/magnulas/mmr@0.0.7/samples/assets/css/mmr.default.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/magnulas/mmr@0.0.7/samples/assets/css/rpg.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/magnulas/mmr@0.0.7/samples/docs/rpg/Eon-V/assets/css/eon.css">
-    <script                 src="https://cdn.jsdelivr.net/gh/magnulas/mmr@0.0.7/lib/mmr.bundle.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/mmr.default.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Eon-V/assets/css/eon.css">
+    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="text/javascript"></script>
     <script type="text/javascript">
         window.myHooks.saveWebPageOnExitHook()
         window.myHooks.loadWebPageOnLoadHook()
@@ -878,31 +878,31 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-checked="@DOM('#total-belastning').select(value) $ (v => v<9)(this[0])"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="sum total.value < 9"></td>
                         <td>0-8</td>
                         <td>-</td>
                         <td>0</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-checked="@DOM('#total-belastning').select(value)  $ (v => 9 <= v && v < 17)(this[0])"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="9 <= sum total.value && sum total.value < 17"></td>
                         <td>9-16</td>
                         <td>-</td>
                         <td>1</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-checked="@DOM('#total-belastning').select(value)  $ (v => 17 <= v && v < 25)(this[0])"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="17 <= sum total.value && sum total.value < 25"></td>
                         <td>17-24</td>
                         <td>-1T6</td>
                         <td>2</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-checked="@DOM('#total-belastning').select(value)  $ (v => 25 <= v && v < 33)(this[0])"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="25 <= sum total.value && sum total.value < 33"></td>
                         <td>25-32</td>
                         <td>-2T6</td>
                         <td>4</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-checked="@DOM('#total-belastning').select(value)  $ (v => v>=33)(this[0])"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="sum total.value >= 33"></td>
                         <td>33-40</td>
                         <td>-2T6</td>
                         <td>6</td>
@@ -1087,7 +1087,7 @@
                     <td></td>
                     <td><input type="number" 
                             id="total-belastning"
-                            data-formula-value="@DOM('#rustning tbody td:first-of-type:has(input:checked) ~ td:nth-of-type(5) > input').select(value) $ this.sum()" />
+                            data-formula-selector-value="#rustning tbody td:first-of-type:has(input:checked) ~ td:nth-of-type(5) > input -> weights" data-formula-expression-value="sum weights.value" />
                     </td>
                     <td></td>
                 </tfoot>

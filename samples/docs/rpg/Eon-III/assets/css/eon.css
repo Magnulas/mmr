@@ -1,0 +1,177 @@
+/*Images*/
+body {
+    background-image: url('../images/background.png');
+}
+
+/*Fonts*/
+@font-face {
+    font-family: UncialAntiqua;
+    src: url("https://magnulas.github.io/mmr/samples/assets/fonts/uncial-antiqua/UncialAntiqua-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: MedievalSharp;
+    src: url("https://magnulas.github.io/mmr/samples/assets/fonts/medieval-sharp/MedievalSharp-Regular.ttf") format("truetype");
+}
+
+/**/
+h1 {
+    font-family: UncialAntiqua;
+    font-size: 72px;
+    color: white;
+    text-align: center;
+    margin: 0;
+}
+
+h3 {
+    margin: 0;
+}
+
+body {
+    font-family: MedievalSharp;
+}
+
+#rollperson {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 4px;
+    row-gap: 4px;
+}
+
+#rollperson>div {
+    display: flex;
+    gap: 4px;
+}
+
+#rollperson input {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+#attribut {
+    text-align: center;
+}
+
+#grundskada > div {
+    display: flex;
+}
+
+#grundchanser {
+    display: flex;
+}
+
+#fardigheter th:nth-of-type(2),
+#fardigheter td:nth-of-type(2){
+    text-align: right;
+}
+
+input,
+textarea {
+    border-radius: 8px;
+}
+
+textarea,
+div[contenteditable],
+input {
+    height: 24px;
+    margin: 0px;
+    padding: 0px;
+}
+
+label {
+    font-weight: bold;
+}
+
+#utmattning,
+#trauma,
+#smarta,
+#blodningstakt,
+#blodforlust {
+    display: grid;
+    grid-template-columns: auto auto;
+    text-align: center
+}
+
+#utmattning {
+    grid-template-columns: auto auto auto;
+    grid-template-rows: repeat(12, 1fr);
+}
+
+input[type="number"] {
+    min-width: 1ch;
+    width: 4ch;
+}
+
+.ob-dice {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.ob-dice > input:first-of-type {
+    text-align: right
+}
+
+.ob-dice > input:last-of-type {
+    text-align: left
+}
+
+input[type="number"]{
+    text-align: center;
+}
+
+mmr-resize-handle:has(>textarea:only-child) {
+    height: 24px;
+}
+
+#narstridsvapen td:nth-child(3) {
+    text-align: center;
+}
+#narstridsvapen td:nth-child(3) > input{
+    width: 5ch;
+    text-align: center;
+}
+
+.si {
+    white-space: nowrap;
+    display: flex;
+}
+
+.si > input:first-of-type {
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+.si > input:last-of-type {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+
+label {
+    text-wrap: nowrap;
+}
+
+table {
+    width: 100%;
+}
+
+summary {
+    font-weight: bold;
+    list-style: none;
+    text-align: center;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+summary::marker {
+    display: none;
+}
+
+details[open]:has([onclick="event.target.closest('details').open = false"]) > summary {
+    display: none;
+}
+
+mmr-block > mmr-resize-handle {
+    width: 100%;
+}
