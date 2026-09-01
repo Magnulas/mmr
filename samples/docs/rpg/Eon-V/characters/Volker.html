@@ -12,7 +12,9 @@
         window.myHooks.saveWebPageOnExitHook()
         window.myHooks.loadWebPageOnLoadHook()
         window.myHooks.saveWebPageHook()
-        window.addEventListener("load", function () { window.myHooks.monitorDataFormulas(document) }, { once: true })
+        window.addEventListener("load", function () {   
+            window.myHooks.monitorDataFormulas(document)
+        }, { once: true })
     </script>
 </head>
 <body spellcheck="false">

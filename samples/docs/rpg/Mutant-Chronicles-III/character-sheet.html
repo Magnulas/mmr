@@ -8,11 +8,15 @@
     <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
     <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Mutant-Chronicles-III/assets/css/mutant-chronicles.css">
     <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="text/javascript"></script>
-    <script type="text/javascript">
-        window.myHooks.saveWebPageOnExitHook()
-        window.myHooks.loadWebPageOnLoadHook()
-        window.myHooks.saveWebPageHook()
-        window.addEventListener("load", function () { window.myHooks.monitorDataFormulas(document) }, { once: true })
+    <script type="module">
+        import { saveWebPageOnExitHook, loadWebPageOnLoadHook, saveWebPageHook } from "https://magnulas.github.io/mmr/lib/save-page.bundle.js";
+        saveWebPageOnExitHook()
+        loadWebPageOnLoadHook()
+        saveWebPageHook()
+    </script>
+    <script type="module">
+        import { monitorDataFormulas } from "https://magnulas.github.io/mmr/lib/monitor-data-formulas.bundle.js";
+        monitorDataFormulas(document) 
     </script>
 </head>
 <body spellcheck="false">
