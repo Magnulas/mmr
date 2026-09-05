@@ -64,19 +64,37 @@ mmr-resize-handle>mmr-svg-painter:only-child {
 }
 
 /*Drag and drop*/
-/*Style the dragged grid cell*/
+/*The badge shows if the drop will move (the default) or copy (ctrl) the dragged item.
+The mmr-drag-action-copy class is set on the document element while a drop would copy.*/
+mmr-dynamic-grid {
+    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cg fill='none' stroke='%2337474f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3Cpath d='M9.5 7.5L12 5l2.5 2.5M9.5 16.5L12 19l2.5-2.5M7.5 9.5L5 12l2.5 2.5M16.5 9.5L19 12l-2.5 2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root.mmr-drag-action-copy mmr-dynamic-grid {
+    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M12 6v12M6 12h12' fill='none' stroke='%232e8b45' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/*Style the dragged grid cell - drop blocked, the hovered item is the one being dragged*/
 mmr-dynamic-grid::part(cell):state(dragging):not(:state(dragover)) {
-    background-color: rgba(255, 0, 0, 0.3) !important;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='18' fill='none' stroke='%23c62828' stroke-width='5'/%3E%3Cline x1='11.3' y1='11.3' x2='36.7' y2='36.7' stroke='%23c62828' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 48px no-repeat,
+        repeating-linear-gradient(45deg, rgba(198, 40, 40, 0.28) 0 8px, rgba(198, 40, 40, 0.12) 8px 16px) !important;
 }
 
-/*Style the placeholder for the grid*/
+/*Style the placeholder for the grid - dropped item becomes a new cell in the grid*/
 mmr-dynamic-grid:state(dragover)::part(placeholder) {
-    background-color: rgba(0, 0, 255, 0.3);
+    background:
+        var(--mmr-drop-action-badge) right 6px top 6px / 30px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='%232f57c9'%3E%3Crect x='4' y='4' width='20' height='20' rx='2'/%3E%3Crect x='32' y='4' width='20' height='20' rx='2'/%3E%3Crect x='4' y='32' width='20' height='20' rx='2'/%3E%3C/g%3E%3Crect x='33.25' y='33.25' width='17.5' height='17.5' rx='2' fill='none' stroke='%232f57c9' stroke-width='2.5' stroke-dasharray='4 3'/%3E%3Cpath d='M42 37v10M37 42h10' stroke='%232f57c9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 48px no-repeat,
+        rgba(47, 87, 201, 0.2);
 }
 
-/*Style the placeholder for the grid cells*/
+/*Style the placeholder for the grid cells - dropped item goes inside the hovered cell*/
 mmr-dynamic-grid:not(:state(dragover))::part(placeholder) {
-    background-color: rgba(0, 255, 0, 0.3);
+    background:
+        var(--mmr-drop-action-badge) right 6px top 6px / 30px no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%232e8b45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 5v17' stroke-width='4'/%3E%3Cpath d='M20 15l8 8 8-8' stroke-width='4'/%3E%3Crect x='10.5' y='31.5' width='35' height='19' rx='3' stroke-width='3' stroke-dasharray='5 4'/%3E%3C/g%3E%3C/svg%3E") center / 48px no-repeat,
+        rgba(46, 139, 69, 0.2);
 }
 
 /*Style the dragged over cell*/
