@@ -1,0 +1,87 @@
+<div draggable="true">
+    <div class="flex-row"><label>Tur [11]</label><input type="number" value="11" /></div>
+    <div class="flex-row"><label>Qadosh</label><input type="number" /></div>
+</div>
+
+<div draggable="true">
+    <details closed>
+        <summary>
+            FÖR
+            <input type="number" id="FÖR" data-formula-selector-value="#RÖR, #TÅL"
+                data-formula-expression-value="floor((RÖR.value + TÅL.value + 10)/4)" />
+        </summary>
+        <div>
+            <math>
+                <mo>=</mo>
+                <mfrac>
+                    <mrow>
+                        <mn>RÖR</mn>
+                        <mo>+</mo>
+                        <mn>TÅL</mn>
+                        <mo>+</mo>
+                        <mn>10</mn>
+                    </mrow>
+                    <mn>4</mn>
+                </mfrac>
+            </math>
+        </div>
+    </details>
+    <details closed>
+        <summary>
+            Språng
+            <input type="number" data-formula-selector-value="#FÖR" data-formula-expression-value="FÖR.value*2" />
+        </summary>
+        <div>
+            <math>
+                <mo>=</mo>
+                <mn>FÖR</mn>
+                <mo>x</mo>
+                <mn>2</mn>
+            </math>
+        </div>
+    </details>
+    <details closed>
+        <summary>
+            Spurt
+            <input type="number" data-formula-selector-value="#FÖR" data-formula-expression-value="FÖR.value*3" />
+        </summary>
+        <div>
+            <math>
+                <mo>=</mo>
+                <mn>FÖR</mn>
+                <mo>x</mo>
+                <mn>3</mn>
+            </math>
+        </div>
+    </details>
+</div>
+
+<details open draggable="true" id="grundskada">
+    <summary>Grundskada</summary>
+    <div>
+        <div style="text-align: center;">
+            <label>Hugg</label>
+            <span class="ob-dice">
+                <input type="number" />
+                <span>T6+</span>
+                <input type="number" />
+            </span>
+        </div>
+        <div style="text-align: center;">
+            <label>Kross</label>
+            <span class="ob-dice">
+                <input type="number" />
+                <span>T6+</span>
+                <input type="number" />
+            </span>
+        </div>
+        <div style="text-align: center;">
+            <label>Stick</label>
+            <span class="ob-dice">
+                <input type="number" />
+                <span>T6+</span>
+                <input type="number" />
+            </span>
+        </div>
+    </div>
+</details>

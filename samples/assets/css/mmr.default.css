@@ -32,7 +32,7 @@ mmr-resize-handle:hover::part(bottom) {
     background: rgba(0, 0, 0, 0.1)
 }
 
-mmr-resize-handle > *:only-child {
+mmr-resize-handle>*:only-child {
     flex-grow: 1;
 }
 
@@ -63,14 +63,19 @@ mmr-resize-handle>mmr-svg-painter:only-child {
     width: 100%;
 }
 
-/*Drag and drop*/
+/*Override draggable grab cursor*/
+summary, 
+[contenteditable] {
+    cursor: auto;
+}
+
 /*The badge shows if the drop will move (the default) or copy (ctrl) the dragged item.
-The mmr-drag-action-copy class is set on the document element while a drop would copy.*/
+The mmr-transient-drag-copy class is set on the document element while a drop would copy.*/
 mmr-dynamic-grid {
     --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cg fill='none' stroke='%2337474f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3Cpath d='M9.5 7.5L12 5l2.5 2.5M9.5 16.5L12 19l2.5-2.5M7.5 9.5L5 12l2.5 2.5M16.5 9.5L19 12l-2.5 2.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-:root.mmr-drag-action-copy mmr-dynamic-grid {
+:root.mmr-transient-drag-copy mmr-dynamic-grid {
     --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M12 6v12M6 12h12' fill='none' stroke='%232e8b45' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 

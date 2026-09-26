@@ -1,0 +1,51 @@
+<mmr-resize-handle draggable="true">
+    <details open style="width: 800px">
+        <summary>Mynt</summary>
+        <mmr-table>
+            <table id="mynt">
+                <thead>
+                    <tr>
+                        <th onclick="event.target.closest('details').open = false">Mynt</th>
+                        <th>Värde/st</th>
+                        <th>Antal</th>
+                        <th>Vikt/st</th>
+                        <th>Plats</th>
+                        <th>Vikt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><div><input type="checkbox"><input /></div></td>
+                        <td><input type="number" /> d</td>
+                        <td><input type="number" /></td>
+                        <td><input type="number" /> g</td>
+                        <td><input /></td>
+                        <td><input type="number" disabled
+                            data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
+                            data-formula-expression-value="antal.value * viktPerStyck.value / 1000"/> kg</td>
+                    </tr>
+                    <tr>
+                        <td><div><input type="checkbox"><input /></div></td>
+                        <td><input type="number" /> d</td>
+                        <td><input type="number" /></td>
+                        <td><input type="number" /> g</td>
+                        <td><input /></td>
+                        <td><input type="number" disabled
+                            data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
+                            data-formula-expression-value="antal.value * viktPerStyck.value / 1000"/> kg</td>
+                    </tr>
+                    <tr>
+                        <td><div><input type="checkbox"><input /></div></td>
+                        <td><input type="number" /> d</td>
+                        <td><input type="number" /></td>
+                        <td><input type="number" /> g</td>
+                        <td><input /></td>
+                        <td><input type="number" disabled
+                            data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
+                            data-formula-expression-value="antal.value * viktPerStyck.value / 1000"/> kg</td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </details>
+</mmr-resize-handle>

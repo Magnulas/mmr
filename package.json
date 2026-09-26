@@ -1,0 +1,11 @@
+{
+  "name": "@mmr/site",
+  "version": "0.1.0",
+  "description": "The published site: sample documents and the stylesheets the stories load.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./samples/*"
+  },
+  "license": "ISC"
+}

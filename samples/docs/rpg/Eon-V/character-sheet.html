@@ -7,21 +7,12 @@
     <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/mmr.default.css">
     <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
     <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Eon-V/assets/css/eon.css">
-    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="text/javascript"></script>
-    <script type="module">
-        import { saveWebPageOnExitHook, loadWebPageOnLoadHook, saveWebPageHook } from "https://magnulas.github.io/mmr/lib/save-page.bundle.js";
-        saveWebPageOnExitHook()
-        loadWebPageOnLoadHook()
-        saveWebPageHook()
-    </script>
-    <script type="module">
-        import { monitorDataFormulas } from "https://magnulas.github.io/mmr/lib/monitor-data-formulas.bundle.js";
-        monitorDataFormulas(document) 
-    </script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="module"></script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.documents.js" type="module"></script>
 </head>
 <body spellcheck="false">
     <mmr-dynamic-grid id="character-sheet">
-        <mmr-resize-handle class="character-sheet-header">
+        <mmr-resize-handle class="character-sheet-header" slot="001 header">
     <mmr-svg-painter snapx="20" snapy="20" snaprotate="10">
         <svg>
             <defs>
@@ -38,57 +29,54 @@
                     </circle>
                 </mask>
             </defs>
-            <foreignObject width="248" height="248" x="0" y="0" transform="matrix(1, 0, 0, 1, 28, 60)"
-                mask="url(#59dd34bb-5287-4dc6-93f9-5a334b1b2f1d)">
+            <foreignObject width="248" height="248" x="0" y="0" transform="matrix(1, 0, 0, 1, 28, 60)" mask="url(#59dd34bb-5287-4dc6-93f9-5a334b1b2f1d)">
                 <mmr-embed style="width: 248px; height: 248px" xlmns="http://www.w3.org/1999/xhtml">
                 </mmr-embed>
             </foreignObject>
-            <image width="352" height="352"  transform="matrix(1, 0, 0, 1, -20, 12)" style="pointer-events: none;" mask="url(#fadeMask)"
-                href="https://magnulas.github.io/mmr/samples/docs/rpg/Eon-V/assets/images/frame.png">
+            <image width="352" height="352" transform="matrix(1, 0, 0, 1, -20, 12)" style="pointer-events: none;" mask="url(#fadeMask)" href="https://magnulas.github.io/mmr/samples/docs/rpg/Eon-V/assets/images/frame.png">
             </image>
-            <image transform="matrix(1, 0, 0, 1, 40, 0)"
-                href="https://magnulas.github.io/mmr/samples/docs/rpg/Eon-V/assets/images/helmgast/title.png">
+            <image transform="matrix(1, 0, 0, 1, 40, 0)" href="https://magnulas.github.io/mmr/samples/docs/rpg/Eon-V/assets/images/helmgast/title.png">
             </image>
             <foreignObject x="0" y="340" height="60" width="312">
                 <div xlmns="http://www.w3.org/1999/xhtml" draggable="true">
                     <input id="name">
-                    <label contenteditable>Namn</label>
+                    <label contenteditable="">Namn</label>
                 </div>
             </foreignObject>
         </svg>
     </mmr-svg-painter>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="002 rollpersonen">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Rollpersonen</h2>
+            <h2 contenteditable="">Rollpersonen</h2>
         </summary>
         <div class="flex-form grow">
-            <div><label contenteditable>Folkslag</label><input /></div>
-            <div><label contenteditable>Kön</label><input /></div>
-            <div><label contenteditable>Ålder</label><input /></div>
-            <div><label contenteditable>Religion</label><input /></div>
-            <div><label contenteditable>Värv</label><input /></div>
-            <div><label contenteditable>Hemland</label><input /></div>
-            <div><label contenteditable>Hemort</label><input /></div>
-            <div><label contenteditable>Levnadsstandard</label><input /></div>
-            <div><label contenteditable>Längd</label><input /></div>
-            <div><label contenteditable>Vikt</label><input /></div>
-            <div><label contenteditable>Vapenarm</label><input /></div>
+            <div><label contenteditable="">Folkslag</label><input></div>
+            <div><label contenteditable="">Kön</label><input></div>
+            <div><label contenteditable="">Ålder</label><input></div>
+            <div><label contenteditable="">Religion</label><input></div>
+            <div><label contenteditable="">Värv</label><input></div>
+            <div><label contenteditable="">Hemland</label><input></div>
+            <div><label contenteditable="">Hemort</label><input></div>
+            <div><label contenteditable="">Levnadsstandard</label><input></div>
+            <div><label contenteditable="">Längd</label><input></div>
+            <div><label contenteditable="">Vikt</label><input></div>
+            <div><label contenteditable="">Vapenarm</label><input></div>
         </div>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="003 relationer">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Relationer & andra rollpersoner</h2>
+            <h2 contenteditable="">Relationer &amp; andra rollpersoner</h2>
         </summary>
         <mmr-table>
             <table>
                 <thead>
                     <tr>
-                        <th contenteditable>Namn</th>
-                        <th contenteditable>Anteckningar</th>
+                        <th contenteditable="">Namn</th>
+                        <th contenteditable="">Anteckningar</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -108,21 +96,10 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="004 utseende">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Utseende och särdrag</h2>
-        </summary>
-        <mmr-block>
-            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
-            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
-        </mmr-block>
-    </details>
-</mmr-resize-handle>ze-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
-        <summary>
-            <h2 contenteditable>Djur och följeslagare</h2>
+            <h2 contenteditable="">Utseende och särdrag</h2>
         </summary>
         <mmr-block>
             <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
@@ -130,10 +107,21 @@
         </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="005 följeslagare">
+    <details open="" class="section">
+        <summary>
+            <h2 contenteditable="">Djur och följeslagare</h2>
+        </summary>
+        <mmr-block>
+            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
+            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
+        </mmr-block>
+    </details>
+</mmr-resize-handle>
+<mmr-resize-handle draggable="true" slot="006 kretsar">
+    <details open="" class="section">
     <summary>
-        <h2 contenteditable>Kretsar</h2>
+        <h2 contenteditable="">Kretsar</h2>
     </summary>
     <mmr-block>
         <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
@@ -141,105 +129,105 @@
     </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="007 karaktärsdrag">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Karktärsdrag</h2>
+            <h2 contenteditable="">Karktärsdrag</h2>
         </summary>
         <mmr-block class="flex-grid">
                 <div>
                     <div></div>
-                    <div><label contenteditable style="text-wrap: nowrap">Namn</label></div>
-                    <div><label contenteditable style="text-wrap: nowrap">Nivå I</label></div>
-                    <div><label contenteditable style="text-wrap: nowrap">Nivå II</label></div>
-                    <div><label contenteditable style="text-wrap: nowrap">Nivå III</label></div>
+                    <div><label contenteditable="" style="text-wrap: nowrap">Namn</label></div>
+                    <div><label contenteditable="" style="text-wrap: nowrap">Nivå I</label></div>
+                    <div><label contenteditable="" style="text-wrap: nowrap">Nivå II</label></div>
+                    <div><label contenteditable="" style="text-wrap: nowrap">Nivå III</label></div>
                     <div></div>
                 </div>
                 <div>
-                    <div><label contenteditable>Primärt</label></div>
-                    <div><input /></label></div>
-                    <div><input type="checkbox" /><input /></div>
-                    <div><input type="checkbox" /><input /></div>
-                    <div><input type="checkbox" /><input /></div>
+                    <div><label contenteditable="">Primärt</label></div>
+                    <div><input></div>
+                    <div><input type="checkbox"><input></div>
+                    <div><input type="checkbox"><input></div>
+                    <div><input type="checkbox"><input></div>
                     <div>
-                        <label contenteditable>Låst</label><input type="checkbox" />
-                        <label contenteditable>Svaghet</label><input type="checkbox" />
-                        <label contenteditable>Tvivel</label><input type="checkbox" />
-                        <label contenteditable>Störning</label><input type="checkbox" />
+                        <label contenteditable="">Låst</label><input type="checkbox">
+                        <label contenteditable="">Svaghet</label><input type="checkbox">
+                        <label contenteditable="">Tvivel</label><input type="checkbox">
+                        <label contenteditable="">Störning</label><input type="checkbox">
                     </div>
                 </div>
                 <div draggable="true">
-                    <div><label contenteditable>Sekundärt</label></div>
-                    <div><input /></div>
-                    <div><input type="checkbox" /><input /></div>
-                    <div><input type="checkbox" /><input /></div>
-                    <div><input type="checkbox" /><input /></div>
+                    <div><label contenteditable="">Sekundärt</label></div>
+                    <div><input></div>
+                    <div><input type="checkbox"><input></div>
+                    <div><input type="checkbox"><input></div>
+                    <div><input type="checkbox"><input></div>
                     <div>
-                        <label contenteditable>Låst</label><input type="checkbox" />
-                        <label contenteditable>Svaghet</label><input type="checkbox" />
-                        <label contenteditable>Tvivel</label><input type="checkbox" />
-                        <label contenteditable>Störning</label><input type="checkbox" />
+                        <label contenteditable="">Låst</label><input type="checkbox">
+                        <label contenteditable="">Svaghet</label><input type="checkbox">
+                        <label contenteditable="">Tvivel</label><input type="checkbox">
+                        <label contenteditable="">Störning</label><input type="checkbox">
                     </div>
                 </div>
         </mmr-block>
         <details class="rules">
             <summary>Regler</summary>
-            <p contenteditable>Nivå I ger 1 Fokus (0 om Svaghet eller Tvivel).</p>
-            <p contenteditable>Nivå II ger antingen 3 Fokus (2 om Svaghet), 1 Välmående (ej om Svaghet) eller en Omvälvande
+            <p contenteditable="">Nivå I ger 1 Fokus (0 om Svaghet eller Tvivel).</p>
+            <p contenteditable="">Nivå II ger antingen 3 Fokus (2 om Svaghet), 1 Välmående (ej om Svaghet) eller en Omvälvande
                 händelse. Ger inget om Tvivel.</p>
-            <p contenteditable>Nivå III ger 2 Välmående, återhämtar all Fokus samt ger en Livsavgörande händelse.</p>
-            <p contenteditable>En Omvälvande händelse läker antingen en Efterverkning, låser upp ett Karaktärsdrag eller tar bort en
+            <p contenteditable="">Nivå III ger 2 Välmående, återhämtar all Fokus samt ger en Livsavgörande händelse.</p>
+            <p contenteditable="">En Omvälvande händelse läker antingen en Efterverkning, låser upp ett Karaktärsdrag eller tar bort en
                 Svaghet från ett Karaktärsdrag.</p>
-            <p contenteditable>En Livsavgörande händelse läker en Störning och samtliga Efterverkningar, eller tar bort låsningar
+            <p contenteditable="">En Livsavgörande händelse läker en Störning och samtliga Efterverkningar, eller tar bort låsningar
                 och svagheter från samtliga Karaktärsdrag</p>
         </details>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="008 attribut">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Attribut</h2>
+            <h2 contenteditable="">Attribut</h2>
         </summary>
         <div class="flex-form">
             <div>
-                <label contenteditable>Förflyttning</label>
-                <span class="ob-dice"><input type="number" />T6+<input type="number" /></span>
+                <label contenteditable="">Förflyttning</label>
+                <span class="ob-dice"><input type="number">T6+<input type="number"></span>
             </div>
             <div>
-                <label contenteditable>Intryck</label>
-                <span class="ob-dice"><input type="number" />T6+<input type="number" /></span>
+                <label contenteditable="">Intryck</label>
+                <span class="ob-dice"><input type="number">T6+<input type="number"></span>
             </div>
             <div>
-                <label contenteditable>Kroppsbyggnad</label>
-                <span class="ob-dice"><input type="number" />T6+<input type="number" /></span>
+                <label contenteditable="">Kroppsbyggnad</label>
+                <span class="ob-dice"><input type="number">T6+<input type="number"></span>
             </div>
             <div>
-                <label contenteditable>Livskraft</label>
-                <span class="ob-dice"><input type="number" />T6+<input type="number" /></span>
+                <label contenteditable="">Livskraft</label>
+                <span class="ob-dice"><input type="number">T6+<input type="number"></span>
             </div>
             <div>
-                <label contenteditable>Reaktion</label>
-                <span class="ob-dice"><input type="number" />T6+<input type="number" /></span>
+                <label contenteditable="">Reaktion</label>
+                <span class="ob-dice"><input type="number">T6+<input type="number"></span>
             </div>
             <div>
-                <label contenteditable>Självkontroll</label>
-                <span class="ob-dice"><input type="number" />T6+<input type="number" /></span>
+                <label contenteditable="">Självkontroll</label>
+                <span class="ob-dice"><input type="number">T6+<input type="number"></span>
             </div>
             <div>
-                <label contenteditable>Vaksamhet</label>
-                <span class="ob-dice"><input type="number" />T6+<input type="number" /></span>
+                <label contenteditable="">Vaksamhet</label>
+                <span class="ob-dice"><input type="number">T6+<input type="number"></span>
             </div>
             <div>
-                <label contenteditable>Visdom</label>
-                <input type="number" />
+                <label contenteditable="">Visdom</label>
+                <input type="number">
             </div>
         </div>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="009 fokus och välmående">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Fokus & välmående</h2>
+            <h2 contenteditable="">Fokus &amp; välmående</h2>
         </summary>
         <mmr-state-counter max="10" columns="5">
             <template>
@@ -260,28 +248,33 @@
                     <line x1="19" y2="19" x2="5" y1="5" stroke="black" stroke-width="2"></line>
                 </svg>
             </template>
+            <template>
+                <svg width="24" height="24">
+                    <circle cx="12" cy="12" r="11" stroke="black" stroke-width="1"></circle>
+                </svg>
+            </template>
         </mmr-state-counter>
         <details class="rules">
             <summary>Regler</summary>
             <div>
-                <p contenteditable>+1T6: 1 Fokus</p>
-                <p contenteditable>+2T6: 3 Fokus</p>
-                <p contenteditable>+3T6: 6 Fokus</p>
-                <p contenteditable>+4T6: 10 Fokus</p>
+                <p contenteditable="">+1T6: 1 Fokus</p>
+                <p contenteditable="">+2T6: 3 Fokus</p>
+                <p contenteditable="">+3T6: 6 Fokus</p>
+                <p contenteditable="">+4T6: 10 Fokus</p>
             </div>
-            <p contenteditable>Använt Fokus: Snedstreck</p>
-            <p contenteditable>Minskat Välmående: Kryss</p>
-            <p contenteditable>Minskat maximalt Välmående: Ifyllt</p>
+            <p contenteditable="">Använt Fokus: Snedstreck</p>
+            <p contenteditable="">Minskat Välmående: Kryss</p>
+            <p contenteditable="">Minskat maximalt Välmående: Ifyllt</p>
         </details>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="010 avtrubbning">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Avtrubbning</h2>
+            <h2 contenteditable="">Avtrubbning</h2>
         </summary>
         <div style="display: grid; grid-template-columns: auto repeat(auto, 1fr);text-align: center">
-            <label contenteditable>Utsatthet</label>
+            <label contenteditable="">Utsatthet</label>
             <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5">
                 <template>
                     <svg width="16" height="16">
@@ -295,7 +288,7 @@
                     </svg>
                 </template>
             </mmr-state-counter>
-            <label contenteditable>Våld</label>
+            <label contenteditable="">Våld</label>
             <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5">
                 <template>
                     <svg width="16" height="16">
@@ -309,7 +302,7 @@
                     </svg>
                 </template>
             </mmr-state-counter>
-            <label contenteditable>Övernaturligt</label>
+            <label contenteditable="">Övernaturligt</label>
             <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5">
                 <template>
                     <svg width="16" height="16">
@@ -329,524 +322,524 @@
             <span>+15</span>
             <span>+20</span>
             <span>+25</span>
-    </details>
+    </div></details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="011 språk">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Språk</h2>
+            <h2 contenteditable="">Språk</h2>
         </summary>
         <mmr-table>
             <table>
                 <thead>
                     <tr>
-                        <th contenteditable>Talspråk</th>
-                        <th contenteditable>Skriftspråk</th>
+                        <th contenteditable="">Talspråk</th>
+                        <th contenteditable="">Skriftspråk</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><input></input></td>
-                        <td><input></input></td>
+                        <td><input></td>
+                        <td><input></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="012 sociala färdigheter">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Sociala färdigheter</h2>
+            <h2 contenteditable="">Sociala färdigheter</h2>
         </summary>
         <mmr-table>
             <table>
                 <tbody>
                     <tr>
-                        <td contenteditable>Argumentera</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Argumentera</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Berättarkonst</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Berättarkonst</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Charm</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Charm</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Dupera</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Dupera</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Genomskåda</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Genomskåda</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Handel</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Handel</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Hovliv</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Hovliv</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Injaga fruktan</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Injaga fruktan</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Ledarskap</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Ledarskap</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Skumraskaffärer</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Skumraskaffärer</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Spel & dobbel</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Spel &amp; dobbel</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Sång & musik</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Sång &amp; musik</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="013 kunskapsfärdigheter">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Kunskapsfärdigheter</h2>
+            <h2 contenteditable="">Kunskapsfärdigheter</h2>
         </summary>
         <mmr-table>
             <table>
                 <tbody>
                     <tr>
-                        <td contenteditable>Filosofi</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Filosofi</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Geografi</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Geografi</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Gifter & droger</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Gifter &amp; droger</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Historia</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Historia</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Kalkylera</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Kalkylera</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Krigsföring</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Krigsföring</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Kulturkännedom</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Kulturkännedom</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Lagkunskap</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Lagkunskap</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Läkekonst</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Läkekonst</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Ockultism</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Ockultism</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Teologi</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Teologi</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Teoretisk magi</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Teoretisk magi</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Undervisa</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Undervisa</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="014 vildmarksfärdigheter">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Vildmarksfärdigheter</h2>
+            <h2 contenteditable="">Vildmarksfärdigheter</h2>
         </summary>
         <mmr-table>
             <table>
                 <tbody>
                     <tr>
-                        <td contenteditable>Genomsöka</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Genomsöka</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Jakt & fiske</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Jakt &amp; fiske</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Naturlära</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Naturlära</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Orientera</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Orientera</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Rida</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Rida</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Sjömannaskap</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Sjömannaskap</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Speja</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Speja</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Spåra</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Spåra</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Vildmarksvana</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Vildmarksvana</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="015 rörelsefärdigheter">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Rörelsefärdigheter</h2>
+            <h2 contenteditable="">Rörelsefärdigheter</h2>
         </summary>
         <mmr-table>
             <table>
                 <tbody>
                     <tr>
-                        <td contenteditable>Dansa</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Dansa</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Fingerfärdighet</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Fingerfärdighet</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Gömma</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Gömma</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Hoppa</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Hoppa</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Klättra</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Klättra</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Marsch</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Marsch</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Simma</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Simma</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Smyga</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Smyga</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Undvika</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Undvika</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="016 övriga färdigheter">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Övriga färdigheter</h2>
+            <h2 contenteditable="">Övriga färdigheter</h2>
         </summary>
         <mmr-table>
             <table>
                 <tbody>
                     <tr>
-                        <td><input /></td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td><input></td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td><input /></td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td><input></td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td><input /></td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td><input></td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="017 stridsfärdigheter">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Stridsfärdigheter</h2>
+            <h2 contenteditable="">Stridsfärdigheter</h2>
         </summary>
         <mmr-table>
             <table>
                 <tbody>
                     <tr>
-                        <td contenteditable>Slagsmål</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Slagsmål</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td><input /></td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td><input></td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="018 mystikfärdigheter">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Mystikfärdigheter</h2>
+            <h2 contenteditable="">Mystikfärdigheter</h2>
         </summary>
         <mmr-table>
             <table>
                 <tbody>
                     <tr>
-                        <td contenteditable>Cermoni</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Cermoni</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Förnimma</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Förnimma</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Förvränga</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Förvränga</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Harmonisera</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Harmonisera</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td contenteditable>Kanalisera</td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td contenteditable="">Kanalisera</td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                     <tr>
-                        <td><input /></td>
-                        <td><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></td>
-                        <td><input></input></td>
+                        <td><input></td>
+                        <td><span class="ob-dice"><input type="number">T6+<input type="number"></span></td>
+                        <td><input></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="019 erfarenhet">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Erfarenhet</h2>
+            <h2 contenteditable="">Erfarenhet</h2>
         </summary>
         <div>
-            <label contenteditable>Oanvänd erfarnhet</label>
-            <input type="number" />
+            <label contenteditable="">Oanvänd erfarnhet</label>
+            <input type="number">
         </div>
         <div>
             <details class="rules" style="width: min-content;">
                 <summary>Regler</summary>
                 <div>
-                    <h3 contenteditable>Ny kunskap</h3>
+                    <h3 contenteditable="">Ny kunskap</h3>
                     <table>
                         <thead>
                             <tr>
-                                <th contenteditable>Visdom</th>
-                                <th contenteditable>Erfarenhetskostnad</th>
+                                <th contenteditable="">Visdom</th>
+                                <th contenteditable="">Erfarenhetskostnad</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td contenteditable>4-5</td>
-                                <td contenteditable>10</td>
+                                <td contenteditable="">4-5</td>
+                                <td contenteditable="">10</td>
                             </tr>
                             <tr>
-                                <td contenteditable>6-7</td>
-                                <td contenteditable>8</td>
+                                <td contenteditable="">6-7</td>
+                                <td contenteditable="">8</td>
                             </tr>
                             <tr>
-                                <td contenteditable>8-9</td>
-                                <td contenteditable>6</td>
+                                <td contenteditable="">8-9</td>
+                                <td contenteditable="">6</td>
                             </tr>
                             <tr>
-                                <td contenteditable>10-11</td>
-                                <td contenteditable>5</td>
+                                <td contenteditable="">10-11</td>
+                                <td contenteditable="">5</td>
                             </tr>
                             <tr>
-                                <td contenteditable>12-15</td>
-                                <td contenteditable>4</td>
+                                <td contenteditable="">12-15</td>
+                                <td contenteditable="">4</td>
                             </tr>
                             <tr>
-                                <td contenteditable>16-19</td>
-                                <td contenteditable>3</td>
+                                <td contenteditable="">16-19</td>
+                                <td contenteditable="">3</td>
                             </tr>
                             <tr>
-                                <td contenteditable>20+</td>
-                                <td contenteditable>2</td>
+                                <td contenteditable="">20+</td>
+                                <td contenteditable="">2</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <div>
-                    <h3 contenteditable>Attributt</h3>
-                    <p contenteditable>+1 i ett Attribut / 8 erfarenhet</p>
-                    <p contenteditable>Ett enskilt attribut kan maximalt höjas 4 gånger</p>
+                    <h3 contenteditable="">Attributt</h3>
+                    <p contenteditable="">+1 i ett Attribut / 8 erfarenhet</p>
+                    <p contenteditable="">Ett enskilt attribut kan maximalt höjas 4 gånger</p>
                     <table>
                         <tbody>
                             <tr>
-                                <td contenteditable>Förflyttning</td>
-                                <td><input type="number" /></td>
+                                <td contenteditable="">Förflyttning</td>
+                                <td><input type="number"></td>
                             </tr>
                             <tr>
-                                <td contenteditable>Intryck</td>
-                                <td><input type="number" /></td>
+                                <td contenteditable="">Intryck</td>
+                                <td><input type="number"></td>
                             </tr>
                             <tr>
-                                <td contenteditable>Kroppsbyggnad</td>
-                                <td><input type="number" /></td>
+                                <td contenteditable="">Kroppsbyggnad</td>
+                                <td><input type="number"></td>
                             </tr>
                             <tr>
-                                <td contenteditable>Livskraft</td>
-                                <td><input type="number" /></td>
+                                <td contenteditable="">Livskraft</td>
+                                <td><input type="number"></td>
                             </tr>
                             <tr>
-                                <td contenteditable>Reaktion</td>
-                                <td><input type="number" /></td>
+                                <td contenteditable="">Reaktion</td>
+                                <td><input type="number"></td>
                             </tr>
                             <tr>
-                                <td contenteditable>Självkontroll</td>
-                                <td><input type="number" /></td>
+                                <td contenteditable="">Självkontroll</td>
+                                <td><input type="number"></td>
                             </tr>
                             <tr>
-                                <td contenteditable>Vaksamhet</td>
-                                <td><input type="number" /></td>
+                                <td contenteditable="">Vaksamhet</td>
+                                <td><input type="number"></td>
                             </tr>
                             <tr>
-                                <td contenteditable>Visdom</td>
-                                <td><input type="number" /></td>
+                                <td contenteditable="">Visdom</td>
+                                <td><input type="number"></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <div>
-                    <h3 contenteditable>Färdigheter</h3>
+                    <h3 contenteditable="">Färdigheter</h3>
                     <table>
-                        <tr>
-                            <td contenteditable>+1 vid 2T6</td>
-                            <td contenteditable>1 erfarenhet</td>
+                        <tbody><tr>
+                            <td contenteditable="">+1 vid 2T6</td>
+                            <td contenteditable="">1 erfarenhet</td>
                         </tr>
                         <tr>
-                            <td contenteditable>+1 vid 3T6</td>
-                            <td contenteditable>2 erfarenhet</td>
+                            <td contenteditable="">+1 vid 3T6</td>
+                            <td contenteditable="">2 erfarenhet</td>
                         </tr>
                         <tr>
-                            <td contenteditable>+1 vid 4T6</td>
-                            <td contenteditable>4 erfarenhet</td>
+                            <td contenteditable="">+1 vid 4T6</td>
+                            <td contenteditable="">4 erfarenhet</td>
                         </tr>
                         <tr>
-                            <td contenteditable>+1 vid 5T6</td>
-                            <td contenteditable>8 erfarenhet</td>
+                            <td contenteditable="">+1 vid 5T6</td>
+                            <td contenteditable="">8 erfarenhet</td>
                         </tr>
                         <tr>
-                            <td contenteditable>+1 vid 6T6</td>
-                            <td contenteditable>16 erfarenhet</td>
+                            <td contenteditable="">+1 vid 6T6</td>
+                            <td contenteditable="">16 erfarenhet</td>
                         </tr>
                         <tr>
-                            <td contenteditable>+1 vid (+1T6)</td>
-                            <td contenteditable>(x2)</td>
+                            <td contenteditable="">+1 vid (+1T6)</td>
+                            <td contenteditable="">(x2)</td>
                         </tr>
-                    </table>
+                    </tbody></table>
                 </div>
 
             </details>
         </div>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="020 särskilda egenskaper">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Särskilda egenskaper</h2>
+            <h2 contenteditable="">Särskilda egenskaper</h2>
         </summary>
         <mmr-block>
             <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
@@ -855,29 +848,29 @@
         </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="021 regelanteckningar">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Regelanteckningar</h2>
+            <h2 contenteditable="">Regelanteckningar</h2>
         </summary>
         <mmr-block>
             <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
         </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="022 belastning">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Belastning</h2>
+            <h2 contenteditable="">Belastning</h2>
         </summary>
         <div>
             <table>
                 <thead>
                     <tr>
                         <th></th>
-                        <th contenteditable>Summa</th>
-                        <th contenteditable>Avdrag</th>
-                        <th contenteditable>Grundutm.</th>
+                        <th contenteditable="">Summa</th>
+                        <th contenteditable="">Avdrag</th>
+                        <th contenteditable="">Grundutm.</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -888,19 +881,19 @@
                         <td>0</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="9 <= total.value && total.value < 17"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="9 <= total.value &amp;&amp; total.value < 17"></td>
                         <td>9-16</td>
                         <td>-</td>
                         <td>1</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="17 <= total.value && total.value < 25"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="17 <= total.value &amp;&amp; total.value < 25"></td>
                         <td>17-24</td>
                         <td>-1T6</td>
                         <td>2</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="25 <= total.value && total.value < 33"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="25 <= total.value &amp;&amp; total.value < 33"></td>
                         <td>25-32</td>
                         <td>-2T6</td>
                         <td>4</td>
@@ -916,48 +909,48 @@
         </div>
         <details class="rules">
             <summary>Regler</summary>
-            <p contenteditable>Avdrag gäller:</p>
-            <p contenteditable>Förflyttning, Reaktion & Rörelsefärdigheter</p>
+            <p contenteditable="">Avdrag gäller:</p>
+            <p contenteditable="">Förflyttning, Reaktion &amp; Rörelsefärdigheter</p>
         </details>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="023 rustning">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Rustning</h2>
+            <h2 contenteditable="">Rustning</h2>
         </summary>
         <mmr-table>
             <table id="rustning">
                 <thead>
                     <tr>
-                        <th contenteditable>Rustningsdel</th>
-                        <th contenteditable>Hugg</th>
-                        <th contenteditable>Kross</th>
-                        <th contenteditable>Stick</th>
-                        <th contenteditable>Belastning</th>
-                        <th contenteditable>Egenskaper</th>
+                        <th contenteditable="">Rustningsdel</th>
+                        <th contenteditable="">Hugg</th>
+                        <th contenteditable="">Kross</th>
+                        <th contenteditable="">Stick</th>
+                        <th contenteditable="">Belastning</th>
+                        <th contenteditable="">Egenskaper</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>
                             <div>
-                                <input type="checkbox" />
-                                <label style="width:9ch" contenteditable onkeypress="this.style.width = (this.value.length) + 'ch';">1 Huvud</label>
+                                <input type="checkbox">
+                                <label style="width:9ch" contenteditable="" onkeypress="this.style.width = (this.value.length) + 'ch';">1 Huvud</label>
                                 <input>
                             </div>
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -966,22 +959,22 @@
                     <tr>
                         <td>
                             <div>
-                                <input type="checkbox" />                                
-                                <label style="width:9ch" contenteditable onkeypress="this.style.width = (this.value.length) + 'ch';">2-4 Torso</label>
+                                <input type="checkbox">                                
+                                <label style="width:9ch" contenteditable="" onkeypress="this.style.width = (this.value.length) + 'ch';">2-4 Torso</label>
                                 <input>
                             </div>
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -990,22 +983,22 @@
                     <tr>
                         <td>
                             <div>
-                                <input type="checkbox" />
-                                <label style="width:9ch" contenteditable onkeypress="this.style.width = (this.value.length) + 'ch';">5-6 V. arm</label>
+                                <input type="checkbox">
+                                <label style="width:9ch" contenteditable="" onkeypress="this.style.width = (this.value.length) + 'ch';">5-6 V. arm</label>
                                 <input>
                             </div>
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -1014,22 +1007,22 @@
                     <tr>
                         <td>
                             <div>
-                                <input type="checkbox" />
-                                <label style="width:9ch" contenteditable onkeypress="this.style.width = (this.value.length) + 'ch';">7-8 H. arm</label>
+                                <input type="checkbox">
+                                <label style="width:9ch" contenteditable="" onkeypress="this.style.width = (this.value.length) + 'ch';">7-8 H. arm</label>
                                 <input>
                             </div>
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -1038,22 +1031,22 @@
                     <tr>
                         <td>
                             <div>
-                                <input type="checkbox" />
-                                <label style="width:9ch" contenteditable onkeypress="this.style.width = (this.value.length) + 'ch';">9 V. ben</label>
+                                <input type="checkbox">
+                                <label style="width:9ch" contenteditable="" onkeypress="this.style.width = (this.value.length) + 'ch';">9 V. ben</label>
                                 <input>
                             </div>
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -1062,22 +1055,22 @@
                     <tr>
                         <td>
                             <div>
-                                <input type="checkbox" />
-                                <label style="width:9ch" contenteditable onkeypress="this.style.width = (this.value.length) + 'ch';">10 H. ben</label>
+                                <input type="checkbox">
+                                <label style="width:9ch" contenteditable="" onkeypress="this.style.width = (this.value.length) + 'ch';">10 H. ben</label>
                                 <input>
                             </div>
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
-                            <input type="number"></input>
+                            <input type="number">
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -1085,32 +1078,30 @@
                     </tr>
                 </tbody>
                 <tfoot>
+                    <tr><td></td>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td></td>
-                    <td><input type="number" 
-                            id="total-belastning"
-                            data-formula-selector-value="#rustning tbody td:first-of-type:has(input:checked) ~ td:nth-of-type(5) > input -> weights" data-formula-expression-value="sum weights.value" />
+                    <td><input type="number" id="total-belastning" data-formula-selector-value="#rustning tbody td:first-of-type:has(input:checked) ~ td:nth-of-type(5) > input -> weights" data-formula-expression-value="sum weights.value">
                     </td>
                     <td></td>
-                </tfoot>
+                </tr></tfoot>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="024 skadeintervall">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Skadeintervall</h2>
+            <h2 contenteditable="">Skadeintervall</h2>
         </summary>
         <div>
             <table>
                 <thead>
                     <tr>
-                        <th contenteditable>Skada</th>
-                        <th contenteditable>Utmattn.</th>
-                        <th contenteditable>Skadetabell</th>
+                        <th contenteditable="">Skada</th>
+                        <th contenteditable="">Utmattn.</th>
+                        <th contenteditable="">Skadetabell</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1169,37 +1160,37 @@
         </div>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="025 beväpning">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Beväpning</h2>
+            <h2 contenteditable="">Beväpning</h2>
         </summary>
         <mmr-table>
             <table style="text-align: left;">
                 <thead>
                     <tr>
-                        <th contenteditable>Närstridsvapen</th>
-                        <th contenteditable>Färdighet</th>
-                        <th contenteditable>Hugg</th>
-                        <th contenteditable>Kross</th>
-                        <th contenteditable>Stick</th>
-                        <th contenteditable>Egenskaper</th>
+                        <th contenteditable="">Närstridsvapen</th>
+                        <th contenteditable="">Färdighet</th>
+                        <th contenteditable="">Hugg</th>
+                        <th contenteditable="">Kross</th>
+                        <th contenteditable="">Stick</th>
+                        <th contenteditable="">Egenskaper</th>
                     </tr>
                 </thead>
                 <tbody class="narstrid">
                     <tr>
-                        <td contenteditable>Slagsmål</td>
+                        <td contenteditable="">Slagsmål</td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -1208,16 +1199,16 @@
                     <tr>
                         <td><input></td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -1226,28 +1217,28 @@
                 </tbody>
                 <thead>
                     <tr>
-                        <th contenteditable>Avståndsvapen</th>
-                        <th contenteditable>Färdighet</th>
-                        <th contenteditable>Räckvidd</th>
-                        <th contenteditable>Typ</th>
-                        <th contenteditable>Skada</th>
-                        <th contenteditable>Egenskaper</th>
+                        <th contenteditable="">Avståndsvapen</th>
+                        <th contenteditable="">Färdighet</th>
+                        <th contenteditable="">Räckvidd</th>
+                        <th contenteditable="">Typ</th>
+                        <th contenteditable="">Skada</th>
+                        <th contenteditable="">Egenskaper</th>
                     </tr>
                 </thead>
                 <tbody class="avstand">
                     <tr>
                         <td><input></td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <input></input>
+                            <input>
                         </td>
                         <td>
-                            <input></input>
+                            <input>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -1256,28 +1247,28 @@
                 </tbody>
                 <thead>
                     <tr>
-                        <th contenteditable>Försvar</th>
-                        <th contenteditable>Färdighet</th>
-                        <th contenteditable>Närstrid</th>
-                        <th contenteditable>Avstånd</th>
-                        <th contenteditable>Skydd</th>
-                        <th contenteditable>Egenskaper</th>
+                        <th contenteditable="">Försvar</th>
+                        <th contenteditable="">Färdighet</th>
+                        <th contenteditable="">Närstrid</th>
+                        <th contenteditable="">Avstånd</th>
+                        <th contenteditable="">Skydd</th>
+                        <th contenteditable="">Egenskaper</th>
                     </tr>
                 </thead>
                 <tbody class="forsvar">
                     <tr>
-                        <td contenteditable>Undvika</td>
+                        <td contenteditable="">Undvika</td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <input type="number"></input></input>
+                            <input type="number">
                         </td>
                         <td>
                             <mmr-resize-handle><textarea>Kontring kan ej väljas</textarea></mmr-resize-handle>
@@ -1286,16 +1277,16 @@
                     <tr>
                         <td><input></td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number"></input>T6+<input type="number"></input></span>
+                            <span class="ob-dice"><input type="number">T6+<input type="number"></span>
                         </td>
                         <td>
-                            <input type="number"></input></input>
+                            <input type="number">
                         </td>
                         <td>
                             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
@@ -1306,10 +1297,10 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="026 utmattning">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Utmattning</h2>
+            <h2 contenteditable="">Utmattning</h2>
         </summary>
         <mmr-state-counter max="40" columns="10">
             <template>
@@ -1333,19 +1324,19 @@
         </mmr-state-counter>
         <details class="rules">
             <summary>Regler</summary>
-            <p contenteditable>Utmattning: Kryss</p>
-            <p contenteditable>Grundutmattning: Ifyllt</p>
+            <p contenteditable="">Utmattning: Kryss</p>
+            <p contenteditable="">Grundutmattning: Ifyllt</p>
         </details>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="027 skador">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Skador</h2>
+            <h2 contenteditable="">Skador</h2>
         </summary>
         <details>
-            <summary contenteditable>
-                Smärta
+            <summary>
+                <span contenteditable="">Smärta</span>
                 <mmr-state-counter max="4">
                     <template>
                         <svg width="16" height="16">
@@ -1360,88 +1351,83 @@
                     </template>
                 </mmr-state-counter>
             </summary>
-            <p contenteditable>-1T6 per kryss för fysiska handlingar</p>
+            <p contenteditable="">-1T6 per kryss för fysiska handlingar</p>
         </details>
         <details>
-            <summary contenteditable>
-                Blödning
+            <summary>
+                <span contenteditable="">Blödning</span>
                 <span style="display: flex; align-items: center">
                     <mmr-state-counter max="3">
                         <template>
                             <svg width="19" height="25">
-                                <path stroke="black" stroke-width="1" fill="transparent"
-                                    d="M 8.520887,24.293613 C 6.3602303,24.037319 4.4872052,23.156576 2.9717736,21.684283 1.2470434,20.00865 0.37482837,17.790146 0.5754502,15.589167 0.68763754,14.358384 1.0115522,13.208955 1.5686665,12.064687 2.1092118,10.954449 2.6986508,10.066696 3.8513754,8.6267021 4.2041859,8.185968 4.9222339,7.2890243 5.4470379,6.6334937 7.0150331,4.6749174 7.7526809,3.5982088 8.8706697,1.6361873 9.1901097,1.075584 9.4631017,0.61627518 9.477319,0.61550104 9.4915362,0.6147271 9.7228536,0.95707953 9.9913577,1.3762847 c 1.2688673,1.9810348 1.9899933,3.0079266 3.9206503,5.5830534 2.672748,3.5649349 3.431079,4.7621659 4.068778,6.4236729 0.933877,2.433193 0.654782,4.911109 -0.798788,7.091965 -1.292698,1.939493 -3.378555,3.253524 -5.895213,3.713819 -0.664869,0.121604 -2.1499351,0.177883 -2.765898,0.104818 z" />
+                                <path stroke="black" stroke-width="1" fill="transparent" d="M 8.520887,24.293613 C 6.3602303,24.037319 4.4872052,23.156576 2.9717736,21.684283 1.2470434,20.00865 0.37482837,17.790146 0.5754502,15.589167 0.68763754,14.358384 1.0115522,13.208955 1.5686665,12.064687 2.1092118,10.954449 2.6986508,10.066696 3.8513754,8.6267021 4.2041859,8.185968 4.9222339,7.2890243 5.4470379,6.6334937 7.0150331,4.6749174 7.7526809,3.5982088 8.8706697,1.6361873 9.1901097,1.075584 9.4631017,0.61627518 9.477319,0.61550104 9.4915362,0.6147271 9.7228536,0.95707953 9.9913577,1.3762847 c 1.2688673,1.9810348 1.9899933,3.0079266 3.9206503,5.5830534 2.672748,3.5649349 3.431079,4.7621659 4.068778,6.4236729 0.933877,2.433193 0.654782,4.911109 -0.798788,7.091965 -1.292698,1.939493 -3.378555,3.253524 -5.895213,3.713819 -0.664869,0.121604 -2.1499351,0.177883 -2.765898,0.104818 z"></path>
                             </svg>
                         </template>
                         <template>
                             <svg width="19" height="25">
-                                <path stroke="black" stroke-width="1" fill="red"
-                                    d="M 8.520887,24.293613 C 6.3602303,24.037319 4.4872052,23.156576 2.9717736,21.684283 1.2470434,20.00865 0.37482837,17.790146 0.5754502,15.589167 0.68763754,14.358384 1.0115522,13.208955 1.5686665,12.064687 2.1092118,10.954449 2.6986508,10.066696 3.8513754,8.6267021 4.2041859,8.185968 4.9222339,7.2890243 5.4470379,6.6334937 7.0150331,4.6749174 7.7526809,3.5982088 8.8706697,1.6361873 9.1901097,1.075584 9.4631017,0.61627518 9.477319,0.61550104 9.4915362,0.6147271 9.7228536,0.95707953 9.9913577,1.3762847 c 1.2688673,1.9810348 1.9899933,3.0079266 3.9206503,5.5830534 2.672748,3.5649349 3.431079,4.7621659 4.068778,6.4236729 0.933877,2.433193 0.654782,4.911109 -0.798788,7.091965 -1.292698,1.939493 -3.378555,3.253524 -5.895213,3.713819 -0.664869,0.121604 -2.1499351,0.177883 -2.765898,0.104818 z" />
+                                <path stroke="black" stroke-width="1" fill="red" d="M 8.520887,24.293613 C 6.3602303,24.037319 4.4872052,23.156576 2.9717736,21.684283 1.2470434,20.00865 0.37482837,17.790146 0.5754502,15.589167 0.68763754,14.358384 1.0115522,13.208955 1.5686665,12.064687 2.1092118,10.954449 2.6986508,10.066696 3.8513754,8.6267021 4.2041859,8.185968 4.9222339,7.2890243 5.4470379,6.6334937 7.0150331,4.6749174 7.7526809,3.5982088 8.8706697,1.6361873 9.1901097,1.075584 9.4631017,0.61627518 9.477319,0.61550104 9.4915362,0.6147271 9.7228536,0.95707953 9.9913577,1.3762847 c 1.2688673,1.9810348 1.9899933,3.0079266 3.9206503,5.5830534 2.672748,3.5649349 3.431079,4.7621659 4.068778,6.4236729 0.933877,2.433193 0.654782,4.911109 -0.798788,7.091965 -1.292698,1.939493 -3.378555,3.253524 -5.895213,3.713819 -0.664869,0.121604 -2.1499351,0.177883 -2.765898,0.104818 z"></path>
                             </svg>
                         </template>
                     </mmr-state-counter>
-                    /<input type="number" />
+                    /<input type="number">
                 </span>
             </summary>
-            <p contenteditable>Varje runda i slutfasen:</p>
-            <p contenteditable>Utmattningen ökdar med blödningstaken</p>
+            <p contenteditable="">Varje runda i slutfasen:</p>
+            <p contenteditable="">Utmattningen ökdar med blödningstaken</p>
         </details>
         <details>
-            <summary contenteditable>
-                Antänd
-                <div><input type="number" style="text-align: right;" />/<input type="number" /></div>
+            <summary>
+                <span contenteditable="">Antänd</span>
+                <div><input type="number" style="text-align: right;">/<input type="number"></div>
             </summary>
-            <p contenteditable>Varje runda i slutfasen:</p>
-            <p contenteditable>Utmattningen ökdar med Hettan</p>
+            <p contenteditable="">Varje runda i slutfasen:</p>
+            <p contenteditable="">Utmattningen ökdar med Hettan</p>
         </details>
         <details>
-            <summary contenteditable>
-                Infektion
-                <div><input type="number" style="text-align: right;" />/<input type="number" /></div>
+            <summary>
+                <span contenteditable="">Infektion</span>
+                <div><input type="number" style="text-align: right;">/<input type="number"></div>
             </summary>
-            <p contenteditable>Varje dygn:</p>
-            <p contenteditable>Dödsslag mot svårigheten</p>
-            <p contenteditable>Nivån medför grundutmattning</p>
+            <p contenteditable="">Varje dygn:</p>
+            <p contenteditable="">Dödsslag mot svårigheten</p>
+            <p contenteditable="">Nivån medför grundutmattning</p>
         </details>
         <details>
-            <summary contenteditable>Inre skada
+            <summary>
+                <span contenteditable="">Inre skada</span>
                 <mmr-state-counter max="3">
                     <template>
                         <svg width="24" height="24">
-                            <rect x="4" y="4" width="14" height="14" fill="transparent" stroke="black" stroke-width="1"
-                                transform-origin="center" transform="rotate(45)"></rect>
+                            <rect x="4" y="4" width="14" height="14" fill="transparent" stroke="black" stroke-width="1" transform-origin="center" transform="rotate(45)"></rect>
                         </svg>
                     </template>
                     <template>
                         <svg width="24" height="24">
-                            <rect x="4" y="4" width="14" height="14" fill="red" stroke="black" stroke-width="1"
-                                transform-origin="center" transform="rotate(45)"></rect>
+                            <rect x="4" y="4" width="14" height="14" fill="red" stroke="black" stroke-width="1" transform-origin="center" transform="rotate(45)"></rect>
                         </svg>
                     </template>
                 </mmr-state-counter>
             </summary>
-            <p contenteditable>Varje dygn:</p>
-            <p contenteditable>Slå 1T10 per Inre skada på tabellen för Inre skador</p>
+            <p contenteditable="">Varje dygn:</p>
+            <p contenteditable="">Slå 1T10 per Inre skada på tabellen för Inre skador</p>
         </details>
     </details>
 </mmr-resize-handle>
-
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="027 skador">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Sår</h2>
+            <h2 contenteditable="">Sår</h2>
         </summary>
         <div>
             <table>
-                <tr>
-                    <td contenteditable>Huvud</td>
+                <tbody><tr>
+                    <td contenteditable="">Huvud</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -1452,17 +1438,16 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable>Chockslag</td>
+                    <td contenteditable="">Chockslag</td>
                 </tr>
                 <tr>
-                    <td contenteditable>Torso</td>
+                    <td contenteditable="">Torso</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -1473,17 +1458,16 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable>Dödsslag</td>
+                    <td contenteditable="">Dödsslag</td>
                 </tr>
                 <tr>
-                    <td contenteditable>V. arm</td>
+                    <td contenteditable="">V. arm</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -1494,17 +1478,16 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable>Stridsfärdighet</td>
+                    <td contenteditable="">Stridsfärdighet</td>
                 </tr>
                 <tr>
-                    <td contenteditable>H. arm</td>
+                    <td contenteditable="">H. arm</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -1515,17 +1498,16 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable>Stridsfärdighet</td>
+                    <td contenteditable="">Stridsfärdighet</td>
                 </tr>
                 <tr>
-                    <td contenteditable>V. ben</td>
+                    <td contenteditable="">V. ben</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -1536,17 +1518,16 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable>Förflyttning</td>
+                    <td contenteditable="">Förflyttning</td>
                 </tr>
                 <tr>
-                    <td contenteditable>H. ben</td>
+                    <td contenteditable="">H. ben</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -1557,119 +1538,134 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable>Förflyttning</td>
+                    <td contenteditable="">Förflyttning</td>
                 </tr>
-            </table>
+            </tbody></table>
         </div>
-        <label contenteditable>Övriga skador</label>
+        <label contenteditable="">Övriga skador</label>
         <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="028 stridsvärden">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Stridsvärden</h2>
+            <h2 contenteditable="">Stridsvärden</h2>
         </summary>
         <div>
-            <label contenteditable>Grundrustning</label>
-            <div><input type="number" /></div>
+            <label contenteditable="">Grundrustning</label>
+            <div><input type="number"></div>
         </div>
         <div>
-            <label contenteditable>Grunskada</label>
-            <div><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></div>
+            <label contenteditable="">Grunskada</label>
+            <div><span class="ob-dice"><input type="number">T6+<input type="number"></span></div>
         </div>
         <details>
-            <summary contenteditable>
-                Läkningstakt
-                <input type="number" />
+            <summary>
+                <span contenteditable="">Läkningstakt</span>
+                <input type="number">
             </summary>
-            <p contenteditable>Läkningstakt påverkar läkning av benbrott, smärta och sår</p>
+            <p contenteditable="">Läkningstakt påverkar läkning av benbrott, smärta och sår</p>
         </details>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="029 magi">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Magi</h2>
+            <h2 contenteditable="">Magi</h2>
         </summary>
         <div>
-            <label contenteditable>Max antal vävar</label>
-            <div><input type="number" /></div>
+            <label contenteditable="">Max antal vävar</label>
+            <div><input type="number"></div>
         </div>
         <div>
-            <label contenteditable>Borttoning</label>
-            <div><input type="number" /></div>
+            <label contenteditable="">Borttoning</label>
+            <div><input type="number"></div>
         </div>
         <div>
-            <label contenteditable>Måttlig fältstörning</label>
+            <label contenteditable="">Måttlig fältstörning</label>
             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
         </div>
         <div>
-            <label contenteditable>Allvarlig fältstörning</label>
+            <label contenteditable="">Allvarlig fältstörning</label>
             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
         </div>
         <div>
-            <label contenteditable>Kritisk fältstörning</label>
+            <label contenteditable="">Kritisk fältstörning</label>
             <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
         </div>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="030 åkallan">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Åkallan</h2>
+            <h2 contenteditable="">Åkallan</h2>
         </summary>
         <mmr-table>
             <table>
                 <thead>
                     <tr>
-                        <th contenteditable>Religion</th>
-                        <th contenteditable>Avvisning/</br>Välsignelse</th>
+                        <th contenteditable="">Religion</th>
+                        <th contenteditable="">Avvisning/<br>Välsignelse</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><input></input></td>
-                        <td><input type="number"></input></td>
+                        <td><input></td>
+                        <td><input type="number"></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="031 mentalt">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Mentalt</h2>
+            <h2 contenteditable="">Mentalt</h2>
         </summary>
         <details>
-            <summary contenteditable>Frånvarande <input type="checkbox" /></summary>
-            <p contenteditable>-2T6 Reaktion, Vaksamhet, Genomsöka, Speja och Spåra</p>
+            <summary>
+                <span contenteditable="">Frånvarande</span>
+                <input type="checkbox">
+            </summary>
+            <p contenteditable="">-2T6 Reaktion, Vaksamhet, Genomsöka, Speja och Spåra</p>
         </details>
         <details>
-            <summary contenteditable>Förnekelse <input type="checkbox" /></summary>
-            <p contenteditable>-1 fokus per scen vid konfrontation</p>
+            <summary>
+                <span contenteditable="">Förnekelse</span>
+                <input type="checkbox">
+            </summary>
+            <p contenteditable="">-1 fokus per scen vid konfrontation</p>
         </details>
         <details>
-            <summary contenteditable>Katatonisk <input type="checkbox" /></summary>
-            <p contenteditable>Kan ej agera</p>
+            <summary>
+                <span contenteditable="">Katatonisk</span>
+                <input type="checkbox">
+            </summary>
+            <p contenteditable="">Kan ej agera</p>
         </details>
         <details>
-            <summary contenteditable>Orkeslös <input type="checkbox" /></summary>
-            <p contenteditable>Inga Fokus från Nivå I för samtliga karaktärsdrag</p>
+            <summary>
+                <span contenteditable="">Orkeslös</span>
+                <input type="checkbox">
+            </summary>
+            <p contenteditable="">Inga Fokus från Nivå I för samtliga karaktärsdrag</p>
         </details>
         <details>
-            <summary contenteditable>Svårkontaktbar <input type="checkbox" /></summary>
-            <p contenteditable>-2T6 på Sociala färdigheter</p>
+            <summary>
+                <span contenteditable="">Svårkontaktbar</span>
+                <input type="checkbox">
+            </summary>
+            <p contenteditable="">-2T6 på Sociala färdigheter</p>
         </details>
-        <label contenteditable>Störningar</label>
+        <label contenteditable="">Störningar</label>
         <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="032 långvariga vävar och mirakel">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Långvariga vävar & mirakel</h2>
+            <h2 contenteditable="">Långvariga vävar &amp; mirakel</h2>
         </summary>
         <mmr-block>
             <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
@@ -1678,17 +1674,17 @@
         </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="033 mysterier">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Mysterier</h2>
+            <h2 contenteditable="">Mysterier</h2>
         </summary>
         <mmr-table>
             <table>
                 <thead>
                     <tr>
-                        <th contenteditable>Namn</th>
-                        <th contenteditable>Beskrivning</th>
+                        <th contenteditable="">Namn</th>
+                        <th contenteditable="">Beskrivning</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1701,18 +1697,18 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle>
-    <details open class="section">
+<mmr-resize-handle slot="034 utrustning">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Utrustning</h2>
+            <h2 contenteditable="">Utrustning</h2>
         </summary>
         <mmr-table>
             <table>
                 <thead>
                     <tr>
-                        <th contenteditable>Beskrivning</th>
-                        <th contenteditable>Vikt</th>
-                        <th contenteditable>Plats</th>
+                        <th contenteditable="">Beskrivning</th>
+                        <th contenteditable="">Vikt</th>
+                        <th contenteditable="">Plats</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1736,17 +1732,17 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="035 viktiga datum">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Viktiga datum</h2>
+            <h2 contenteditable="">Viktiga datum</h2>
         </summary>
         <mmr-table>
             <table>
                 <thead>
                     <tr>
-                        <th contenteditable>Datum</th>
-                        <th contenteditable>Händelse</th>
+                        <th contenteditable="">Datum</th>
+                        <th contenteditable="">Händelse</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1759,62 +1755,62 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="036 pengar">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Pengar</h2>
+            <h2 contenteditable="">Pengar</h2>
         </summary>
         <mmr-table>
             <table>
                 <thead>
                     <tr>
-                        <th contenteditable>Förvaring</th>
-                        <th contenteditable>Värde i silver</th>
+                        <th contenteditable="">Förvaring</th>
+                        <th contenteditable="">Värde i silver</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td><input value="Silver i börs"></td>
-                        <td><input type="number" style="width: 100%"/></td>
+                        <td><input type="number" style="width: 100%"></td>
                     </tr>
                     <tr>
                         <td><input value="Silver i förvar"></td>
-                        <td><input type="number"style="width: 100%"/></td>
+                        <td><input type="number" style="width: 100%"></td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="037 levnadsstandard">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Levnadsstandard</h2>
+            <h2 contenteditable="">Levnadsstandard</h2>
         </summary>
         <div class="flex-form grow">
             <div>
-                <label contenteditable>Bostad</label>
+                <label contenteditable="">Bostad</label>
                 <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable>Levnadskostnad</label>
-                <input/>
+                <label contenteditable="">Levnadskostnad</label>
+                <input>
             </div>
             <div>
-                <label contenteditable>Överskott</label>
-                <input/>
+                <label contenteditable="">Överskott</label>
+                <input>
             </div>
             <div>
-                <label contenteditable>Maximaltlån</label>
-                <input/>
+                <label contenteditable="">Maximaltlån</label>
+                <input>
             </div>
         </div>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="038 anteckningar">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Anteckningar</h2>
+            <h2 contenteditable="">Anteckningar</h2>
         </summary>
         <mmr-block>
             <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
@@ -1823,10 +1819,10 @@
         </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="039 tillfälliga kontakter">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Tillfälliga kontaker</h2>
+            <h2 contenteditable="">Tillfälliga kontaker</h2>
         </summary>
         <mmr-block>
             <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
@@ -1835,10 +1831,10 @@
         </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="040 bakgrund">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Bakgrund</h2>
+            <h2 contenteditable="">Bakgrund</h2>
         </summary>
         <mmr-block>
             <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
@@ -1847,34 +1843,34 @@
         </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<mmr-resize-handle draggable="true" slot="041 släkt">
+    <details open="" class="section">
         <summary>
-            <h2 contenteditable>Släkt</h2>
+            <h2 contenteditable="">Släkt</h2>
         </summary>
         <div class="flex-form grow">
             <div>
-                <label contenteditable>Släktnamn</label>
-                <input/>
+                <label contenteditable="">Släktnamn</label>
+                <input>
             </div>
             <div>
-                <label contenteditable>Moder</label>
+                <label contenteditable="">Moder</label>
                 <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable>Fader</label>
+                <label contenteditable="">Fader</label>
                 <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable>Syskon</label>
+                <label contenteditable="">Syskon</label>
                 <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable>Egen familj</label>
+                <label contenteditable="">Egen familj</label>
                 <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable>Om familjen</label>
+                <label contenteditable="">Om familjen</label>
                 <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
             </div>
         </div>
@@ -1883,4 +1879,3 @@
     </mmr-dynamic-grid>
 </body>
 </html>
-        

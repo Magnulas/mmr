@@ -4,23 +4,42 @@ body {
 }
 
 /*Fonts*/
+/*The printed sheet sets everything but the EON wordmark in a humanist sans (Gill Sans).
+Stay on system fonts so a saved copy of the sheet still renders without network access.*/
 @font-face {
     font-family: UncialAntiqua;
     src: url("https://magnulas.github.io/mmr/samples/assets/fonts/uncial-antiqua/UncialAntiqua-Regular.ttf") format("truetype");
 }
 
-@font-face {
-    font-family: MedievalSharp;
-    src: url("https://magnulas.github.io/mmr/samples/assets/fonts/medieval-sharp/MedievalSharp-Regular.ttf") format("truetype");
+/*Colours of the printed sheet: dark grey ink, translucent panels over the stone texture, white fields*/
+:root {
+    --eon-ink: #2e2e2e;
+    --eon-panel-background: rgba(255, 255, 255, 0.28);
+    --eon-panel-border: rgba(85, 85, 85, 0.55);
+    --eon-panel-highlight: rgba(255, 255, 255, 0.55);
+    --eon-panel-radius: 10px;
+    --eon-field-background: #ffffff;
+    --eon-field-radius: 8px;
+    --eon-field-line-height: 24px;
+    --eon-field-line-color: rgba(85, 85, 85, 0.35);
 }
 
 /**/
+/*The wordmark is white with a heavy black outline, as on the printed sheet.
+paint-order puts the stroke behind the fill so the white keeps its full weight.*/
 h1 {
     font-family: UncialAntiqua;
     font-size: 72px;
     color: white;
+    -webkit-text-stroke: 3px black;
+    paint-order: stroke fill;
     text-align: center;
     margin: 0;
+}
+
+/*summary is a flex container, so the wordmark has to fill the row for its centred text to land in the middle of the panel*/
+summary > h1 {
+    flex-grow: 1;
 }
 
 h3 {
@@ -28,7 +47,19 @@ h3 {
 }
 
 body {
-    font-family: MedievalSharp;
+    font-family: UncialAntiqua, "Gill Sans MT", "Gill Sans", Candara, Optima, Calibri, "Trebuchet MS", sans-serif;
+    color: var(--eon-ink);
+}
+
+/*Each section of the printed sheet sits in a rounded panel: a grey outline, a lighter
+inner ring and a soft shadow over the stone background*/
+mmr-dynamic-grid::part(cell) {
+    background-color: var(--eon-panel-background);
+    border: 1px solid var(--eon-panel-border);
+    border-radius: var(--eon-panel-radius);
+    box-shadow:
+        inset 0 0 0 2px var(--eon-panel-highlight),
+        0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 #rollperson {
@@ -65,9 +96,25 @@ body {
     text-align: right;
 }
 
-input,
-textarea {
-    border-radius: 8px;
+/*Fields on the printed sheet are plain white rounded boxes without an outline*/
+input:not([type="radio"]):not([type="checkbox"]),
+textarea,
+div[contenteditable] {
+    background-color: var(--eon-field-background);
+    border: none;
+    border-radius: var(--eon-field-radius);
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    color: var(--eon-ink);
+    font-family: inherit;
+    font-size: inherit;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+div[contenteditable]:focus-visible {
+    outline: 1px solid var(--eon-ink);
+    outline-offset: 1px;
 }
 
 textarea,
@@ -78,8 +125,15 @@ input {
     padding: 0px;
 }
 
+input:not([type]),
+input[type="text"],
+textarea,
+div[contenteditable] {
+    padding: 0px 6px;
+}
+
 label {
-    font-weight: bold;
+    font-weight: normal;
 }
 
 #utmattning,
@@ -155,8 +209,14 @@ table {
     width: 100%;
 }
 
+/*Column headings on the printed sheet are set in the same weight as the rest of the text*/
+th {
+    font-weight: normal;
+}
+
 summary {
-    font-weight: bold;
+    font-weight: normal;
+    font-size: 1.15em;
     list-style: none;
     text-align: center;
     display: flex;
@@ -174,4 +234,49 @@ details[open]:has([onclick="event.target.closest('details').open = false"]) > su
 
 mmr-block > mmr-resize-handle {
     width: 100%;
+}
+/*Porträtt and heraldisk sköld are dropped into an empty embed, which needs a size of its own to be worth dropping on*/
+mmr-embed {
+    width: 200px;
+    height: 260px;
+    background-color: var(--eon-field-background);
+    border-radius: var(--eon-field-radius);
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+
+/*mmr.default.css zeroes the padding of a full-size textarea; keep the text off the rounded edge*/
+mmr-resize-handle>textarea:only-child {
+    padding: 0px 6px;
+}
+
+/*The note sections of the printed sheet are written on ruled lines. One field carries the whole
+section rather than a stack of one-line boxes, so the rules are painted into the field and the
+writing lines follow the text.
+Firefox cannot scroll a textarea background with its text (bugzilla 1007064: what scrolls is an
+anonymous element inside the control), so the field grows with its content rather than scrolling.
+resize would set a fixed height again, which is what brings the scrollbar back.
+--rows is how many lines the empty field shows, as many as the boxes it replaced.*/
+details > textarea,
+td > textarea {
+    width: 100%;
+    height: auto;
+    field-sizing: content;
+    line-height: var(--eon-field-line-height);
+    min-height: calc(var(--eon-field-line-height) * var(--rows, 4));
+    resize: none;
+    background-image: repeating-linear-gradient(to bottom,
+            transparent 0px,
+            transparent calc(var(--eon-field-line-height) - 1px),
+            var(--eon-field-line-color) calc(var(--eon-field-line-height) - 1px),
+            var(--eon-field-line-color) var(--eon-field-line-height));
+    background-attachment: local;
+}
+
+/*summary is a flex container, which drops the native disclosure marker, and clicking the input in it doesn't toggle, so the marker is the click area for expanding a row's portrait*/
+td > details:not([open]) > summary::before {
+    content: '▷';
+}
+
+td > details[open] > summary::before {
+    content: '▽';
 }

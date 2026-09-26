@@ -4,10 +4,17 @@
 }
 
 body {
-    font-family: MutantChroniclesIII;
-    background: url('../images/background.png') repeat;
+    font-family: MutantChroniclesIII, "Arial Narrow", Arial, sans-serif;
+    /*The scan of the page carries its own stained edges and lighting, which show as seams where it repeats.
+    background-tile.png is a patch of the same paper with the lighting flattened out and mirrored into itself, so opposite edges match.*/
+    background: url('../images/background-tile.png') repeat;
+    color: var(--primary-color);
     --primary-color: rgb(100, 68, 35);
     --secondary-color: rgb(255, 255, 255);
+    /*The printed sheet rules its lines and cell borders thinner and lighter than the filled banners*/
+    --line-color: rgba(100, 68, 35, 0.55);
+    --panel-color: rgba(255, 255, 255, 0.18);
+    --field-line-height: 20px;
 }
 
 div:has(> label + input){
@@ -37,6 +44,20 @@ h3 {
     padding: 4px;
 }
 
+label,
+th {
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/*Banner tabs are cut off diagonally at their right edge*/
+label {
+    padding-right: 14px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+
 div:has(>label+textarea){
     display: flex;
     align-items: stretch;
@@ -44,10 +65,6 @@ div:has(>label+textarea){
 }
 div:has(>label+textarea) > textarea {
     flex-grow: 1
-}
-
-input {
-    padding: 0px;
 }
 
 .attribute {
@@ -77,10 +94,6 @@ input[type=number] {
     /* Firefox */
 }
 
-select {
-    background-color: white;
-}
-
 select::-ms-expand {
     display: none;
 }
@@ -90,6 +103,12 @@ select {
     -moz-appearance: none;
     text-indent: 1px;
     text-overflow: '';
+}
+
+/*The dropdown list is painted by the system, so it needs an opaque colour of its own*/
+option {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
 }
 
 #attributes thead {
@@ -105,6 +124,25 @@ select {
     width: 100%;
 }
 
+/*The skill list is ruled off between its columns instead of boxing every cell*/
+#attributes th,
+#attributes td {
+    border: none;
+}
+
+#attributes thead,
+#attributes thead th {
+    background: none;
+    color: var(--primary-color);
+    font-size: 9px;
+    padding-bottom: 0px;
+}
+
+#attributes th:nth-child(n+3),
+#attributes td:nth-child(n+3) {
+    border-left: 1px solid var(--line-color);
+}
+
 #dread>h3 {
     width: fit-content;
 }
@@ -116,6 +154,12 @@ select {
 #dread>h3 {
     padding-right: 20px;
     margin-right: 50px;
+}
+
+/*The dread track is a grid of filled cells, not a row of tabs*/
+#dread label {
+    clip-path: none;
+    padding-right: 4px;
 }
 
 mmr-state-counter.dread-counter {
@@ -147,6 +191,58 @@ mmr-state-counter.dread-counter::part(value-9) {
     width: 100%;
 }
 
+/*Chronicle points are a half disc of five wedges, not a row of boxes*/
+mmr-state-counter.chronicle-counter {
+    grid-template-columns: 130px !important;
+    grid-auto-flow: unset !important;
+    width: 130px;
+    height: 66px;
+    margin: auto;
+}
+
+/*Every wedge is drawn in the leftmost slot and rotated into place around the centre of the disc*/
+mmr-state-counter.chronicle-counter::part(value-0),
+mmr-state-counter.chronicle-counter::part(value-1),
+mmr-state-counter.chronicle-counter::part(value-2),
+mmr-state-counter.chronicle-counter::part(value-3),
+mmr-state-counter.chronicle-counter::part(value-4) {
+    grid-area: 1 / 1;
+    margin: 0px;
+    width: 130px;
+    height: 66px;
+    transform-origin: 65px 1px;
+}
+
+mmr-state-counter.chronicle-counter::part(value-1) {
+    transform: rotate(-36deg);
+}
+
+mmr-state-counter.chronicle-counter::part(value-2) {
+    transform: rotate(-72deg);
+}
+
+mmr-state-counter.chronicle-counter::part(value-3) {
+    transform: rotate(-108deg);
+}
+
+mmr-state-counter.chronicle-counter::part(value-4) {
+    transform: rotate(-144deg);
+}
+
+/*The wedges share their radial edges, so only the two ends of the half disc are closed*/
+mmr-state-counter.chronicle-counter::part(value-0) {
+    --chronicle-start-edge: visible;
+}
+
+mmr-state-counter.chronicle-counter::part(value-4) {
+    --chronicle-end-edge: visible;
+}
+
+/*Corruption is tracked from the far end of the track inwards, so its boxes fill right to left*/
+mmr-state-counter.corruption-counter {
+    direction: rtl;
+}
+
 summary {
     display: flex;
     gap: 4px;
@@ -155,14 +251,30 @@ summary {
 h2,
 h3 {
     margin: 0px;
-    margin-left: auto;
     margin-right: auto;
     color: var(--primary-color);
-    text-align: center;
+    text-align: left;
+    font-weight: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+/*Every section sits on a panel of lighter paper. Outlined rather than bordered, so the cell keeps the size the grid measured.*/
+mmr-dynamic-grid::part(cell) {
+    background-color: var(--panel-color);
+    outline: 1px solid rgba(100, 68, 35, 0.3);
 }
 
 table {
-    border-collapse: separate;
+    border-collapse: collapse;
     border-spacing: 0;
 }
 
@@ -171,6 +283,8 @@ h3 input,
 .header input {
     color: var(--primary-color);
     background: var(--secondary-color);
+    border: none;
+    text-align: center;
 }
 
 .header,
@@ -235,16 +349,85 @@ label {
     border: 1px solid var(--primary-color);
 }
 
+/*Entries are written on a rule rather than into a box. Where a table cell draws the box the rule is dropped.*/
 input,
 textarea,
 select {
     background: transparent;
-    border: 1px solid var(--primary-color);
-    columns: var(--primary-color);
+    border: none;
+    border-bottom: 1px solid var(--line-color);
+    color: var(--primary-color);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 0px 2px;
+}
+
+textarea {
+    border-bottom: none;
+    line-height: var(--field-line-height);
+    /*Firefox cannot scroll a textarea background with its text (bugzilla 1007064: what scrolls is an
+    anonymous element inside the control), so the field grows with its content rather than scrolling.
+    No scroll, no drift. resize would set a fixed height again, which is what brings the scrollbar back.*/
+    field-sizing: content;
+    min-height: calc(var(--field-line-height) * 2);
+    resize: none;
+    /*Writing lines. Kept local for the browsers that do honour it, should a field ever scroll anyway.*/
+    background-image: repeating-linear-gradient(to bottom,
+            transparent 0px,
+            transparent calc(var(--field-line-height) - 1px),
+            var(--line-color) calc(var(--field-line-height) - 1px),
+            var(--line-color) var(--field-line-height));
+    background-attachment: local;
+}
+
+/*field-sizing sizes the width to the content as well, so a field that is not stretched by
+something else has to grow into its row*/
+.flex-form textarea {
+    flex-grow: 1;
+}
+
+/*The description sits in a bordered cell already; ruling it as well just reads as more borders*/
+#belongings textarea {
+    background-image: none;
+}
+
+input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    margin: 2px;
+    border: 1px solid var(--line-color);
+}
+
+input[type="checkbox"]:checked {
+    background: var(--primary-color);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 1px solid var(--primary-color);
+}
+
+th,
+td {
+    border: 1px solid var(--line-color);
 }
 
 th {
     padding: 4px;
+}
+
+td {
+    /*Room below the field rule so it reads separately from the cell border*/
+    padding: 1px 3px 4px;
 }
 
 .slanted,
@@ -252,6 +435,8 @@ th {
     display: block;
     position: relative;
     margin: 0px;
+    /*Own stacking context, so the cut-off corner below still paints over the panel behind it*/
+    z-index: 0;
 }
 
 .slanted.before {
@@ -301,4 +486,56 @@ th {
 
 td > textarea {
     width: 100%;
+}
+
+.character-sheet-header {
+    width: 312px;
+    height: 312px;
+}
+
+/*The damage bonuses are printed as a pair of plaques: the bonus named on a banner, its dice in the panel below*/
+.damage-bonus {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+}
+
+.damage-bonus>div {
+    flex: 1;
+    background-color: var(--panel-color);
+}
+
+.damage-bonus h3 {
+    margin: 0px;
+    text-align: center;
+    line-height: 1.1;
+}
+
+/*The name is set over two lines, the second in the same small caps as the field banners*/
+.damage-bonus h3 span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+}
+
+.damage-bonus>div>div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+    font-size: 28px;
+}
+
+.damage-bonus input {
+    font-size: inherit;
+    text-align: right;
+}
+
+/*summary is a flex container, which drops the native disclosure marker, and clicking the input in it doesn't toggle, so the marker is the click area for expanding a row's portrait*/
+td > details:not([open]) > summary::before {
+    content: '▷';
+}
+
+td > details[open] > summary::before {
+    content: '▽';
 }

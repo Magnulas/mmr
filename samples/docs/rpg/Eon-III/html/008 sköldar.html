@@ -1,0 +1,71 @@
+<mmr-resize-handle draggable="true">
+    <details open>
+        <summary>Sköldar</summary>
+        <mmr-table>
+            <table id="skoldar">
+                <thead>
+                    <tr>
+                        <th onclick="event.target.closest('details').open = false">Sköldar</th>
+                        <th>Färdighet</th>
+                        <th>Skada</th>
+                        <th>BRYT</th>
+                        <th>SI</th>
+                        <th>Vikt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div><input type="checkbox"><input /></div>
+                        </td>
+                        <td><input type="number" /></td>
+                        <td>
+                            <span class="ob-dice">
+                                <input type="number" />
+                                <span>T6+</span>
+                                <input type="number" />
+                            </span>
+                        </td>
+                        <td>
+                            <input type="number" />
+                        </td>
+                        <td>
+                            <span class="si">
+                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" />
+                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" />
+                            </span>
+                        </td>
+                        <td>
+                            <input type="number" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div><input type="checkbox"><input /></div>
+                        </td>
+                        <td><input type="number" /></td>
+                        <td>
+                            <span class="ob-dice">
+                                <input type="number" />
+                                <span>T6+</span>
+                                <input type="number" />
+                            </span>
+                        </td>
+                        <td>
+                            <input type="number" />
+                        </td>
+                        <td>
+                            <span class="si">
+                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" />
+                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" />
+                            </span>
+                        </td>
+                        <td>
+                            <input type="number" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </details>
+</mmr-resize-handle>

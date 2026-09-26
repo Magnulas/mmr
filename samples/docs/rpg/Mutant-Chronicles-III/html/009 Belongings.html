@@ -1,0 +1,112 @@
+<details open>
+    <summary>
+        <h2>Belongings</h2>
+    </summary>
+    <mmr-table id="belongings">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Load</th>
+                    <th>Enc.</th>
+                    <th>Rel.</th>
+                    <th>Res.</th>
+                    <th>Cost</th>
+                    <th>Maint.</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr>
+                    <td>Sum</td>
+                    <td><input type="number" readonly
+                            data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(2) > input -> loads"
+                            data-formula-expression-value="sum loads.value"></td>
+                    <!--The weapons carry an encumbrance but no load, so they weigh in here and nowhere else-->
+                    <td><input type="number" readonly
+                            data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(3) > input -> enc, #weapons td:nth-of-type(4) > input -> enc"
+                            data-formula-expression-value="sum enc.value"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><input type="number" readonly
+                            data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(7) > input -> maint"
+                            data-formula-expression-value="sum maint.value"></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </mmr-table>
+</details>

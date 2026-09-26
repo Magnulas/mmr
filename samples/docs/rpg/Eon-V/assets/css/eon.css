@@ -178,6 +178,10 @@ mmr-embed {
     border: 1px solid lightgrey
 }
 
+td details>mmr-embed {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
 div:has(>img:only-child),
 div:has(>mmr-embed:only-child) {
     display: flex;
@@ -241,9 +245,14 @@ details.section>div:not(:only-of-type) {
     gap: 4px;
 }
 
+mmr-resize-handle > details > summary {
+    gap: 4px;
+    padding-block: 12px;
+    padding-inline: 12px;
+}
+
 summary {
     display: flex;
-    gap: 4px;
 }
 
 details.rules>summary {

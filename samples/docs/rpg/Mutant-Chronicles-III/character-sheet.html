@@ -7,21 +7,28 @@
     <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/mmr.default.css">
     <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
     <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Mutant-Chronicles-III/assets/css/mutant-chronicles.css">
-    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="text/javascript"></script>
-    <script type="module">
-        import { saveWebPageOnExitHook, loadWebPageOnLoadHook, saveWebPageHook } from "https://magnulas.github.io/mmr/lib/save-page.bundle.js";
-        saveWebPageOnExitHook()
-        loadWebPageOnLoadHook()
-        saveWebPageHook()
-    </script>
-    <script type="module">
-        import { monitorDataFormulas } from "https://magnulas.github.io/mmr/lib/monitor-data-formulas.bundle.js";
-        monitorDataFormulas(document) 
-    </script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="module"></script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.documents.js" type="module"></script>
 </head>
 <body spellcheck="false">
     <mmr-dynamic-grid id="character-sheet">
-        <details open>
+        <mmr-svg-painter class="character-sheet-header" snapx="20" snapy="20" snaprotate="10" slot="001 Character">
+    <svg>
+        <defs>
+            <mask id="2cc169cb-67ed-460f-84cd-bf285bf8011c">
+                <circle cx="124" cy="124" r="124" fill="white">
+                </circle>
+            </mask>
+        </defs>
+        <foreignObject width="248" height="248" x="0" y="0" transform="matrix(1, 0, 0, 1, 32, 32)" mask="url(#2cc169cb-67ed-460f-84cd-bf285bf8011c)">
+            <mmr-embed style="width: 248px; height: 248px" xmlns="http://www.w3.org/1999/xhtml">
+            </mmr-embed>
+        </foreignObject>
+        <image width="312" height="312" transform="matrix(1, 0, 0, 1, 0, 0)" style="pointer-events: none;" href="https://magnulas.github.io/mmr/samples/docs/rpg/Mutant-Chronicles-III/assets/images/frame.svg">
+        </image>
+    </svg>
+</mmr-svg-painter>
+<details open="" slot="001 Character">
     <summary>
         <h2>Character</h2>
     </summary>
@@ -48,29 +55,16 @@
         </div>
         <div>
             <label>Career</label>
-            <div>
-                <div><input></div>
-                <div><input></div>
-                <div><input></div>
-                <div><input></div>
-            </div>
+            <textarea></textarea>
         </div>
         <div>
-            <label>Ranged</label>
-            <div>
-                <input type="number"></input>ā
-            </div>
-        </div>
-        <div>
-            <label>Melee</label>
-            <div>
-                <input type="number"></input>ā
-            </div>
+            <label>Social status</label>
+            <input>
         </div>
         <div>
             <label>Influence</label>
             <div>
-                <input type="number"></input>ā
+                <input type="number">ā
             </div>
         </div>
         <div>
@@ -99,9 +93,187 @@
         </div>
     </div>
 </details>
-
-<details open>
-    <summary><h2>Wounds</h2></summary>
+<details open="" class="section" draggable="true" slot="001 Character">
+    <summary>
+        <h2 contenteditable="">Chronicle<br>Points</h2>
+    </summary>
+    <div class="flex-form">
+        <div>
+            <label>Starting pool</label>
+            <input type="number" value="2">
+        </div>
+    </div>
+    <div style="padding: 4px">
+        <mmr-state-counter class="chronicle-counter" value="2" max="5" xmlns="http://www.w3.org/1999/xhtml">
+            <template>
+                <svg width="130" height="66" viewBox="0 0 130 66" style="pointer-events: none">
+                    <path d="M 1 1 A 64 64 0 0 0 13.22 38.62 L 43.97 16.28 A 26 26 0 0 1 39 1 Z" fill="transparent" style="pointer-events: all"></path>
+                    <path d="M 1 1 A 64 64 0 0 0 13.22 38.62 M 39 1 A 26 26 0 0 0 43.97 16.28" stroke="#644423" fill="none" stroke-width="1"></path>
+                    <line x1="1" y1="1" x2="39" y2="1" stroke="#644423" stroke-width="1" style="visibility: var(--chronicle-start-edge, hidden)"></line>
+                    <line x1="13.22" y1="38.62" x2="43.97" y2="16.28" stroke="#644423" stroke-width="1" style="visibility: var(--chronicle-end-edge, hidden)"></line>
+                    <circle cx="22.2" cy="14.9" r="11" stroke="#644423" fill="transparent" stroke-width="1" style="pointer-events: all"></circle>
+                </svg>
+            </template>
+            <template>
+                <svg width="130" height="66" viewBox="0 0 130 66" style="pointer-events: none">
+                    <path d="M 1 1 A 64 64 0 0 0 13.22 38.62 L 43.97 16.28 A 26 26 0 0 1 39 1 Z" fill="transparent" style="pointer-events: all"></path>
+                    <path d="M 1 1 A 64 64 0 0 0 13.22 38.62 M 39 1 A 26 26 0 0 0 43.97 16.28" stroke="#644423" fill="none" stroke-width="1"></path>
+                    <line x1="1" y1="1" x2="39" y2="1" stroke="#644423" stroke-width="1" style="visibility: var(--chronicle-start-edge, hidden)"></line>
+                    <line x1="13.22" y1="38.62" x2="43.97" y2="16.28" stroke="#644423" stroke-width="1" style="visibility: var(--chronicle-end-edge, hidden)"></line>
+                    <circle cx="22.2" cy="14.9" r="11" stroke="#644423" fill="#644423" stroke-width="1" style="pointer-events: all"></circle>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+</details>
+<div class="damage-bonus" slot="001 Character">
+    <div>
+        <h3 class="primary-background">Ranged<span>Damage bonus</span></h3>
+        <div>
+            <input type="number" id="ranged-damage">ā
+        </div>
+    </div>
+    <div>
+        <h3 class="primary-background">Melee<span>Damage bonus</span></h3>
+        <div>
+            <input type="number" id="melee-damage">ā
+        </div>
+    </div>
+</div>
+<details open="" slot="002 Relationships">
+    <summary>
+        <h2>Relationships</h2>
+    </summary>
+    <mmr-table>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <details>
+                            <summary><input></summary>
+                            <mmr-embed></mmr-embed>
+                        </details>
+                    </td>
+                    <td>
+                        <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </mmr-table>
+</details>
+<details open="" class="section" draggable="true" slot="003 Wounds">
+    <summary>
+        <h2>Dread</h2>
+    </summary>
+    <div id="dread">
+        <div style="display: grid; grid-template-areas:
+'a f f f f f g'
+'b f f f f f h'
+'c f f f f f i' 
+'d f f f f f j' 
+'e f f f f f k';" class="primary-background">
+            <label style="grid-area: a">20</label>
+            <label style="grid-area: b">19-20</label>
+            <label style="grid-area: c">18-20</label>
+            <label style="grid-area: d">17-20</label>
+            <label style="grid-area: e">16-20</label>
+            <mmr-state-counter max="15" columns="5" class="dread-counter" style="grid-area: f;">
+                <template>
+                    <svg width="24" height="24">
+                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="white" stroke-width="1"></circle>
+                    </svg>
+                </template>
+                <template>
+                    <svg width="24" height="24">
+                        <circle cx="12" cy="12" r="11" fill="white" stroke="#644423" stroke-width="1"></circle>
+                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
+                    </svg>
+                </template>
+                <template>
+                    <svg width="24" height="24">
+                        <circle cx="12" cy="12" r="11" fill="white" stroke="#644423" stroke-width="1"></circle>
+                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
+                        <line x1="19" y2="19" x2="5" y1="5" stroke="#644423" stroke-width="2"></line>
+                    </svg>
+                </template>
+            </mmr-state-counter>
+            <label style="grid-area: h">D1</label>
+            <label style="grid-area: i">D2</label>
+            <label style="grid-area: j">D3</label>
+            <label style="grid-area: k">D4</label>
+        </div>
+    </div>
+</details>
+<details open="" slot="003 Wounds">
+    <summary>
+        <h2>Conditions</h2>
+    </summary>
+    <div class="flex-form">
+        <h3>Critical injury</h3>
+        <textarea></textarea>
+        <h3>Status effects</h3>
+        <textarea></textarea>
+        <h3>Madness</h3>
+        <textarea></textarea>
+    </div>
+</details>
+<details open="" class="section" draggable="true" slot="003 Wounds">
+    <summary>
+        <h2>Mental</h2>
+    </summary>
+    <div>
+        <h3>Mental Wounds</h3>
+        <mmr-state-counter id="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1">
+                    </rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+    <div>
+        <h3>Corruption</h3>
+        <div>
+            <div class="flex-form">
+                <div>
+                    <label>Soak</label>
+                    <input type="number">
+                </div>
+            </div>
+            <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-formula-selector-max="#mental-wounds -> wounds" data-formula-expression-max="wounds.max">
+                <template>
+                    <svg width="16" height="16">
+                        <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1">
+                        </rect>
+                    </svg>
+                </template>
+                <template>
+                    <svg width="16" height="16">
+                        <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1">
+                        </rect>
+                    </svg>
+                </template>
+            </mmr-state-counter>
+        </div>
+    </div>
+</details>
+<details open="" slot="003 Wounds">
+    <summary>
+        <h2>Wounds</h2>
+    </summary>
     <div id="hit-location">
         <div>
             <div>
@@ -109,13 +281,14 @@
                 <mmr-state-counter max="6" columns="6" xmlns="http://www.w3.org/1999/xhtml">
                     <template>
                         <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                            <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1">
                             </rect>
                         </svg>
                     </template>
                     <template>
                         <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                            <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1">
+                            </rect>
                         </svg>
                     </template>
                 </mmr-state-counter>
@@ -125,13 +298,14 @@
                 <mmr-state-counter max="10" columns="10" xmlns="http://www.w3.org/1999/xhtml">
                     <template>
                         <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                            <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1">
                             </rect>
                         </svg>
                     </template>
                     <template>
                         <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                            <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1">
+                            </rect>
                         </svg>
                     </template>
                 </mmr-state-counter>
@@ -143,46 +317,43 @@
                 </image>
                 <svg width="180" height="100" x="110" y="30" version="1.1" xmlns="http://www.w3.org/2000/svg">
                     <g class="svg-border">
-                        <path d="m2 23v74h176v-95h-57l-22 21z" />
-                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z" />
-                        <line x1="65" x2="65" y1="30" y2="90" />
+                        <path d="m2 23v74h176v-95h-57l-22 21z"></path>
+                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z"></path>
+                        <line x1="65" x2="65" y1="30" y2="90"></line>
                     </g>
-                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill" />
-                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center"
-                        text-anchor="middle">Location</text>
+                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill"></path>
+                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center" text-anchor="middle">Location</text>
                     <g class="svg-fill" font-size="18px">
                         <text x="34" y="43.5" text-align="center" text-anchor="middle">Soak</text>
-                        <text x="125" y="43.5" font-weight="bold" text-align="center" text-anchor="middle">Torso</text>
+                        <text x="125" y="43.5" font-weight="bold" text-align="center" text-anchor="middle">Head</text>
                         <text x="175" y="21" text-align="end" text-anchor="end">1-2</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
                         <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                        stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
                                 </svg>
                             </template>
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
                                 </svg>
                             </template>
                         </mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
-                        <input type="number" xmlns="http://www.w3.org/1999/xhtml"></input>
+                        <input type="number" xmlns="http://www.w3.org/1999/xhtml">
                     </foreignObject>
                 </svg>
                 <svg width="180" height="100" x="110" y="310" version="1.1" xmlns="http://www.w3.org/2000/svg">
                     <g class="svg-border">
-                        <path d="m2 23v74h176v-95h-57l-22 21z" />
-                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z" />
-                        <line x1="65" x2="65" y1="30" y2="90" />
+                        <path d="m2 23v74h176v-95h-57l-22 21z"></path>
+                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z"></path>
+                        <line x1="65" x2="65" y1="30" y2="90"></line>
                     </g>
-                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill" />
-                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center"
-                        text-anchor="middle">Location</text>
+                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill"></path>
+                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center" text-anchor="middle">Location</text>
                     <g class="svg-fill" font-size="18px">
                         <text x="34" y="43.5" text-align="center" text-anchor="middle">Soak</text>
                         <text x="125" y="43.5" font-weight="bold" text-align="center" text-anchor="middle">Torso</text>
@@ -192,30 +363,28 @@
                         <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                        stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
                                 </svg>
                             </template>
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
                                 </svg>
                             </template>
                         </mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
-                        <input type="number" xmlns="http://www.w3.org/1999/xhtml"></input>
+                        <input type="number" xmlns="http://www.w3.org/1999/xhtml">
                     </foreignObject>
                 </svg>
                 <svg width="180" height="100" x="0" y="170" version="1.1" xmlns="http://www.w3.org/2000/svg">
                     <g class="svg-border">
-                        <path d="m2 23v74h176v-95h-57l-22 21z" />
-                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z" />
-                        <line x1="65" x2="65" y1="30" y2="90" />
+                        <path d="m2 23v74h176v-95h-57l-22 21z"></path>
+                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z"></path>
+                        <line x1="65" x2="65" y1="30" y2="90"></line>
                     </g>
-                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill" />
-                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center"
-                        text-anchor="middle">Location</text>
+                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill"></path>
+                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center" text-anchor="middle">Location</text>
                     <g class="svg-fill" font-size="18px">
                         <text x="34" y="43.5" text-align="center" text-anchor="middle">Soak</text>
                         <text x="125" y="43.5" font-weight="bold" text-align="center" text-anchor="middle">Right
@@ -226,30 +395,28 @@
                         <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                        stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
                                 </svg>
                             </template>
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
                                 </svg>
                             </template>
                         </mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
-                        <input type="number" xmlns="http://www.w3.org/1999/xhtml"></input>
+                        <input type="number" xmlns="http://www.w3.org/1999/xhtml">
                     </foreignObject>
                 </svg>
                 <svg width="180" height="100" x="220" y="170" version="1.1" xmlns="http://www.w3.org/2000/svg">
                     <g class="svg-border">
-                        <path d="m2 23v74h176v-95h-57l-22 21z" />
-                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z" />
-                        <line x1="65" x2="65" y1="30" y2="90" />
+                        <path d="m2 23v74h176v-95h-57l-22 21z"></path>
+                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z"></path>
+                        <line x1="65" x2="65" y1="30" y2="90"></line>
                     </g>
-                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill" />
-                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center"
-                        text-anchor="middle">Location</text>
+                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill"></path>
+                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center" text-anchor="middle">Location</text>
                     <g class="svg-fill" font-size="18px">
                         <text x="34" y="43.5" text-align="center" text-anchor="middle">Soak</text>
                         <text x="125" y="43.5" font-weight="bold" text-align="center" text-anchor="middle">Left
@@ -260,64 +427,60 @@
                         <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                        stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
                                 </svg>
                             </template>
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
                                 </svg>
                             </template>
                         </mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
-                        <input type="number" xmlns="http://www.w3.org/1999/xhtml"></input>
+                        <input type="number" xmlns="http://www.w3.org/1999/xhtml">
                     </foreignObject>
                 </svg>
                 <svg width="180" height="100" x="0" y="450" version="1.1" xmlns="http://www.w3.org/2000/svg">
                     <g class="svg-border">
-                        <path d="m2 23v74h176v-95h-57l-22 21z" />
-                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z" />
-                        <line x1="65" x2="65" y1="30" y2="90" />
+                        <path d="m2 23v74h176v-95h-57l-22 21z"></path>
+                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z"></path>
+                        <line x1="65" x2="65" y1="30" y2="90"></line>
                     </g>
-                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill" />
-                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center"
-                        text-anchor="middle">Location</text>
+                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill"></path>
+                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center" text-anchor="middle">Location</text>
                     <g class="svg-fill" font-size="18px">
                         <text x="34" y="43.5" text-align="center" text-anchor="middle">Soak</text>
                         <text x="125" y="43.5" font-weight="bold" text-align="center" text-anchor="middle">Right
-                            arm</text>
+                            leg</text>
                         <text x="175" y="21" text-align="end" text-anchor="end">15-17</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
                         <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                        stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
                                 </svg>
                             </template>
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
                                 </svg>
                             </template>
                         </mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
-                        <input type="number" xmlns="http://www.w3.org/1999/xhtml"></input>
+                        <input type="number" xmlns="http://www.w3.org/1999/xhtml">
                     </foreignObject>
                 </svg>
                 <svg width="180" height="100" x="220" y="450" version="1.1" xmlns="http://www.w3.org/2000/svg">
                     <g class="svg-border">
-                        <path d="m2 23v74h176v-95h-57l-22 21z" />
-                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z" />
-                        <line x1="65" x2="65" y1="30" y2="90" />
+                        <path d="m2 23v74h176v-95h-57l-22 21z"></path>
+                        <path d="m15 49h39.5v24c0 15-8 15-21 19-10-5-18-5-18-19z"></path>
+                        <line x1="65" x2="65" y1="30" y2="90"></line>
                     </g>
-                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill" />
-                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center"
-                        text-anchor="middle">Location</text>
+                    <path d="m29 20 15-15h69l-15 15z" class="svg-fill"></path>
+                    <text x="70" y="17" class="svg-fill-secondary" font-size="10px" text-align="center" text-anchor="middle">Location</text>
                     <g class="svg-fill" font-size="18px">
                         <text x="34" y="43.5" text-align="center" text-anchor="middle">Soak</text>
                         <text x="125" y="43.5" font-weight="bold" text-align="center" text-anchor="middle">Left
@@ -328,447 +491,318 @@
                         <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                        stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
                                 </svg>
                             </template>
                             <template>
                                 <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
                                 </svg>
                             </template>
                         </mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
-                        <input type="number" xmlns="http://www.w3.org/1999/xhtml"></input>
+                        <input type="number" xmlns="http://www.w3.org/1999/xhtml">
                     </foreignObject>
                 </svg>
             </svg>
         </mmr-svg-painter>
     </div>
 </details>
-<mmr-resize-handle draggable="true">
-    <details open class="section" id="attributes">
+<mmr-resize-handle draggable="true" slot="004 Attributes &amp; Skills">
+    <details open="" class="section" id="attributes">
         <summary>
-            <h2 contenteditable>Attributes & Skills</h2>
+            <h2 contenteditable="">Attributes<br>&amp; Skills</h2>
         </summary>
-        <details open>
+        <details open="">
             <summary>
-                <h3 class="attribute">Agility<span><input type="number">(+<input type="number"/>)</span></h3></summary>
-            <table>
+                <h3 class="attribute">Agility<span><input type="number">(+<input type="number">)</span></h3></summary>
             <table>
                 <thead>
-                    <th>Skill</th>
+                    <tr><th>Skill</th>
                     <th>Sig.</th>
                     <th>Exp.</th>
                     <th>Focus</th>
-                </thead>
+                </tr></thead>
                 <tbody>
                     <tr>
                         <td>Acrobatics</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Close Combat</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Unarmed Combat</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Stealth</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                 </tbody>
             </table>
         </details>
-        <details open>
+        <details open="">
             <summary>
-                <h3 class="attribute">Awarness<span><input type="number">(+<input type="number"/>)</span></h3></summary>
+                <h3 class="attribute">Awareness<span><input type="number">(+<input type="number">)</span></h3></summary>
             <table>
                 <thead>
-                    <th>Skill</th>
+                    <tr><th>Skill</th>
                     <th>Sig.</th>
                     <th>Exp.</th>
                     <th>Focus</th>
-                </thead>
+                </tr></thead>
                 <tbody>
                     <tr>
                         <td>Observation</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Insight</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Thievery</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                 </tbody>
             </table>
         </details>
-        <details open>
+        <details open="">
             <summary>
-                <h3 class="attribute">Coordination<span><input type="number">(+<input type="number"/>)</span></h3></summary>
+                <h3 class="attribute">Coordination<span><input type="number">(+<input type="number">)</span></h3></summary>
             <table>
                 <thead>
-                    <th>Skill</th>
+                    <tr><th>Skill</th>
                     <th>Sig.</th>
                     <th>Exp.</th>
                     <th>Focus</th>
-                </thead>
+                </tr></thead>
                 <tbody>
                     <tr>
                         <td>Ranged Weapons</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Heavy Weapons</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Gunnery</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Pilot</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Space</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                 </tbody>
             </table>
         </details>
-        <details open>
+        <details open="">
             <summary>
-                <h3 class="attribute">Intelligence<span><input type="number">(+<input type="number"/>)</span></h3></summary>
+                <h3 class="attribute">Intelligence<span><input type="number">(+<input type="number">)</span></h3></summary>
             <table>
                 <thead>
-                    <th>Skill</th>
+                    <tr><th>Skill</th>
                     <th>Sig.</th>
                     <th>Exp.</th>
                     <th>Focus</th>
-                </thead>
+                </tr></thead>
                 <tbody>
                     <tr>
                         <td>Education</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Linguistics</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Science</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Mechanics</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Survival</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Vacuum</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Treatment</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Medicine</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
-                        <td>- Pshychotherapy</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td>- Psychotherapy</td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                 </tbody>
             </table>
-        </details><details open>
+        </details><details open="">
             <summary>
-                <h3 class="attribute">Mental<span><input type="number">(+<input type="number"/>)</span></h3></summary>
+                <h3 class="attribute">Mental<span><input type="number">(+<input type="number">)</span></h3></summary>
             <table>
                 <thead>
-                    <th>Skill</th>
+                    <tr><th>Skill</th>
                     <th>Sig.</th>
                     <th>Exp.</th>
                     <th>Focus</th>
-                </thead>
+                </tr></thead>
                 <tbody>
                     <tr>
                         <td>Willpower</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Mysticism</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                 </tbody>
             </table>
         </details>
-        <details open>
+        <details open="">
             <summary>
-                <h3 class="attribute">Personality<span><input type="number">(+<input type="number"/>)</span></h3></summary>
+                <h3 class="attribute">Personality<span><input type="number">(+<input type="number">)</span></h3></summary>
             <table>
                 <thead>
-                    <th>Skill</th>
+                    <tr><th>Skill</th>
                     <th>Sig.</th>
                     <th>Exp.</th>
                     <th>Focus</th>
-                </thead>
+                </tr></thead>
                 <tbody>
                     <tr>
                         <td>Animal handling</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Lifestyle</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>Persuade</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                     <tr>
                         <td>- Command</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                 </tbody>
             </table>
         </details>
-        <details open>
+        <details open="">
             <summary>
-                <h3 class="attribute">Physique<span><input type="number">(+<input type="number"/>)</span></h3></summary>
+                <h3 class="attribute">Physique<span><input type="number">(+<input type="number">)</span></h3></summary>
             <table>
                 <thead>
-                    <th>Skill</th>
+                    <tr><th>Skill</th>
                     <th>Sig.</th>
                     <th>Exp.</th>
                     <th>Focus</th>
-                </thead>
+                </tr></thead>
                 <tbody>
                     <tr>
                         <td>Resistance</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                 </tbody>
             </table>
         </details>
-        <details open>
+        <details open="">
             <summary>
-                <h3 class="attribute">Strength<span><input type="number">(+<input type="number"/>)</span></h3></summary>
+                <h3 class="attribute">Strength<span><input type="number">(+<input type="number">)</span></h3></summary>
             <table>
                 <thead>
-                    <th>Skill</th>
+                    <tr><th>Skill</th>
                     <th>Sig.</th>
                     <th>Exp.</th>
                     <th>Focus</th>
-                </thead>
+                </tr></thead>
                 <tbody>
                     <tr>
                         <td>Athletics</td>
-                        <td><input type="checkbox"/></td>
-                        <td><input type="number"/></td>
-                        <td><input type="number"/></td>
+                        <td><input type="checkbox"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]"></td>
                     </tr>
                 </tbody>
             </table>
         </details>
     </details>
 </mmr-resize-handle>
-<details open>
-    <summary><h2>Conditions</h2></summary>
-    <div class="flex-form">
-        <div>
-            <h3>Critical injury</h3>
-            <textarea></textarea>
-        </div>
-        <div>
-            <h3>Status effects</h3>
-            <textarea></textarea>
-        </div>
-        <div>
-            <h3>Madness</h3>
-            <textarea></textarea>
-        </div>
-    </div>
-</details>
-<details open class="section" draggable="true">
-    <summary>
-        <h2>Mental</h2>
-    </summary>
-    <div id="dread">
-        <h3 class="header slanted after">Dread</h2>
-            <div style="display: grid; grid-template-areas:
-'a f f f f f g'
-'b f f f f f h'
-'c f f f f f i' 
-'d f f f f f j' 
-'e f f f f f k';" class="primary-background">
-                <label style="grid-area: a">20</label>
-                <label style="grid-area: b">19-20</label>
-                <label style="grid-area: c">18-20</label>
-                <label style="grid-area: d">17-20</label>
-                <label style="grid-area: e">16-20</label>
-                <mmr-state-counter max="15" columns="5" class="dread-counter" style="grid-area: f;">
-                    <template>
-                        <svg width="24" height="24">
-                            <circle cx="12" cy="12" r="11" stroke="black" fill="white" stroke-width="1"></circle>
-                        </svg>
-                    </template>
-                    <template>
-                        <svg width="24" height="24">
-                            <circle cx="12" cy="12" r="11" fill="white" stroke="black" stroke-width="1"></circle>
-                            <line x1="19" y1="19" x2="5" y2="5" stroke="black" stroke-width="2"></line>
-                        </svg>
-                    </template>
-                    <template>
-                        <svg width="24" height="24">
-                            <circle cx="12" cy="12" r="11" fill="white" stroke="black" stroke-width="1"></circle>
-                            <line x1="19" y1="19" x2="5" y2="5" stroke="black" stroke-width="2"></line>
-                            <line x1="19" y2="19" x2="5" y1="5" stroke="black" stroke-width="2"></line>
-                        </svg>
-                    </template>
-                </mmr-state-counter>
-                <label style="grid-area: h">D1</label>
-                <label style="grid-area: i">D2</label>
-                <label style="grid-area: j">D3</label>
-                <label style="grid-area: k">D4</label>
-            </div>
-    </div>
-    <div>
-        <h3>Mental Wounds</h3>
-        <mmr-state-counter max="20" columns="10" xmlns="http://www.w3.org/1999/xhtml">
-            <template>
-                <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
-                    </rect>
-                </svg>
-            </template>
-            <template>
-                <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                </svg>
-            </template>
-        </mmr-state-counter>
-    </div>
-    <div>
-        <h3>Corruption</h3>
-        <div>
-            <div class="flex-form">
-                <div>
-                    <label>Soak</label>
-                    <input type="number"></input>
-                </div>
-            </div>
-            <mmr-state-counter max="20" columns="10" xmlns="http://www.w3.org/1999/xhtml">
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
-                        </rect>
-                    </svg>
-                </template>
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                    </svg>
-                </template>
-            </mmr-state-counter>
-        </div>
-    </div>
 
-</details>
-<details open class="section" draggable="true">
-    <summary>
-        <h2 contenteditable>Chronicle Points</h2>
-    </summary>
-    <div class="flex-form">
-        <div>
-            <label>Starting pool</label>
-            <input type="number"></input>
-        </div>
-    </div>
-    <div style="padding: 4px">
-        <mmr-state-counter max="5" columns="5" xmlns="http://www.w3.org/1999/xhtml">
-            <template>
-                <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
-                    </rect>
-                </svg>
-            </template>
-            <template>
-                <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                </svg>
-            </template>
-        </mmr-state-counter>
-    </div>
-</details>
-<details open>
+<details open="" slot="006 Talents">
     <summary>
         <h2>Talents</h2>
     </summary>
@@ -776,9 +810,117 @@
         <div draggable="true">
             <div>
                 <label>Name</label>
-                <input></input>
+                <input>
                 <label>Skill</label>
-                <input></input>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
+            </div>
+            <div>
+                <label>Effect</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+                <label>Skill</label>
+                <input>
             </div>
             <div>
                 <label>Effect</label>
@@ -787,7 +929,7 @@
         </div>
     </mmr-block>
 </details>
-<details open>
+<details open="" slot="007 Spells">
     <summary>
         <h2>Spells</h2>
     </summary>
@@ -806,7 +948,7 @@
                 <tbody>
                     <tr>
                         <td>
-                            <input></input>
+                            <input>
                         </td>
                         <td>
                             <select>
@@ -818,13 +960,101 @@
                             </select>
                         </td>
                         <td>
-                            <input style="width: 30px;"></input>
+                            <input style="width: 30px;">
                         </td>
                         <td>
-                            <input></input>
+                            <input>
                         </td>
                         <td>
-                            <input></input>
+                            <input>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Effect</th>
+                        <td colspan="4">
+                            <textarea></textarea>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div draggable="true">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Diff.</th>
+                        <th>Target</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input>
+                        </td>
+                        <td>
+                            <select>
+                                <option value=""></option>
+                                <option value="Mutation">Mutation</option>
+                                <option value="Light">Light</option>
+                                <option value="Ki">Ki</option>
+                                <option value="Dark gift">Dark gift</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input style="width: 30px;">
+                        </td>
+                        <td>
+                            <input>
+                        </td>
+                        <td>
+                            <input>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Effect</th>
+                        <td colspan="4">
+                            <textarea></textarea>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div draggable="true">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Diff.</th>
+                        <th>Target</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <input>
+                        </td>
+                        <td>
+                            <select>
+                                <option value=""></option>
+                                <option value="Mutation">Mutation</option>
+                                <option value="Light">Light</option>
+                                <option value="Ki">Ki</option>
+                                <option value="Dark gift">Dark gift</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input style="width: 30px;">
+                        </td>
+                        <td>
+                            <input>
+                        </td>
+                        <td>
+                            <input>
                         </td>
                     </tr>
                     <tr>
@@ -838,15 +1068,15 @@
         </div>
     </mmr-block>
 </details>
-<details open class="section" draggable="true">
+<details open="" class="section" draggable="true" slot="008 Weapons">
     <summary>
-        <h2 contenteditable>Weapons</h2>
+        <h2 contenteditable="">Weapons</h2>
     </summary>
     <mmr-block id="weapons">
         <div draggable="true">
             <div>
                 <label>Name</label>
-                <input></input>
+                <input>
             </div>
             <table>
                 <thead>
@@ -862,44 +1092,174 @@
                 </thead>
                 <tbody>
                     <tr>
-                    <td>
-                        <select>
-                            <option value=""></option>
-                            <option value="-">-</option>
-                            <option value="C">C</option>
-                            <option value="M">M</option>
-                            <option value="L">L</option>
-                        </select>
-                    </td>
-                    <td><input type="number">+<input type="number">ā</td>
-                    <td><input style="width: 10ch"></td>
-                    <td><input type="number"></td>
-                    <td>
-                        <select>
-                            <option value=""></option>
-                            <option value="1H">1H</option>
-                            <option value="Unbalanced">Unb.</option>
-                            <option value="2H">2H</option>
-                        </select>
-                    </td>
-                    <td><input type="number"></td>
-                    <td>
-                        <mmr-state-counter max="5">
-                            <template>
-                                <svg width="24" height="24">
-                                    <circle cx="12" cy="12" r="11" stroke="black" fill="transparent" stroke-width="1">
-                                    </circle>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="24" height="24">
-                                    <circle cx="12" cy="12" r="11" fill="transparent" stroke="black" stroke-width="1">
-                                    </circle>
-                                    <line x1="19" y1="19" x2="5" y2="5" stroke="black" stroke-width="2"></line>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
-                    </td>
+                        <td>
+                            <select>
+                                <option value=""></option>
+                                <option value="-">-</option>
+                                <option value="C">C</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                            </select>
+                        </td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select!@value-> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng == 'C' || rng == 'M' || rng == 'L' then sum ranged else (if rng == '-' then sum melee else 0)">+<input type="number">ā</td>
+                        <td><input style="width: 10ch"></td>
+                        <td><input type="number"></td>
+                        <td>
+                            <select>
+                                <option value=""></option>
+                                <option value="1H">1H</option>
+                                <option value="Unbalanced">Unb.</option>
+                                <option value="2H">2H</option>
+                            </select>
+                        </td>
+                        <td><input type="number"></td>
+                        <td>
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select!@value-> rng" data-formula-expression-hidden="not (rng == 'C' || rng == 'M' || rng == 'L')">
+                                <template>
+                                    <svg width="24" height="24">
+                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1">
+                                        </circle>
+                                    </svg>
+                                </template>
+                                <template>
+                                    <svg width="24" height="24">
+                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1">
+                                        </circle>
+                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
+                                    </svg>
+                                </template>
+                            </mmr-state-counter>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>
+                <label>Qualities</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rng</th>
+                        <th>Damage</th>
+                        <th>Mode</th>
+                        <th>Enc</th>
+                        <th>Size</th>
+                        <th>Rel.</th>
+                        <th>Reloads</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select>
+                                <option value=""></option>
+                                <option value="-">-</option>
+                                <option value="C">C</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                            </select>
+                        </td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select!@value-> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng == 'C' || rng == 'M' || rng == 'L' then sum ranged else (if rng == '-' then sum melee else 0)">+<input type="number">ā</td>
+                        <td><input style="width: 10ch"></td>
+                        <td><input type="number"></td>
+                        <td>
+                            <select>
+                                <option value=""></option>
+                                <option value="1H">1H</option>
+                                <option value="Unbalanced">Unb.</option>
+                                <option value="2H">2H</option>
+                            </select>
+                        </td>
+                        <td><input type="number"></td>
+                        <td>
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select!@value-> rng" data-formula-expression-hidden="not (rng == 'C' || rng == 'M' || rng == 'L')">
+                                <template>
+                                    <svg width="24" height="24">
+                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1">
+                                        </circle>
+                                    </svg>
+                                </template>
+                                <template>
+                                    <svg width="24" height="24">
+                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1">
+                                        </circle>
+                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
+                                    </svg>
+                                </template>
+                            </mmr-state-counter>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div>
+                <label>Qualities</label>
+                <textarea></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label>Name</label>
+                <input>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rng</th>
+                        <th>Damage</th>
+                        <th>Mode</th>
+                        <th>Enc</th>
+                        <th>Size</th>
+                        <th>Rel.</th>
+                        <th>Reloads</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select>
+                                <option value=""></option>
+                                <option value="-">-</option>
+                                <option value="C">C</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                            </select>
+                        </td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select!@value-> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng == 'C' || rng == 'M' || rng == 'L' then sum ranged else (if rng == '-' then sum melee else 0)">+<input type="number">ā</td>
+                        <td><input style="width: 10ch"></td>
+                        <td><input type="number"></td>
+                        <td>
+                            <select>
+                                <option value=""></option>
+                                <option value="1H">1H</option>
+                                <option value="Unbalanced">Unb.</option>
+                                <option value="2H">2H</option>
+                            </select>
+                        </td>
+                        <td><input type="number"></td>
+                        <td>
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select!@value-> rng" data-formula-expression-hidden="not (rng == 'C' || rng == 'M' || rng == 'L')">
+                                <template>
+                                    <svg width="24" height="24">
+                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1">
+                                        </circle>
+                                    </svg>
+                                </template>
+                                <template>
+                                    <svg width="24" height="24">
+                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1">
+                                        </circle>
+                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
+                                    </svg>
+                                </template>
+                            </mmr-state-counter>
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -910,11 +1270,11 @@
         </div>
     </mmr-block>
 </details>
-<details open>
+<details open="" slot="009 Belongings">
     <summary>
         <h2>Belongings</h2>
     </summary>
-    <mmr-table>
+    <mmr-table id="belongings">
         <table>
             <thead>
                 <tr>
@@ -939,62 +1299,124 @@
                     <td><input type="number"></td>
                     <td><textarea></textarea></td>
                 </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
+                <tr>
+                    <td><input></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><input type="number"></td>
+                    <td><textarea></textarea></td>
+                </tr>
             </tbody>
             <tbody>
                 <tr>
                     <td>Sum</td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
+                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(2) > input -> loads" data-formula-expression-value="sum loads.value"></td>
+                    <!--The weapons carry an encumbrance but no load, so they weigh in here and nowhere else-->
+                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(3) > input -> enc, #weapons td:nth-of-type(4) > input -> enc" data-formula-expression-value="sum enc.value"></td>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td><input type="number"></td>
+                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(7) > input -> maint" data-formula-expression-value="sum maint.value"></td>
+                    <td></td>
                 </tr>
             </tbody>
         </table>
     </mmr-table>
 </details>
-<details open class="section" draggable="true">
+<details open="" class="section" draggable="true" slot="010 Vehicles">
     <summary>
-        <h2 contenteditable>Vehicles</h2>
+        <h2 contenteditable="">Vehicles</h2>
     </summary>
     <mmr-block id="vechiles">
         <div draggable="true">
             <div>
                 <label>Name</label>
-                <input></input>
+                <input>
             </div>
             <div style="display: flex;">
                 <div>
                     <label>Restriction</label>
-                    <input type="number"></input>
+                    <input type="number">
                 </div>
                 <div>
                     <label>Cost</label>
-                    <input type="number"></input>
+                    <input type="number">
                 </div>
                 <div>
                     <label>Maintenance</label>
-                    <input type="number"></input>
+                    <input type="number">
                 </div>
                 <div>
                     <label>Reliablity</label>
-                    <input type="number"></input>
+                    <input type="number">
                 </div>
             </div>
             <div>
                 <div style="display: flex;">
                     <div>
                         <label>Speed</label>
-                        <input style="width: 80px"></input>
+                        <input style="width: 80px">
                     </div>
                     <div>
                         <label>Combat man.</label>
-                        <input type="number"></input>
+                        <input type="number">
                     </div>
                     <div>
                         <label>Impact damage</label>
-                        <td><input type="number">+<input type="number">ā</td>
+                        <input type="number">+<input type="number">ā
                     </div>
                 </div>
                 <div style="display: flex;">
@@ -1064,11 +1486,11 @@
                 <textarea></textarea>
             </div>
             <div>
-                <mmr-block id="weapons">
+                <mmr-block id="vehicle-weapons">
                     <div draggable="true">
                         <div>
                             <label>Weapon name</label>
-                            <input></input>
+                            <input>
                         </div>
                         <table>
                             <thead>
@@ -1106,20 +1528,18 @@
                                     </td>
                                     <td><input type="number"></td>
                                     <td>
-                                        <mmr-state-counter max="5">
+                                        <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
                                             <template>
                                                 <svg width="24" height="24">
-                                                    <circle cx="12" cy="12" r="11" stroke="black" fill="transparent"
-                                                        stroke-width="1">
+                                                    <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1">
                                                     </circle>
                                                 </svg>
                                             </template>
                                             <template>
                                                 <svg width="24" height="24">
-                                                    <circle cx="12" cy="12" r="11" fill="transparent" stroke="black"
-                                                        stroke-width="1">
+                                                    <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1">
                                                     </circle>
-                                                    <line x1="19" y1="19" x2="5" y2="5" stroke="black" stroke-width="2">
+                                                    <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2">
                                                     </line>
                                                 </svg>
                                             </template>
@@ -1135,6 +1555,7 @@
                     </div>
                 </mmr-block>
             </div>
+        </div>
     </mmr-block>
 </details>
 
@@ -1144,4 +1565,3 @@
     </mmr-dynamic-grid>
 </body>
 </html>
-        

@@ -1,0 +1,34 @@
+<mmr-resize-handle draggable="true">
+    <details open>
+        <summary>Proviant</summary>
+        <mmr-block>
+            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
+            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
+        </mmr-block>
+        <div class="flex-row">
+            <label>Dagsransoner</label>
+            <mmr-state-counter max="16" columns="8">
+                <template>
+                    <svg width="16" height="16">
+                        <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
+                    </svg>
+                </template>
+                <template>
+                    <svg width="16" height="16">
+                        <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
+                    </svg>
+                </template>
+            </mmr-state-counter>
+        </div>
+        <div class="flex-form">
+            <div>
+                <label>Vikt per dagsranson</label>
+                <div><input type="number" /> kg</div>
+            </div>
+            <div>
+                <label>Total vikt</label>
+                <div><input type="number" /> kg</div>
+            </div>
+        </div>
+    </details>
+</mmr-resize-handle>

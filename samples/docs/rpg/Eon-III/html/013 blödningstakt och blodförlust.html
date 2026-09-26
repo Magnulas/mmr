@@ -1,0 +1,133 @@
+<details open draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;">
+    <summary>Trauma</summary>
+    <div id="trauma">
+        <div>
+            <div>Dödsslag</div>
+            <div>Chockslag</div>
+        </div>
+        <h3 onclick="event.target.closest('details').open = false">Trauma</h3>
+        <span style="visibility: hidden">0</span>
+        <span>+Ob1T6</span>
+        <span>+Ob2T6</span>
+        <span>+Ob3T6</span>
+        <span>+Ob4T6</span>
+        <span>+Ob5T6</span>
+        <span>+Ob6T6</span>
+        <span>+Ob7T6</span>
+        <span>+Ob8T6</span>
+        <span>+Ob9T6</span>
+        <mmr-state-counter max="100" style="grid-area: 2 / 2 / span 10 / span 1;" columns="10">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+</details>
+
+<details open draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;">
+    <summary>Smärta</summary>
+    <div id="smarta">
+        <div>
+            <div>Svårighet</div>
+            <div>Chockslag</div>
+        </div>
+        <div>FÖR</div>
+        <h3 onclick="event.target.closest('details').open = false">Smärta</h3>
+        <span style="visibility: hidden;">0</span>
+        <span style="visibility: hidden;">0</span>
+        <span>+Ob1T6</span><span>-1</span>
+        <span>+Ob2T6</span><span>-2</span>
+        <span>+Ob3T6</span><span>-3</span>
+        <span>+Ob4T6</span><span>-4</span>
+        <span>+Ob5T6</span><span>-5</span>
+        <span>+Ob6T6</span><span>-6</span>
+        <span>+Ob7T6</span><span>-7</span>
+        <span>+Ob8T6</span><span>-8</span>
+        <span>+Ob9T6</span><span>-9</span>
+        <mmr-state-counter max="100" style="grid-area: 2 / 3 / span 10 / span 1;" columns="10">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+</details>
+
+<details open draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;">
+    <summary>Blödningstakt→</summary>
+    <div id="blodningstakt">
+        <h3 style="grid-column-end: span 2;" onclick="event.target.closest('details').open = false">Blödningstakt→</h3>
+        <mmr-state-counter max="100" style="grid-area: 2 / 1 / span 10 / span 1;" columns="10">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </mmr-state-counter>
+        <span>+1/min</span>
+        <span>+1/runda</span>
+        <span>+2/runda</span>
+        <span>+3/runda</span>
+        <span>+4/runda</span>
+        <span>+5/runda</span>
+        <span>+6/runda</span>
+        <span>+7/runda</span>
+        <span>+8/runda</span>
+        <span>+9/runda</span>
+    </div>
+</details>
+
+<details open draggable="true" style="grid-area: 2 / 2 / span 1 / span 1;">
+    <summary>Blodförlust</summary>
+    <div id="blodforlust">
+        <div>
+            <div>Dödsslag</div>
+            <div>Chockslag</div>
+        </div>
+        <h3 onclick="event.target.closest('details').open = false">Blodförlust</h3>
+        <span style="visibility: hidden;">0</span>
+        <span style="visibility: hidden;">0</span>
+        <span>+Ob1T6</span>
+        <span>+Ob2T6</span>
+        <span>+Ob3T6</span>
+        <span>+Ob4T6</span>
+        <span>+Ob5T6</span>
+        <span>+Ob6T6</span>
+        <span>+Ob7T6</span>
+        <span>+Ob8T6</span>
+        <mmr-state-counter max="100" style="grid-area: 2 / 2 / span 10 / span 1;" columns="10">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+</details>
