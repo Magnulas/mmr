@@ -1,4 +1,37 @@
-<mmr-resize-handle draggable="true">
+<mmr-resize-handle draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;">
+    <details open class="section">
+        <summary>
+            <h2 contenteditable>Utmattning</h2>
+        </summary>
+        <mmr-state-counter max="40" columns="10">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                    <line x1="1" y1="15" x2="15" y2="1" stroke="black" stroke-width="1"></line>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" fill="black" stroke="black" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </mmr-state-counter>
+        <details class="rules">
+            <summary>Regler</summary>
+            <p contenteditable>Utmattning: Kryss</p>
+            <p contenteditable>Grundutmattning: Ifyllt</p>
+        </details>
+    </details>
+</mmr-resize-handle>
+
+<mmr-resize-handle draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;">
     <details open class="section">
         <summary>
             <h2 contenteditable>Skador</h2>
@@ -9,8 +42,7 @@
                 <mmr-state-counter max="4">
                     <template>
                         <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
-                            </rect>
+                            <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                         </svg>
                     </template>
                     <template>
@@ -44,7 +76,7 @@
                 </span>
             </summary>
             <p contenteditable>Varje runda i slutfasen:</p>
-            <p contenteditable>Utmattningen ökdar med blödningstaken</p>
+            <p contenteditable>Utmattningen ökar med blödningstakten</p>
         </details>
         <details>
             <summary>
@@ -52,7 +84,7 @@
                 <div><input type="number" style="text-align: right;" />/<input type="number" /></div>
             </summary>
             <p contenteditable>Varje runda i slutfasen:</p>
-            <p contenteditable>Utmattningen ökdar med Hettan</p>
+            <p contenteditable>Utmattningen ökar med Hettan</p>
         </details>
         <details>
             <summary>
@@ -87,7 +119,7 @@
     </details>
 </mmr-resize-handle>
 
-<mmr-resize-handle draggable="true">
+<mmr-resize-handle draggable="true" style="grid-area: 3 / 1 / span 1 / span 1;">
     <details open class="section">
         <summary>
             <h2 contenteditable>Sår</h2>
@@ -101,8 +133,7 @@
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -122,8 +153,7 @@
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -143,8 +173,7 @@
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -164,8 +193,7 @@
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -185,8 +213,7 @@
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>
@@ -206,8 +233,7 @@
                             <mmr-state-counter max="3">
                                 <template>
                                     <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent"
-                                            stroke-width="1"></rect>
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                                     </svg>
                                 </template>
                                 <template>

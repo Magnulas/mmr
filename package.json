@@ -1,11 +1,38 @@
 {
   "name": "@mmr/site",
   "version": "0.1.0",
-  "description": "The published site: sample documents and the stylesheets the stories load.",
+  "description": "The published site: sample documents, the stylesheets they load, and the lib/ bundles built from the mmr submodule.",
   "private": true,
   "type": "module",
-  "exports": {
-    "./*": "./samples/*"
+  "workspaces": [
+    "mmr",
+    "mmr/packages/data-formula",
+    "mmr/packages/data-formula-browser-editor",
+    "mmr/packages/dom-undo-history",
+    "mmr/packages/shared-page",
+    "mmr/packages/web-components"
+  ],
+  "scripts": {
+    "build": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts && npm run build-samples && npm run validate",
+    "build-dev": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts --mode=development --watch",
+    "build-watch": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts --watch",
+    "build-samples": "tsx pack/build.ts",
+    "storybook": "npm run build:wasm -w @mmr/data-formula && storybook dev -p 6007",
+    "build-storybook": "npm run build:wasm -w @mmr/data-formula && storybook build",
+    "test": "vitest run",
+    "validate": "tsx pack/validate.ts",
+    "dev": "tsx pack/dev.ts"
   },
-  "license": "ISC"
+  "license": "MIT",
+  "devDependencies": {
+    "@storybook/web-components": "^10.6.0",
+    "@storybook/web-components-vite": "^10.6.0",
+    "express": "^5.2.1",
+    "jsdom": "^29.1.1",
+    "lit": "^3.3.3",
+    "storybook": "^10.6.0",
+    "tsx": "^4.23.13",
+    "vite": "^7.3.6",
+    "vite-plugin-wasm": "^3.6.0"
+  }
 }

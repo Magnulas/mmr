@@ -1,9 +1,10 @@
 <mmr-resize-handle draggable="true">
     <details open class="section">
         <summary>
-            <h2 contenteditable>Karktärsdrag</h2>
+            <h2 contenteditable>Karaktärsdrag</h2>
         </summary>
-        <mmr-block class="flex-grid">
+        <div class="flex-row" style="justify-content: center">
+            <div class="flex-grid">
                 <div>
                     <div></div>
                     <div><label contenteditable style="text-wrap: nowrap">Namn</label></div>
@@ -12,9 +13,11 @@
                     <div><label contenteditable style="text-wrap: nowrap">Nivå III</label></div>
                     <div></div>
                 </div>
-                <div>
+            </div>
+            <mmr-block class="flex-grid">
+                <div draggable="true">
                     <div><label contenteditable>Primärt</label></div>
-                    <div><input /></label></div>
+                    <div><input /></div>
                     <div><input type="checkbox" /><input /></div>
                     <div><input type="checkbox" /><input /></div>
                     <div><input type="checkbox" /><input /></div>
@@ -38,7 +41,8 @@
                         <label contenteditable>Störning</label><input type="checkbox" />
                     </div>
                 </div>
-        </mmr-block>
+            </mmr-block>
+        </div>
         <details class="rules">
             <summary>Regler</summary>
             <p contenteditable>Nivå I ger 1 Fokus (0 om Svaghet eller Tvivel).</p>

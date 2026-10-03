@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>mmr-svg-painter</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="../assets/css/mmr.default.css">
+    <script src="../../lib/mmr.bundle.js" type="module"></script>
+</head>
+<body>
+    <p>An svg painter: drop images on it, then select, move, resize and rotate them in place, snapping to a 20 pixel grid.</p>
+    <mmr-resize-handle>
+        <mmr-svg-painter snapx="20" snapy="20">
+            <svg></svg>
+        </mmr-svg-painter>
+    </mmr-resize-handle>
+</body>
+</html>

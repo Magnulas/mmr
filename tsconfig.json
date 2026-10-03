@@ -1,0 +1,11 @@
+{
+  "extends": "./mmr/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    /* pack/mmr-paths.js is JavaScript, so the storybook middleware can import it too */
+    "allowJs": true,
+    /* pack/ runs on Node */
+    "types": ["node"]
+  },
+  "include": ["src", "pack", "stories", ".storybook", "mmr/packages/web-components/src/globals.d.ts"]
+}

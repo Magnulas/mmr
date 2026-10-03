@@ -1,0 +1,3 @@
+[submodule "@mmr/document"]
+	path = mmr
+	url = /mnt/hgfs/git/mmr

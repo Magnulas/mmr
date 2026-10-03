@@ -13,8 +13,7 @@
         <mmr-state-counter max="110" style="grid-area: 2 / 3 / span 11 / span 1;" columns="10">
             <template>
                 <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
-                    </rect>
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
                 </svg>
             </template>
             <template>
@@ -28,7 +27,7 @@
 
 <div draggable="true">
     <details open>
-        <summary>Total belastning<input type="number" disabled data-formula-selector-value="#total_belastning -> total"
+        <summary>Total belastning<input type="number" readonly data-formula-selector-value="#total_belastning -> total"
                 data-formula-expression-value="sum total.value" /></summary>
         <div class="flex-form">
             <div>
@@ -51,7 +50,7 @@
                         <mo>+</mo>
                     </math>
                     <input type="number" id="vapen_skoldar"
-                        data-formula-selector-value=":is(#narstridsvapen ,#avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
+                        data-formula-selector-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
                         data-formula-expression-value="sum total.value" />
                 </div>
             </div>
@@ -72,8 +71,8 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="utrustnig_proviant"
-                        data-formula-selector-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
+                    <input type="number" id="utrustning_proviant"
+                        data-formula-selector-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total"
                         data-formula-expression-value="sum total.value" />
                 </div>
             </div>
@@ -84,7 +83,7 @@
                         <mo>=</mo>
                     </math>
                     <input type="number" id="total_belastning"
-                        data-formula-selector-value=":is(#klader_pansar, #vapen_skoldar, #burna_foremal, #utrustnig_proviant) -> total"
+                        data-formula-selector-value=":is(#klader_pansar, #vapen_skoldar, #burna_foremal, #utrustning_proviant) -> total"
                         data-formula-expression-value="sum total.value" />
                 </div>
             </div>
@@ -95,7 +94,7 @@
         <summary style="display: flex; justify-content: space-between">
             Bärförmåga (kg)
             <input type="number" data-formula-selector-value="#STY, #TÅL"
-                    data-formula-expression-value="floor((STY.value + TÅL.value)/2)" />
+                    data-formula-expression-value="floor(sum [STY.value, TÅL.value]/2)" />
         </summary>
         <math>
             <mo>=</mo>

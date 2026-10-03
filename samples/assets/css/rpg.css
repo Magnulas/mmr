@@ -50,6 +50,20 @@ input[type=number]:not(:hover) {
     -moz-appearance: textfield;
 }
 
+input[type="number"] {
+    width: var(--rpg-number-width, 4ch);
+    text-align: center;
+}
+
+/*The dice and modifier fields either side of the "T6" read as one value*/
+.ob-dice > input:first-of-type {
+    text-align: right
+}
+
+.ob-dice > input:last-of-type {
+    text-align: left
+}
+
 td>div {
     display: flex;
     align-items: center;
@@ -85,4 +99,179 @@ input[type="text"] {
 
 td:first-of-type:has(label) {
     text-align: left;
+}
+
+/*A field a formula fills in, see markDerived in character-sheet-content.ts: muted, on a dotted rule*/
+:is(input, select, textarea).rpg-derived:not([type="radio"]):not([type="checkbox"]) {
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+    border-bottom-style: dotted;
+}
+
+input.rpg-derived:is([type="radio"], [type="checkbox"]) {
+    pointer-events: none;
+    cursor: default;
+}
+
+/*A section's summary is a flex container, which drops the native disclosure marker: what toggles the
+section says so on hover and focus instead. The chevron keeps its room while hidden, so showing it moves nothing.*/
+summary,
+[onclick] {
+    cursor: pointer;
+}
+
+/*Whatever takes the keyboard shows that it has it, editable text and counters as well as the fields*/
+summary:focus-visible,
+[contenteditable]:focus-visible,
+mmr-state-counter:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 1px;
+}
+
+details.section > summary::after,
+[onclick]::after {
+    content: '▾';
+    margin-left: 4px;
+    font-size: 0.75em;
+    opacity: 0;
+}
+
+details.section:not([open]) > summary::after {
+    content: '▸';
+}
+
+details.section > summary:is(:hover, :focus-visible)::after,
+[onclick]:hover::after {
+    opacity: 1;
+}
+
+/*summary is a flex container, which drops the native disclosure marker, and clicking the input in it doesn't toggle, so the marker is the click area for expanding a row's portrait*/
+td > details:not([open]) > summary::before {
+    content: '▷';
+}
+
+td > details[open] > summary::before {
+    content: '▽';
+}
+
+/*Control panel
+The buttons over the hovered item, see CONTROL_PANEL_PARTS in draggable-control-panel.ts.
+The emoji icons are swapped for line icons masked in currentColor, so each sheet only has to give the buttons its own colours and shape,
+through the --rpg-control-* tokens*/
+:root {
+    --rpg-control-size: 24px;
+    --rpg-control-icon-size: 16px;
+    --rpg-icon-unlocked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.5-2'/%3E%3C/svg%3E");
+    --rpg-icon-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+    --rpg-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2'/%3E%3Cpath d='M5 15V6a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E");
+    --rpg-icon-delete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E");
+    --rpg-icon-add: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+    --rpg-icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6M10 4v6l-3 4h10l-3-4V4M12 14v6'/%3E%3C/svg%3E");
+}
+
+::part(controls) {
+    gap: 2px;
+    padding-bottom: 2px;
+}
+
+/*The panel darkens a pressed button with a filter, the sheets show it in their own colours instead*/
+::part(control) {
+    appearance: none;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--rpg-control-size);
+    height: var(--rpg-control-size);
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    filter: none;
+    color: var(--rpg-control-fg);
+    background-color: var(--rpg-control-bg);
+    border: 1px solid var(--rpg-control-border);
+    border-radius: var(--rpg-control-radius);
+    box-shadow: var(--rpg-control-shadow, none);
+}
+
+::part(control):hover {
+    background-color: var(--rpg-control-hover-bg);
+}
+
+::part(control):focus-visible {
+    outline: 1px solid var(--rpg-control-focus);
+    outline-offset: 1px;
+}
+
+::part(pressed) {
+    color: var(--rpg-control-pressed-fg);
+    background-color: var(--rpg-control-pressed-bg);
+}
+
+::part(pressed):hover {
+    background-color: var(--rpg-control-pressed-hover-bg);
+}
+
+::part(control-highlight) {
+    background: var(--rpg-control-highlight);
+    opacity: var(--rpg-control-highlight-opacity);
+    border-radius: var(--rpg-control-highlight-radius, 0);
+}
+
+::part(drag-handle) {
+    cursor: grab;
+}
+
+::part(control-icon) {
+    display: block;
+    width: var(--rpg-control-icon-size);
+    height: var(--rpg-control-icon-size);
+    font-size: 0;
+    background-color: currentColor;
+    mask: var(--rpg-control-icon) center / contain no-repeat;
+}
+
+::part(lock) {
+    --rpg-control-icon: var(--rpg-icon-unlocked);
+}
+
+/*A locked item can't be dragged, so its lock is only pressed*/
+::part(lock pressed) {
+    --rpg-control-icon: var(--rpg-icon-locked);
+    cursor: pointer;
+}
+
+::part(copy) {
+    --rpg-control-icon: var(--rpg-icon-copy);
+}
+
+::part(delete) {
+    --rpg-control-icon: var(--rpg-icon-delete);
+}
+
+::part(add) {
+    --rpg-control-icon: var(--rpg-icon-add);
+}
+
+::part(pin) {
+    --rpg-control-icon: var(--rpg-icon-pin);
+}
+
+/*Narrow screens. Below 600px the sheets expect mmr-dynamic-grid to fall to a single column of cells;
+inside a cell, a label goes above its field, text in a table wraps, and a table wider than the
+screen scrolls on its own instead of the page. `body td` outweighs the games' own `td { text-wrap: nowrap }`.*/
+@media (max-width: 600px) {
+    .flex-form>* {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body td {
+        text-wrap: wrap;
+    }
+
+    mmr-table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
 }

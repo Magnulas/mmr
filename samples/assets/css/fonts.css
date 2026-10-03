@@ -1,0 +1,19 @@
+/*The faces the sheets share. The URLs are relative to this file, so a sheet loads the fonts from
+wherever its stylesheets are served: the site, a mirror or a working copy.*/
+@font-face {
+    font-family: UncialAntiqua;
+    src: url("../fonts/uncial-antiqua/UncialAntiqua-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: GoudyDaval;
+    src: url("../fonts/sorts-mill-goudy-master/OFLGoudyStM.otf") format("opentype");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: PirataOne;
+    src: url("../fonts/pirata-one/PirataOne-Regular.ttf") format("truetype");
+    font-display: swap;
+}

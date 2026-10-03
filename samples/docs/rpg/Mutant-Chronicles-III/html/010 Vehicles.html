@@ -2,43 +2,43 @@
     <summary>
         <h2 contenteditable>Vehicles</h2>
     </summary>
-    <mmr-block id="vechiles">
+    <mmr-block id="vehicles">
         <div draggable="true">
             <div>
                 <label>Name</label>
-                <input></input>
+                <input>
             </div>
             <div style="display: flex;">
                 <div>
                     <label>Restriction</label>
-                    <input type="number"></input>
+                    <input type="number">
                 </div>
                 <div>
                     <label>Cost</label>
-                    <input type="number"></input>
+                    <input type="number">
                 </div>
                 <div>
                     <label>Maintenance</label>
-                    <input type="number"></input>
+                    <input type="number">
                 </div>
                 <div>
-                    <label>Reliablity</label>
-                    <input type="number"></input>
+                    <label>Reliability</label>
+                    <input type="number">
                 </div>
             </div>
             <div>
                 <div style="display: flex;">
                     <div>
                         <label>Speed</label>
-                        <input style="width: 80px"></input>
+                        <input style="width: 80px">
                     </div>
                     <div>
                         <label>Combat man.</label>
-                        <input type="number"></input>
+                        <input type="number">
                     </div>
                     <div>
                         <label>Impact damage</label>
-                        <input type="number">+<input type="number">ā
+                        <input type="number">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span>
                     </div>
                 </div>
                 <div style="display: flex;">
@@ -112,7 +112,7 @@
                     <div draggable="true">
                         <div>
                             <label>Weapon name</label>
-                            <input></input>
+                            <input>
                         </div>
                         <table>
                             <thead>
@@ -137,7 +137,7 @@
                                             <option value="L">L</option>
                                         </select>
                                     </td>
-                                    <td><input type="number">+<input type="number">ā</td>
+                                    <td><input type="number">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
                                     <td><input style="width: 10ch"></td>
                                     <td><input type="number"></td>
                                     <td>
@@ -155,18 +155,13 @@
                                             data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
                                             <template>
                                                 <svg width="24" height="24">
-                                                    <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent"
-                                                        stroke-width="1">
-                                                    </circle>
+                                                    <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
                                                 </svg>
                                             </template>
                                             <template>
                                                 <svg width="24" height="24">
-                                                    <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423"
-                                                        stroke-width="1">
-                                                    </circle>
-                                                    <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2">
-                                                    </line>
+                                                    <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
+                                                    <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
                                                 </svg>
                                             </template>
                                         </mmr-state-counter>

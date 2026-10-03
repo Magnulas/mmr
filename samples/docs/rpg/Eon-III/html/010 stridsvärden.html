@@ -1,7 +1,7 @@
 <div draggable="true"><label>Stridsvana [0]</label><input id="Stridsvana" type="number" value="0" /></div>
 
 <details open draggable="true">
-    <summary>VINIT<input id="VINIT" type="number" data-formula-selector-value="#RÖR, #Stridsvana" data-formula-expression-value="floor(RÖR.value/4 + Stridsvana/2)"/></summary>
+    <summary>VINIT<input id="VINIT" type="number" data-formula-selector-value="#RÖR, #Stridsvana" data-formula-expression-value="floor((sum RÖR.value)/4 + (sum Stridsvana.value)/2)"/></summary>
     <math>
         <mo>=</mo>
         <mfrac>
@@ -19,7 +19,7 @@
 </details>
 
 <details open draggable="true">
-    <summary>Insikt<input type="number" data-formula-selector-value="#PSY,#SYN,#Stridsvana" data-formula-expression-value="floor((PSY + SYN)/10 + Stridsvana/2)"/></summary>
+    <summary>Insikt<input type="number" data-formula-selector-value="#PSY, #SYN, #Stridsvana" data-formula-expression-value="floor(sum [PSY.value, SYN.value]/10 + (sum Stridsvana.value)/2)"/></summary>
     <math>
         <mo>=</mo>
         <mfrac>

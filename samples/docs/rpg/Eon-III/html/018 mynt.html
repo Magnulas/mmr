@@ -1,5 +1,5 @@
 <mmr-resize-handle draggable="true">
-    <details open style="width: 800px">
+    <details open style="width: min(800px, 100%)">
         <summary>Mynt</summary>
         <mmr-table>
             <table id="mynt">
@@ -20,7 +20,7 @@
                         <td><input type="number" /></td>
                         <td><input type="number" /> g</td>
                         <td><input /></td>
-                        <td><input type="number" disabled
+                        <td><input type="number" readonly
                             data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
                             data-formula-expression-value="antal.value * viktPerStyck.value / 1000"/> kg</td>
                     </tr>
@@ -30,7 +30,7 @@
                         <td><input type="number" /></td>
                         <td><input type="number" /> g</td>
                         <td><input /></td>
-                        <td><input type="number" disabled
+                        <td><input type="number" readonly
                             data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
                             data-formula-expression-value="antal.value * viktPerStyck.value / 1000"/> kg</td>
                     </tr>
@@ -40,7 +40,7 @@
                         <td><input type="number" /></td>
                         <td><input type="number" /> g</td>
                         <td><input /></td>
-                        <td><input type="number" disabled
+                        <td><input type="number" readonly
                             data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
                             data-formula-expression-value="antal.value * viktPerStyck.value / 1000"/> kg</td>
                     </tr>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <!--A twenty-sided die, for every character sheet-->
+    <polygon points="16,1 29,8.5 29,23.5 16,31 3,23.5 3,8.5" fill="#644423" stroke="#2e2e2e" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="16,8 24,21 8,21" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

@@ -1,16 +1,3 @@
-/*Images*/
-body {
-    background-image: url('../images/background.png');
-}
-
-/*Fonts*/
-/*The printed sheet sets everything but the EON wordmark in a humanist sans (Gill Sans).
-Stay on system fonts so a saved copy of the sheet still renders without network access.*/
-@font-face {
-    font-family: UncialAntiqua;
-    src: url("https://magnulas.github.io/mmr/samples/assets/fonts/uncial-antiqua/UncialAntiqua-Regular.ttf") format("truetype");
-}
-
 /*Colours of the printed sheet: dark grey ink, translucent panels over the stone texture, white fields*/
 :root {
     --eon-ink: #2e2e2e;
@@ -22,13 +9,28 @@ Stay on system fonts so a saved copy of the sheet still renders without network 
     --eon-field-radius: 8px;
     --eon-field-line-height: 24px;
     --eon-field-line-color: rgba(85, 85, 85, 0.35);
+
+    /*The control panel's buttons are small versions of the sheet's panels: white over the stone, a grey outline and a soft shadow*/
+    --rpg-control-fg: var(--eon-ink);
+    --rpg-control-bg: rgba(255, 255, 255, 0.85);
+    --rpg-control-border: var(--eon-panel-border);
+    --rpg-control-radius: 6px;
+    --rpg-control-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --rpg-control-hover-bg: var(--eon-field-background);
+    --rpg-control-focus: var(--eon-ink);
+    --rpg-control-pressed-fg: var(--eon-field-background);
+    --rpg-control-pressed-bg: var(--eon-ink);
+    --rpg-control-pressed-hover-bg: #4a4a4a;
+    --rpg-control-highlight: white;
+    --rpg-control-highlight-opacity: 0.25;
+    --rpg-control-highlight-radius: var(--eon-panel-radius);
 }
 
 /**/
 /*The wordmark is white with a heavy black outline, as on the printed sheet.
 paint-order puts the stroke behind the fill so the white keeps its full weight.*/
 h1 {
-    font-family: UncialAntiqua;
+    font-family: UncialAntiqua, "Luminari", fantasy;
     font-size: 72px;
     color: white;
     -webkit-text-stroke: 3px black;
@@ -46,8 +48,11 @@ h3 {
     margin: 0;
 }
 
+/*The printed sheet sets everything but the EON wordmark in a humanist sans (Gill Sans).
+Stay on system fonts so a saved copy of the sheet still renders without network access.*/
 body {
-    font-family: UncialAntiqua, "Gill Sans MT", "Gill Sans", Candara, Optima, Calibri, "Trebuchet MS", sans-serif;
+    background-image: url('../images/background.png');
+    font-family: "Gill Sans MT", "Gill Sans", Candara, Optima, Calibri, "Trebuchet MS", sans-serif;
     color: var(--eon-ink);
 }
 
@@ -134,6 +139,7 @@ div[contenteditable] {
 
 label {
     font-weight: normal;
+    text-wrap: nowrap;
 }
 
 #utmattning,
@@ -151,27 +157,10 @@ label {
     grid-template-rows: repeat(12, 1fr);
 }
 
-input[type="number"] {
-    min-width: 1ch;
-    width: 4ch;
-}
-
 .ob-dice {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-}
-
-.ob-dice > input:first-of-type {
-    text-align: right
-}
-
-.ob-dice > input:last-of-type {
-    text-align: left
-}
-
-input[type="number"]{
-    text-align: center;
 }
 
 mmr-resize-handle:has(>textarea:only-child) {
@@ -201,10 +190,6 @@ mmr-resize-handle:has(>textarea:only-child) {
     border-bottom-left-radius: 0px;
 }
 
-label {
-    text-wrap: nowrap;
-}
-
 table {
     width: 100%;
 }
@@ -224,12 +209,15 @@ summary {
     align-items: center;
 }
 
-summary::marker {
-    display: none;
-}
-
-details[open]:has([onclick="event.target.closest('details').open = false"]) > summary {
-    display: none;
+/*A section that closes from a heading inside it hides its summary while open. Only from sight: the
+summary stays in the tab order, and shows when it takes the focus, so the keyboard can still close the section.*/
+details[open]:has([onclick]) > summary:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 mmr-block > mmr-resize-handle {
@@ -270,13 +258,4 @@ td > textarea {
             var(--eon-field-line-color) calc(var(--eon-field-line-height) - 1px),
             var(--eon-field-line-color) var(--eon-field-line-height));
     background-attachment: local;
-}
-
-/*summary is a flex container, which drops the native disclosure marker, and clicking the input in it doesn't toggle, so the marker is the click area for expanding a row's portrait*/
-td > details:not([open]) > summary::before {
-    content: '▷';
-}
-
-td > details[open] > summary::before {
-    content: '▽';
 }

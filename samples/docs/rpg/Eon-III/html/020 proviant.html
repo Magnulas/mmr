@@ -7,7 +7,7 @@
         </mmr-block>
         <div class="flex-row">
             <label>Dagsransoner</label>
-            <mmr-state-counter max="16" columns="8">
+            <mmr-state-counter id="dagsransoner" max="16" columns="8">
                 <template>
                     <svg width="16" height="16">
                         <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
@@ -23,11 +23,13 @@
         <div class="flex-form">
             <div>
                 <label>Vikt per dagsranson</label>
-                <div><input type="number" /> kg</div>
+                <div><input type="number" id="ransonvikt" /> kg</div>
             </div>
             <div>
                 <label>Total vikt</label>
-                <div><input type="number" /> kg</div>
+                <div><input type="number" id="proviant_vikt"
+                        data-formula-selector-value="#dagsransoner, #ransonvikt"
+                        data-formula-expression-value="(sum dagsransoner.value) * (sum ransonvikt.value)" /> kg</div>
             </div>
         </div>
     </details>

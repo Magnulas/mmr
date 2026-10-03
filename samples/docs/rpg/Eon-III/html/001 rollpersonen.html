@@ -20,11 +20,11 @@
             <div class="flex-row"><label>Ålder</label><input style="width:50px" /></div>
             <div class="flex-row" style="grid-column-end: span 2;"><label>Hemort</label><input /></div>
             <div class="flex-row" style="grid-column-end: span 2;"><label>Religion</label><input /></div>
-            <div class="flex-row" style="grid-column-end: span 2;">
-                <label>Vapenarm:</label>
-                <div class="flex-row"><input name="vapenarm" type="radio" />Höger</div>
-                <div class="flex-row"><input name="vapenarm" type="radio" />Vänster</div>
-                <div class="flex-row"><input name="vapenarm" type="radio" />Ambi</div>
+            <div class="flex-row" style="grid-column-end: span 2;" role="radiogroup" aria-labelledby="vapenarm">
+                <label id="vapenarm">Vapenarm:</label>
+                <div class="flex-row"><label><input name="vapenarm" type="radio" />Höger</label></div>
+                <div class="flex-row"><label><input name="vapenarm" type="radio" />Vänster</label></div>
+                <div class="flex-row"><label><input name="vapenarm" type="radio" />Ambi</label></div>
             </div>
         </div>
     </details>

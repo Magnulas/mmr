@@ -1,2 +1,69 @@
 # mmr.github.io
-A collection of tools for html and javascript
+A collection of tools for html and javascript, published at https://magnulas.github.io/mmr/: character sheets for Eon III, Eon V and Mutant Chronicles III that work out their derived values as you fill them in, built on the `mmr/` submodule (@mmr/document).
+
+## Using the sheets
+
+- The sheets: [Eon III](https://magnulas.github.io/mmr/samples/docs/rpg/Eon-III/character-sheet.html), [Eon V](https://magnulas.github.io/mmr/samples/docs/rpg/Eon-V/character-sheet.html), [Mutant Chronicles III](https://magnulas.github.io/mmr/samples/docs/rpg/Mutant-Chronicles-III/character-sheet.html).
+- Fields with a muted background and a dotted rule are worked out by the sheet. A number you type into one is kept as an adjustment to what the sheet works out.
+- Ctrl+S saves the sheet as an html file. Open it again to go on, or send it to someone: the saved file carries a room, so whoever opens it edits the same sheet with you.
+- The sheet prints every section, open or closed, without the editing controls.
+- Below 600px wide, the sheets expect mmr-dynamic-grid to show its cells in a single column.
+
+## Development
+
+```sh
+git submodule update --init
+npm ci
+npm run build      # lib/ from the submodule, the sheets from their fragments, then the checks
+npm run dev        # the site at http://localhost:8080/, sheets built on each request
+npm test
+```
+
+- `npm run build-samples` rebuilds only the sheets, and `npm run validate` only checks them.
+- `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`.
+- `SITE_BASE=https://example.org/ npm run build-samples` builds the sheets for another host.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `samples/docs/rpg/<game>/html/*.html` | The fragments a sheet is built from, one grid cell per file, in file name order |
+| `samples/docs/rpg/<game>/sheet.json` | The sheet's `lang`, static `title` and `description` |
+| `samples/docs/rpg/<game>/assets/` | The game's stylesheets, images and fonts |
+| `samples/docs/rpg/<game>/character-sheet.html` | The built sheet, committed because GitHub Pages serves the repo as it is |
+| `samples/assets/css/` | `rpg.css` and `fonts.css`, shared by every sheet, and the copy of `mmr.default.css` |
+| `samples/components/` | Demo pages of single components |
+| `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
+| `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`) and the dev server (`dev.ts`) |
+
+## Writing fragments
+
+Fragments write URLs relative to their sheet's folder (`assets/images/frame.webp`). The build makes them absolute against `SITE_BASE`, so a sheet that is saved and opened elsewhere still finds its assets. Stylesheets use URLs relative to themselves.
+
+Fragments are plain HTML, written out in full even where that repeats markup, so they can be read and edited as they are. Don't add attributes, classes or elements whose only purpose is to make the markup more compact (includes, repeats, templating). Markup that a feature can't work without, such as the `data-formula-*` attributes, is the exception.
+
+### Formula style
+- Read a field as `name.value`, not as the bare alias.
+- Use `sum [a.value, b.value]` where a blank should count as 0. In `+`, `*` and the like, a blank field makes the result blank.
+- Leave the alias to the selector (`#PSY` binds `PSY`), and write `-> alias` only where it can't be inferred or two branches share it.
+- Inside a cell that can be copied, select with `closest(...)` rather than a global `#id`, which a copy would duplicate.
+
+The language itself is described in `mmr/packages/data-formula/LANGUAGE.md`.
+
+## What the site takes from @mmr/document
+
+Every path into the submodule is in `pack/mmr-paths.js`.
+
+| The site needs | Taken from |
+|---|---|
+| The hook bundles a sheet imports (`lib/<name>.bundle.js`) | `entries` of kind `hook` in `pack/mmr-paths.js` |
+| The formula editor window's script | the entry of kind `window` |
+| The loader every sheet runs (`lib/mmr.documents.js`) | the entry of kind `loader`, `src/mmr.document.ts` |
+| The components' stylesheet | `defaultStyleSheet`, copied to `samples/assets/css/mmr.default.css` |
+| The formula engine's wasm | emitted beside the bundles by `pack/build-lib.ts` |
+| The elements the sheets use | `mmr-dynamic-grid`, `mmr-resize-handle`, `mmr-table`, `mmr-block`, `mmr-state-counter`, `mmr-embed`, `mmr-svg-painter` |
+| The attributes the sheets use | `data-formula-selector-*` / `data-formula-expression-*` for `value`, `checked`, `hidden`, `max` and `text` |
+
+## Licence
+
+The code is MIT, see `LICENSE`. The game art and fonts under each game's `assets/` belong to their publishers, see the `LICENSE.md` files there.

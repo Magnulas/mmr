@@ -1,0 +1,58 @@
+/*A sheet on paper: no editing chrome, every section open, and nothing cut off at a cell's edge.
+Linked with media="print" by the sheet's document, so none of this applies on screen.*/
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+/*The control panel, the resize handles and the grid's drop placeholder*/
+::part(controls),
+::part(control-highlight),
+::part(placeholder),
+mmr-resize-handle::part(top),
+mmr-resize-handle::part(bottom),
+mmr-resize-handle::part(left),
+mmr-resize-handle::part(right) {
+    display: none;
+}
+
+/*A collapsed section still prints its content. ::details-content is where browsers that have it keep it.*/
+details::details-content {
+    content-visibility: visible;
+    display: contents;
+}
+
+details:not([open]) > :not(summary) {
+    display: revert;
+}
+
+/*Paper doesn't scroll, so a cell shows all it holds, and a section isn't split across two pages*/
+mmr-dynamic-grid::part(cell) {
+    overflow: visible;
+    break-inside: avoid;
+}
+
+/*The page textures cost ink and hide the writing; a sheet that wants a banner printed keeps its own colours*/
+body {
+    background: none;
+}
+
+* {
+    print-color-adjust: exact;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/*The chevrons say a section toggles, which paper can't*/
+details.section > summary::after,
+[onclick]::after {
+    content: none;
+}

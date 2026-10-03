@@ -1,0 +1,65 @@
+/*
+How a character sheet is put together from samples/docs/rpg/<game>/, shared by pack/build.ts, which writes
+the sheets, and pack/validate.ts, which checks them.
+*/
+import path from 'path'
+import fs from 'fs/promises'
+//jsdom carries no types of its own, and the build needs no more of it than the parser below
+//@ts-ignore
+import { JSDOM } from 'jsdom'
+
+import { characterSheetDocument } from '../src/samples/docs/rpg/character-sheet-document'
+import { characterSheetContent } from '../src/samples/docs/rpg/character-sheet-content'
+
+/*`characterSheetContent` is written for the browser the sheets run in, which is where the storybook calls it. Here it is handed a dom to parse the fragments with.*/
+globalThis.DOMParser = new JSDOM().window.DOMParser
+
+/*Where the site is published. A sheet is saved and opened anywhere, so it carries absolute URLs back to it.*/
+export const siteBase = process.env.SITE_BASE ?? "https://magnulas.github.io/mmr/"
+export const samplesPath = 'samples/docs/rpg/'
+export const root = path.join(import.meta.dirname, `../${samplesPath}`)
+
+export interface Sheet {
+    /**The game's folder name within samples/docs/rpg/, ex "Eon-V"*/
+    dir: string
+    htmlFileNames: string[]
+    cssFileNames: string[]
+}
+
+/*A game is a folder with an html/ folder of fragments; anything else in samples/docs/rpg/ is not one*/
+export async function discoverSheets(): Promise<Sheet[]> {
+    const sheets: Sheet[] = []
+    for (const entry of await fs.readdir(root, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue
+        const dirPath = path.join(root, entry.name)
+        const htmlFileNames = await fileNames(path.join(dirPath, 'html'), '.html')
+        if (htmlFileNames.length === 0) continue
+        sheets.push({ dir: entry.name, htmlFileNames, cssFileNames: await fileNames(path.join(dirPath, 'assets/css'), '.css') })
+    }
+    return sheets
+}
+
+/*Sorted, since the order is the order of the cells and of the cascade, and readdir promises none*/
+export async function fileNames(dirPath: string, extension: string): Promise<string[]> {
+    const entries = await fs.readdir(dirPath, { withFileTypes: true }).catch(() => [])
+    return entries.filter(e => e.isFile() && e.name.endsWith(extension)).map(e => e.name).sort()
+}
+
+/**The character-sheet.html of a game*/
+export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet): Promise<string> {
+    const dirPath = path.join(root, dir)
+    const sheetUrl = `${siteBase}${samplesPath}${dir}/`
+
+    const content = characterSheetContent(await Promise.all(htmlFileNames.map(async name => ({
+        name,
+        html: await fs.readFile(path.join(dirPath, 'html', name), 'utf8'),
+    }))), { baseUrl: sheetUrl })
+
+    return characterSheetDocument({
+        ...JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8')),
+        libRoot: `${siteBase}lib/`,
+        samplesRoot: `${siteBase}samples/`,
+        styleSheets: cssFileNames.map(file => `${sheetUrl}assets/css/${file}`),
+        content,
+    })
+}

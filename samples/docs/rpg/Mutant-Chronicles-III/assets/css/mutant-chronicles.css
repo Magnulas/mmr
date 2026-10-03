@@ -1,20 +1,36 @@
 @font-face {
     font-family: "MutantChroniclesIII";
     src: url("../fonts/Mutant-Chronicles-III.woff2") format('woff2');
+    font-display: swap;
 }
 
 body {
     font-family: MutantChroniclesIII, "Arial Narrow", Arial, sans-serif;
     /*The scan of the page carries its own stained edges and lighting, which show as seams where it repeats.
-    background-tile.png is a patch of the same paper with the lighting flattened out and mirrored into itself, so opposite edges match.*/
-    background: url('../images/background-tile.png') repeat;
+    background-tile.webp is a patch of the same paper with the lighting flattened out and mirrored into itself, so opposite edges match.*/
+    background: url('../images/background-tile.webp') repeat;
     color: var(--primary-color);
     --primary-color: rgb(100, 68, 35);
     --secondary-color: rgb(255, 255, 255);
     /*The printed sheet rules its lines and cell borders thinner and lighter than the filled banners*/
-    --line-color: rgba(100, 68, 35, 0.55);
+    /*0.7 keeps the rules at 3:1 against the panel, the contrast WCAG asks of a field's boundary*/
+    --line-color: rgba(100, 68, 35, 0.7);
     --panel-color: rgba(255, 255, 255, 0.18);
     --field-line-height: 20px;
+    --rpg-number-width: 2ch;
+
+    /*The control panel's buttons are filled like the banners, square and without rounding; a pressed one is turned out to a ruled box*/
+    --rpg-control-fg: var(--secondary-color);
+    --rpg-control-bg: var(--primary-color);
+    --rpg-control-border: var(--primary-color);
+    --rpg-control-radius: 0;
+    --rpg-control-hover-bg: rgb(130, 92, 52);
+    --rpg-control-focus: var(--primary-color);
+    --rpg-control-pressed-fg: var(--primary-color);
+    --rpg-control-pressed-bg: var(--secondary-color);
+    --rpg-control-pressed-hover-bg: rgb(243, 219, 193);
+    --rpg-control-highlight: var(--primary-color);
+    --rpg-control-highlight-opacity: 0.12;
 }
 
 div:has(> label + input){
@@ -28,10 +44,6 @@ th,
 .attribute {
     background-color: var(--primary-color);
     color: var(--secondary-color);
-}
-
-label {
-    align-self: start;
 }
 
 .flex-form>* {
@@ -54,6 +66,8 @@ th {
 
 /*Banner tabs are cut off diagonally at their right edge*/
 label {
+    align-self: start;
+    border: 1px solid var(--primary-color);
     padding-right: 14px;
     clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
 }
@@ -78,10 +92,17 @@ label + input[type="number"]{
     width: 4ch;
 }
 
-input[type="number"] {
-    width: 2ch;
+/*Costs run to more digits than the ratings the 2ch fields are sized for*/
+#belongings td:is(:nth-of-type(6), :nth-of-type(7)) > input {
+    --rpg-number-width: 6ch;
 }
 
+/*Numbers are written from the start of the field, as the other entries are*/
+input[type="number"] {
+    text-align: revert;
+}
+
+/*The number fields are too narrow to share with the spin buttons rpg.css shows on hover*/
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -345,10 +366,6 @@ tbody tr th {
     font-weight: bold;
 }
 
-label {
-    border: 1px solid var(--primary-color);
-}
-
 /*Entries are written on a rule rather than into a box. Where a table cell draws the box the rule is dropped.*/
 input,
 textarea,
@@ -430,60 +447,6 @@ td {
     padding: 1px 3px 4px;
 }
 
-.slanted,
-.slanted-small {
-    display: block;
-    position: relative;
-    margin: 0px;
-    /*Own stacking context, so the cut-off corner below still paints over the panel behind it*/
-    z-index: 0;
-}
-
-.slanted.before {
-    padding-left: 20px;
-}
-
-.slanted.after {
-    padding-right: 20px;
-}
-
-.slanted.after::after,
-.slanted-small.after::after,
-.slanted.before::before,
-.slanted-before.before::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    height: 100%;
-    z-index: -1;
-}
-
-.slanted.after::after,
-.slanted.before::before {
-    width: 40px;
-}
-
-.slanted-small.after::after,
-.slanted-small.before::before {
-    width: 20px;
-}
-
-.slanted.after::after,
-.slanted-small.after::after {
-    left: 100%;
-    clip-path: polygon(0 0, 0 100%, 100% 100%, 0 0);
-}
-
-.slanted.before::before {
-    left: -40px;
-    clip-path: polygon(0 0, 0 100%, 100% 100%, 0 0);
-}
-
-.slanted-small.before::before {
-    left: -20px;
-    clip-path: polygon(0 0, 0 100%, 100% 100%, 0 0);
-}
-
 td > textarea {
     width: 100%;
 }
@@ -529,13 +492,4 @@ td > textarea {
 .damage-bonus input {
     font-size: inherit;
     text-align: right;
-}
-
-/*summary is a flex container, which drops the native disclosure marker, and clicking the input in it doesn't toggle, so the marker is the click area for expanding a row's portrait*/
-td > details:not([open]) > summary::before {
-    content: '▷';
-}
-
-td > details[open] > summary::before {
-    content: '▽';
 }
