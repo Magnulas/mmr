@@ -16,6 +16,8 @@ globalThis.DOMParser = new JSDOM().window.DOMParser
 
 /*Where the site is published. A sheet is saved and opened anywhere, so it carries absolute URLs back to it.*/
 export const siteBase = process.env.SITE_BASE ?? "https://magnulas.github.io/mmr/"
+/*A release to pin saved copies to, see characterSheetDocument's pin: the base URL every siteBase URL of a saved copy is rewritten to*/
+export const sitePin = process.env.SITE_PIN
 export const samplesPath = 'samples/docs/rpg/'
 export const root = path.join(import.meta.dirname, `../${samplesPath}`)
 
@@ -27,11 +29,11 @@ export interface Sheet {
 }
 
 /*A game is a folder with an html/ folder of fragments; anything else in samples/docs/rpg/ is not one*/
-export async function discoverSheets(): Promise<Sheet[]> {
+export async function discoverSheets(samplesRoot = root): Promise<Sheet[]> {
     const sheets: Sheet[] = []
-    for (const entry of await fs.readdir(root, { withFileTypes: true })) {
+    for (const entry of await fs.readdir(samplesRoot, { withFileTypes: true })) {
         if (!entry.isDirectory()) continue
-        const dirPath = path.join(root, entry.name)
+        const dirPath = path.join(samplesRoot, entry.name)
         const htmlFileNames = await fileNames(path.join(dirPath, 'html'), '.html')
         if (htmlFileNames.length === 0) continue
         sheets.push({ dir: entry.name, htmlFileNames, cssFileNames: await fileNames(path.join(dirPath, 'assets/css'), '.css') })
@@ -46,8 +48,8 @@ export async function fileNames(dirPath: string, extension: string): Promise<str
 }
 
 /**The character-sheet.html of a game*/
-export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet): Promise<string> {
-    const dirPath = path.join(root, dir)
+export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, samplesRoot = root): Promise<string> {
+    const dirPath = path.join(samplesRoot, dir)
     const sheetUrl = `${siteBase}${samplesPath}${dir}/`
 
     const content = characterSheetContent(await Promise.all(htmlFileNames.map(async name => ({
@@ -61,5 +63,6 @@ export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet): P
         samplesRoot: `${siteBase}samples/`,
         styleSheets: cssFileNames.map(file => `${sheetUrl}assets/css/${file}`),
         content,
+        pin: sitePin == null ? undefined : { from: siteBase, to: sitePin },
     })
 }
