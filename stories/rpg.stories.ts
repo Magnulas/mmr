@@ -9,8 +9,8 @@ import { addons } from 'storybook/preview-api';
 import { STORY_CHANGED } from 'storybook/internal/core-events';
 
 import { bootDocument, cloneWithState, downloadHtml, type DocumentHandle, type Keymap } from '@mmr/document';
-import { characterSheetDocument } from '../src/samples/docs/rpg/character-sheet-document';
-import { characterSheetContent } from '../src/samples/docs/rpg/character-sheet-content';
+import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document';
+import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content';
 
 type StoryArgs = {
     path: string

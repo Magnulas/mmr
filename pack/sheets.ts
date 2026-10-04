@@ -8,8 +8,8 @@ import fs from 'fs/promises'
 //@ts-ignore
 import { JSDOM } from 'jsdom'
 
-import { characterSheetDocument } from '../src/samples/docs/rpg/character-sheet-document'
-import { characterSheetContent } from '../src/samples/docs/rpg/character-sheet-content'
+import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
+import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 
 /*`characterSheetContent` is written for the browser the sheets run in, which is where the storybook calls it. Here it is handed a dom to parse the fragments with.*/
 globalThis.DOMParser = new JSDOM().window.DOMParser

@@ -2,7 +2,7 @@ import fs from 'fs';
 import express, { urlencoded } from 'express';
 import path from 'path'
 import esbuild from 'esbuild'
-import { entries, mmrDir } from '../pack/mmr-paths.js'
+import { entries, mmrDir } from '@mmr/site/pack/mmr-paths.js'
 
 const __dirname = import.meta.dirname
 
