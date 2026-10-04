@@ -1,6 +1,6 @@
 # UNRESOLVED — mmr.github.io
 
-Review items from the six review files that no commit since `fc90ec9` resolves. Labels are those of the source files: `1. BUGS.md` (B, S), `2. CODE-REFACTOR.md` (R), `3. SECURITY-ISSUES.md`, `4. TEST-COVERAGE.md` (T), `5. ARCHITECTURE-IMPROVEMENTS.md` (A), `6. PACKAGE-IMPROVEMENTS.md` (P). Items a commit resolves only in part are in the last section, with what its message says was left.
+Review items from the six review files that no commit since `fc90ec9` resolves. Labels are those of the source files: `1. BUGS.md` (B, S), `2. CODE-REFACTOR.md` (R), `3. SECURITY-ISSUES.md`, `4. TEST-COVERAGE.md` (T), `5. ARCHITECTURE-IMPROVEMENTS.md` (A), `6. PACKAGE-IMPROVEMENTS.md` (P). Items a commit resolves only in part say what was left.
 
 ## 1. BUGS
 
@@ -26,7 +26,7 @@ Step 2 (the pin in `characterSheetDocument`) and the "every URL starts with `SIT
 ### A3. CSS layering and neutral tokens
 No `@layer` yet. Declare `@layer mmr-default, rpg-base, rpg-components, game-theme, game-sheet;` in `rpg.css`, move the shared rules into `rpg-components`, rename `--eon-*`, `--primary-color` and `--line-color` to the neutral set, and remove MC's five `!important`s. One step at a time, with screenshots (T5). Keep the old token names as aliases while any supported tag uses them.
 
-*Why left:* the owner chose on 2026-10-04 to leave the large items for a later run.
+*Why left:* the owner chose on 2026-10-04 to leave the large items for a later run. One step is taken: R1 (`af1fd60`) put the ruled fields behind the neutral `--rpg-field-line-height`, `--rpg-field-line-color` and `--rpg-field-rows`, and Eon III's `--eon-field-line-*` and MC's `--field-line-height` are gone.
 
 ### A4. The lib build moves into @mmr/document
 `pack/build-lib.ts` still decides the bundle layout (one bundle per feature, `inlineDynamicImports`, the `mmr.documents.js` externals plugin). The library should build its own `dist/lib/` (@mmr/document ARCHITECTURE A2), leaving `build-lib.ts` as a copy of about 100 fewer lines. Waits on the library, where A2 was left for a later run (2026-10-04).
