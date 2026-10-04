@@ -136,6 +136,7 @@ summary,
 /*Whatever takes the keyboard shows that it has it, editable text and counters as well as the fields*/
 summary:focus-visible,
 [contenteditable]:focus-visible,
+[onclick]:focus-visible,
 mmr-state-counter:focus-visible {
     outline: 1px solid currentColor;
     outline-offset: 1px;
@@ -154,7 +155,7 @@ details.section:not([open]) > summary::after {
 }
 
 details.section > summary:is(:hover, :focus-visible)::after,
-[onclick]:hover::after {
+[onclick]:is(:hover, :focus-visible)::after {
     opacity: 1;
 }
 

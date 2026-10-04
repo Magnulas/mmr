@@ -219,3 +219,22 @@ describe("nameFields in tables", () => {
         expect(host.querySelector("input")!.getAttribute("aria-labelledby")).toBe("own")
     })
 })
+
+describe("reachClickable", () => {
+    test("makes a heading with an onclick focusable and clicked by Enter and Space", () => {
+        const host = document.createElement("div")
+        host.innerHTML = characterSheetContent([{ name: "001 a.html", html: "<h3 onclick=\"this.closest('details').open = false\">Attribut</h3>" }])
+        const heading = host.querySelector("h3")!
+
+        expect(heading.getAttribute("tabindex")).toBe("0")
+        expect(heading.getAttribute("onkeydown")).toContain("this.click()")
+        expect(heading.localName).toBe("h3")
+    })
+
+    test("leaves an element that sets its own tabindex alone", () => {
+        const host = document.createElement("div")
+        host.innerHTML = characterSheetContent([{ name: "001 a.html", html: '<h3 onclick="x()" tabindex="-1">Attribut</h3>' }])
+
+        expect(host.querySelector("h3")!.hasAttribute("onkeydown")).toBe(false)
+    })
+})
