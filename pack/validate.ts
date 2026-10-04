@@ -37,6 +37,10 @@ function checkTags(file: string, html: string) {
             const line = token.location!.startLine
             if (token.tagName === 'svg' || token.tagName === 'math') foreignDepth++
             if (voidElements.has(token.tagName)) return
+            if ((token.tagName === 'td' || token.tagName === 'th') && foreignDepth === 0) {
+                const parent = open.findLast(e => e.tagName !== 'td' && e.tagName !== 'th')
+                if (parent != null && parent.tagName !== 'tr') report(line, `<${token.tagName}> is in <${parent.tagName}> rather than in a <tr>, which the parser adds`)
+            }
             if (token.selfClosing) {
                 if (foreignDepth === 0) report(line, `<${token.tagName}/> is not a void element, so the / is ignored and it stays open`)
                 return
