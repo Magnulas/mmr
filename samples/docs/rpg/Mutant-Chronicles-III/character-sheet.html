@@ -99,7 +99,7 @@
 </details>
 <details open="" class="section" draggable="true" slot="slot1">
     <summary>
-        <h2 contenteditable="">Chronicle<br>Points</h2>
+        <h2 contenteditable="" id="rpg-label-16">Chronicle<br>Points</h2>
     </summary>
     <div class="flex-form">
         <div>
@@ -108,7 +108,7 @@
         </div>
     </div>
     <div style="padding: 4px">
-        <mmr-state-counter class="chronicle-counter" value="2" max="5" xmlns="http://www.w3.org/1999/xhtml">
+        <mmr-state-counter class="chronicle-counter" value="2" max="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-16">
             <template>
                 <svg width="130" height="66" viewBox="0 0 130 66" style="pointer-events: none">
                     <path d="M 1 1 A 64 64 0 0 0 13.22 38.62 L 43.97 16.28 A 26 26 0 0 1 39 1 Z" fill="transparent" style="pointer-events: all"></path>
@@ -152,20 +152,20 @@
         <table>
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Notes</th>
+                    <th scope="col" id="rpg-label-17">Name</th>
+                    <th scope="col" id="rpg-label-19">Notes</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>
+                    <td id="rpg-label-18">
                         <details>
-                            <summary><input></summary>
+                            <summary><input aria-labelledby="rpg-label-17"></summary>
                             <mmr-embed></mmr-embed>
                         </details>
                     </td>
                     <td>
-                        <mmr-resize-handle><textarea></textarea></mmr-resize-handle>
+                        <mmr-resize-handle><textarea aria-labelledby="rpg-label-18 rpg-label-19"></textarea></mmr-resize-handle>
                     </td>
                 </tr>
             </tbody>
@@ -187,8 +187,8 @@
             <label style="grid-area: b">19-20</label>
             <label style="grid-area: c">18-20</label>
             <label style="grid-area: d">17-20</label>
-            <label style="grid-area: e" id="rpg-label-16">16-20</label>
-            <mmr-state-counter max="15" columns="5" class="dread-counter" style="grid-area: f;" aria-labelledby="rpg-label-16">
+            <label style="grid-area: e" id="rpg-label-20">16-20</label>
+            <mmr-state-counter max="15" columns="5" class="dread-counter" style="grid-area: f;" aria-labelledby="rpg-label-20">
                 <template>
                     <svg width="24" height="24">
                         <circle cx="12" cy="12" r="11" stroke="#644423" fill="white" stroke-width="1"></circle>
@@ -230,11 +230,11 @@
 </details>
 <details open="" class="section" draggable="true" slot="slot3">
     <summary>
-        <h2>Mental</h2>
+        <h2 id="rpg-label-22">Mental</h2>
     </summary>
     <div>
         <h3>Mental Wounds</h3>
-        <mmr-state-counter id="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml">
+        <mmr-state-counter id="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-22">
             <template>
                 <svg width="16" height="16">
                     <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -252,11 +252,11 @@
         <div>
             <div class="flex-form">
                 <div>
-                    <label id="rpg-label-17">Soak</label>
-                    <input type="number" aria-labelledby="rpg-label-17">
+                    <label id="rpg-label-21">Soak</label>
+                    <input type="number" aria-labelledby="rpg-label-21">
                 </div>
             </div>
-            <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-formula-selector-max="#mental-wounds -> wounds" data-formula-expression-max="wounds.max">
+            <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-formula-selector-max="#mental-wounds -> wounds" data-formula-expression-max="wounds.max" aria-labelledby="rpg-label-22">
                 <template>
                     <svg width="16" height="16">
                         <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -273,13 +273,13 @@
 </details>
 <details open="" draggable="true" slot="slot3">
     <summary>
-        <h2>Wounds</h2>
+        <h2 id="rpg-label-23">Wounds</h2>
     </summary>
     <div id="hit-location">
         <div>
             <div>
                 <h3>Critical Wounds</h3>
-                <mmr-state-counter max="6" columns="6" xmlns="http://www.w3.org/1999/xhtml">
+                <mmr-state-counter max="6" columns="6" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
                     <template>
                         <svg width="16" height="16">
                             <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -294,7 +294,7 @@
             </div>
             <div>
                 <h3>Serious Wounds</h3>
-                <mmr-state-counter max="10" columns="10" xmlns="http://www.w3.org/1999/xhtml">
+                <mmr-state-counter max="10" columns="10" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
                     <template>
                         <svg width="16" height="16">
                             <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -326,7 +326,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">1-2</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
                             <template>
                                 <svg width="16" height="16">
                                     <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -357,7 +357,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">9-14</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
                             <template>
                                 <svg width="16" height="16">
                                     <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -388,7 +388,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">3-5</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
                             <template>
                                 <svg width="16" height="16">
                                     <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -419,7 +419,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">6-8</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
                             <template>
                                 <svg width="16" height="16">
                                     <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -450,7 +450,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">15-17</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
                             <template>
                                 <svg width="16" height="16">
                                     <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -481,7 +481,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">18-20</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
                             <template>
                                 <svg width="16" height="16">
                                     <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -513,36 +513,36 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Skill</th>
-                        <th>Sig.</th>
-                        <th>Exp.</th>
-                        <th>Focus</th>
+                        <th scope="col">Skill</th>
+                        <th scope="col" id="rpg-label-25">Sig.</th>
+                        <th scope="col" id="rpg-label-26">Exp.</th>
+                        <th scope="col" id="rpg-label-27">Focus</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Acrobatics</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-24">Acrobatics</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-24 rpg-label-25"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-24 rpg-label-26"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-24 rpg-label-27" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Close Combat</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-28">Close Combat</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-28 rpg-label-25"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-28 rpg-label-26"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-28 rpg-label-27" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Unarmed Combat</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-29">- Unarmed Combat</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-29 rpg-label-25"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-29 rpg-label-26"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-29 rpg-label-27" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Stealth</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-30">Stealth</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-30 rpg-label-25"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-30 rpg-label-26"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-30 rpg-label-27" class="rpg-derived" placeholder="—"></td>
                     </tr>
                 </tbody>
             </table>
@@ -553,30 +553,30 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Skill</th>
-                        <th>Sig.</th>
-                        <th>Exp.</th>
-                        <th>Focus</th>
+                        <th scope="col">Skill</th>
+                        <th scope="col" id="rpg-label-32">Sig.</th>
+                        <th scope="col" id="rpg-label-33">Exp.</th>
+                        <th scope="col" id="rpg-label-34">Focus</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Observation</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-31">Observation</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-31 rpg-label-32"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-31 rpg-label-33"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-31 rpg-label-34" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Insight</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-35">- Insight</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-35 rpg-label-32"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-35 rpg-label-33"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-35 rpg-label-34" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Thievery</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-36">Thievery</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-36 rpg-label-32"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-36 rpg-label-33"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-36 rpg-label-34" class="rpg-derived" placeholder="—"></td>
                     </tr>
                 </tbody>
             </table>
@@ -587,42 +587,42 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Skill</th>
-                        <th>Sig.</th>
-                        <th>Exp.</th>
-                        <th>Focus</th>
+                        <th scope="col">Skill</th>
+                        <th scope="col" id="rpg-label-38">Sig.</th>
+                        <th scope="col" id="rpg-label-39">Exp.</th>
+                        <th scope="col" id="rpg-label-40">Focus</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Ranged Weapons</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-37">Ranged Weapons</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-37 rpg-label-38"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-37 rpg-label-39"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-37 rpg-label-40" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Heavy Weapons</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-41">- Heavy Weapons</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-41 rpg-label-38"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-41 rpg-label-39"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-41 rpg-label-40" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Gunnery</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-42">- Gunnery</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-42 rpg-label-38"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-42 rpg-label-39"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-42 rpg-label-40" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Pilot</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-43">Pilot</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-43 rpg-label-38"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-43 rpg-label-39"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-43 rpg-label-40" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Space</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-44">- Space</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-44 rpg-label-38"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-44 rpg-label-39"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-44 rpg-label-40" class="rpg-derived" placeholder="—"></td>
                     </tr>
                 </tbody>
             </table>
@@ -633,66 +633,66 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Skill</th>
-                        <th>Sig.</th>
-                        <th>Exp.</th>
-                        <th>Focus</th>
+                        <th scope="col">Skill</th>
+                        <th scope="col" id="rpg-label-46">Sig.</th>
+                        <th scope="col" id="rpg-label-47">Exp.</th>
+                        <th scope="col" id="rpg-label-48">Focus</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Education</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-45">Education</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-45 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-45 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-45 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Linguistics</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-49">- Linguistics</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-49 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-49 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-49 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Science</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-50">- Science</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-50 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-50 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-50 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Mechanics</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-51">Mechanics</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-51 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-51 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-51 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Survival</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-52">Survival</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-52 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-52 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-52 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Vacuum</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-53">- Vacuum</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-53 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-53 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-53 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Treatment</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-54">Treatment</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-54 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-54 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-54 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Medicine</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-55">- Medicine</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-55 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-55 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-55 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Psychotherapy</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-56">- Psychotherapy</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-56 rpg-label-46"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-56 rpg-label-47"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-56 rpg-label-48" class="rpg-derived" placeholder="—"></td>
                     </tr>
                 </tbody>
             </table>
@@ -702,24 +702,24 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Skill</th>
-                        <th>Sig.</th>
-                        <th>Exp.</th>
-                        <th>Focus</th>
+                        <th scope="col">Skill</th>
+                        <th scope="col" id="rpg-label-58">Sig.</th>
+                        <th scope="col" id="rpg-label-59">Exp.</th>
+                        <th scope="col" id="rpg-label-60">Focus</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Willpower</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-57">Willpower</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-57 rpg-label-58"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-57 rpg-label-59"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-57 rpg-label-60" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Mysticism</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-61">- Mysticism</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-61 rpg-label-58"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-61 rpg-label-59"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-61 rpg-label-60" class="rpg-derived" placeholder="—"></td>
                     </tr>
                 </tbody>
             </table>
@@ -730,36 +730,36 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Skill</th>
-                        <th>Sig.</th>
-                        <th>Exp.</th>
-                        <th>Focus</th>
+                        <th scope="col">Skill</th>
+                        <th scope="col" id="rpg-label-63">Sig.</th>
+                        <th scope="col" id="rpg-label-64">Exp.</th>
+                        <th scope="col" id="rpg-label-65">Focus</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Animal handling</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-62">Animal handling</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-62 rpg-label-63"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-62 rpg-label-64"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-62 rpg-label-65" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Lifestyle</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-66">Lifestyle</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-66 rpg-label-63"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-66 rpg-label-64"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-66 rpg-label-65" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>Persuade</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-67">Persuade</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-67 rpg-label-63"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-67 rpg-label-64"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-67 rpg-label-65" class="rpg-derived" placeholder="—"></td>
                     </tr>
                     <tr>
-                        <td>- Command</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-68">- Command</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-68 rpg-label-63"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-68 rpg-label-64"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-68 rpg-label-65" class="rpg-derived" placeholder="—"></td>
                     </tr>
                 </tbody>
             </table>
@@ -770,18 +770,18 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Skill</th>
-                        <th>Sig.</th>
-                        <th>Exp.</th>
-                        <th>Focus</th>
+                        <th scope="col">Skill</th>
+                        <th scope="col" id="rpg-label-70">Sig.</th>
+                        <th scope="col" id="rpg-label-71">Exp.</th>
+                        <th scope="col" id="rpg-label-72">Focus</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Resistance</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-69">Resistance</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-69 rpg-label-70"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-69 rpg-label-71"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-69 rpg-label-72" class="rpg-derived" placeholder="—"></td>
                     </tr>
                 </tbody>
             </table>
@@ -792,18 +792,18 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Skill</th>
-                        <th>Sig.</th>
-                        <th>Exp.</th>
-                        <th>Focus</th>
+                        <th scope="col">Skill</th>
+                        <th scope="col" id="rpg-label-74">Sig.</th>
+                        <th scope="col" id="rpg-label-75">Exp.</th>
+                        <th scope="col" id="rpg-label-76">Focus</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Athletics</td>
-                        <td><input type="checkbox"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" class="rpg-derived" placeholder="—"></td>
+                        <td id="rpg-label-73">Athletics</td>
+                        <td><input type="checkbox" aria-labelledby="rpg-label-73 rpg-label-74"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-73 rpg-label-75"></td>
+                        <td><input type="number" data-formula-selector-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-formula-expression-value="sum [attribute.value, expertise.value]" aria-labelledby="rpg-label-73 rpg-label-76" class="rpg-derived" placeholder="—"></td>
                     </tr>
                 </tbody>
             </table>
@@ -817,122 +817,122 @@
     <mmr-block>
         <div draggable="true">
             <div>
-                <label id="rpg-label-18">Name</label>
-                <input aria-labelledby="rpg-label-18">
-                <label id="rpg-label-19">Skill</label>
-                <input aria-labelledby="rpg-label-19">
+                <label id="rpg-label-77">Name</label>
+                <input aria-labelledby="rpg-label-77">
+                <label id="rpg-label-78">Skill</label>
+                <input aria-labelledby="rpg-label-78">
             </div>
             <div>
-                <label id="rpg-label-20">Effect</label>
-                <textarea aria-labelledby="rpg-label-20"></textarea>
-            </div>
-        </div>
-        <div draggable="true">
-            <div>
-                <label id="rpg-label-21">Name</label>
-                <input aria-labelledby="rpg-label-21">
-                <label id="rpg-label-22">Skill</label>
-                <input aria-labelledby="rpg-label-22">
-            </div>
-            <div>
-                <label id="rpg-label-23">Effect</label>
-                <textarea aria-labelledby="rpg-label-23"></textarea>
+                <label id="rpg-label-79">Effect</label>
+                <textarea aria-labelledby="rpg-label-79"></textarea>
             </div>
         </div>
         <div draggable="true">
             <div>
-                <label id="rpg-label-24">Name</label>
-                <input aria-labelledby="rpg-label-24">
-                <label id="rpg-label-25">Skill</label>
-                <input aria-labelledby="rpg-label-25">
+                <label id="rpg-label-80">Name</label>
+                <input aria-labelledby="rpg-label-80">
+                <label id="rpg-label-81">Skill</label>
+                <input aria-labelledby="rpg-label-81">
             </div>
             <div>
-                <label id="rpg-label-26">Effect</label>
-                <textarea aria-labelledby="rpg-label-26"></textarea>
-            </div>
-        </div>
-        <div draggable="true">
-            <div>
-                <label id="rpg-label-27">Name</label>
-                <input aria-labelledby="rpg-label-27">
-                <label id="rpg-label-28">Skill</label>
-                <input aria-labelledby="rpg-label-28">
-            </div>
-            <div>
-                <label id="rpg-label-29">Effect</label>
-                <textarea aria-labelledby="rpg-label-29"></textarea>
+                <label id="rpg-label-82">Effect</label>
+                <textarea aria-labelledby="rpg-label-82"></textarea>
             </div>
         </div>
         <div draggable="true">
             <div>
-                <label id="rpg-label-30">Name</label>
-                <input aria-labelledby="rpg-label-30">
-                <label id="rpg-label-31">Skill</label>
-                <input aria-labelledby="rpg-label-31">
+                <label id="rpg-label-83">Name</label>
+                <input aria-labelledby="rpg-label-83">
+                <label id="rpg-label-84">Skill</label>
+                <input aria-labelledby="rpg-label-84">
             </div>
             <div>
-                <label id="rpg-label-32">Effect</label>
-                <textarea aria-labelledby="rpg-label-32"></textarea>
-            </div>
-        </div>
-        <div draggable="true">
-            <div>
-                <label id="rpg-label-33">Name</label>
-                <input aria-labelledby="rpg-label-33">
-                <label id="rpg-label-34">Skill</label>
-                <input aria-labelledby="rpg-label-34">
-            </div>
-            <div>
-                <label id="rpg-label-35">Effect</label>
-                <textarea aria-labelledby="rpg-label-35"></textarea>
+                <label id="rpg-label-85">Effect</label>
+                <textarea aria-labelledby="rpg-label-85"></textarea>
             </div>
         </div>
         <div draggable="true">
             <div>
-                <label id="rpg-label-36">Name</label>
-                <input aria-labelledby="rpg-label-36">
-                <label id="rpg-label-37">Skill</label>
-                <input aria-labelledby="rpg-label-37">
+                <label id="rpg-label-86">Name</label>
+                <input aria-labelledby="rpg-label-86">
+                <label id="rpg-label-87">Skill</label>
+                <input aria-labelledby="rpg-label-87">
             </div>
             <div>
-                <label id="rpg-label-38">Effect</label>
-                <textarea aria-labelledby="rpg-label-38"></textarea>
-            </div>
-        </div>
-        <div draggable="true">
-            <div>
-                <label id="rpg-label-39">Name</label>
-                <input aria-labelledby="rpg-label-39">
-                <label id="rpg-label-40">Skill</label>
-                <input aria-labelledby="rpg-label-40">
-            </div>
-            <div>
-                <label id="rpg-label-41">Effect</label>
-                <textarea aria-labelledby="rpg-label-41"></textarea>
+                <label id="rpg-label-88">Effect</label>
+                <textarea aria-labelledby="rpg-label-88"></textarea>
             </div>
         </div>
         <div draggable="true">
             <div>
-                <label id="rpg-label-42">Name</label>
-                <input aria-labelledby="rpg-label-42">
-                <label id="rpg-label-43">Skill</label>
-                <input aria-labelledby="rpg-label-43">
+                <label id="rpg-label-89">Name</label>
+                <input aria-labelledby="rpg-label-89">
+                <label id="rpg-label-90">Skill</label>
+                <input aria-labelledby="rpg-label-90">
             </div>
             <div>
-                <label id="rpg-label-44">Effect</label>
-                <textarea aria-labelledby="rpg-label-44"></textarea>
+                <label id="rpg-label-91">Effect</label>
+                <textarea aria-labelledby="rpg-label-91"></textarea>
             </div>
         </div>
         <div draggable="true">
             <div>
-                <label id="rpg-label-45">Name</label>
-                <input aria-labelledby="rpg-label-45">
-                <label id="rpg-label-46">Skill</label>
-                <input aria-labelledby="rpg-label-46">
+                <label id="rpg-label-92">Name</label>
+                <input aria-labelledby="rpg-label-92">
+                <label id="rpg-label-93">Skill</label>
+                <input aria-labelledby="rpg-label-93">
             </div>
             <div>
-                <label id="rpg-label-47">Effect</label>
-                <textarea aria-labelledby="rpg-label-47"></textarea>
+                <label id="rpg-label-94">Effect</label>
+                <textarea aria-labelledby="rpg-label-94"></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label id="rpg-label-95">Name</label>
+                <input aria-labelledby="rpg-label-95">
+                <label id="rpg-label-96">Skill</label>
+                <input aria-labelledby="rpg-label-96">
+            </div>
+            <div>
+                <label id="rpg-label-97">Effect</label>
+                <textarea aria-labelledby="rpg-label-97"></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label id="rpg-label-98">Name</label>
+                <input aria-labelledby="rpg-label-98">
+                <label id="rpg-label-99">Skill</label>
+                <input aria-labelledby="rpg-label-99">
+            </div>
+            <div>
+                <label id="rpg-label-100">Effect</label>
+                <textarea aria-labelledby="rpg-label-100"></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label id="rpg-label-101">Name</label>
+                <input aria-labelledby="rpg-label-101">
+                <label id="rpg-label-102">Skill</label>
+                <input aria-labelledby="rpg-label-102">
+            </div>
+            <div>
+                <label id="rpg-label-103">Effect</label>
+                <textarea aria-labelledby="rpg-label-103"></textarea>
+            </div>
+        </div>
+        <div draggable="true">
+            <div>
+                <label id="rpg-label-104">Name</label>
+                <input aria-labelledby="rpg-label-104">
+                <label id="rpg-label-105">Skill</label>
+                <input aria-labelledby="rpg-label-105">
+            </div>
+            <div>
+                <label id="rpg-label-106">Effect</label>
+                <textarea aria-labelledby="rpg-label-106"></textarea>
             </div>
         </div>
     </mmr-block>
@@ -946,20 +946,20 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Type</th>
-                        <th>Diff.</th>
-                        <th>Target</th>
-                        <th>Duration</th>
+                        <th scope="col" id="rpg-label-107">Name</th>
+                        <th scope="col" id="rpg-label-109">Type</th>
+                        <th scope="col" id="rpg-label-110">Diff.</th>
+                        <th scope="col" id="rpg-label-111">Target</th>
+                        <th scope="col" id="rpg-label-112">Duration</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>
-                            <input>
+                        <td id="rpg-label-108">
+                            <input aria-labelledby="rpg-label-107">
                         </td>
                         <td>
-                            <select>
+                            <select aria-labelledby="rpg-label-108 rpg-label-109">
                                 <option value=""></option>
                                 <option value="Mutation">Mutation</option>
                                 <option value="Light">Light</option>
@@ -968,19 +968,19 @@
                             </select>
                         </td>
                         <td>
-                            <input style="width: 30px;">
+                            <input style="width: 30px;" aria-labelledby="rpg-label-108 rpg-label-110">
                         </td>
                         <td>
-                            <input>
+                            <input aria-labelledby="rpg-label-108 rpg-label-111">
                         </td>
                         <td>
-                            <input>
+                            <input aria-labelledby="rpg-label-108 rpg-label-112">
                         </td>
                     </tr>
                     <tr>
-                        <th>Effect</th>
+                        <th scope="row" id="rpg-label-113">Effect</th>
                         <td colspan="4">
-                            <textarea></textarea>
+                            <textarea aria-labelledby="rpg-label-113 rpg-label-109"></textarea>
                         </td>
                     </tr>
                 </tbody>
@@ -990,20 +990,20 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Type</th>
-                        <th>Diff.</th>
-                        <th>Target</th>
-                        <th>Duration</th>
+                        <th scope="col" id="rpg-label-114">Name</th>
+                        <th scope="col" id="rpg-label-116">Type</th>
+                        <th scope="col" id="rpg-label-117">Diff.</th>
+                        <th scope="col" id="rpg-label-118">Target</th>
+                        <th scope="col" id="rpg-label-119">Duration</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>
-                            <input>
+                        <td id="rpg-label-115">
+                            <input aria-labelledby="rpg-label-114">
                         </td>
                         <td>
-                            <select>
+                            <select aria-labelledby="rpg-label-115 rpg-label-116">
                                 <option value=""></option>
                                 <option value="Mutation">Mutation</option>
                                 <option value="Light">Light</option>
@@ -1012,19 +1012,19 @@
                             </select>
                         </td>
                         <td>
-                            <input style="width: 30px;">
+                            <input style="width: 30px;" aria-labelledby="rpg-label-115 rpg-label-117">
                         </td>
                         <td>
-                            <input>
+                            <input aria-labelledby="rpg-label-115 rpg-label-118">
                         </td>
                         <td>
-                            <input>
+                            <input aria-labelledby="rpg-label-115 rpg-label-119">
                         </td>
                     </tr>
                     <tr>
-                        <th>Effect</th>
+                        <th scope="row" id="rpg-label-120">Effect</th>
                         <td colspan="4">
-                            <textarea></textarea>
+                            <textarea aria-labelledby="rpg-label-120 rpg-label-116"></textarea>
                         </td>
                     </tr>
                 </tbody>
@@ -1034,20 +1034,20 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Type</th>
-                        <th>Diff.</th>
-                        <th>Target</th>
-                        <th>Duration</th>
+                        <th scope="col" id="rpg-label-121">Name</th>
+                        <th scope="col" id="rpg-label-123">Type</th>
+                        <th scope="col" id="rpg-label-124">Diff.</th>
+                        <th scope="col" id="rpg-label-125">Target</th>
+                        <th scope="col" id="rpg-label-126">Duration</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>
-                            <input>
+                        <td id="rpg-label-122">
+                            <input aria-labelledby="rpg-label-121">
                         </td>
                         <td>
-                            <select>
+                            <select aria-labelledby="rpg-label-122 rpg-label-123">
                                 <option value=""></option>
                                 <option value="Mutation">Mutation</option>
                                 <option value="Light">Light</option>
@@ -1056,19 +1056,19 @@
                             </select>
                         </td>
                         <td>
-                            <input style="width: 30px;">
+                            <input style="width: 30px;" aria-labelledby="rpg-label-122 rpg-label-124">
                         </td>
                         <td>
-                            <input>
+                            <input aria-labelledby="rpg-label-122 rpg-label-125">
                         </td>
                         <td>
-                            <input>
+                            <input aria-labelledby="rpg-label-122 rpg-label-126">
                         </td>
                     </tr>
                     <tr>
-                        <th>Effect</th>
+                        <th scope="row" id="rpg-label-127">Effect</th>
                         <td colspan="4">
-                            <textarea></textarea>
+                            <textarea aria-labelledby="rpg-label-127 rpg-label-123"></textarea>
                         </td>
                     </tr>
                 </tbody>
@@ -1083,25 +1083,25 @@
     <mmr-block id="weapons">
         <div draggable="true">
             <div>
-                <label id="rpg-label-48">Name</label>
-                <input aria-labelledby="rpg-label-48">
+                <label id="rpg-label-152">Name</label>
+                <input aria-labelledby="rpg-label-152">
             </div>
             <table>
                 <thead>
                     <tr>
-                        <th>Rng</th>
-                        <th>Damage</th>
-                        <th>Mode</th>
-                        <th>Enc</th>
-                        <th>Size</th>
-                        <th>Rel.</th>
-                        <th>Reloads</th>
+                        <th scope="col" id="rpg-label-128">Rng</th>
+                        <th scope="col" id="rpg-label-130">Damage</th>
+                        <th scope="col" id="rpg-label-131">Mode</th>
+                        <th scope="col" id="rpg-label-132">Enc</th>
+                        <th scope="col" id="rpg-label-133">Size</th>
+                        <th scope="col" id="rpg-label-134">Rel.</th>
+                        <th scope="col" id="rpg-label-135">Reloads</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>
-                            <select>
+                        <td id="rpg-label-129">
+                            <select aria-labelledby="rpg-label-128">
                                 <option value=""></option>
                                 <option value="-">-</option>
                                 <option value="C">C</option>
@@ -1109,20 +1109,20 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
-                        <td><input style="width: 10ch"></td>
-                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" aria-labelledby="rpg-label-129 rpg-label-130" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-129 rpg-label-130"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
+                        <td><input style="width: 10ch" aria-labelledby="rpg-label-129 rpg-label-131"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-129 rpg-label-132"></td>
                         <td>
-                            <select>
+                            <select aria-labelledby="rpg-label-129 rpg-label-133">
                                 <option value=""></option>
                                 <option value="1H">1H</option>
                                 <option value="Unbalanced">Unb.</option>
                                 <option value="2H">2H</option>
                             </select>
                         </td>
-                        <td><input type="number"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-129 rpg-label-134"></td>
                         <td>
-                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')" aria-labelledby="rpg-label-129 rpg-label-135">
                                 <template>
                                     <svg width="24" height="24">
                                         <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
@@ -1140,31 +1140,31 @@
                 </tbody>
             </table>
             <div>
-                <label id="rpg-label-49">Qualities</label>
-                <textarea aria-labelledby="rpg-label-49"></textarea>
+                <label id="rpg-label-153">Qualities</label>
+                <textarea aria-labelledby="rpg-label-153"></textarea>
             </div>
         </div>
         <div draggable="true">
             <div>
-                <label id="rpg-label-50">Name</label>
-                <input aria-labelledby="rpg-label-50">
+                <label id="rpg-label-154">Name</label>
+                <input aria-labelledby="rpg-label-154">
             </div>
             <table>
                 <thead>
                     <tr>
-                        <th>Rng</th>
-                        <th>Damage</th>
-                        <th>Mode</th>
-                        <th>Enc</th>
-                        <th>Size</th>
-                        <th>Rel.</th>
-                        <th>Reloads</th>
+                        <th scope="col" id="rpg-label-136">Rng</th>
+                        <th scope="col" id="rpg-label-138">Damage</th>
+                        <th scope="col" id="rpg-label-139">Mode</th>
+                        <th scope="col" id="rpg-label-140">Enc</th>
+                        <th scope="col" id="rpg-label-141">Size</th>
+                        <th scope="col" id="rpg-label-142">Rel.</th>
+                        <th scope="col" id="rpg-label-143">Reloads</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>
-                            <select>
+                        <td id="rpg-label-137">
+                            <select aria-labelledby="rpg-label-136">
                                 <option value=""></option>
                                 <option value="-">-</option>
                                 <option value="C">C</option>
@@ -1172,20 +1172,20 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
-                        <td><input style="width: 10ch"></td>
-                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" aria-labelledby="rpg-label-137 rpg-label-138" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-137 rpg-label-138"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
+                        <td><input style="width: 10ch" aria-labelledby="rpg-label-137 rpg-label-139"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-137 rpg-label-140"></td>
                         <td>
-                            <select>
+                            <select aria-labelledby="rpg-label-137 rpg-label-141">
                                 <option value=""></option>
                                 <option value="1H">1H</option>
                                 <option value="Unbalanced">Unb.</option>
                                 <option value="2H">2H</option>
                             </select>
                         </td>
-                        <td><input type="number"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-137 rpg-label-142"></td>
                         <td>
-                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')" aria-labelledby="rpg-label-137 rpg-label-143">
                                 <template>
                                     <svg width="24" height="24">
                                         <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
@@ -1203,31 +1203,31 @@
                 </tbody>
             </table>
             <div>
-                <label id="rpg-label-51">Qualities</label>
-                <textarea aria-labelledby="rpg-label-51"></textarea>
+                <label id="rpg-label-155">Qualities</label>
+                <textarea aria-labelledby="rpg-label-155"></textarea>
             </div>
         </div>
         <div draggable="true">
             <div>
-                <label id="rpg-label-52">Name</label>
-                <input aria-labelledby="rpg-label-52">
+                <label id="rpg-label-156">Name</label>
+                <input aria-labelledby="rpg-label-156">
             </div>
             <table>
                 <thead>
                     <tr>
-                        <th>Rng</th>
-                        <th>Damage</th>
-                        <th>Mode</th>
-                        <th>Enc</th>
-                        <th>Size</th>
-                        <th>Rel.</th>
-                        <th>Reloads</th>
+                        <th scope="col" id="rpg-label-144">Rng</th>
+                        <th scope="col" id="rpg-label-146">Damage</th>
+                        <th scope="col" id="rpg-label-147">Mode</th>
+                        <th scope="col" id="rpg-label-148">Enc</th>
+                        <th scope="col" id="rpg-label-149">Size</th>
+                        <th scope="col" id="rpg-label-150">Rel.</th>
+                        <th scope="col" id="rpg-label-151">Reloads</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>
-                            <select>
+                        <td id="rpg-label-145">
+                            <select aria-labelledby="rpg-label-144">
                                 <option value=""></option>
                                 <option value="-">-</option>
                                 <option value="C">C</option>
@@ -1235,20 +1235,20 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
-                        <td><input style="width: 10ch"></td>
-                        <td><input type="number"></td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" aria-labelledby="rpg-label-145 rpg-label-146" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-145 rpg-label-146"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
+                        <td><input style="width: 10ch" aria-labelledby="rpg-label-145 rpg-label-147"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-145 rpg-label-148"></td>
                         <td>
-                            <select>
+                            <select aria-labelledby="rpg-label-145 rpg-label-149">
                                 <option value=""></option>
                                 <option value="1H">1H</option>
                                 <option value="Unbalanced">Unb.</option>
                                 <option value="2H">2H</option>
                             </select>
                         </td>
-                        <td><input type="number"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-145 rpg-label-150"></td>
                         <td>
-                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')" aria-labelledby="rpg-label-145 rpg-label-151">
                                 <template>
                                     <svg width="24" height="24">
                                         <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
@@ -1266,8 +1266,8 @@
                 </tbody>
             </table>
             <div>
-                <label id="rpg-label-53">Qualities</label>
-                <textarea aria-labelledby="rpg-label-53"></textarea>
+                <label id="rpg-label-157">Qualities</label>
+                <textarea aria-labelledby="rpg-label-157"></textarea>
             </div>
         </div>
     </mmr-block>
@@ -1280,98 +1280,98 @@
         <table>
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Load</th>
-                    <th>Enc.</th>
-                    <th>Rel.</th>
-                    <th>Res.</th>
-                    <th>Cost</th>
-                    <th>Maint.</th>
-                    <th>Description</th>
+                    <th scope="col" id="rpg-label-158">Name</th>
+                    <th scope="col" id="rpg-label-160">Load</th>
+                    <th scope="col" id="rpg-label-161">Enc.</th>
+                    <th scope="col" id="rpg-label-162">Rel.</th>
+                    <th scope="col" id="rpg-label-163">Res.</th>
+                    <th scope="col" id="rpg-label-164">Cost</th>
+                    <th scope="col" id="rpg-label-165">Maint.</th>
+                    <th scope="col" id="rpg-label-166">Description</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><input></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><textarea></textarea></td>
+                    <td id="rpg-label-159"><input aria-labelledby="rpg-label-158"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-159 rpg-label-160"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-159 rpg-label-161"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-159 rpg-label-162"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-159 rpg-label-163"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-159 rpg-label-164"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-159 rpg-label-165"></td>
+                    <td><textarea aria-labelledby="rpg-label-159 rpg-label-166"></textarea></td>
                 </tr>
                 <tr>
-                    <td><input></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><textarea></textarea></td>
+                    <td id="rpg-label-167"><input aria-labelledby="rpg-label-158"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-167 rpg-label-160"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-167 rpg-label-161"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-167 rpg-label-162"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-167 rpg-label-163"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-167 rpg-label-164"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-167 rpg-label-165"></td>
+                    <td><textarea aria-labelledby="rpg-label-167 rpg-label-166"></textarea></td>
                 </tr>
                 <tr>
-                    <td><input></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><textarea></textarea></td>
+                    <td id="rpg-label-168"><input aria-labelledby="rpg-label-158"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-168 rpg-label-160"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-168 rpg-label-161"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-168 rpg-label-162"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-168 rpg-label-163"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-168 rpg-label-164"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-168 rpg-label-165"></td>
+                    <td><textarea aria-labelledby="rpg-label-168 rpg-label-166"></textarea></td>
                 </tr>
                 <tr>
-                    <td><input></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><textarea></textarea></td>
+                    <td id="rpg-label-169"><input aria-labelledby="rpg-label-158"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-169 rpg-label-160"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-169 rpg-label-161"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-169 rpg-label-162"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-169 rpg-label-163"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-169 rpg-label-164"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-169 rpg-label-165"></td>
+                    <td><textarea aria-labelledby="rpg-label-169 rpg-label-166"></textarea></td>
                 </tr>
                 <tr>
-                    <td><input></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><textarea></textarea></td>
+                    <td id="rpg-label-170"><input aria-labelledby="rpg-label-158"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-170 rpg-label-160"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-170 rpg-label-161"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-170 rpg-label-162"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-170 rpg-label-163"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-170 rpg-label-164"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-170 rpg-label-165"></td>
+                    <td><textarea aria-labelledby="rpg-label-170 rpg-label-166"></textarea></td>
                 </tr>
                 <tr>
-                    <td><input></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><textarea></textarea></td>
+                    <td id="rpg-label-171"><input aria-labelledby="rpg-label-158"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-171 rpg-label-160"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-171 rpg-label-161"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-171 rpg-label-162"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-171 rpg-label-163"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-171 rpg-label-164"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-171 rpg-label-165"></td>
+                    <td><textarea aria-labelledby="rpg-label-171 rpg-label-166"></textarea></td>
                 </tr>
                 <tr>
-                    <td><input></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><input type="number"></td>
-                    <td><textarea></textarea></td>
+                    <td id="rpg-label-172"><input aria-labelledby="rpg-label-158"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-160"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-161"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-162"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-163"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-164"></td>
+                    <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-165"></td>
+                    <td><textarea aria-labelledby="rpg-label-172 rpg-label-166"></textarea></td>
                 </tr>
             </tbody>
             <tbody>
                 <tr>
-                    <td>Sum</td>
-                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(2) > input -> loads" data-formula-expression-value="sum loads.value" class="rpg-derived" placeholder="—"></td>
+                    <td id="rpg-label-173">Sum</td>
+                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(2) > input -> loads" data-formula-expression-value="sum loads.value" aria-labelledby="rpg-label-173 rpg-label-160" class="rpg-derived" placeholder="—"></td>
                     <!--The weapons carry an encumbrance but no load, so they weigh in here and nowhere else-->
-                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(3) > input -> enc, #weapons td:nth-of-type(4) > input -> enc" data-formula-expression-value="sum enc.value" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(3) > input -> enc, #weapons td:nth-of-type(4) > input -> enc" data-formula-expression-value="sum enc.value" aria-labelledby="rpg-label-173 rpg-label-161" class="rpg-derived" placeholder="—"></td>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(7) > input -> maint" data-formula-expression-value="sum maint.value" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(7) > input -> maint" data-formula-expression-value="sum maint.value" aria-labelledby="rpg-label-173 rpg-label-165" class="rpg-derived" placeholder="—"></td>
                     <td></td>
                 </tr>
             </tbody>
@@ -1385,50 +1385,50 @@
     <mmr-block id="vehicles">
         <div draggable="true">
             <div>
-                <label id="rpg-label-54">Name</label>
-                <input aria-labelledby="rpg-label-54">
+                <label id="rpg-label-192">Name</label>
+                <input aria-labelledby="rpg-label-192">
             </div>
             <div style="display: flex;">
                 <div>
-                    <label id="rpg-label-55">Restriction</label>
-                    <input type="number" aria-labelledby="rpg-label-55">
+                    <label id="rpg-label-193">Restriction</label>
+                    <input type="number" aria-labelledby="rpg-label-193">
                 </div>
                 <div>
-                    <label id="rpg-label-56">Cost</label>
-                    <input type="number" aria-labelledby="rpg-label-56">
+                    <label id="rpg-label-194">Cost</label>
+                    <input type="number" aria-labelledby="rpg-label-194">
                 </div>
                 <div>
-                    <label id="rpg-label-57">Maintenance</label>
-                    <input type="number" aria-labelledby="rpg-label-57">
+                    <label id="rpg-label-195">Maintenance</label>
+                    <input type="number" aria-labelledby="rpg-label-195">
                 </div>
                 <div>
-                    <label id="rpg-label-58">Reliability</label>
-                    <input type="number" aria-labelledby="rpg-label-58">
+                    <label id="rpg-label-196">Reliability</label>
+                    <input type="number" aria-labelledby="rpg-label-196">
                 </div>
             </div>
             <div>
                 <div style="display: flex;">
                     <div>
-                        <label id="rpg-label-59">Speed</label>
-                        <input style="width: 80px" aria-labelledby="rpg-label-59">
+                        <label id="rpg-label-197">Speed</label>
+                        <input style="width: 80px" aria-labelledby="rpg-label-197">
                     </div>
                     <div>
-                        <label id="rpg-label-60">Combat man.</label>
-                        <input type="number" aria-labelledby="rpg-label-60">
+                        <label id="rpg-label-198">Combat man.</label>
+                        <input type="number" aria-labelledby="rpg-label-198">
                     </div>
                     <div>
-                        <label id="rpg-label-61">Impact damage</label>
-                        <input type="number" aria-labelledby="rpg-label-61">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span>
+                        <label id="rpg-label-199">Impact damage</label>
+                        <input type="number" aria-labelledby="rpg-label-199">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span>
                     </div>
                 </div>
                 <div style="display: flex;">
                     <div>
-                        <label id="rpg-label-62">Crew</label>
-                        <textarea aria-labelledby="rpg-label-62"></textarea>
+                        <label id="rpg-label-200">Crew</label>
+                        <textarea aria-labelledby="rpg-label-200"></textarea>
                     </div>
                     <div>
-                        <label id="rpg-label-63">Carrying capacity</label>
-                        <textarea aria-labelledby="rpg-label-63"></textarea>
+                        <label id="rpg-label-201">Carrying capacity</label>
+                        <textarea aria-labelledby="rpg-label-201"></textarea>
                     </div>
                 </div>
             </div>
@@ -1436,14 +1436,14 @@
                 <table style="width: 100%;">
                     <thead>
                         <tr>
-                            <th>Quality</th>
-                            <th>Description</th>
+                            <th scope="col" id="rpg-label-174">Quality</th>
+                            <th scope="col" id="rpg-label-176">Description</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><input></td>
-                            <td><textarea></textarea></td>
+                            <td id="rpg-label-175"><input aria-labelledby="rpg-label-174"></td>
+                            <td><textarea aria-labelledby="rpg-label-175 rpg-label-176"></textarea></td>
                         </tr>
                     </tbody>
                 </table>
@@ -1451,65 +1451,65 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Locations</th>
-                        <th>Soak</th>
-                        <th>Surface</th>
-                        <th>System</th>
-                        <th>Structural</th>
+                        <th scope="col">Locations</th>
+                        <th scope="col" id="rpg-label-178">Soak</th>
+                        <th scope="col" id="rpg-label-179">Surface</th>
+                        <th scope="col" id="rpg-label-180">System</th>
+                        <th scope="col" id="rpg-label-181">Structural</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <th>Hull</th>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
+                        <th scope="row" id="rpg-label-177">Hull</th>
+                        <td><input type="number" aria-labelledby="rpg-label-177 rpg-label-178"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-177 rpg-label-179"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-177 rpg-label-180"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-177 rpg-label-181"></td>
                     </tr>
                     <tr>
-                        <th>Motive system</th>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
+                        <th scope="row" id="rpg-label-182">Motive system</th>
+                        <td><input type="number" aria-labelledby="rpg-label-182 rpg-label-178"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-182 rpg-label-179"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-182 rpg-label-180"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-182 rpg-label-181"></td>
                     </tr>
                     <tr>
-                        <th>Weapon</th>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
+                        <th scope="row" id="rpg-label-183">Weapon</th>
+                        <td><input type="number" aria-labelledby="rpg-label-183 rpg-label-178"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-183 rpg-label-179"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-183 rpg-label-180"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-183 rpg-label-181"></td>
                     </tr>
 
                 </tbody>
             </table>
             <div>
-                <label id="rpg-label-64">Notes</label>
-                <textarea aria-labelledby="rpg-label-64"></textarea>
+                <label id="rpg-label-202">Notes</label>
+                <textarea aria-labelledby="rpg-label-202"></textarea>
             </div>
             <div>
                 <mmr-block id="vehicle-weapons">
                     <div draggable="true">
                         <div>
-                            <label id="rpg-label-65">Weapon name</label>
-                            <input aria-labelledby="rpg-label-65">
+                            <label id="rpg-label-203">Weapon name</label>
+                            <input aria-labelledby="rpg-label-203">
                         </div>
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Rng</th>
-                                    <th>Damage</th>
-                                    <th>Mode</th>
-                                    <th>Enc</th>
-                                    <th>Size</th>
-                                    <th>Rel.</th>
-                                    <th>Reloads</th>
+                                    <th scope="col" id="rpg-label-184">Rng</th>
+                                    <th scope="col" id="rpg-label-186">Damage</th>
+                                    <th scope="col" id="rpg-label-187">Mode</th>
+                                    <th scope="col" id="rpg-label-188">Enc</th>
+                                    <th scope="col" id="rpg-label-189">Size</th>
+                                    <th scope="col" id="rpg-label-190">Rel.</th>
+                                    <th scope="col" id="rpg-label-191">Reloads</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>
-                                        <select>
+                                    <td id="rpg-label-185">
+                                        <select aria-labelledby="rpg-label-184">
                                             <option value=""></option>
                                             <option value="-">-</option>
                                             <option value="C">C</option>
@@ -1517,20 +1517,20 @@
                                             <option value="L">L</option>
                                         </select>
                                     </td>
-                                    <td><input type="number">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
-                                    <td><input style="width: 10ch"></td>
-                                    <td><input type="number"></td>
+                                    <td><input type="number" aria-labelledby="rpg-label-185 rpg-label-186">+<input type="number" aria-labelledby="rpg-label-185 rpg-label-186"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
+                                    <td><input style="width: 10ch" aria-labelledby="rpg-label-185 rpg-label-187"></td>
+                                    <td><input type="number" aria-labelledby="rpg-label-185 rpg-label-188"></td>
                                     <td>
-                                        <select>
+                                        <select aria-labelledby="rpg-label-185 rpg-label-189">
                                             <option value=""></option>
                                             <option value="1H">1H</option>
                                             <option value="Unbalanced">Unb.</option>
                                             <option value="2H">2H</option>
                                         </select>
                                     </td>
-                                    <td><input type="number"></td>
+                                    <td><input type="number" aria-labelledby="rpg-label-185 rpg-label-190"></td>
                                     <td>
-                                        <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
+                                        <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')" aria-labelledby="rpg-label-185 rpg-label-191">
                                             <template>
                                                 <svg width="24" height="24">
                                                     <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
@@ -1548,8 +1548,8 @@
                             </tbody>
                         </table>
                         <div>
-                            <label id="rpg-label-66">Qualities</label>
-                            <textarea aria-labelledby="rpg-label-66"></textarea>
+                            <label id="rpg-label-204">Qualities</label>
+                            <textarea aria-labelledby="rpg-label-204"></textarea>
                         </div>
                     </div>
                 </mmr-block>

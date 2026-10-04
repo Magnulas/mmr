@@ -76,11 +76,12 @@ const fieldSelector = "input:not([type=hidden]), select, textarea, mmr-state-cou
 
 /*
 A screen reader announces a field by its name, and the sheets write the name beside the field rather than
-around it. So each label names, through aria-labelledby, the fields it stands beside:
-- the next element, or the fields in it
-- the fields of the next cell, for a label alone in its cell
-- the element before it, for a label written after its field
-and the first cell of a table row, when it is text the player can edit, names the fields of that row.
+around it. So the names are set through aria-labelledby, as a sighted reader finds them:
+- a field in a table with column headings is named by its row's first cell and its column's heading
+- each label names the fields it stands beside: the next element, or the fields in it; the fields of the
+  next cell, for a label alone in its cell; the element before it, for a label written after its field
+- the first cell of a table row, when it is text the player can edit, names the fields of that row
+- a counter is named by the heading of its section
 A plain label also gets `for` its one field with an id, so clicking it focuses the field; an editable label
 doesn't, since clicking it is how its text is edited.
 */
@@ -88,26 +89,39 @@ function nameFields(root: DocumentFragment, nextLabelId: () => string) {
     const unnamed = (elements: Iterable<Element>) => Array.from(elements).filter(e => e.closest("label") == null && !e.hasAttribute("aria-labelledby"))
     const fieldsAt = (element: Element | null) => element == null ? [] : unnamed(element.matches(fieldSelector) ? [element] : element.querySelectorAll(fieldSelector))
 
-    const name = (label: Element, fields: Element[]) => {
-        if (fields.length === 0) return
-        if (!label.id) label.id = nextLabelId()
-        for (const field of fields) field.setAttribute("aria-labelledby", label.id)
-        if (label.localName === "label" && !label.hasAttribute("contenteditable") && !label.hasAttribute("for") && fields.length === 1 && fields[0].id) {
+    const name = (labels: Element[], fields: Element[]) => {
+        if (fields.length === 0 || labels.length === 0) return
+        for (const label of labels) if (!label.id) label.id = nextLabelId()
+        for (const field of fields) field.setAttribute("aria-labelledby", labels.map(label => label.id).join(" "))
+        const [label] = labels
+        if (labels.length === 1 && label.localName === "label" && !label.hasAttribute("contenteditable") && !label.hasAttribute("for") && fields.length === 1 && fields[0].id) {
             label.setAttribute("for", fields[0].id)
         }
     }
 
+    for (const table of Array.from(root.querySelectorAll("table"))) {
+        const headings = Array.from(table.querySelectorAll(":scope > thead > tr > th"))
+        if (headings.length === 0) continue
+        for (const row of Array.from(table.querySelectorAll(":scope > tbody > tr"))) {
+            const cells = Array.from(row.children)
+            cells.forEach((cell, index) => name([...(index > 0 ? [cells[0]] : []), ...(headings[index] == null ? [] : [headings[index]])], unnamed(cell.querySelectorAll(fieldSelector))))
+        }
+    }
     for (const label of Array.from(root.querySelectorAll("label"))) {
         if (label.hasAttribute("for") || label.querySelector(fieldSelector) != null) continue
         const cell = label.parentElement
         const fields = fieldsAt(label.nextElementSibling).length > 0 ? fieldsAt(label.nextElementSibling)
             : cell?.matches("td, th") && cell.children.length === 1 ? fieldsAt(cell.nextElementSibling)
             : fieldsAt(label.previousElementSibling)
-        name(label, fields)
+        name([label], fields)
     }
     for (const cell of Array.from(root.querySelectorAll("tr > td:first-child[contenteditable]"))) {
         if (cell.children.length > 0 || cell.textContent!.trim() === "") continue
-        name(cell, unnamed(Array.from(cell.parentElement!.children).slice(1).flatMap(c => Array.from(c.querySelectorAll(fieldSelector)))))
+        name([cell], unnamed(Array.from(cell.parentElement!.children).slice(1).flatMap(c => Array.from(c.querySelectorAll(fieldSelector)))))
+    }
+    for (const counter of unnamed(root.querySelectorAll("mmr-state-counter"))) {
+        const heading = counter.closest("details")?.querySelector(":scope > summary :is(h1, h2, h3, h4, label)")
+        if (heading != null) name([heading], [counter])
     }
 }
 

@@ -163,3 +163,59 @@ describe("characterSheetContent's derived fields", () => {
         expect(build('<input type="number">').outerHTML).toBe('<input type="number">')
     })
 })
+
+describe("nameFields in tables", () => {
+    const parse = (content: string) => {
+        const host = document.createElement("div")
+        host.innerHTML = content
+        return host
+    }
+    const nameOf = (host: HTMLElement, field: Element) => field.getAttribute("aria-labelledby")!.split(" ").map(id => host.querySelector(`#${id}`)!.textContent!.trim())
+
+    test("names a field by its row's first cell and its column's heading", () => {
+        const host = parse(characterSheetContent([{
+            name: "001 vapen.html",
+            html: "<table><thead><tr><th>Vapen</th><th>Skada</th></tr></thead><tbody><tr><td contenteditable>Svärd</td><td><input type='number'></td></tr></tbody></table>",
+        }]))
+
+        expect(nameOf(host, host.querySelector("input")!)).toEqual(["Svärd", "Skada"])
+    })
+
+    test("names a field in the first cell by its column's heading alone", () => {
+        const host = parse(characterSheetContent([{
+            name: "001 vapen.html",
+            html: "<table><thead><tr><th>Vapen</th><th>Skada</th></tr></thead><tbody><tr><td><input></td><td><input type='number'></td></tr></tbody></table>",
+        }]))
+
+        const [nameField, damageField] = Array.from(host.querySelectorAll("input"))
+        expect(nameOf(host, nameField)).toEqual(["Vapen"])
+        expect(nameOf(host, damageField)).toEqual(["", "Skada"])
+    })
+
+    test("leaves a table without column headings to the row's editable first cell", () => {
+        const host = parse(characterSheetContent([{
+            name: "001 vapen.html",
+            html: "<table><tbody><tr><td contenteditable>Svärd</td><td><input></td></tr></tbody></table>",
+        }]))
+
+        expect(nameOf(host, host.querySelector("input")!)).toEqual(["Svärd"])
+    })
+
+    test("names a counter by the heading of its section", () => {
+        const host = parse(characterSheetContent([{
+            name: "001 skador.html",
+            html: "<details><summary><h2>Skador</h2></summary><div><mmr-state-counter max='3'></mmr-state-counter></div></details>",
+        }]))
+
+        expect(nameOf(host, host.querySelector("mmr-state-counter")!)).toEqual(["Skador"])
+    })
+
+    test("keeps a name a fragment gives itself", () => {
+        const host = parse(characterSheetContent([{
+            name: "001 vapen.html",
+            html: "<table><thead><tr><th>Vapen</th></tr></thead><tbody><tr><td><input aria-labelledby='own'></td></tr></tbody></table><span id='own'>Own</span>",
+        }]))
+
+        expect(host.querySelector("input")!.getAttribute("aria-labelledby")).toBe("own")
+    })
+})
