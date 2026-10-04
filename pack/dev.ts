@@ -3,7 +3,7 @@ Serves the site from the working tree, for editing a fragment or a stylesheet an
 
 A sheet is built from its fragments on each request, against this server rather than the published site,
 so it loads this working copy's stylesheets and bundles. lib/ is served from .cache/lib-dev where
-`npm run build-dev` has written a bundle there, so running that alongside serves the library's source.
+`npm run build-dev` has written a bundle newer than lib/'s, so running that alongside serves the library's source.
 */
 import http from 'http'
 import path from 'path'

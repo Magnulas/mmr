@@ -43,7 +43,6 @@ describe("characterSheetContent", () => {
         expect(Array.from(host.children, child => child.id)).toEqual(["a", "b"])
     })
 
-    /*A sheet is built from the folder listing, which carries no nesting of its own*/
     test("leaves the markup of a fragment otherwise alone", () => {
         const content = characterSheetContent([{
             name: "023 magi.html",

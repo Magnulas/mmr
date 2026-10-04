@@ -58,7 +58,7 @@ const meta = {
         async (context) => {
             
             const htmlFolder = `/docs/rpg/${context.args.path}/html`
-            // Sorted as pack/build.ts sorts them, since the order is the slot names'
+            // Sorted as pack/sheets.ts sorts them, since the order is the slot names'
             const htmlFileNames = (await (await fetch(htmlFolder)).text()).split("\n").filter(s=>s.endsWith(".html")).sort()
             const htmlFiles = await Promise.all(htmlFileNames.map(async name => {
                 let response = await fetch(`${htmlFolder}/${name}`)

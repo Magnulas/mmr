@@ -3,10 +3,10 @@
  * `mmr-dynamic-grid` makes a cell per slot name, so every root element of a
  * file gets the file's slot name and several fragments share one cell.
  *
- * Fields are named by the label beside them, see nameFields, and the ones a formula fills in are
+ * Fields are named by the labels and headings beside them, see nameFields, and the ones a formula fills in are
  * marked, see markDerived.
  *
- * Shared by mmr.github.io's `pack/build.ts` and the storybook, so stories match the published
+ * Shared by mmr.github.io's `pack/sheets.ts` and the storybook, so stories match the published
  * sheet.
  */
 export interface CharacterSheetFragmentFile {

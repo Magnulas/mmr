@@ -174,7 +174,7 @@ export async function checkAssets(sources: UrlSource[], assetDirs: string[], { s
 
 export const productionOrigin = 'magnulas.github.io'
 
-/**Sources write URLs relative to themselves; the build makes them absolute against SITE_BASE*/
+/**Sources write relative URLs: the build makes a fragment's absolute against SITE_BASE, and a stylesheet's stay relative to it*/
 export function noProductionOrigin(file: string, text: string): Finding[] {
     return text.includes(productionOrigin) ? [error(`${file}: names ${productionOrigin}, which pack/build.ts adds from SITE_BASE`)] : []
 }
