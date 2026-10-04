@@ -31,6 +31,9 @@ export interface CharacterSheetDocumentOptions {
     pin?: { from: string, to: string }
 }
 
+/*The sheet's grid, the one element shared with other players*/
+const SHEET_ID = "character-sheet"
+
 export function characterSheetDocument({
     lang,
     title,
@@ -44,7 +47,9 @@ export function characterSheetDocument({
 }: CharacterSheetDocumentOptions): string {
     const base = baseHref == null ? '' : `\n    <base href="${attr(baseHref)}">`
     const cssLinks = styleSheets.map(url => `<link rel="stylesheet" href="${attr(url)}">`).join('\n    ')
-    const config = pin == null ? '' : `\n    <script type="application/mmr+json">${json({ pin })}</script>`
+    /*Sharing touches the sheet only, never the rest of the page (@mmr/document's ARCHITECTURE A9)*/
+    const share = [{ root: `#${SHEET_ID}` }]
+    const config = `\n    <script type="application/mmr+json">${json(pin == null ? { share } : { share, pin })}</script>`
 
     return `<!DOCTYPE html>
 <html lang="${attr(lang)}">
@@ -63,7 +68,7 @@ export function characterSheetDocument({
     <script src="${attr(libRoot)}mmr.documents.js" type="module"></script>
 </head>
 <body spellcheck="false">
-    <mmr-dynamic-grid id="character-sheet">
+    <mmr-dynamic-grid id="${SHEET_ID}">
         ${content}
     </mmr-dynamic-grid>
 </body>

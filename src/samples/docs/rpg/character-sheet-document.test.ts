@@ -53,12 +53,12 @@ describe("characterSheetDocument", () => {
         expect(scripts).toEqual(["https://example.org/site/lib/mmr.bundle.js", "https://example.org/site/lib/mmr.documents.js"])
     })
 
-    test("declares the pin in the head when given one, and no config otherwise", () => {
+    test("declares the sheet as the one shared element, and the pin when given one", () => {
         const pin = { from: "https://example.org/site/", to: "https://cdn.example/site@v1.0.0/" }
-        const config = parse(characterSheetDocument({ ...options, pin })).head.querySelector('script[type="application/mmr+json"]')
-        expect(JSON.parse(config!.textContent!)).toEqual({ pin })
-
-        expect(parse(characterSheetDocument(options)).querySelector('script[type="application/mmr+json"]')).toBeNull()
+        const configOf = (html: string) => JSON.parse(parse(html).head.querySelector('script[type="application/mmr+json"]')!.textContent!)
+        const share = [{ root: "#character-sheet" }]
+        expect(configOf(characterSheetDocument({ ...options, pin }))).toEqual({ share, pin })
+        expect(configOf(characterSheetDocument(options))).toEqual({ share })
     })
 
     test("keeps an end tag in the pin's URLs from ending the script", () => {
