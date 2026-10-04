@@ -36,7 +36,6 @@ summary,
 th,
 td,
 textarea,
-div[contenteditable],
 input,
 p {
     font-family: GoudyDaval, "Goudy Old Style", Garamond, "Times New Roman", serif;
@@ -71,7 +70,6 @@ td label {
 
 /*Input*/
 textarea,
-div[contenteditable],
 input {
     background-color: transparent;
     border: none;
@@ -81,8 +79,7 @@ input {
     padding: 0px;
 }
 
-textarea,
-div[contenteditable] {
+textarea {
     display: block;
     width: 100%;
 }
@@ -115,20 +112,12 @@ table {
     text-align: center;
 }
 
-tbody>tr>th:first-child {
-    text-align: left;
-}
-
-tbody>tr>th:last-child {
-    text-align: right;
-}
-
 td {
     text-wrap: nowrap;
     vertical-align: top;
 }
 
-/*Imgage layout*/
+/*Image layout. img is what a picture dropped into an mmr-embed becomes*/
 img,
 mmr-embed {
     min-width: 64px;
@@ -145,30 +134,6 @@ td details>mmr-embed {
     background-color: rgba(0, 0, 0, 0.08);
 }
 
-div:has(>img:only-child),
-div:has(>mmr-embed:only-child) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-div:has(>mmr-embed:only-child) {
-    overflow: hidden;
-}
-
-div>mmr-embed:only-child {
-    height: inherit;
-    max-height: 100%;
-    max-width: 100%;
-}
-
-div>img:only-child {
-    width: initial;
-    height: initial;
-    max-height: 100%;
-    max-width: 100%;
-}
-
 /*Overflow*/
 details.section> :not(summary) {
     overflow: auto;
@@ -176,11 +141,6 @@ details.section> :not(summary) {
 
 mmr-resize-handle:has(>textarea:only-child) {
     height: 24px;
-}
-
-div[contenteditable] {
-    resize: vertical;
-    overflow: auto;
 }
 
 /*NOTE: This does not work in Firefox. We can work around it by nesting an element and resizing it, but then that element would have to apply its widht to the th element otherwise resizing columns wont work*/
@@ -221,13 +181,8 @@ details.rules>summary {
     font-style: italic;
 }
 
-details.section>summary>*:first-child,
-details.rules>summary>*:first-child {
+details.section>summary>*:first-child {
     border-bottom: 1px solid black;
-}
-
-summary>*:not(input):first-child>* {
-    pointer-events: all;
 }
 
 details:not(.section):not(.rules):not([open])>summary::before {

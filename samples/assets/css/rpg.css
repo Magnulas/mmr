@@ -35,8 +35,7 @@
     flex-wrap: wrap;
 }
 
-.flex-grid>*>*>input:not([type]),
-.flex-grid>*>*>input[type="text"] {
+.flex-grid>*>*>input:not([type]) {
     width: 40px;
 }
 
@@ -86,13 +85,11 @@ td:has(input[type="number"]) {
     text-align: center;
 }
 
-td>input:not([type]):only-child,
-td>input[type="text"]:only-child {
+td>input:not([type]):only-child {
     width: 100%;
 }
 
-input:not([type]),
-input[type="text"] {
+input:not([type]) {
     flex-grow: 1;
     flex-shrink: 1;
 }

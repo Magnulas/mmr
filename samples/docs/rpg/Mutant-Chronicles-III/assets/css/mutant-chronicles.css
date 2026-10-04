@@ -169,17 +169,8 @@ option {
     border-left: 1px solid var(--line-color);
 }
 
-#dread>h3 {
-    width: fit-content;
-}
-
 #dread>* {
     padding: 4px;
-}
-
-#dread>h3 {
-    padding-right: 20px;
-    margin-right: 50px;
 }
 
 /*The dread track is a grid of filled cells, not a row of tabs*/
@@ -304,17 +295,13 @@ table {
     border-spacing: 0;
 }
 
-h2 input,
-h3 input,
-.header input {
+h3 input {
     color: var(--primary-color);
     background: var(--secondary-color);
     border: none;
     text-align: center;
 }
 
-.header,
-.header::after,
 thead,
 th {
     background: var(--primary-color);

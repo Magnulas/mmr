@@ -103,8 +103,7 @@ mmr-dynamic-grid::part(cell) {
 
 /*Fields on the printed sheet are plain white rounded boxes without an outline*/
 input:not([type="radio"]):not([type="checkbox"]),
-textarea,
-div[contenteditable] {
+textarea {
     background-color: var(--eon-field-background);
     border: none;
     border-radius: var(--eon-field-radius);
@@ -116,14 +115,12 @@ div[contenteditable] {
 }
 
 input:focus-visible,
-textarea:focus-visible,
-div[contenteditable]:focus-visible {
+textarea:focus-visible {
     outline: 1px solid var(--eon-ink);
     outline-offset: 1px;
 }
 
 textarea,
-div[contenteditable],
 input {
     height: 24px;
     margin: 0px;
@@ -131,9 +128,7 @@ input {
 }
 
 input:not([type]),
-input[type="text"],
-textarea,
-div[contenteditable] {
+textarea {
     padding: 0px 6px;
 }
 
