@@ -20,9 +20,3 @@ Step 2 (the pin in `characterSheetDocument`) and the "every URL starts with `SIT
 No `@layer` yet. Declare `@layer mmr-default, rpg-base, rpg-components, game-theme, game-sheet;` in `rpg.css`, move the shared rules into `rpg-components`, rename `--eon-*`, `--primary-color` and `--line-color` to the neutral set, and remove MC's five `!important`s. One step at a time, with screenshots (T5). Keep the old token names as aliases while any supported tag uses them.
 
 *Why left:* the owner chose on 2026-10-04 to leave the large items for a later run. One step is taken: R1 (`af1fd60`) put the ruled fields behind the neutral `--rpg-field-line-height`, `--rpg-field-line-color` and `--rpg-field-rows`, and Eon III's `--eon-field-line-*` and MC's `--field-line-height` are gone.
-
-### A4. The lib build moves into @mmr/document
-`pack/build-lib.ts` still decides the bundle layout (one bundle per feature, `inlineDynamicImports`, the `mmr.documents.js` externals plugin). The library should build its own `dist/lib/` (@mmr/document ARCHITECTURE A2), leaving `build-lib.ts` as a copy of about 100 fewer lines. Waits on the library, where A2 was left for a later run (2026-10-04).
-
-
-

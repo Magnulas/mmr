@@ -6,7 +6,6 @@ import path from 'path'
 import fs from 'fs/promises'
 
 import { buildSheet, discoverSheets, fileNames, root, siteBase } from './sheets'
-import { entries } from './mmr-paths.js'
 import { checkAssets, checkFormulas, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet, type Finding, type UrlSource } from './checks'
 
 const repoRoot = path.join(import.meta.dirname, '..')
@@ -73,7 +72,7 @@ async function run() {
     }
     for (const { file, text } of sharedCss) findings.push(...checkStylesheet(relative(file), text, builtSheets))
     findings.push(...await checkAssets(urlSources, assetDirs, { siteBase, repoRoot }))
-    findings.push(...await checkWasmReferences(path.join(repoRoot, 'lib'), entries.filter(e => e.engine).map(e => `${e.name}.bundle.js`)))
+    findings.push(...await checkWasmReferences(path.join(repoRoot, 'lib')))
 
     const errors = findings.filter(f => f.level === 'error')
     const warnings = findings.filter(f => f.level === 'warning')

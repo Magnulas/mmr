@@ -226,14 +226,13 @@ export function checkPinnable(dir: string, sheet: string, siteBase: string): Fin
     return findings
 }
 
-/**Only the bundles that hold the formula engine reference its wasm; another one would instantiate a second engine*/
-export async function checkWasmReferences(libDir: string, engineBundles: string[]): Promise<Finding[]> {
-    const findings: Finding[] = []
+/**One script references the formula engine's wasm, the chunk the engine's entries share; another would instantiate a second engine*/
+export async function checkWasmReferences(libDir: string): Promise<Finding[]> {
+    const referencing: string[] = []
     for (const file of await fs.readdir(libDir)) {
-        if (!file.endsWith('.js') || engineBundles.includes(file)) continue
-        if ((await fs.readFile(path.join(libDir, file), 'utf8')).includes('formula_wasm_bg')) findings.push(error(`lib/${file} references the formula engine's wasm, which only ${engineBundles.join(' and ')} should`))
+        if (file.endsWith('.js') && (await fs.readFile(path.join(libDir, file), 'utf8')).includes('formula_wasm_bg')) referencing.push(file)
     }
-    return findings
+    return referencing.length == 1 ? [] : [error(`the formula engine's wasm is referenced by ${referencing.length == 0 ? 'no script' : referencing.map(file => `lib/${file}`).join(' and ')} in lib/, rather than by the one chunk its entries share`)]
 }
 
 export const cssUrls = (css: string) => Array.from(css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g), m => m[1])

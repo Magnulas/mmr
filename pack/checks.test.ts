@@ -164,11 +164,19 @@ describe("checkPinnable", () => {
 })
 
 describe("checkWasmReferences", () => {
-    test("reports a bundle outside the engine's that references the wasm", async () => {
+    async function libWith(files: Record<string, string>) {
         const dir = await fs.mkdtemp(path.join(os.tmpdir(), "lib-"))
-        await fs.writeFile(path.join(dir, "engine.bundle.js"), 'import "./formula_wasm_bg-abc.wasm"')
-        await fs.writeFile(path.join(dir, "other.bundle.js"), 'import "./formula_wasm_bg-abc.wasm"')
-        await fs.writeFile(path.join(dir, "plain.bundle.js"), "export {}")
-        expect(messages(await checkWasmReferences(dir, ["engine.bundle.js"]))).toEqual(["lib/other.bundle.js references the formula engine's wasm, which only engine.bundle.js should"])
+        for (const [name, text] of Object.entries(files)) await fs.writeFile(path.join(dir, name), text)
+        return dir
+    }
+
+    test("passes the one chunk referencing the wasm", async () => {
+        const dir = await libWith({ "engine-abc.js": 'import "./formula_wasm_bg-abc.wasm"', "plain.bundle.js": "export {}" })
+        expect(messages(await checkWasmReferences(dir))).toEqual([])
+    })
+
+    test("reports two scripts referencing the wasm, each of which would instantiate an engine", async () => {
+        const dir = await libWith({ "engine.bundle.js": 'import "./formula_wasm_bg-abc.wasm"', "other.bundle.js": 'import "./formula_wasm_bg-abc.wasm"' })
+        expect(messages(await checkWasmReferences(dir))).toEqual(["the formula engine's wasm is referenced by lib/engine.bundle.js and lib/other.bundle.js in lib/, rather than by the one chunk its entries share"])
     })
 })

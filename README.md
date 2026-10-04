@@ -60,11 +60,12 @@ Every path into the submodule is in `pack/mmr-paths.js`.
 
 | The site needs | Taken from |
 |---|---|
-| The hook bundles a sheet imports (`lib/<name>.bundle.js`) | `entries` of kind `hook` in `pack/mmr-paths.js` |
+| lib/: the scripts the sheets load | the submodule's own lib build, `mmr/build/lib.ts`, which `pack/build-lib.ts` runs into `lib/` |
+| The hook bundles a sheet imports (`lib/<name>.bundle.js`) | `entries` of kind `hook`, the submodule's `build/lib-entries.js` (re-exported by `pack/mmr-paths.js`) |
 | The formula editor window's script | the entry of kind `window` |
 | The loader every sheet runs (`lib/mmr.documents.js`) | the entry of kind `loader`, `src/mmr.document.ts` |
+| The code the scripts share, the formula engine and its wasm among it | hash-named chunks beside them; one script references the wasm, which `npm run validate` checks |
 | The components' stylesheet | `defaultStyleSheet`, copied to `samples/assets/css/mmr.default.css` |
-| The formula engine's wasm | emitted beside the bundles by `pack/build-lib.ts` |
 | The elements the sheets use | `mmr-dynamic-grid`, `mmr-resize-handle`, `mmr-table`, `mmr-block`, `mmr-state-counter`, `mmr-embed`, `mmr-svg-painter` |
 | The attributes the sheets use | `data-formula-selector-*` / `data-formula-expression-*` for `value`, `checked`, `hidden`, `max` and `text` |
 
