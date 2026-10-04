@@ -18,7 +18,7 @@ export const mmrDir = 'mmr'
 export const entries = [
     /*The components*/
     { name: 'mmr', entry: 'src/components.ts', kind: 'hook' },
-    { name: 'save-page', entry: 'src/features/persistence/session.ts', kind: 'hook' },
+    { name: 'persistence', entry: 'src/features/persistence/session.ts', kind: 'hook' },
     { name: 'monitor-data-formulas', entry: 'src/features/formulas/monitor.ts', kind: 'hook' },
     { name: 'undo-history', entry: 'src/features/undo/undo.ts', kind: 'hook' },
     { name: 'text-entry-caret', entry: 'src/features/text-entry/caret.ts', kind: 'hook' },
