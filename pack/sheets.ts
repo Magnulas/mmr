@@ -1,6 +1,6 @@
 /*
-How a character sheet is put together from samples/docs/rpg/<game>/, shared by pack/build.ts, which writes
-the sheets, and pack/validate.ts, which checks them.
+How a character sheet is put together from samples/docs/rpg/<game>/, and the upgrade page, shared by pack/build.ts,
+which writes them, and pack/validate.ts, which checks them.
 */
 import path from 'path'
 import fs from 'fs/promises'
@@ -10,6 +10,7 @@ import { JSDOM } from 'jsdom'
 
 import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
+import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
 
 /*`characterSheetContent` is written for the browser the sheets run in, which is where the storybook calls it. Here it is handed a dom to parse the fragments with.*/
 globalThis.DOMParser = new JSDOM().window.DOMParser
@@ -65,4 +66,11 @@ export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, sa
         content,
         pin: sitePin == null ? undefined : { from: siteBase, to: sitePin },
     })
+}
+
+export const upgradePagePath = path.join(import.meta.dirname, '../samples/upgrade.html')
+
+/**samples/upgrade.html, which moves saved sheets to the release sitePin names*/
+export function buildUpgradePage(): string {
+    return upgradeDocument(sitePin == null ? null : { siteBase, release: sitePin })
 }

@@ -5,7 +5,7 @@ an error; warnings are only listed.
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildSheet, discoverSheets, fileNames, root, siteBase } from './sheets'
+import { buildSheet, buildUpgradePage, discoverSheets, fileNames, root, siteBase, upgradePagePath } from './sheets'
 import { checkAssets, checkFormulas, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet, type Finding, type UrlSource } from './checks'
 
 const repoRoot = path.join(import.meta.dirname, '..')
@@ -71,6 +71,8 @@ async function run() {
         }
     }
     for (const { file, text } of sharedCss) findings.push(...checkStylesheet(relative(file), text, builtSheets))
+    if (process.env.SITE_BASE == null && await fs.readFile(upgradePagePath, 'utf8').catch(() => null) !== buildUpgradePage())
+        findings.push({ level: 'error', message: `${relative(upgradePagePath)} is not what its source builds, run npm run build-samples` })
     findings.push(...await checkAssets(urlSources, assetDirs, { siteBase, repoRoot }))
     findings.push(...await checkWasmReferences(path.join(repoRoot, 'lib')))
 

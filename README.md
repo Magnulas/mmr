@@ -25,7 +25,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 - `npm test` runs the tests of `src/` and of the checks and the build in `pack/`.
 - `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`'s while they are newer.
 - `SITE_BASE=https://example.org/ npm run build-samples` builds the sheets for another host.
-- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<tag>/ npm run build-samples` declares that release as the sheets' pin: a copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Not set by default, since sharing's own save does not pin yet.
+- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<tag>/ npm run build-samples` declares that release as the sheets' pin: a copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Not set by default, since sharing's own save does not pin yet. It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
 
 ## Layout
 
@@ -37,6 +37,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 | `samples/docs/rpg/<game>/character-sheet.html` | The built sheet, committed because GitHub Pages serves the repo as it is |
 | `samples/assets/css/` | `rpg.css`, `fonts.css` and `print.css`, shared by every sheet, and the copy of `mmr.default.css`. `rpg.css` declares the cascade layers, `mmr-default, rpg-base, rpg-components, game-theme, game-sheet`, so a game overrides the shared rules by layer rather than specificity or `!important` |
 | `samples/components/` | Demo pages of single components |
+| `samples/upgrade.html` | The upgrade page, built from `src/samples/upgrade/`: a saved sheet moved to the release `SITE_PIN` names, with fresh sharing rooms. Its script is `lib/upgrade.bundle.js` |
 | `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
 | `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`) |
 

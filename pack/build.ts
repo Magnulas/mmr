@@ -1,7 +1,7 @@
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildSheet, discoverSheets, root } from './sheets'
+import { buildSheet, buildUpgradePage, discoverSheets, root, upgradePagePath } from './sheets'
 import { defaultStyleSheet, mmrDir } from './mmr-paths.js'
 
 const __dirname = import.meta.dirname;
@@ -15,6 +15,7 @@ async function run() {
     for (const sheet of await discoverSheets()) {
         await fs.writeFile(path.join(root, sheet.dir, 'character-sheet.html'), await buildSheet(sheet))
     }
+    await fs.writeFile(upgradePagePath, buildUpgradePage())
 }
 
 await run().catch(e => {

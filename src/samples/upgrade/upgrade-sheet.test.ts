@@ -1,0 +1,105 @@
+/** upgradeSheet: a saved sheet moved to the latest release (TEST-COVERAGE T1b, ARCHITECTURE A1 step 5). */
+
+import { describe, expect, test } from 'vitest'
+
+import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
+import { upgradeSheet } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
+
+const siteBase = 'https://site.example/'
+const releaseOf = (tag: string) => `https://cdn.example/gh/owner/repo@${tag}/`
+const oldRelease = releaseOf('v1.0.0')
+const latest = { siteBase, release: releaseOf('v2.0.0') }
+
+/**A sheet as built for `base`, its URLs under it and its pin declared, as the site's build writes it*/
+function builtSheet(base: string) {
+    return characterSheetDocument({
+        lang: 'en',
+        title: 'Sheet',
+        description: 'A sheet',
+        libRoot: `${base}lib/`,
+        samplesRoot: `${base}samples/`,
+        styleSheets: [`${base}samples/docs/rpg/game/assets/css/game.css`],
+        content: `<section slot="a"><img src="${base}samples/docs/rpg/game/assets/images/logo.png"><input value="kept"></section>`,
+        pin: { from: siteBase, to: oldRelease },
+    })
+}
+
+/**What a save adds to a shared sheet: a room on the synced element and its state blob in <head>*/
+function sharedCopy(html: string, rooms: { id: string, room: string, password: string }[]) {
+    let copy = html
+    for (const { id, room, password } of rooms) {
+        copy = copy.replace(`id="${id}"`, `id="${id}" data-room="${room}" data-password="${password}"`)
+        copy = copy.replace('</head>', `<script type="application/x-shared-page-state" data-for="${id}" data-format-version="5" data-body-hash="abc">QUJD</script></head>`)
+    }
+    return copy
+}
+
+const savedPinned = builtSheet(oldRelease)
+
+describe('upgradeSheet', () => {
+    test('moves the URLs and the declared pin from the old release to the latest', () => {
+        const upgraded = upgradeSheet(savedPinned, latest)
+
+        expect(upgraded).not.toContain(oldRelease)
+        expect(upgraded).toContain(`src="${latest.release}lib/mmr.bundle.js"`)
+        expect(upgraded).toContain(`href="${latest.release}samples/docs/rpg/game/assets/css/game.css"`)
+        expect(upgraded).toContain(`src="${latest.release}samples/docs/rpg/game/assets/images/logo.png"`)
+        expect(upgraded).toContain(`"pin":{"from":"${siteBase}","to":"${latest.release}"}`)
+    })
+
+    test('leaves the rest of the file byte for byte', () => {
+        const upgraded = upgradeSheet(savedPinned, latest)
+        expect(upgraded.replaceAll(latest.release, oldRelease)).toBe(savedPinned)
+    })
+
+    test('pins a copy saved before pinning, which loads from the site itself', () => {
+        const unpinned = builtSheet(siteBase)
+        const upgraded = upgradeSheet(unpinned, latest)
+
+        expect(upgraded).toContain(`src="${latest.release}lib/mmr.bundle.js"`)
+        expect(upgraded).toContain(`href="${latest.release}samples/assets/css/rpg.css"`)
+        //The pin declares the site as what it rewrites; that stays
+        expect(upgraded).toContain(`"from":"${siteBase}"`)
+    })
+
+    test('returns a copy already on the latest release unchanged', () => {
+        const current = sharedCopy(builtSheet(latest.release), [{ id: 'character-sheet', room: 'shared-page/kept', password: 'kept' }])
+        expect(upgradeSheet(current, latest)).toBe(current)
+    })
+
+    test('refuses a file that is not a sheet', () => {
+        expect(() => upgradeSheet('<!DOCTYPE html><html><head></head><body><p>a page</p></body></html>', latest)).toThrow(/not a character sheet/)
+    })
+
+    test('refuses a sheet that loads its scripts from somewhere other than the site or a release', () => {
+        expect(() => upgradeSheet(builtSheet('http://localhost:6007/'), latest)).toThrow(/not a character sheet/)
+    })
+
+    test('gives every synced element a fresh room and password, and drops its saved state', () => {
+        const shared = sharedCopy(savedPinned.replace('<input value="kept">', '<input value="kept"><div id="notes"></div>'), [
+            { id: 'character-sheet', room: 'shared-page/first', password: 'first-password' },
+            { id: 'notes', room: 'shared-page/second', password: 'second-password' },
+        ])
+
+        const upgraded = upgradeSheet(shared, latest)
+
+        const rooms = [...upgraded.matchAll(/ data-room="([^"]*)" data-password="([^"]*)"/g)].map(([, room, password]) => ({ room, password }))
+        expect(rooms).toHaveLength(2)
+        expect(new Set(rooms.flatMap(({ room, password }) => [room, password])).size).toBe(4)
+        for (const { room, password } of rooms) {
+            expect(room).toMatch(/^shared-page\/[0-9a-f]{32}$/)
+            expect(['shared-page/first', 'shared-page/second']).not.toContain(room)
+            expect(['first-password', 'second-password']).not.toContain(password)
+        }
+        expect(upgraded).not.toContain('application/x-shared-page-state')
+    })
+
+    test('drops the one state blob of files from before format 4', () => {
+        const legacy = savedPinned.replace('</head>', '<script type="application/octet-stream" id="__sharedpage_state">QUJD</script></head>')
+        expect(upgradeSheet(legacy, latest)).not.toContain('__sharedpage_state')
+    })
+
+    test('adds no room to a sheet that was never shared', () => {
+        expect(upgradeSheet(savedPinned, latest)).not.toContain('data-room')
+    })
+})
