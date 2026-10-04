@@ -21,7 +21,7 @@ const config: StorybookConfig = {
     /*wasm-pack's bundler target imports the .wasm as a module, which vite cannot resolve on its own*/
     config.plugins = [...(config.plugins ?? []), wasm()]
 
-    /*vite 8 minifies css with lightningcss, which cannot parse the `:state()` custom-state selectors mmr.default.css uses*/
+    /*vite 8 minifies css with lightningcss, which rejects a `:state()` after `::part()`, as mmr.default.css writes them*/
     config.build = { ...(config.build ?? {}), cssMinify: 'esbuild' }
 
     return config

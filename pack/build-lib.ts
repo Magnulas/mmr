@@ -62,7 +62,7 @@ function configFor(name: string, entry: string, fileName = `${name}.bundle.js`, 
         base: './',
         resolve: {
             /*Resolve the @mmr/* modules to their TypeScript source rather than their built dist, so the
-            shipped bundle is esbuild's output of src and never depends on dist being fresh. Setting
+            shipped bundle is built from src and never depends on dist being fresh. Setting
             conditions replaces vite's defaults, so they are spread back in.*/
             conditions: ['source', ...defaultClientConditions],
         },
@@ -73,12 +73,12 @@ function configFor(name: string, entry: string, fileName = `${name}.bundle.js`, 
             /*lib/ holds the other entries' bundles, so no build may clear it*/
             emptyOutDir: false,
             target: 'es2022',
-            minify: mode === 'production' ? 'esbuild' : false,
+            minify: mode === 'production' ? 'oxc' : false,
             copyPublicDir: false,
             /*The sheets load these from lib/ itself, not from a lib/assets subdirectory*/
             assetsDir: '',
             watch: watch ? {} : null,
-            rollupOptions: {
+            rolldownOptions: {
                 input: path.resolve(root, entry),
                 /*The sheets import these entries; without this an app build tree-shakes away exports
                 it can see no consumer for and leaves an empty bundle behind*/
@@ -90,7 +90,7 @@ function configFor(name: string, entry: string, fileName = `${name}.bundle.js`, 
                     entryFileNames: fileName,
                     assetFileNames: '[name]-[hash][extname]',
                     /*Keeps each entry a single self-contained file under its own name*/
-                    inlineDynamicImports: true,
+                    codeSplitting: false,
                 },
             },
         },
