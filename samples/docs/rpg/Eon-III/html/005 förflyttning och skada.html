@@ -7,7 +7,7 @@
     <details closed>
         <summary>
             FÖR
-            <input type="number" id="FÖR" data-formula-selector-value="#RÖR, #TÅL"
+            <input type="number" id="FÖR" name="FÖR" data-formula-selector-value="#RÖR, #TÅL"
                 data-formula-expression-value="floor(sum [RÖR.value, TÅL.value, 10]/4)" />
         </summary>
         <div>
@@ -29,7 +29,7 @@
     <details closed>
         <summary>
             Språng
-            <input type="number" data-formula-selector-value="#FÖR" data-formula-expression-value="FÖR.value*2" />
+            <input type="number" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-formula-expression-value="FÖR.value*2" />
         </summary>
         <div>
             <math>
@@ -43,7 +43,7 @@
     <details closed>
         <summary>
             Spurt
-            <input type="number" data-formula-selector-value="#FÖR" data-formula-expression-value="FÖR.value*3" />
+            <input type="number" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-formula-expression-value="FÖR.value*3" />
         </summary>
         <div>
             <math>

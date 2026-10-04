@@ -156,7 +156,7 @@
     <details closed="">
         <summary>
             FÖR
-            <input type="number" id="FÖR" data-formula-selector-value="#RÖR, #TÅL" data-formula-expression-value="floor(sum [RÖR.value, TÅL.value, 10]/4)" class="rpg-derived" placeholder="—">
+            <input type="number" id="FÖR" name="FÖR" data-formula-selector-value="#RÖR, #TÅL" data-formula-expression-value="floor(sum [RÖR.value, TÅL.value, 10]/4)" class="rpg-derived" placeholder="—">
         </summary>
         <div>
             <math>
@@ -177,7 +177,7 @@
     <details closed="">
         <summary>
             Språng
-            <input type="number" data-formula-selector-value="#FÖR" data-formula-expression-value="FÖR.value*2" class="rpg-derived" placeholder="—">
+            <input type="number" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-formula-expression-value="FÖR.value*2" class="rpg-derived" placeholder="—">
         </summary>
         <div>
             <math>
@@ -191,7 +191,7 @@
     <details closed="">
         <summary>
             Spurt
-            <input type="number" data-formula-selector-value="#FÖR" data-formula-expression-value="FÖR.value*3" class="rpg-derived" placeholder="—">
+            <input type="number" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-formula-expression-value="FÖR.value*3" class="rpg-derived" placeholder="—">
         </summary>
         <div>
             <math>
@@ -835,7 +835,7 @@
 </details>
 <div draggable="true" slot="slot11">
     <details open="">
-        <summary>Total belastning<input type="number" readonly="" data-formula-selector-value="#total_belastning -> total" data-formula-expression-value="sum total.value" class="rpg-derived" placeholder="—"></summary>
+        <summary>Total belastning<input type="number" readonly="" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total" data-formula-expression-value="sum total.value" class="rpg-derived" placeholder="—"></summary>
         <div class="flex-form">
             <div>
                 <label contenteditable="" id="rpg-label-78">Kläder &amp; Pansar</label>
@@ -845,7 +845,7 @@
                         <mn>0.5</mn>
                         <mo>=</mo>
                     </math>
-                    <input type="number" id="klader_pansar" data-formula-selector-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value * 0.5" aria-labelledby="rpg-label-78" class="rpg-derived" placeholder="—">
+                    <input type="number" id="klader_pansar" name="klader_pansar" data-formula-selector-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value * 0.5" aria-labelledby="rpg-label-78" class="rpg-derived" placeholder="—">
                 </div>
             </div>
             <div>
@@ -854,7 +854,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="vapen_skoldar" data-formula-selector-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-79" class="rpg-derived" placeholder="—">
+                    <input type="number" id="vapen_skoldar" name="vapen_skoldar" data-formula-selector-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-79" class="rpg-derived" placeholder="—">
                 </div>
             </div>
             <div>
@@ -863,7 +863,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="burna_foremal" data-formula-selector-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-80" class="rpg-derived" placeholder="—">
+                    <input type="number" id="burna_foremal" name="burna_foremal" data-formula-selector-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-80" class="rpg-derived" placeholder="—">
                 </div>
             </div>
             <div>
@@ -872,7 +872,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="utrustning_proviant" data-formula-selector-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-81" class="rpg-derived" placeholder="—">
+                    <input type="number" id="utrustning_proviant" name="utrustning_proviant" data-formula-selector-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-81" class="rpg-derived" placeholder="—">
                 </div>
             </div>
             <div>
@@ -881,7 +881,7 @@
                     <math>
                         <mo>=</mo>
                     </math>
-                    <input type="number" id="total_belastning" data-formula-selector-value=":is(#klader_pansar, #vapen_skoldar, #burna_foremal, #utrustning_proviant) -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-82" class="rpg-derived" placeholder="—">
+                    <input type="number" id="total_belastning" name="total_belastning" data-formula-selector-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-82" class="rpg-derived" placeholder="—">
                 </div>
             </div>
         </div>
@@ -1571,7 +1571,7 @@
         </mmr-block>
         <div class="flex-row">
             <label id="rpg-label-174" for="dagsransoner">Dagsransoner</label>
-            <mmr-state-counter id="dagsransoner" max="16" columns="8" aria-labelledby="rpg-label-174">
+            <mmr-state-counter id="dagsransoner" name="dagsransoner" max="16" columns="8" aria-labelledby="rpg-label-174">
                 <template>
                     <svg width="16" height="16">
                         <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
@@ -1587,11 +1587,11 @@
         <div class="flex-form">
             <div>
                 <label id="rpg-label-175" for="ransonvikt">Vikt per dagsranson</label>
-                <div><input type="number" id="ransonvikt" aria-labelledby="rpg-label-175"> kg</div>
+                <div><input type="number" id="ransonvikt" name="ransonvikt" aria-labelledby="rpg-label-175"> kg</div>
             </div>
             <div>
                 <label id="rpg-label-176" for="proviant_vikt">Total vikt</label>
-                <div><input type="number" id="proviant_vikt" data-formula-selector-value="#dagsransoner, #ransonvikt" data-formula-expression-value="(sum dagsransoner.value) * (sum ransonvikt.value)" aria-labelledby="rpg-label-176" class="rpg-derived" placeholder="—"> kg</div>
+                <div><input type="number" id="proviant_vikt" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=dagsransoner]! -> dagsransoner, closest(mmr-dynamic-grid > *) [name=ransonvikt]! -> ransonvikt" data-formula-expression-value="(sum dagsransoner.value) * (sum ransonvikt.value)" aria-labelledby="rpg-label-176" class="rpg-derived" placeholder="—"> kg</div>
             </div>
         </div>
     </details>

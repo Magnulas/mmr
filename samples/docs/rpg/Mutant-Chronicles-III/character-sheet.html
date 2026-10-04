@@ -235,7 +235,7 @@
     </summary>
     <div>
         <h3>Mental Wounds</h3>
-        <mmr-state-counter id="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-22">
+        <mmr-state-counter id="mental-wounds" name="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-22">
             <template>
                 <svg width="16" height="16">
                     <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -257,7 +257,7 @@
                     <input type="number" aria-labelledby="rpg-label-20">
                 </div>
             </div>
-            <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-formula-selector-max="#mental-wounds -> wounds" data-formula-expression-max="wounds.max" aria-labelledby="rpg-label-22">
+            <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-formula-selector-max="closest(mmr-dynamic-grid > *) [name=mental-wounds]! -> wounds" data-formula-expression-max="wounds.max" aria-labelledby="rpg-label-22">
                 <template>
                     <svg width="16" height="16">
                         <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
@@ -1278,7 +1278,7 @@
     <summary>
         <h2>Belongings</h2>
     </summary>
-    <mmr-table id="belongings">
+    <mmr-table id="belongings" class="belongings">
         <table>
             <thead>
                 <tr>
@@ -1367,13 +1367,13 @@
             <tbody>
                 <tr>
                     <td id="rpg-label-173">Sum</td>
-                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(2) > input -> loads" data-formula-expression-value="sum loads.value" aria-labelledby="rpg-label-173 rpg-label-160" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" readonly="" data-formula-selector-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:nth-of-type(2) > input -> loads" data-formula-expression-value="sum loads.value" aria-labelledby="rpg-label-173 rpg-label-160" class="rpg-derived" placeholder="—"></td>
                     <!--The weapons carry an encumbrance but no load, so they weigh in here and nowhere else-->
-                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(3) > input -> enc, #weapons td:nth-of-type(4) > input -> enc" data-formula-expression-value="sum enc.value" aria-labelledby="rpg-label-173 rpg-label-161" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" readonly="" data-formula-selector-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:nth-of-type(3) > input -> enc, #weapons td:nth-of-type(4) > input -> enc" data-formula-expression-value="sum enc.value" aria-labelledby="rpg-label-173 rpg-label-161" class="rpg-derived" placeholder="—"></td>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td><input type="number" readonly="" data-formula-selector-value="#belongings tbody:first-of-type td:nth-of-type(7) > input -> maint" data-formula-expression-value="sum maint.value" aria-labelledby="rpg-label-173 rpg-label-165" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" readonly="" data-formula-selector-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:nth-of-type(7) > input -> maint" data-formula-expression-value="sum maint.value" aria-labelledby="rpg-label-173 rpg-label-165" class="rpg-derived" placeholder="—"></td>
                     <td></td>
                 </tr>
             </tbody>

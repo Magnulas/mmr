@@ -27,7 +27,7 @@
 
 <div draggable="true">
     <details open>
-        <summary>Total belastning<input type="number" readonly data-formula-selector-value="#total_belastning -> total"
+        <summary>Total belastning<input type="number" readonly data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total"
                 data-formula-expression-value="sum total.value" /></summary>
         <div class="flex-form">
             <div>
@@ -38,7 +38,7 @@
                         <mn>0.5</mn>
                         <mo>=</mo>
                     </math>
-                    <input type="number" id="klader_pansar"
+                    <input type="number" id="klader_pansar" name="klader_pansar"
                         data-formula-selector-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
                         data-formula-expression-value="sum total.value * 0.5" />
                 </div>
@@ -49,7 +49,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="vapen_skoldar"
+                    <input type="number" id="vapen_skoldar" name="vapen_skoldar"
                         data-formula-selector-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
                         data-formula-expression-value="sum total.value" />
                 </div>
@@ -60,7 +60,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="burna_foremal"
+                    <input type="number" id="burna_foremal" name="burna_foremal"
                         data-formula-selector-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
                         data-formula-expression-value="sum total.value" />
                 </div>
@@ -71,7 +71,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="utrustning_proviant"
+                    <input type="number" id="utrustning_proviant" name="utrustning_proviant"
                         data-formula-selector-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total"
                         data-formula-expression-value="sum total.value" />
                 </div>
@@ -82,8 +82,8 @@
                     <math>
                         <mo>=</mo>
                     </math>
-                    <input type="number" id="total_belastning"
-                        data-formula-selector-value=":is(#klader_pansar, #vapen_skoldar, #burna_foremal, #utrustning_proviant) -> total"
+                    <input type="number" id="total_belastning" name="total_belastning"
+                        data-formula-selector-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total"
                         data-formula-expression-value="sum total.value" />
                 </div>
             </div>

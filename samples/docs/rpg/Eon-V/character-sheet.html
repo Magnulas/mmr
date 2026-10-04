@@ -927,7 +927,7 @@
             <h2 contenteditable="">Rustning</h2>
         </summary>
         <mmr-table>
-            <table id="rustning">
+            <table id="rustning" class="rustning">
                 <thead>
                     <tr>
                         <th scope="col" contenteditable="" id="rpg-label-98">Rustningsdel</th>
@@ -1090,7 +1090,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td><input type="number" id="total-belastning" data-formula-selector-value="#rustning tbody td:first-of-type:has(input:checked) ~ td:nth-of-type(5) > input -> weights" data-formula-expression-value="sum weights.value" class="rpg-derived" placeholder="—">
+                        <td><input type="number" id="total-belastning" data-formula-selector-value="closest(mmr-dynamic-grid > *) .rustning tbody td:first-of-type:has(input:checked) ~ td:nth-of-type(5) > input -> weights" data-formula-expression-value="sum weights.value" class="rpg-derived" placeholder="—">
                         </td>
                         <td></td>
                     </tr>
