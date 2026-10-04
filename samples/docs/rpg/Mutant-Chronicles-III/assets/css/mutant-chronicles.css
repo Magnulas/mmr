@@ -97,6 +97,11 @@ label + input[type="number"]{
     --rpg-number-width: 6ch;
 }
 
+/*A vehicle's cost and maintenance, the second and third fields of its first row*/
+#vehicles > div > div:nth-of-type(2) > div:is(:nth-of-type(2), :nth-of-type(3)) > input[type="number"] {
+    width: 6ch;
+}
+
 /*Numbers are written from the start of the field, as the other entries are*/
 input[type="number"] {
     text-align: revert;
