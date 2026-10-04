@@ -52,7 +52,7 @@ const expressMiddleWare = router => {
             const built = await esbuild.build({
                 entryPoints: [editorWindowEntry],
                 bundle: true,
-                /*A classic script, as the published bundle is: see classicScriptEntries in pack/build-lib.ts*/
+                /*A classic script, as the published bundle is: the entry of kind 'window' in pack/mmr-paths.js*/
                 format: 'iife',
                 target: 'es2022',
                 /*Match the source condition vite resolves with, so this bundle can never

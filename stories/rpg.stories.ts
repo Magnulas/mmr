@@ -1,8 +1,7 @@
 import { html, svg, TemplateResult, css } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import type { Meta, StoryObj } from '@storybook/web-components';
-import '../mmr/packages/web-components/stories/css/stories.css'
-import '../mmr/packages/web-components/css/mmr.default.css'
+import '@mmr/web-components/css/default.css'
 import '../samples/assets/css/fonts.css'
 import '../samples/assets/css/rpg.css'
 
@@ -60,14 +59,14 @@ const meta = {
             
             const htmlFolder = `/docs/rpg/${context.args.path}/html`
             // Sorted as pack/build.ts sorts them, since the order is the slot names'
-            const htmlFileNames = await (await (await fetch(htmlFolder)).text()).split("\n").filter(s=>s.endsWith(".html")).sort()
+            const htmlFileNames = (await (await fetch(htmlFolder)).text()).split("\n").filter(s=>s.endsWith(".html")).sort()
             const htmlFiles = await Promise.all(htmlFileNames.map(async name => {
-                let respone = await fetch(`${htmlFolder}/${name}`)
-                return { name, html: await respone.text() }
+                let response = await fetch(`${htmlFolder}/${name}`)
+                return { name, html: await response.text() }
             }))
 
             const cssFolder = `/docs/rpg/${context.args.path}/assets/css`
-            const cssFileNames = await (await (await fetch(cssFolder)).text()).split("\n").filter(s=>s.endsWith(".css")).sort()
+            const cssFileNames = (await (await fetch(cssFolder)).text()).split("\n").filter(s=>s.endsWith(".css")).sort()
 
             return {
                 content: characterSheetContent(htmlFiles),

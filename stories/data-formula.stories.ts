@@ -4,7 +4,6 @@ import { addons } from 'storybook/preview-api';
 import { STORY_CHANGED } from 'storybook/internal/core-events';
 
 import { monitorDataFormulas, type FormulaMonitorHandle } from '@mmr/document';
-import '../mmr/packages/web-components/stories/css/stories.css'
 
 type Variables = {
     [variable: string]: number
