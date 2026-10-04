@@ -2,13 +2,6 @@
 
 Review items from the six review files that no commit since `fc90ec9` resolves. Labels are those of the source files: `1. BUGS.md` (B, S), `2. CODE-REFACTOR.md` (R), `3. SECURITY-ISSUES.md`, `4. TEST-COVERAGE.md` (T), `5. ARCHITECTURE-IMPROVEMENTS.md` (A), `6. PACKAGE-IMPROVEMENTS.md` (P). Items a commit resolves only in part say what was left.
 
-## 1. BUGS
-
-### S2. Inserting a fragment shifts every later slot — no change needed
-Kept in the review for the record. Saved sheets carry their own markup, so nothing to do.
-
-(B3 reached the sheets with `lib/` rebuilt at `a6f914c`; S1 is done in `de4b9b9`, R1 in `af1fd60`, 2026-10-04.)
-
 ## 4. TEST-COVERAGE
 
 ### T1b. The upgrade page (A1 step 5) — S
