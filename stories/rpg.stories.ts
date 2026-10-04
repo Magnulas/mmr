@@ -8,7 +8,7 @@ import '../samples/assets/css/rpg.css'
 import { addons } from 'storybook/preview-api';
 import { STORY_CHANGED } from 'storybook/internal/core-events';
 
-import { bootDocument, cloneWithState, downloadHtml, type DocumentHandle, type Keymap } from '@mmr/document';
+import { bootDocument, cloneWithState, downloadBlob, type DocumentHandle, type Keymap } from '@mmr/document';
 import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document';
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content';
 
@@ -86,7 +86,7 @@ function bindSaveCharacterSheet(keymap: Keymap, canvasElement: HTMLElement, path
         if (sheet == null) return false
 
         const serverRoot = `${location.origin}/`
-        downloadHtml(characterSheetDocument({
+        downloadBlob(new Blob([characterSheetDocument({
             ...sheetMetadata,
             libRoot: `${serverRoot}lib/`,
             // storybook serves samples/ at its root
@@ -96,7 +96,7 @@ function bindSaveCharacterSheet(keymap: Keymap, canvasElement: HTMLElement, path
             baseHref: serverRoot,
             styleSheets: styleSheets.map(url => new URL(url, serverRoot).href),
             content: cloneWithState(sheet).innerHTML,
-        }), `${path}-character-sheet.html`)
+        })], { type: "text/html" }), `${path}-character-sheet.html`)
     })
 }
 

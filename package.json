@@ -10,6 +10,7 @@
   },
   "workspaces": [
     "mmr",
+    "mmr/packages/common",
     "mmr/packages/data-formula",
     "mmr/packages/data-formula-browser-editor",
     "mmr/packages/dom-undo-history",
