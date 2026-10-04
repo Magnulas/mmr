@@ -192,7 +192,19 @@ describe("nameFields in tables", () => {
         expect(nameOf(host, damageField)).toEqual(["", "Skada"])
     })
 
-    test("leaves a table without column headings to the row's editable first cell", () => {
+    test("names a field by the headings over its own section, in a table heading each section", () => {
+        const host = parse(characterSheetContent([{
+            name: "001 vapen.html",
+            html: "<table><thead><tr><th>Närstrid</th><th>Hugg</th></tr></thead><tbody><tr><td contenteditable>Svärd</td><td><input type='number'></td></tr></tbody>"
+                + "<thead><tr><th>Avstånd</th><th>Räckvidd</th></tr></thead><tbody><tr><td contenteditable>Båge</td><td><input type='number'></td></tr></tbody></table>",
+        }]))
+
+        const [melee, ranged] = Array.from(host.querySelectorAll("input"))
+        expect(nameOf(host, melee)).toEqual(["Svärd", "Hugg"])
+        expect(nameOf(host, ranged)).toEqual(["Båge", "Räckvidd"])
+    })
+
+        test("leaves a table without column headings to the row's editable first cell", () => {
         const host = parse(characterSheetContent([{
             name: "001 vapen.html",
             html: "<table><tbody><tr><td contenteditable>Svärd</td><td><input></td></tr></tbody></table>",

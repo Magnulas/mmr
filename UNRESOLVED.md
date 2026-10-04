@@ -13,6 +13,8 @@ Review items from the six review files that no commit since `fc90ec9` resolves. 
 ### B10. Three `<thead>`s in one table (Eon V Beväpning) — Low
 `samples/docs/rpg/Eon-V/html/025 beväpning.html` still has three `<thead>`s. `validate` still warns about it. Use one `<thead>` and make the other two header rows in `<tbody>`, or split the table.
 
+*Left for a decision (2026-10-04):* both fixes change the sheet's layout. Split into three tables, each table sizes its own columns, so the three sections no longer line up and "Skydd" crowds "Egenskaper" (checked in Chromium). As header rows inside `<tbody>`, they become rows `mmr-table` lets the player drag and delete. What the three `<thead>`s broke is fixed: the build named the fields under the second and third heading row after the first one's headings (Hugg, Kross… for the ranged weapons). It now takes each body's own `<thead>`.
+
 ### S1. Copying a cell duplicates ids and radio groups — Medium
 `#VINIT`, `#FÖR`, `#total-belastning`, `#name` and others in repeatable cells, and the radio groups `vapenarm` and `belastning`. Formulas bind the first match, so a copy reads the original's inputs. Use `closest(...)` in copyable cells, and request radio-name re-minting from web-components together with B3.
 

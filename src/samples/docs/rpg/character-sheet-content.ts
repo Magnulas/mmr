@@ -100,10 +100,10 @@ function nameFields(root: DocumentFragment, nextLabelId: () => string) {
         }
     }
 
-    for (const table of Array.from(root.querySelectorAll("table"))) {
-        const headings = Array.from(table.querySelectorAll(":scope > thead > tr > th"))
+    for (const body of Array.from(root.querySelectorAll("table > tbody"))) {
+        const headings = Array.from(headOf(body)?.querySelectorAll(":scope > tr > th") ?? [])
         if (headings.length === 0) continue
-        for (const row of Array.from(table.querySelectorAll(":scope > tbody > tr"))) {
+        for (const row of Array.from(body.querySelectorAll(":scope > tr"))) {
             const cells = Array.from(row.children)
             cells.forEach((cell, index) => name([...(index > 0 ? [cells[0]] : []), ...(headings[index] == null ? [] : [headings[index]])], unnamed(cell.querySelectorAll(fieldSelector))))
         }
@@ -153,4 +153,11 @@ function markDerived(root: DocumentFragment) {
             field.setAttribute("placeholder", "—")
         }
     }
+}
+
+/*The headings over a table body: the <thead> nearest before it, since a table may head each of its bodies (Eon V's Beväpning)*/
+function headOf(body: Element): Element | null {
+    for (let sibling = body.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling)
+        if (sibling.localName === "thead") return sibling
+    return null
 }
