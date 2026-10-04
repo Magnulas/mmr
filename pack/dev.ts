@@ -41,13 +41,17 @@ async function respond(urlPath: string): Promise<{ status: number, type: string,
 
     let file = path.join(repoRoot, urlPath)
     if (!file.startsWith(repoRoot)) return { status: 403, type: 'text/plain', body: 'Forbidden' }
-    if (urlPath.startsWith('/lib/') && await fs.stat(path.join(devLib, urlPath.slice('/lib/'.length))).catch(() => null) != null) {
-        file = path.join(devLib, urlPath.slice('/lib/'.length))
-    }
+    if (urlPath.startsWith('/lib/')) file = await devBundleFor(file, path.join(devLib, urlPath.slice('/lib/'.length)))
     if ((await fs.stat(file).catch(() => null))?.isDirectory()) file = path.join(file, 'index.html')
     const body = await fs.readFile(file).catch(() => null)
     if (body == null) return { status: 404, type: 'text/plain', body: 'Not found' }
     return { status: 200, type: contentTypes[path.extname(file)] ?? 'application/octet-stream', body }
+}
+
+/*The development bundle, while it is newer than lib/'s: a later `npm run build` must not be hidden by what an earlier build-dev left in .cache/*/
+async function devBundleFor(libFile: string, devFile: string): Promise<string> {
+    const [lib, dev] = await Promise.all([libFile, devFile].map(file => fs.stat(file).catch(() => null)))
+    return dev != null && (lib == null || dev.mtimeMs >= lib.mtimeMs) ? devFile : libFile
 }
 
 http.createServer(async (req, res) => {
@@ -61,4 +65,4 @@ http.createServer(async (req, res) => {
     }
     res.writeHead(result.status, { 'Content-Type': result.type, 'Cache-Control': 'no-store' })
     res.end(result.body)
-}).listen(port, () => console.log(`Serving the site at ${origin}`))
+}).listen(port, () => console.log(`Serving the site at ${origin}, lib/ from .cache/lib-dev where a bundle there is newer`))
