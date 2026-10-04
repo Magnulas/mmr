@@ -16,7 +16,8 @@ body {
     /*0.7 keeps the rules at 3:1 against the panel, the contrast WCAG asks of a field's boundary*/
     --line-color: rgba(100, 68, 35, 0.7);
     --panel-color: rgba(255, 255, 255, 0.18);
-    --field-line-height: 20px;
+    --rpg-field-line-height: 20px;
+    --rpg-field-line-color: var(--line-color);
     --rpg-number-width: 2ch;
     --rpg-header-width: 312;
     --rpg-header-height: 312;
@@ -363,7 +364,7 @@ without end; the diagram's painter gets the canvas's own size instead*/
 input,
 textarea,
 select {
-    background: transparent;
+    background-color: transparent;
     border: none;
     border-bottom: 1px solid var(--line-color);
     color: var(--primary-color);
@@ -372,22 +373,9 @@ select {
     padding: 0px 2px;
 }
 
+/*Ruled by rpg.css, whose lines stand in for the bottom border*/
 textarea {
     border-bottom: none;
-    line-height: var(--field-line-height);
-    /*Firefox cannot scroll a textarea background with its text (bugzilla 1007064: what scrolls is an
-    anonymous element inside the control), so the field grows with its content rather than scrolling.
-    No scroll, no drift. resize would set a fixed height again, which is what brings the scrollbar back.*/
-    field-sizing: content;
-    min-height: calc(var(--field-line-height) * 2);
-    resize: none;
-    /*Writing lines. Kept local for the browsers that do honour it, should a field ever scroll anyway.*/
-    background-image: repeating-linear-gradient(to bottom,
-            transparent 0px,
-            transparent calc(var(--field-line-height) - 1px),
-            var(--line-color) calc(var(--field-line-height) - 1px),
-            var(--line-color) var(--field-line-height));
-    background-attachment: local;
 }
 
 /*field-sizing sizes the width to the content as well, so a field that is not stretched by

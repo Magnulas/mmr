@@ -75,6 +75,28 @@ textarea,
     min-width: 1ch;
 }
 
+/*Ruled writing fields: a field carries a whole note section rather than a stack of one-line boxes, so the
+writing lines are painted into it and follow the text. A game sets --rpg-field-line-height and
+--rpg-field-line-color to rule its textareas, and --rpg-field-rows for how many lines an empty one shows (a
+field's own --rows wins); a game without them keeps its textareas as they are.
+Firefox cannot scroll a textarea background with its text (bugzilla 1007064: what scrolls is an anonymous
+element inside the control), so the field grows with its content rather than scrolling. resize would set a
+fixed height again, which is what brings the scrollbar back.*/
+@container style(--rpg-field-line-height) {
+    textarea {
+        field-sizing: content;
+        line-height: var(--rpg-field-line-height);
+        min-height: calc(var(--rpg-field-line-height) * var(--rows, var(--rpg-field-rows, 2)));
+        resize: none;
+        background-image: repeating-linear-gradient(to bottom,
+                transparent 0px,
+                transparent calc(var(--rpg-field-line-height) - 1px),
+                var(--rpg-field-line-color) calc(var(--rpg-field-line-height) - 1px),
+                var(--rpg-field-line-color) var(--rpg-field-line-height));
+        background-attachment: local;
+    }
+}
+
 /*A section's summary lays its heading and controls out in a row; the chevron rules below assume it*/
 summary {
     display: flex;

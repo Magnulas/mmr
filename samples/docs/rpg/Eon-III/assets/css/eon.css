@@ -7,8 +7,9 @@
     --eon-panel-radius: 10px;
     --eon-field-background: #ffffff;
     --eon-field-radius: 8px;
-    --eon-field-line-height: 24px;
-    --eon-field-line-color: rgba(85, 85, 85, 0.35);
+    --rpg-field-line-height: 24px;
+    --rpg-field-line-color: rgba(85, 85, 85, 0.35);
+    --rpg-field-rows: 4;
     --rpg-field-height: 24px;
 
     /*The control panel's buttons are small versions of the sheet's panels: white over the stone, a grey outline and a soft shadow*/
@@ -226,27 +227,14 @@ mmr-embed {
 /*mmr.default.css zeroes the padding of a full-size textarea; keep the text off the rounded edge*/
 mmr-resize-handle>textarea:only-child {
     padding: 0px 6px;
+    /*The handle sets the field's size, which the ruled fields' sizing to their content (rpg.css) would undo*/
+    field-sizing: fixed;
 }
 
-/*The note sections of the printed sheet are written on ruled lines. One field carries the whole
-section rather than a stack of one-line boxes, so the rules are painted into the field and the
-writing lines follow the text.
-Firefox cannot scroll a textarea background with its text (bugzilla 1007064: what scrolls is an
-anonymous element inside the control), so the field grows with its content rather than scrolling.
-resize would set a fixed height again, which is what brings the scrollbar back.
---rows is how many lines the empty field shows, as many as the boxes it replaced.*/
+/*The note sections of the printed sheet are written on ruled lines (rpg.css), each field as wide as its
+section; --rows is how many lines an empty one shows, as many as the boxes it replaced.*/
 details > textarea,
 td > textarea {
     width: 100%;
     height: auto;
-    field-sizing: content;
-    line-height: var(--eon-field-line-height);
-    min-height: calc(var(--eon-field-line-height) * var(--rows, 4));
-    resize: none;
-    background-image: repeating-linear-gradient(to bottom,
-            transparent 0px,
-            transparent calc(var(--eon-field-line-height) - 1px),
-            var(--eon-field-line-color) calc(var(--eon-field-line-height) - 1px),
-            var(--eon-field-line-color) var(--eon-field-line-height));
-    background-attachment: local;
 }
