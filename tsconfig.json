@@ -7,5 +7,5 @@
     /* pack/ runs on Node */
     "types": ["node"]
   },
-  "include": ["src", "pack", "stories", ".storybook", "mmr/packages/web-components/src/globals.d.ts"]
+  "include": ["src", "pack", "test", "stories", ".storybook", "mmr/packages/web-components/src/globals.d.ts"]
 }
