@@ -1109,7 +1109,7 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select!@value -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng == 'C' || rng == 'M' || rng == 'L' then sum ranged else (if rng == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
                         <td><input style="width: 10ch"></td>
                         <td><input type="number"></td>
                         <td>
@@ -1122,7 +1122,7 @@
                         </td>
                         <td><input type="number"></td>
                         <td>
-                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select!@value -> rng" data-formula-expression-hidden="not (rng == 'C' || rng == 'M' || rng == 'L')">
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
                                 <template>
                                     <svg width="24" height="24">
                                         <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
@@ -1172,7 +1172,7 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select!@value -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng == 'C' || rng == 'M' || rng == 'L' then sum ranged else (if rng == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
                         <td><input style="width: 10ch"></td>
                         <td><input type="number"></td>
                         <td>
@@ -1185,7 +1185,7 @@
                         </td>
                         <td><input type="number"></td>
                         <td>
-                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select!@value -> rng" data-formula-expression-hidden="not (rng == 'C' || rng == 'M' || rng == 'L')">
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
                                 <template>
                                     <svg width="24" height="24">
                                         <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
@@ -1235,7 +1235,7 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select!@value -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng == 'C' || rng == 'M' || rng == 'L' then sum ranged else (if rng == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
+                        <td><input type="number" data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee" data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)" class="rpg-derived" placeholder="—">+<input type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
                         <td><input style="width: 10ch"></td>
                         <td><input type="number"></td>
                         <td>
@@ -1248,7 +1248,7 @@
                         </td>
                         <td><input type="number"></td>
                         <td>
-                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select!@value -> rng" data-formula-expression-hidden="not (rng == 'C' || rng == 'M' || rng == 'L')">
+                            <mmr-state-counter max="5" data-formula-selector-hidden="closest(tr) td:first-of-type select! -> rng" data-formula-expression-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
                                 <template>
                                     <svg width="24" height="24">
                                         <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>

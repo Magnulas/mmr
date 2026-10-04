@@ -44,7 +44,7 @@ Fragments write URLs relative to their sheet's folder (`assets/images/frame.webp
 Fragments are plain HTML, written out in full even where that repeats markup, so they can be read and edited as they are. Don't add attributes, classes or elements whose only purpose is to make the markup more compact (includes, repeats, templating). Markup that a feature can't work without, such as the `data-formula-*` attributes, is the exception.
 
 ### Formula style
-- Read a field as `name.value`, not as the bare alias.
+- Read a field as `name.value`, not as the bare alias. A `<select>` too: `select! -> rng` and `rng.value == 'C'`, not `select!@value`.
 - Use `sum [a.value, b.value]` where a blank should count as 0. In `+`, `*` and the like, a blank field makes the result blank.
 - Leave the alias to the selector (`#PSY` binds `PSY`), and write `-> alias` only where it can't be inferred or two branches share it.
 - Inside a cell that can be copied, select with `closest(...)` rather than a global `#id`, which a copy would duplicate.
