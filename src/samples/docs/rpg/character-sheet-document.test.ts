@@ -1,0 +1,68 @@
+/**
+ * The shell every sheet is written in: what it declares comes from the options, escaped, and the
+ * resources it loads come from the roots it is given.
+ */
+import { describe, expect, test } from "vitest"
+import { characterSheetDocument, type CharacterSheetDocumentOptions } from "./character-sheet-document"
+
+const options: CharacterSheetDocumentOptions = {
+    lang: "sv",
+    title: "Titel",
+    description: "Beskrivning",
+    libRoot: "https://example.org/site/lib/",
+    samplesRoot: "https://example.org/site/samples/",
+    styleSheets: ["https://example.org/site/samples/docs/rpg/Game/assets/css/a.css", "https://example.org/site/samples/docs/rpg/Game/assets/css/b.css"],
+    content: "<p>content</p>",
+}
+
+const parse = (html: string) => new DOMParser().parseFromString(html, "text/html")
+
+describe("characterSheetDocument", () => {
+    test("writes the language, title and description", () => {
+        const doc = parse(characterSheetDocument(options))
+
+        expect(doc.documentElement.lang).toBe("sv")
+        expect(doc.title).toBe("Titel")
+        expect(doc.querySelector('meta[name="description"]')?.getAttribute("content")).toBe("Beskrivning")
+    })
+
+    test("escapes the title and the description", () => {
+        const html = characterSheetDocument({ ...options, title: "A <b> & co", description: 'Say "hi" <now>' })
+        const doc = parse(html)
+
+        expect(doc.title).toBe("A <b> & co")
+        expect(doc.querySelector('meta[name="description"]')?.getAttribute("content")).toBe('Say "hi" <now>')
+        expect(doc.querySelector("title b")).toBeNull()
+    })
+
+    test("writes a base only when given", () => {
+        expect(parse(characterSheetDocument(options)).querySelector("base")).toBeNull()
+        expect(parse(characterSheetDocument({ ...options, baseHref: "https://example.org/" })).querySelector("base")?.getAttribute("href")).toBe("https://example.org/")
+    })
+
+    test("links the stylesheets in order, after rpg.css and before print.css", () => {
+        const hrefs = Array.from(parse(characterSheetDocument(options)).querySelectorAll('link[rel="stylesheet"]'), link => link.getAttribute("href")!)
+
+        const names = hrefs.map(href => href.split("/").pop())
+        expect(names).toEqual(["mmr.default.css", "fonts.css", "rpg.css", "a.css", "b.css", "print.css"])
+    })
+
+    test("loads the two module scripts from the lib root", () => {
+        const scripts = Array.from(parse(characterSheetDocument(options)).querySelectorAll("script[src]"), script => script.getAttribute("src"))
+
+        expect(scripts).toEqual(["https://example.org/site/lib/mmr.bundle.js", "https://example.org/site/lib/mmr.documents.js"])
+    })
+
+    test("declares the pin in the head when given one, and no config otherwise", () => {
+        const pin = { from: "https://example.org/site/", to: "https://cdn.example/site@v1.0.0/" }
+        const config = parse(characterSheetDocument({ ...options, pin })).head.querySelector('script[type="application/mmr+json"]')
+        expect(JSON.parse(config!.textContent!)).toEqual({ pin })
+
+        expect(parse(characterSheetDocument(options)).querySelector('script[type="application/mmr+json"]')).toBeNull()
+    })
+
+    test("keeps an end tag in the pin's URLs from ending the script", () => {
+        const html = characterSheetDocument({ ...options, pin: { from: "https://example.org/</script>/", to: "x" } })
+        expect(parse(html).querySelectorAll("script")).toHaveLength(3)
+    })
+})

@@ -24,6 +24,11 @@ export interface CharacterSheetDocumentOptions {
      * is saved and opened locally.
      */
     baseHref?: string
+    /**
+     * Declared to @mmr/document as its `pin` config: a saved copy has every `href` and `src`
+     * under `from` rewritten to `to`, the release it keeps loading. The live page is not rewritten.
+     */
+    pin?: { from: string, to: string }
 }
 
 export function characterSheetDocument({
@@ -35,9 +40,11 @@ export function characterSheetDocument({
     styleSheets,
     content,
     baseHref,
+    pin,
 }: CharacterSheetDocumentOptions): string {
     const base = baseHref == null ? '' : `\n    <base href="${attr(baseHref)}">`
     const cssLinks = styleSheets.map(url => `<link rel="stylesheet" href="${attr(url)}">`).join('\n    ')
+    const config = pin == null ? '' : `\n    <script type="application/mmr+json">${json({ pin })}</script>`
 
     return `<!DOCTYPE html>
 <html lang="${attr(lang)}">
@@ -51,7 +58,7 @@ export function characterSheetDocument({
     <link rel="stylesheet" href="${attr(samplesRoot)}assets/css/fonts.css">
     <link rel="stylesheet" href="${attr(samplesRoot)}assets/css/rpg.css">
     ${cssLinks}
-    <link rel="stylesheet" href="${attr(samplesRoot)}assets/css/print.css" media="print">
+    <link rel="stylesheet" href="${attr(samplesRoot)}assets/css/print.css" media="print">${config}
     <script src="${attr(libRoot)}mmr.bundle.js" type="module"></script>
     <script src="${attr(libRoot)}mmr.documents.js" type="module"></script>
 </head>
@@ -70,4 +77,9 @@ function text(value: string): string {
 
 function attr(value: string): string {
     return text(value).replaceAll('"', '&quot;')
+}
+
+/*A script's content is raw text, where only an end tag could cut it short*/
+function json(value: unknown): string {
+    return JSON.stringify(value).replaceAll('</', '<\\/')
 }
