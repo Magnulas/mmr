@@ -20,7 +20,7 @@
     "storybook": "npm run build:wasm -w @mmr/data-formula && storybook dev -p 6007 --host 127.0.0.1",
     "build-storybook": "npm run build:wasm -w @mmr/data-formula && storybook build",
     "test": "vitest run",
-    "validate": "tsx pack/validate.ts",
+    "validate": "node --import tsx --experimental-wasm-modules --conditions=source --no-warnings pack/validate.ts",
     "dev": "tsx pack/dev.ts"
   },
   "license": "MIT",

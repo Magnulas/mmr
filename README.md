@@ -20,9 +20,11 @@ npm run dev        # the site at http://localhost:8080/, sheets built on each re
 npm test
 ```
 
-- `npm run build-samples` rebuilds only the sheets, and `npm run validate` only checks them.
+- `npm run build-samples` rebuilds only the sheets, and `npm run validate` only checks them: the fragments' tags, every formula through the engine itself (its selector, the ids it names, the names its expression reads), the assets the sheets reference, the CSS that matches nothing (a warning), and that every URL of a built sheet is under `SITE_BASE`.
+- `npm test` runs the tests of `src/` and of the checks and the build in `pack/`.
 - `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`.
 - `SITE_BASE=https://example.org/ npm run build-samples` builds the sheets for another host.
+- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<tag>/ npm run build-samples` declares that release as the sheets' pin: a copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Not set by default, since sharing's own save does not pin yet.
 
 ## Layout
 
@@ -35,7 +37,7 @@ npm test
 | `samples/assets/css/` | `rpg.css` and `fonts.css`, shared by every sheet, and the copy of `mmr.default.css` |
 | `samples/components/` | Demo pages of single components |
 | `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
-| `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`) and the dev server (`dev.ts`) |
+| `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`) |
 
 ## Writing fragments
 
