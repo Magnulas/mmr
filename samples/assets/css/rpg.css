@@ -75,6 +75,23 @@ textarea,
     min-width: 1ch;
 }
 
+/*A section's summary lays its heading and controls out in a row; the chevron rules below assume it*/
+summary {
+    display: flex;
+}
+
+/*A handle around one textarea is as high as the games' fields, where a game sets the height*/
+mmr-resize-handle:has(>textarea:only-child) {
+    height: var(--rpg-field-height);
+}
+
+/*The portrait header, a fixed size: the grid measures its cells by their content, and a painter sizes its
+canvas to its host, so a size that depends on the cell's would chase itself*/
+.character-sheet-header {
+    width: var(--rpg-header-width);
+    height: var(--rpg-header-height);
+}
+
 .flex-row {
     display: flex;
     align-items: center;

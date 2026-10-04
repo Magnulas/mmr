@@ -18,6 +18,8 @@ body {
     --panel-color: rgba(255, 255, 255, 0.18);
     --field-line-height: 20px;
     --rpg-number-width: 2ch;
+    --rpg-header-width: 312px;
+    --rpg-header-height: 312px;
 
     /*The control panel's buttons are filled like the banners, square and without rounding; a pressed one is turned out to a ruled box*/
     --rpg-control-fg: var(--secondary-color);
@@ -89,7 +91,7 @@ div:has(>label+textarea) > textarea {
 }
 
 label + input[type="number"]{
-    width: 4ch;
+    --rpg-number-width: 4ch;
 }
 
 /*Costs run to more digits than the ratings the 2ch fields are sized for*/
@@ -99,25 +101,20 @@ label + input[type="number"]{
 
 /*A vehicle's cost and maintenance, the second and third fields of its first row*/
 #vehicles > div > div:nth-of-type(2) > div:is(:nth-of-type(2), :nth-of-type(3)) > input[type="number"] {
-    width: 6ch;
+    --rpg-number-width: 6ch;
 }
 
-/*Numbers are written from the start of the field, as the other entries are*/
+/*Numbers are written from the start of the field, as the other entries are. The fields are too narrow
+to share with the spin buttons rpg.css shows on hover, so they stay hidden here.*/
 input[type="number"] {
     text-align: revert;
+    -moz-appearance: textfield;
 }
 
-/*The number fields are too narrow to share with the spin buttons rpg.css shows on hover*/
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
-    /* <-- Apparently some margin are still there even though it's hidden */
-}
-
-input[type=number] {
-    -moz-appearance: textfield;
-    /* Firefox */
 }
 
 select::-ms-expand {
@@ -242,17 +239,14 @@ mmr-state-counter.chronicle-counter::part(value-3) {
     transform: rotate(-108deg);
 }
 
+/*The wedges share their radial edges, so only the two ends of the half disc are closed*/
 mmr-state-counter.chronicle-counter::part(value-4) {
     transform: rotate(-144deg);
+    --chronicle-end-edge: visible;
 }
 
-/*The wedges share their radial edges, so only the two ends of the half disc are closed*/
 mmr-state-counter.chronicle-counter::part(value-0) {
     --chronicle-start-edge: visible;
-}
-
-mmr-state-counter.chronicle-counter::part(value-4) {
-    --chronicle-end-edge: visible;
 }
 
 /*Corruption is tracked from the far end of the track inwards, so its boxes fill right to left*/
@@ -261,7 +255,6 @@ mmr-state-counter.corruption-counter {
 }
 
 summary {
-    display: flex;
     gap: 4px;
 }
 
@@ -448,11 +441,6 @@ td {
 
 td > textarea {
     width: 100%;
-}
-
-.character-sheet-header {
-    width: 312px;
-    height: 312px;
 }
 
 /*The damage bonuses are printed as a pair of plaques: the bonus named on a banner, its dice in the panel below*/

@@ -9,6 +9,7 @@
     --eon-field-radius: 8px;
     --eon-field-line-height: 24px;
     --eon-field-line-color: rgba(85, 85, 85, 0.35);
+    --rpg-field-height: 24px;
 
     /*The control panel's buttons are small versions of the sheet's panels: white over the stone, a grey outline and a soft shadow*/
     --rpg-control-fg: var(--eon-ink);
@@ -122,7 +123,7 @@ textarea:focus-visible {
 
 textarea,
 input {
-    height: 24px;
+    height: var(--rpg-field-height);
     margin: 0px;
     padding: 0px;
 }
@@ -156,10 +157,6 @@ label {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
-}
-
-mmr-resize-handle:has(>textarea:only-child) {
-    height: 24px;
 }
 
 #narstridsvapen td:nth-child(3) {
@@ -199,7 +196,6 @@ summary {
     font-size: 1.15em;
     list-style: none;
     text-align: center;
-    display: flex;
     flex-wrap: nowrap;
     align-items: center;
 }

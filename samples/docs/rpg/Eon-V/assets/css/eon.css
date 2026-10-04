@@ -3,11 +3,6 @@
     margin: auto;
 }
 
-.character-sheet-header {
-    width: 312px;
-    height: 406px;
-}
-
 td:has(.ob-dice)+td:last-child>input:only-child {
     width: 2ch;
 }
@@ -74,7 +69,7 @@ input {
     background-color: transparent;
     border: none;
     border-bottom: 1px solid black;
-    height: 24px;
+    height: var(--rpg-field-height);
     margin: 0px;
     padding: 0px;
 }
@@ -103,7 +98,6 @@ summary>*:last-child {
 
 summary {
     font-weight: bold;
-    display: flex;
 }
 
 /*Font layout*/
@@ -137,10 +131,6 @@ td details>mmr-embed {
 /*Overflow*/
 details.section> :not(summary) {
     overflow: auto;
-}
-
-mmr-resize-handle:has(>textarea:only-child) {
-    height: 24px;
 }
 
 /*NOTE: This does not work in Firefox. We can work around it by nesting an element and resizing it, but then that element would have to apply its widht to the th element otherwise resizing columns wont work*/
@@ -217,6 +207,10 @@ td:first-of-type:has(+ td >.ob-dice){
 
 /*The control panel's buttons are inked on the parchment like the rest of the sheet: black lines on a lighter scrap of paper*/
 :root {
+    --rpg-field-height: 24px;
+    --rpg-header-width: 312px;
+    --rpg-header-height: 406px;
+
     --rpg-control-fg: black;
     --rpg-control-bg: rgb(244, 232, 208);
     --rpg-control-border: black;
