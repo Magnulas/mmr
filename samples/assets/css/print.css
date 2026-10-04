@@ -56,3 +56,8 @@ details.section > summary::after,
 [onclick]::after {
     content: none;
 }
+
+/*The runtime's notices and dialogs are appended after the body, laid out by inline style; paper shows none of them*/
+body ~ * {
+    display: none !important;
+}
