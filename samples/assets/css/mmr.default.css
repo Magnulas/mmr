@@ -122,3 +122,101 @@ mmr-dynamic-grid {
     padding-left: 10px;
     padding-right: 10px;
 }
+/*A locked item of a block or a table shows it (P-GRID-1); a locked grid cell draws its own lock in its corner*/
+mmr-block > [mmr-locked],
+mmr-table [mmr-locked] {
+    outline: 1px dashed rgba(0, 0, 0, 0.35);
+    outline-offset: -1px;
+}
+
+mmr-dynamic-grid::part(cell):state(locked) {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+@media print {
+    mmr-block > [mmr-locked],
+    mmr-table [mmr-locked] {
+        outline: none;
+    }
+    mmr-dynamic-grid::part(cell):state(locked) {
+        background-color: transparent;
+    }
+}
+
+/*What a drop onto an embed would do (P-EMBED-3): the badge of the grid, and a chain for a link*/
+mmr-embed:state(dragover) {
+    background-image: var(--mmr-drop-action-badge);
+    background-repeat: no-repeat;
+    background-position: right 6px top 6px;
+    background-size: 30px;
+}
+
+:root.mmr-transient-drag-link mmr-embed:state(dragover) {
+    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M10 14a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1M14 10a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1' fill='none' stroke='%232f57c9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/*A dropped file still being read (P-DT-1): a shimmering block the size the element will take*/
+[data-mmr-loading] {
+    min-width: 50px;
+    min-height: 50px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.12) 50%, rgba(0, 0, 0, 0.06) 75%);
+    background-size: 200% 100%;
+    animation: mmr-shimmer 1.2s linear infinite;
+}
+
+@keyframes mmr-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+/*A file which could not be loaded, and a file the page can't show, offered to download*/
+[data-mmr-load-error] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 4px 8px;
+    border: 1px solid #c62828;
+    border-radius: 4px;
+    background: rgba(198, 40, 40, 0.08);
+    color: #c62828;
+    font: 13px system-ui, sans-serif;
+}
+
+[data-mmr-download] {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    font: 13px system-ui, sans-serif;
+}
+
+/*The theming tokens (P-X-1), one set for every component. A page overrides them on :root or on a component;
+light-dark() picks the shade for the colour scheme the page declares.*/
+mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-handle, mmr-rotation-handle, mmr-state-counter, mmr-context-menu {
+    --mmr-accent: light-dark(#2f57c9, #8fa8ff);
+    --mmr-drop-fill: light-dark(rgba(47, 87, 201, 0.2), rgba(143, 168, 255, 0.25));
+    --mmr-drop-outline: var(--mmr-accent);
+    --mmr-handle-size: 8px;
+    --mmr-focus-ring: 2px solid var(--mmr-accent);
+}
+
+@media (pointer: coarse) {
+    mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-handle {
+        --mmr-handle-size: 20px;
+    }
+}
+
+/*Nothing of the editing chrome goes to paper (P-X-1)*/
+@media print {
+    mmr-dynamic-grid::part(placeholder),
+    mmr-block::part(placeholder),
+    mmr-table::part(placeholder),
+    mmr-svg-painter::part(overlay),
+    mmr-svg-painter::part(toolbar),
+    mmr-svg-painter::part(status),
+    mmr-embed::part(empty),
+    mmr-context-menu {
+        display: none !important;
+    }
+}
