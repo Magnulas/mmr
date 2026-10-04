@@ -1,240 +1,248 @@
-/*Colours of the printed sheet: dark grey ink, translucent panels over the stone texture, white fields*/
-:root {
-    --rpg-ink: #2e2e2e;
-    --rpg-panel-background: rgba(255, 255, 255, 0.28);
-    --rpg-panel-border: rgba(85, 85, 85, 0.55);
-    --rpg-panel-highlight: rgba(255, 255, 255, 0.55);
-    --rpg-panel-radius: 10px;
-    --rpg-field-background: #ffffff;
-    --rpg-field-radius: 8px;
-    --rpg-field-line-height: 24px;
-    --rpg-field-line-color: rgba(85, 85, 85, 0.35);
-    --rpg-field-rows: 4;
-    --rpg-field-height: 24px;
+/*The game's tokens, faces and page (layer game-theme, see rpg.css)*/
+@layer game-theme {
+    /*Colours of the printed sheet: dark grey ink, translucent panels over the stone texture, white fields*/
+    :root {
+        --rpg-ink: #2e2e2e;
+        --rpg-panel-background: rgba(255, 255, 255, 0.28);
+        --rpg-panel-border: rgba(85, 85, 85, 0.55);
+        --rpg-panel-highlight: rgba(255, 255, 255, 0.55);
+        --rpg-panel-radius: 10px;
+        --rpg-field-background: #ffffff;
+        --rpg-field-radius: 8px;
+        --rpg-field-line-height: 24px;
+        --rpg-field-line-color: rgba(85, 85, 85, 0.35);
+        --rpg-field-rows: 4;
+        --rpg-field-height: 24px;
 
-    /*The control panel's buttons are small versions of the sheet's panels: white over the stone, a grey outline and a soft shadow*/
-    --rpg-control-fg: var(--rpg-ink);
-    --rpg-control-bg: rgba(255, 255, 255, 0.85);
-    --rpg-control-border: var(--rpg-panel-border);
-    --rpg-control-radius: 6px;
-    --rpg-control-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-    --rpg-control-hover-bg: var(--rpg-field-background);
-    --rpg-control-focus: var(--rpg-ink);
-    --rpg-control-pressed-fg: var(--rpg-field-background);
-    --rpg-control-pressed-bg: var(--rpg-ink);
-    --rpg-control-pressed-hover-bg: #4a4a4a;
-    --rpg-control-highlight: white;
-    --rpg-control-highlight-opacity: 0.25;
-    --rpg-control-highlight-radius: var(--rpg-panel-radius);
-}
+        /*The control panel's buttons are small versions of the sheet's panels: white over the stone, a grey outline and a soft shadow*/
+        --rpg-control-fg: var(--rpg-ink);
+        --rpg-control-bg: rgba(255, 255, 255, 0.85);
+        --rpg-control-border: var(--rpg-panel-border);
+        --rpg-control-radius: 6px;
+        --rpg-control-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --rpg-control-hover-bg: var(--rpg-field-background);
+        --rpg-control-focus: var(--rpg-ink);
+        --rpg-control-pressed-fg: var(--rpg-field-background);
+        --rpg-control-pressed-bg: var(--rpg-ink);
+        --rpg-control-pressed-hover-bg: #4a4a4a;
+        --rpg-control-highlight: white;
+        --rpg-control-highlight-opacity: 0.25;
+        --rpg-control-highlight-radius: var(--rpg-panel-radius);
+    }
 
-/**/
-/*The wordmark is white with a heavy black outline, as on the printed sheet.
-paint-order puts the stroke behind the fill so the white keeps its full weight.*/
-h1 {
-    font-family: UncialAntiqua, "Luminari", fantasy;
-    font-size: 72px;
-    color: white;
-    -webkit-text-stroke: 3px black;
-    paint-order: stroke fill;
-    text-align: center;
-    margin: 0;
+    /*The printed sheet sets everything but the EON wordmark in a humanist sans (Gill Sans).
+    Stay on system fonts so a saved copy of the sheet still renders without network access.*/
+    body {
+        background-image: url('../images/background.png');
+        font-family: "Gill Sans MT", "Gill Sans", Candara, Optima, Calibri, "Trebuchet MS", sans-serif;
+        color: var(--rpg-ink);
+    }
 }
 
-/*summary is a flex container, so the wordmark has to fill the row for its centred text to land in the middle of the panel*/
-summary > h1 {
-    flex-grow: 1;
-}
+/*The game's own sheet (layer game-sheet, see rpg.css)*/
+@layer game-sheet {
+    /**/
+    /*The wordmark is white with a heavy black outline, as on the printed sheet.
+    paint-order puts the stroke behind the fill so the white keeps its full weight.*/
+    h1 {
+        font-family: UncialAntiqua, "Luminari", fantasy;
+        font-size: 72px;
+        color: white;
+        -webkit-text-stroke: 3px black;
+        paint-order: stroke fill;
+        text-align: center;
+        margin: 0;
+    }
 
-h3 {
-    margin: 0;
-}
+    /*summary is a flex container, so the wordmark has to fill the row for its centred text to land in the middle of the panel*/
+    summary > h1 {
+        flex-grow: 1;
+    }
 
-/*The printed sheet sets everything but the EON wordmark in a humanist sans (Gill Sans).
-Stay on system fonts so a saved copy of the sheet still renders without network access.*/
-body {
-    background-image: url('../images/background.png');
-    font-family: "Gill Sans MT", "Gill Sans", Candara, Optima, Calibri, "Trebuchet MS", sans-serif;
-    color: var(--rpg-ink);
-}
+    h3 {
+        margin: 0;
+    }
 
-/*Each section of the printed sheet sits in a rounded panel: a grey outline, a lighter
-inner ring and a soft shadow over the stone background*/
-mmr-dynamic-grid::part(cell) {
-    background-color: var(--rpg-panel-background);
-    border: 1px solid var(--rpg-panel-border);
-    border-radius: var(--rpg-panel-radius);
-    box-shadow:
-        inset 0 0 0 2px var(--rpg-panel-highlight),
-        0 1px 3px rgba(0, 0, 0, 0.25);
-}
+    /*Each section of the printed sheet sits in a rounded panel: a grey outline, a lighter
+    inner ring and a soft shadow over the stone background*/
+    mmr-dynamic-grid::part(cell) {
+        background-color: var(--rpg-panel-background);
+        border: 1px solid var(--rpg-panel-border);
+        border-radius: var(--rpg-panel-radius);
+        box-shadow:
+            inset 0 0 0 2px var(--rpg-panel-highlight),
+            0 1px 3px rgba(0, 0, 0, 0.25);
+    }
 
-#rollperson {
-    display: grid;
-    grid-template-columns: auto auto;
-    column-gap: 4px;
-    row-gap: 4px;
-}
+    #rollperson {
+        display: grid;
+        grid-template-columns: auto auto;
+        column-gap: 4px;
+        row-gap: 4px;
+    }
 
-#rollperson>div {
-    display: flex;
-    gap: 4px;
-}
+    #rollperson>div {
+        display: flex;
+        gap: 4px;
+    }
 
-#rollperson input {
-    flex-grow: 1;
-    flex-shrink: 1;
-}
+    #rollperson input {
+        flex-grow: 1;
+        flex-shrink: 1;
+    }
 
-#attribut {
-    text-align: center;
-}
+    #attribut {
+        text-align: center;
+    }
 
-#grundskada > div {
-    display: flex;
-}
+    #grundskada > div {
+        display: flex;
+    }
 
-#grundchanser {
-    display: flex;
-}
+    #grundchanser {
+        display: flex;
+    }
 
-#fardigheter th:nth-of-type(2),
-#fardigheter td:nth-of-type(2){
-    text-align: right;
-}
+    #fardigheter th:nth-of-type(2),
+    #fardigheter td:nth-of-type(2){
+        text-align: right;
+    }
 
-/*Fields on the printed sheet are plain white rounded boxes without an outline*/
-input:not([type="radio"]):not([type="checkbox"]),
-textarea {
-    background-color: var(--rpg-field-background);
-    border: none;
-    border-radius: var(--rpg-field-radius);
-    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
-    box-sizing: border-box;
-    color: var(--rpg-ink);
-    font-family: inherit;
-    font-size: inherit;
-}
+    /*Fields on the printed sheet are plain white rounded boxes without an outline*/
+    input:not([type="radio"]):not([type="checkbox"]),
+    textarea {
+        background-color: var(--rpg-field-background);
+        border: none;
+        border-radius: var(--rpg-field-radius);
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
+        box-sizing: border-box;
+        color: var(--rpg-ink);
+        font-family: inherit;
+        font-size: inherit;
+    }
 
-input:focus-visible,
-textarea:focus-visible {
-    outline: 1px solid var(--rpg-ink);
-    outline-offset: 1px;
-}
+    input:focus-visible,
+    textarea:focus-visible {
+        outline: 1px solid var(--rpg-ink);
+        outline-offset: 1px;
+    }
 
-textarea,
-input {
-    height: var(--rpg-field-height);
-    margin: 0px;
-    padding: 0px;
-}
+    textarea,
+    input {
+        height: var(--rpg-field-height);
+        margin: 0px;
+        padding: 0px;
+    }
 
-input:not([type]),
-textarea {
-    padding: 0px 6px;
-}
+    input:not([type]),
+    textarea {
+        padding: 0px 6px;
+    }
 
-label {
-    font-weight: normal;
-    text-wrap: nowrap;
-}
+    label {
+        font-weight: normal;
+        text-wrap: nowrap;
+    }
 
-#utmattning,
-#trauma,
-#smarta,
-#blodningstakt,
-#blodforlust {
-    display: grid;
-    grid-template-columns: auto auto;
-    text-align: center
-}
+    #utmattning,
+    #trauma,
+    #smarta,
+    #blodningstakt,
+    #blodforlust {
+        display: grid;
+        grid-template-columns: auto auto;
+        text-align: center
+    }
 
-#utmattning {
-    grid-template-columns: auto auto auto;
-    grid-template-rows: repeat(12, 1fr);
-}
+    #utmattning {
+        grid-template-columns: auto auto auto;
+        grid-template-rows: repeat(12, 1fr);
+    }
 
-.ob-dice {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-}
+    .ob-dice {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
 
-#narstridsvapen td:nth-child(3) {
-    text-align: center;
-}
-#narstridsvapen td:nth-child(3) > input{
-    width: 5ch;
-    text-align: center;
-}
+    #narstridsvapen td:nth-child(3) {
+        text-align: center;
+    }
 
-.si {
-    white-space: nowrap;
-    display: flex;
-}
+    #narstridsvapen td:nth-child(3) > input{
+        width: 5ch;
+        text-align: center;
+    }
 
-.si > input:first-of-type {
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
-}
+    .si {
+        white-space: nowrap;
+        display: flex;
+    }
 
-.si > input:last-of-type {
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-}
+    .si > input:first-of-type {
+        border-top-right-radius: 0px;
+        border-bottom-right-radius: 0px;
+    }
 
-table {
-    width: 100%;
-}
+    .si > input:last-of-type {
+        border-top-left-radius: 0px;
+        border-bottom-left-radius: 0px;
+    }
 
-/*Column headings on the printed sheet are set in the same weight as the rest of the text*/
-th {
-    font-weight: normal;
-}
+    table {
+        width: 100%;
+    }
 
-summary {
-    font-weight: normal;
-    font-size: 1.15em;
-    list-style: none;
-    text-align: center;
-    flex-wrap: nowrap;
-    align-items: center;
-}
+    /*Column headings on the printed sheet are set in the same weight as the rest of the text*/
+    th {
+        font-weight: normal;
+    }
 
-/*A section that closes from a heading inside it hides its summary while open. Only from sight: the
-summary stays in the tab order, and shows when it takes the focus, so the keyboard can still close the section.*/
-details[open]:has([onclick]) > summary:not(:focus-visible) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
+    summary {
+        font-weight: normal;
+        font-size: 1.15em;
+        list-style: none;
+        text-align: center;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
 
-mmr-block > mmr-resize-handle {
-    width: 100%;
-}
-/*Porträtt and heraldisk sköld are dropped into an empty embed, which needs a size of its own to be worth dropping on*/
-mmr-embed {
-    width: 200px;
-    height: 260px;
-    background-color: var(--rpg-field-background);
-    border-radius: var(--rpg-field-radius);
-    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
-}
+    /*A section that closes from a heading inside it hides its summary while open. Only from sight: the
+    summary stays in the tab order, and shows when it takes the focus, so the keyboard can still close the section.*/
+    details[open]:has([onclick]) > summary:not(:focus-visible) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 
-/*mmr.default.css zeroes the padding of a full-size textarea; keep the text off the rounded edge*/
-mmr-resize-handle>textarea:only-child {
-    padding: 0px 6px;
-    /*The handle sets the field's size, which the ruled fields' sizing to their content (rpg.css) would undo*/
-    field-sizing: fixed;
-}
+    mmr-block > mmr-resize-handle {
+        width: 100%;
+    }
 
-/*The note sections of the printed sheet are written on ruled lines (rpg.css), each field as wide as its
-section; --rows is how many lines an empty one shows, as many as the boxes it replaced.*/
-details > textarea,
-td > textarea {
-    width: 100%;
-    height: auto;
+    /*Porträtt and heraldisk sköld are dropped into an empty embed, which needs a size of its own to be worth dropping on*/
+    mmr-embed {
+        width: 200px;
+        height: 260px;
+        background-color: var(--rpg-field-background);
+        border-radius: var(--rpg-field-radius);
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
+    }
+
+    /*mmr.default.css zeroes the padding of a full-size textarea; keep the text off the rounded edge*/
+    mmr-resize-handle>textarea:only-child {
+        padding: 0px 6px;
+        /*The handle sets the field's size, which the ruled fields' sizing to their content (rpg.css) would undo*/
+        field-sizing: fixed;
+    }
+
+    /*The note sections of the printed sheet are written on ruled lines (rpg.css), each field as wide as its
+    section; --rows is how many lines an empty one shows, as many as the boxes it replaced.*/
+    details > textarea,
+    td > textarea {
+        width: 100%;
+        height: auto;
+    }
 }

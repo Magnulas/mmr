@@ -1,3 +1,4 @@
+@layer mmr-default {
 /*Resize*/
 mmr-dynamic-grid {
     --resize-handle-size: 8px;
@@ -219,4 +220,6 @@ mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-h
     mmr-context-menu {
         display: none !important;
     }
+}
+
 }

@@ -1,471 +1,478 @@
-@font-face {
-    font-family: "MutantChroniclesIII";
-    src: url("../fonts/Mutant-Chronicles-III.woff2") format('woff2');
-    font-display: swap;
-}
-
-body {
-    font-family: MutantChroniclesIII, "Arial Narrow", Arial, sans-serif;
-    /*The scan of the page carries its own stained edges and lighting, which show as seams where it repeats.
-    background-tile.webp is a patch of the same paper with the lighting flattened out and mirrored into itself, so opposite edges match.*/
-    background: url('../images/background-tile.webp') repeat;
-    color: var(--rpg-ink);
-    --rpg-ink: rgb(100, 68, 35);
-    --secondary-color: rgb(255, 255, 255);
-    /*The printed sheet rules its lines and cell borders thinner and lighter than the filled banners*/
-    /*0.7 keeps the rules at 3:1 against the panel, the contrast WCAG asks of a field's boundary*/
-    --rpg-line-color: rgba(100, 68, 35, 0.7);
-    --panel-color: rgba(255, 255, 255, 0.18);
-    --rpg-field-line-height: 20px;
-    --rpg-field-line-color: var(--rpg-line-color);
-    --rpg-number-width: 2ch;
-    --rpg-header-width: 312;
-    --rpg-header-height: 312;
-
-    /*The control panel's buttons are filled like the banners, square and without rounding; a pressed one is turned out to a ruled box*/
-    --rpg-control-fg: var(--secondary-color);
-    --rpg-control-bg: var(--rpg-ink);
-    --rpg-control-border: var(--rpg-ink);
-    --rpg-control-radius: 0;
-    --rpg-control-hover-bg: rgb(130, 92, 52);
-    --rpg-control-focus: var(--rpg-ink);
-    --rpg-control-pressed-fg: var(--rpg-ink);
-    --rpg-control-pressed-bg: var(--secondary-color);
-    --rpg-control-pressed-hover-bg: rgb(243, 219, 193);
-    --rpg-control-highlight: var(--rpg-ink);
-    --rpg-control-highlight-opacity: 0.12;
-}
-
-div:has(> label + input){
-    display: flex;
-    align-items: stretch !important;
-}
-
-label,
-th,
-.primary-background,
-.attribute {
-    background-color: var(--rpg-ink);
-    color: var(--secondary-color);
-}
-
-.flex-form>* {
-    gap: 0px;
-}
-
-label,
-h2,
-h3 {
-    padding: 4px;
-}
-
-label,
-th {
-    font-size: 11px;
-    font-weight: normal;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-/*Banner tabs are cut off diagonally at their right edge*/
-label {
-    align-self: start;
-    border: 1px solid var(--rpg-ink);
-    padding-right: 14px;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
-}
-
-div:has(>label+textarea){
-    display: flex;
-    align-items: stretch;
-    gap: 0px;
-}
-div:has(>label+textarea) > textarea {
-    flex-grow: 1
-}
-
-.attribute {
-    display: flex;
-    width: 100%;
-    justify-content: space-between;
-    margin: 0px;
-}
-
-label + input[type="number"]{
-    --rpg-number-width: 4ch;
-}
-
-/*Costs run to more digits than the ratings the 2ch fields are sized for*/
-#belongings td:is(:nth-of-type(6), :nth-of-type(7)) > input {
-    --rpg-number-width: 6ch;
-}
-
-/*A vehicle's cost and maintenance, the second and third fields of its first row*/
-#vehicles > div > div:nth-of-type(2) > div:is(:nth-of-type(2), :nth-of-type(3)) > input[type="number"] {
-    --rpg-number-width: 6ch;
-}
-
-/*Numbers are written from the start of the field, as the other entries are. The fields are too narrow
-to share with the spin buttons rpg.css shows on hover, so they stay hidden here.*/
-input[type="number"] {
-    text-align: revert;
-    -moz-appearance: textfield;
-}
-
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-select::-ms-expand {
-    display: none;
-}
-
-select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    text-indent: 1px;
-    text-overflow: '';
-}
-
-/*The dropdown list is painted by the system, so it needs an opaque colour of its own*/
-option {
-    background-color: var(--secondary-color);
-    color: var(--rpg-ink);
-}
-
-#attributes thead {
-    font-size: 10px;
-    text-align: left;
-}
-
-#attributes table {
-    width: 100%;
-}
-
-#attributes table th:first-child {
-    width: 100%;
-}
-
-/*The skill list is ruled off between its columns instead of boxing every cell*/
-#attributes th,
-#attributes td {
-    border: none;
-}
-
-#attributes thead,
-#attributes thead th {
-    background: none;
-    color: var(--rpg-ink);
-    font-size: 9px;
-    padding-bottom: 0px;
-}
-
-#attributes th:nth-child(n+3),
-#attributes td:nth-child(n+3) {
-    border-left: 1px solid var(--rpg-line-color);
-}
-
-#dread>* {
-    padding: 4px;
-}
-
-/*The dread track's captions are lettered like the labels, without the tab*/
-#dread span {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    white-space: nowrap;
-}
-
-mmr-state-counter.dread-counter {
-    grid-template-columns: repeat(5, auto) !important;
-    grid-auto-flow: unset !important;
-}
-
-mmr-state-counter.dread-counter::part(value-0) {
-    grid-column: span 5;
-    text-align: left;
-    width: 100%;
-}
-
-mmr-state-counter.dread-counter::part(value-2) {
-    grid-column: span 4;
-    text-align: left;
-    width: 100%;
-}
-
-mmr-state-counter.dread-counter::part(value-5) {
-    grid-column: span 3;
-    text-align: left;
-    width: 100%;
-}
-
-mmr-state-counter.dread-counter::part(value-9) {
-    grid-column: span 2;
-    text-align: left;
-    width: 100%;
-}
-
-/*Chronicle points are a half disc of five wedges, not a row of boxes*/
-mmr-state-counter.chronicle-counter {
-    grid-template-columns: 130px !important;
-    grid-auto-flow: unset !important;
-    width: 130px;
-    height: 66px;
-    margin: auto;
-}
-
-/*Every wedge is drawn in the leftmost slot and rotated into place around the centre of the disc*/
-mmr-state-counter.chronicle-counter::part(value-0),
-mmr-state-counter.chronicle-counter::part(value-1),
-mmr-state-counter.chronicle-counter::part(value-2),
-mmr-state-counter.chronicle-counter::part(value-3),
-mmr-state-counter.chronicle-counter::part(value-4) {
-    grid-area: 1 / 1;
-    margin: 0px;
-    width: 130px;
-    height: 66px;
-    transform-origin: 65px 1px;
-}
-
-mmr-state-counter.chronicle-counter::part(value-1) {
-    transform: rotate(-36deg);
-}
-
-mmr-state-counter.chronicle-counter::part(value-2) {
-    transform: rotate(-72deg);
-}
-
-mmr-state-counter.chronicle-counter::part(value-3) {
-    transform: rotate(-108deg);
-}
-
-/*The wedges share their radial edges, so only the two ends of the half disc are closed*/
-mmr-state-counter.chronicle-counter::part(value-4) {
-    transform: rotate(-144deg);
-    --chronicle-end-edge: visible;
-}
-
-mmr-state-counter.chronicle-counter::part(value-0) {
-    --chronicle-start-edge: visible;
-}
-
-/*Corruption is tracked from the far end of the track inwards, so its boxes fill right to left*/
-mmr-state-counter.corruption-counter {
-    direction: rtl;
-}
-
-summary {
-    gap: 4px;
-}
-
-h2,
-h3 {
-    margin: 0px;
-    margin-right: auto;
-    color: var(--rpg-ink);
-    text-align: left;
-    font-weight: normal;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-h2 {
-    font-size: 26px;
-}
-
-h3 {
-    font-size: 16px;
-}
-
-/*Every section sits on a panel of lighter paper. Outlined rather than bordered, so the cell keeps the size the grid measured.*/
-mmr-dynamic-grid::part(cell) {
-    background-color: var(--panel-color);
-    outline: 1px solid rgba(100, 68, 35, 0.3);
-}
-
-table {
-    border-collapse: collapse;
-    border-spacing: 0;
-}
-
-h3 input {
-    color: var(--rpg-ink);
-    background: var(--secondary-color);
-    border: none;
-    text-align: center;
-}
-
-thead,
-th {
-    background: var(--rpg-ink);
-    color: var(--secondary-color);
-}
-
-tbody tr th {
-    text-align: left;
-}
-
-#hit-location {
-    display: flex;
-    flex-direction: column
-}
-
-#hit-location>div {
-    display: flex;
-    justify-content: space-between;
-}
-
-#hit-location>div>div {
-    border: 1px solid var(--rpg-ink);
-    padding: 10px;
-}
-
-/*The painter sizes its canvas to its host (resize-mode "extend"), and a host sized by that canvas would grow
-without end; the diagram's painter gets the canvas's own size instead*/
-#hit-location mmr-svg-painter {
-    width: 400px;
-    height: 550px;
-}
-
-#hit-location svg {
-    overflow: visible;
-}
-
-.svg-border {
-    stroke: var(--rpg-ink);
-    fill: none;
-}
-
-.svg-fill {
-    fill: var(--rpg-ink);
-}
-
-.svg-fill-secondary {
-    fill: var(--secondary-color);
-}
-
-#hit-location svg text {
-    text-transform: uppercase;
-}
-
-#hit-location svg foreignObject input {
-    background: transparent;
-    text-align: center;
-    font-size: 20px;
-    border: none;
-    width: 100%;
-    padding: 0px;
-    font-weight: bold;
-}
-
-/*Entries are written on a rule rather than into a box. Where a table cell draws the box the rule is dropped.*/
-input,
-textarea,
-select {
-    background-color: transparent;
-    border: none;
-    border-bottom: 1px solid var(--rpg-line-color);
-    color: var(--rpg-ink);
-    font-family: inherit;
-    font-size: 15px;
-    padding: 0px 2px;
-}
-
-/*Ruled by rpg.css, whose lines stand in for the bottom border*/
-textarea {
-    border-bottom: none;
-}
-
-/*field-sizing sizes the width to the content as well, so a field that is not stretched by
-something else has to grow into its row*/
-.flex-form textarea {
-    flex-grow: 1;
-}
-
-/*The description sits in a bordered cell already; ruling it as well just reads as more borders*/
-#belongings textarea {
-    background-image: none;
-}
-
-input[type="checkbox"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 13px;
-    height: 13px;
-    margin: 2px;
-    border: 1px solid var(--rpg-line-color);
-}
-
-input[type="checkbox"]:checked {
-    background: var(--rpg-ink);
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-    background-color: rgba(255, 255, 255, 0.35);
-}
-
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-    outline: 1px solid var(--rpg-ink);
-}
-
-th,
-td {
-    border: 1px solid var(--rpg-line-color);
-}
-
-th {
-    padding: 4px;
-}
-
-td {
-    /*Room below the field rule so it reads separately from the cell border*/
-    padding: 1px 3px 4px;
-}
-
-td > textarea {
-    width: 100%;
-}
-
-/*The damage bonuses are printed as a pair of plaques: the bonus named on a banner, its dice in the panel below*/
-.damage-bonus {
-    display: flex;
-    gap: 4px;
-    padding: 4px;
-}
-
-.damage-bonus>div {
-    flex: 1;
-    background-color: var(--panel-color);
-}
-
-.damage-bonus h3 {
-    margin: 0px;
-    text-align: center;
-    line-height: 1.1;
-}
-
-/*The name is set over two lines, the second in the same small caps as the field banners*/
-.damage-bonus h3 span {
-    display: block;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-}
-
-.damage-bonus>div>div {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 4px;
-    font-size: 28px;
-}
-
-.damage-bonus input {
-    font-size: inherit;
-    text-align: right;
+/*The game's tokens, faces and page (layer game-theme, see rpg.css)*/
+@layer game-theme {
+    @font-face {
+        font-family: "MutantChroniclesIII";
+        src: url("../fonts/Mutant-Chronicles-III.woff2") format('woff2');
+        font-display: swap;
+    }
+
+    body {
+        font-family: MutantChroniclesIII, "Arial Narrow", Arial, sans-serif;
+        /*The scan of the page carries its own stained edges and lighting, which show as seams where it repeats.
+        background-tile.webp is a patch of the same paper with the lighting flattened out and mirrored into itself, so opposite edges match.*/
+        background: url('../images/background-tile.webp') repeat;
+        color: var(--rpg-ink);
+        --rpg-ink: rgb(100, 68, 35);
+        --secondary-color: rgb(255, 255, 255);
+        /*The printed sheet rules its lines and cell borders thinner and lighter than the filled banners*/
+        /*0.7 keeps the rules at 3:1 against the panel, the contrast WCAG asks of a field's boundary*/
+        --rpg-line-color: rgba(100, 68, 35, 0.7);
+        --panel-color: rgba(255, 255, 255, 0.18);
+        --rpg-field-line-height: 20px;
+        --rpg-field-line-color: var(--rpg-line-color);
+        --rpg-number-width: 2ch;
+        --rpg-header-width: 312;
+        --rpg-header-height: 312;
+
+        /*The control panel's buttons are filled like the banners, square and without rounding; a pressed one is turned out to a ruled box*/
+        --rpg-control-fg: var(--secondary-color);
+        --rpg-control-bg: var(--rpg-ink);
+        --rpg-control-border: var(--rpg-ink);
+        --rpg-control-radius: 0;
+        --rpg-control-hover-bg: rgb(130, 92, 52);
+        --rpg-control-focus: var(--rpg-ink);
+        --rpg-control-pressed-fg: var(--rpg-ink);
+        --rpg-control-pressed-bg: var(--secondary-color);
+        --rpg-control-pressed-hover-bg: rgb(243, 219, 193);
+        --rpg-control-highlight: var(--rpg-ink);
+        --rpg-control-highlight-opacity: 0.12;
+    }
+}
+
+/*The game's own sheet (layer game-sheet, see rpg.css)*/
+@layer game-sheet {
+    div:has(> label + input){
+        display: flex;
+        align-items: stretch;
+    }
+
+    label,
+    th,
+    .primary-background,
+    .attribute {
+        background-color: var(--rpg-ink);
+        color: var(--secondary-color);
+    }
+
+    .flex-form>* {
+        gap: 0px;
+    }
+
+    label,
+    h2,
+    h3 {
+        padding: 4px;
+    }
+
+    label,
+    th {
+        font-size: 11px;
+        font-weight: normal;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    /*Banner tabs are cut off diagonally at their right edge*/
+    label {
+        align-self: start;
+        border: 1px solid var(--rpg-ink);
+        padding-right: 14px;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+    }
+
+    div:has(>label+textarea){
+        display: flex;
+        align-items: stretch;
+        gap: 0px;
+    }
+
+    div:has(>label+textarea) > textarea {
+        flex-grow: 1
+    }
+
+    .attribute {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        margin: 0px;
+    }
+
+    label + input[type="number"]{
+        --rpg-number-width: 4ch;
+    }
+
+    /*Costs run to more digits than the ratings the 2ch fields are sized for*/
+    #belongings td:is(:nth-of-type(6), :nth-of-type(7)) > input {
+        --rpg-number-width: 6ch;
+    }
+
+    /*A vehicle's cost and maintenance, the second and third fields of its first row*/
+    #vehicles > div > div:nth-of-type(2) > div:is(:nth-of-type(2), :nth-of-type(3)) > input[type="number"] {
+        --rpg-number-width: 6ch;
+    }
+
+    /*Numbers are written from the start of the field, as the other entries are. The fields are too narrow
+    to share with the spin buttons rpg.css shows on hover, so they stay hidden here.*/
+    input[type="number"] {
+        text-align: revert;
+        -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    select::-ms-expand {
+        display: none;
+    }
+
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        text-indent: 1px;
+        text-overflow: '';
+    }
+
+    /*The dropdown list is painted by the system, so it needs an opaque colour of its own*/
+    option {
+        background-color: var(--secondary-color);
+        color: var(--rpg-ink);
+    }
+
+    #attributes thead {
+        font-size: 10px;
+        text-align: left;
+    }
+
+    #attributes table {
+        width: 100%;
+    }
+
+    #attributes table th:first-child {
+        width: 100%;
+    }
+
+    /*The skill list is ruled off between its columns instead of boxing every cell*/
+    #attributes th,
+    #attributes td {
+        border: none;
+    }
+
+    #attributes thead,
+    #attributes thead th {
+        background: none;
+        color: var(--rpg-ink);
+        font-size: 9px;
+        padding-bottom: 0px;
+    }
+
+    #attributes th:nth-child(n+3),
+    #attributes td:nth-child(n+3) {
+        border-left: 1px solid var(--rpg-line-color);
+    }
+
+    #dread>* {
+        padding: 4px;
+    }
+
+    /*The dread track's captions are lettered like the labels, without the tab*/
+    #dread span {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+    }
+
+    mmr-state-counter.dread-counter {
+        grid-template-columns: repeat(5, auto);
+        grid-auto-flow: unset;
+    }
+
+    mmr-state-counter.dread-counter::part(value-0) {
+        grid-column: span 5;
+        text-align: left;
+        width: 100%;
+    }
+
+    mmr-state-counter.dread-counter::part(value-2) {
+        grid-column: span 4;
+        text-align: left;
+        width: 100%;
+    }
+
+    mmr-state-counter.dread-counter::part(value-5) {
+        grid-column: span 3;
+        text-align: left;
+        width: 100%;
+    }
+
+    mmr-state-counter.dread-counter::part(value-9) {
+        grid-column: span 2;
+        text-align: left;
+        width: 100%;
+    }
+
+    /*Chronicle points are a half disc of five wedges, not a row of boxes*/
+    mmr-state-counter.chronicle-counter {
+        grid-template-columns: 130px;
+        grid-auto-flow: unset;
+        width: 130px;
+        height: 66px;
+        margin: auto;
+    }
+
+    /*Every wedge is drawn in the leftmost slot and rotated into place around the centre of the disc*/
+    mmr-state-counter.chronicle-counter::part(value-0),
+    mmr-state-counter.chronicle-counter::part(value-1),
+    mmr-state-counter.chronicle-counter::part(value-2),
+    mmr-state-counter.chronicle-counter::part(value-3),
+    mmr-state-counter.chronicle-counter::part(value-4) {
+        grid-area: 1 / 1;
+        margin: 0px;
+        width: 130px;
+        height: 66px;
+        transform-origin: 65px 1px;
+    }
+
+    mmr-state-counter.chronicle-counter::part(value-1) {
+        transform: rotate(-36deg);
+    }
+
+    mmr-state-counter.chronicle-counter::part(value-2) {
+        transform: rotate(-72deg);
+    }
+
+    mmr-state-counter.chronicle-counter::part(value-3) {
+        transform: rotate(-108deg);
+    }
+
+    /*The wedges share their radial edges, so only the two ends of the half disc are closed*/
+    mmr-state-counter.chronicle-counter::part(value-4) {
+        transform: rotate(-144deg);
+        --chronicle-end-edge: visible;
+    }
+
+    mmr-state-counter.chronicle-counter::part(value-0) {
+        --chronicle-start-edge: visible;
+    }
+
+    /*Corruption is tracked from the far end of the track inwards, so its boxes fill right to left*/
+    mmr-state-counter.corruption-counter {
+        direction: rtl;
+    }
+
+    summary {
+        gap: 4px;
+    }
+
+    h2,
+    h3 {
+        margin: 0px;
+        margin-right: auto;
+        color: var(--rpg-ink);
+        text-align: left;
+        font-weight: normal;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+
+    /*Every section sits on a panel of lighter paper. Outlined rather than bordered, so the cell keeps the size the grid measured.*/
+    mmr-dynamic-grid::part(cell) {
+        background-color: var(--panel-color);
+        outline: 1px solid rgba(100, 68, 35, 0.3);
+    }
+
+    table {
+        border-collapse: collapse;
+        border-spacing: 0;
+    }
+
+    h3 input {
+        color: var(--rpg-ink);
+        background: var(--secondary-color);
+        border: none;
+        text-align: center;
+    }
+
+    thead,
+    th {
+        background: var(--rpg-ink);
+        color: var(--secondary-color);
+    }
+
+    tbody tr th {
+        text-align: left;
+    }
+
+    #hit-location {
+        display: flex;
+        flex-direction: column
+    }
+
+    #hit-location>div {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #hit-location>div>div {
+        border: 1px solid var(--rpg-ink);
+        padding: 10px;
+    }
+
+    /*The painter sizes its canvas to its host (resize-mode "extend"), and a host sized by that canvas would grow
+    without end; the diagram's painter gets the canvas's own size instead*/
+    #hit-location mmr-svg-painter {
+        width: 400px;
+        height: 550px;
+    }
+
+    #hit-location svg {
+        overflow: visible;
+    }
+
+    .svg-border {
+        stroke: var(--rpg-ink);
+        fill: none;
+    }
+
+    .svg-fill {
+        fill: var(--rpg-ink);
+    }
+
+    .svg-fill-secondary {
+        fill: var(--secondary-color);
+    }
+
+    #hit-location svg text {
+        text-transform: uppercase;
+    }
+
+    #hit-location svg foreignObject input {
+        background: transparent;
+        text-align: center;
+        font-size: 20px;
+        border: none;
+        width: 100%;
+        padding: 0px;
+        font-weight: bold;
+    }
+
+    /*Entries are written on a rule rather than into a box. Where a table cell draws the box the rule is dropped.*/
+    input,
+    textarea,
+    select {
+        background-color: transparent;
+        border: none;
+        border-bottom: 1px solid var(--rpg-line-color);
+        color: var(--rpg-ink);
+        font-family: inherit;
+        font-size: 15px;
+        padding: 0px 2px;
+    }
+
+    /*Ruled by rpg.css, whose lines stand in for the bottom border*/
+    textarea {
+        border-bottom: none;
+    }
+
+    /*field-sizing sizes the width to the content as well, so a field that is not stretched by
+    something else has to grow into its row*/
+    .flex-form textarea {
+        flex-grow: 1;
+    }
+
+    /*The description sits in a bordered cell already; ruling it as well just reads as more borders*/
+    #belongings textarea {
+        background-image: none;
+    }
+
+    input[type="checkbox"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 13px;
+        height: 13px;
+        margin: 2px;
+        border: 1px solid var(--rpg-line-color);
+    }
+
+    input[type="checkbox"]:checked {
+        background: var(--rpg-ink);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+        background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+        outline: 1px solid var(--rpg-ink);
+    }
+
+    th,
+    td {
+        border: 1px solid var(--rpg-line-color);
+    }
+
+    th {
+        padding: 4px;
+    }
+
+    td {
+        /*Room below the field rule so it reads separately from the cell border*/
+        padding: 1px 3px 4px;
+    }
+
+    td > textarea {
+        width: 100%;
+    }
+
+    /*The damage bonuses are printed as a pair of plaques: the bonus named on a banner, its dice in the panel below*/
+    .damage-bonus {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .damage-bonus>div {
+        flex: 1;
+        background-color: var(--panel-color);
+    }
+
+    .damage-bonus h3 {
+        margin: 0px;
+        text-align: center;
+        line-height: 1.1;
+    }
+
+    /*The name is set over two lines, the second in the same small caps as the field banners*/
+    .damage-bonus h3 span {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+    }
+
+    .damage-bonus>div>div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 4px;
+        font-size: 28px;
+    }
+
+    .damage-bonus input {
+        font-size: inherit;
+        text-align: right;
+    }
 }

@@ -35,7 +35,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 | `samples/docs/rpg/<game>/sheet.json` | The sheet's `lang`, static `title` and `description` |
 | `samples/docs/rpg/<game>/assets/` | The game's stylesheets, images and fonts |
 | `samples/docs/rpg/<game>/character-sheet.html` | The built sheet, committed because GitHub Pages serves the repo as it is |
-| `samples/assets/css/` | `rpg.css`, `fonts.css` and `print.css`, shared by every sheet, and the copy of `mmr.default.css` |
+| `samples/assets/css/` | `rpg.css`, `fonts.css` and `print.css`, shared by every sheet, and the copy of `mmr.default.css`. `rpg.css` declares the cascade layers, `mmr-default, rpg-base, rpg-components, game-theme, game-sheet`, so a game overrides the shared rules by layer rather than specificity or `!important` |
 | `samples/components/` | Demo pages of single components |
 | `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
 | `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`) |

@@ -1,228 +1,234 @@
-/*Layout*/
-#character-sheet::part(first cell) {
-    margin: auto;
+/*The game's tokens, faces and page (layer game-theme, see rpg.css)*/
+@layer game-theme {
+    /*Fonts are declared in samples/assets/css/fonts.css*/
+    body {
+        background-image: url('../images/background.jpg');
+        margin: 0px;
+        font-family: PirataOne, "Old English Text MT", "UnifrakturMaguntia", fantasy;
+    }
+
+    /*The control panel's buttons are inked on the parchment like the rest of the sheet: black lines on a lighter scrap of paper*/
+    :root {
+        --rpg-field-height: 24px;
+        --rpg-header-width: 312;
+        --rpg-header-height: 406;
+
+        --rpg-control-fg: black;
+        --rpg-control-bg: rgb(244, 232, 208);
+        --rpg-control-border: black;
+        --rpg-control-radius: 3px;
+        --rpg-control-shadow: 0 1px 2px rgba(60, 40, 10, 0.4);
+        --rpg-control-hover-bg: rgb(252, 245, 230);
+        --rpg-control-focus: black;
+        --rpg-control-pressed-fg: rgb(244, 232, 208);
+        --rpg-control-pressed-bg: black;
+        --rpg-control-pressed-hover-bg: rgb(60, 45, 25);
+        --rpg-control-highlight: rgb(120, 80, 30);
+        --rpg-control-highlight-opacity: 0.15;
+    }
 }
 
-td:has(.ob-dice)+td:last-child>input:only-child {
-    width: 2ch;
-}
+/*The game's own sheet (layer game-sheet, see rpg.css)*/
+@layer game-sheet {
+    /*Layout*/
+    #character-sheet::part(first cell) {
+        margin: auto;
+    }
 
-.ob-dice {
-    text-wrap: nowrap;
-    font-family: GoudyDaval, "Goudy Old Style", Garamond, "Times New Roman", serif;
-    font-size: 12pt;
-}
+    td:has(.ob-dice)+td:last-child>input:only-child {
+        width: 2ch;
+    }
 
-/*Fonts are declared in samples/assets/css/fonts.css*/
-body {
-    background-image: url('../images/background.jpg');
-    margin: 0px;
-    font-family: PirataOne, "Old English Text MT", "UnifrakturMaguntia", fantasy;
-}
+    .ob-dice {
+        text-wrap: nowrap;
+        font-family: GoudyDaval, "Goudy Old Style", Garamond, "Times New Roman", serif;
+        font-size: 12pt;
+    }
 
-h2 {
-    font-weight: normal;
-    font-family: PirataOne, "Old English Text MT", "UnifrakturMaguntia", fantasy;
-}
+    h2 {
+        font-weight: normal;
+        font-family: PirataOne, "Old English Text MT", "UnifrakturMaguntia", fantasy;
+    }
 
-/*Font apperance*/
-label,
-.flex-grid span,
-summary,
-th,
-td,
-textarea,
-input,
-p {
-    font-family: GoudyDaval, "Goudy Old Style", Garamond, "Times New Roman", serif;
-    font-size: 12pt;
+    /*Font apperance*/
+    label,
+    .flex-grid span,
+    summary,
+    th,
+    td,
+    textarea,
+    input,
+    p {
+        font-family: GoudyDaval, "Goudy Old Style", Garamond, "Times New Roman", serif;
+        font-size: 12pt;
 
-}
+    }
 
-p {
-    font-style: italic;
-    margin: 0px;
-    font-size: 10pt;
-}
+    p {
+        font-style: italic;
+        margin: 0px;
+        font-size: 10pt;
+    }
 
-label,
-.flex-grid span,
-th {
-    font-weight: bold;
-}
+    label,
+    .flex-grid span,
+    th {
+        font-weight: bold;
+    }
 
-label {
-    text-align: left;
-}
+    label {
+        text-align: left;
+    }
 
-td label {
-    font-weight: normal;
-}
+    td label {
+        font-weight: normal;
+    }
 
-#rustning td label {
-    width: auto;
-    min-width: 9ch;
-    white-space: nowrap;
-}
+    #rustning td label {
+        width: auto;
+        min-width: 9ch;
+        white-space: nowrap;
+    }
 
-/*Input*/
-textarea,
-input {
-    background-color: transparent;
-    border: none;
-    border-bottom: 1px solid black;
-    height: var(--rpg-field-height);
-    margin: 0px;
-    padding: 0px;
-}
+    /*Input*/
+    textarea,
+    input {
+        background-color: transparent;
+        border: none;
+        border-bottom: 1px solid black;
+        height: var(--rpg-field-height);
+        margin: 0px;
+        padding: 0px;
+    }
 
-textarea {
-    display: block;
-    width: 100%;
-}
+    textarea {
+        display: block;
+        width: 100%;
+    }
 
-/*Tables*/
-tbody.avstand tr td:nth-of-type(3) {
-    width: 100px;
-}
+    /*Tables*/
+    tbody.avstand tr td:nth-of-type(3) {
+        width: 100px;
+    }
 
-tbody.avstand tr td:nth-of-type(4) {
-    width: 60px;
-}
+    tbody.avstand tr td:nth-of-type(4) {
+        width: 60px;
+    }
 
-summary input[type="checkbox"] {
-    margin-left: auto
-}
+    summary input[type="checkbox"] {
+        margin-left: auto
+    }
 
-summary>*:last-child {
-    margin-left: auto
-}
+    summary>*:last-child {
+        margin-left: auto
+    }
 
-summary {
-    font-weight: bold;
-}
+    summary {
+        font-weight: bold;
+    }
 
-/*Font layout*/
-table {
-    width: 100%;
-    text-align: center;
-}
+    /*Font layout*/
+    table {
+        width: 100%;
+        text-align: center;
+    }
 
-td {
-    text-wrap: nowrap;
-    vertical-align: top;
-}
+    td {
+        text-wrap: nowrap;
+        vertical-align: top;
+    }
 
-/*Image layout. img is what a picture dropped into an mmr-embed becomes*/
-img,
-mmr-embed {
-    min-width: 64px;
-    min-height: 64px;
-    background-position: center;
-    background-size: auto;
-}
+    /*Image layout. img is what a picture dropped into an mmr-embed becomes*/
+    img,
+    mmr-embed {
+        min-width: 64px;
+        min-height: 64px;
+        background-position: center;
+        background-size: auto;
+    }
 
-mmr-embed {
-    border: 1px solid lightgrey
-}
+    mmr-embed {
+        border: 1px solid lightgrey
+    }
 
-td details>mmr-embed {
-    background-color: rgba(0, 0, 0, 0.08);
-}
+    td details>mmr-embed {
+        background-color: rgba(0, 0, 0, 0.08);
+    }
 
-/*Overflow*/
-details.section> :not(summary) {
-    overflow: auto;
-}
+    /*Overflow*/
+    details.section> :not(summary) {
+        overflow: auto;
+    }
 
-/*NOTE: This does not work in Firefox. We can work around it by nesting an element and resizing it, but then that element would have to apply its widht to the th element otherwise resizing columns wont work*/
-thead th:not(:only-of-type):not(:empty) {
-    resize: horizontal;
-    overflow: hidden;
-}
+    /*NOTE: This does not work in Firefox. We can work around it by nesting an element and resizing it, but then that element would have to apply its widht to the th element otherwise resizing columns wont work*/
+    thead th:not(:only-of-type):not(:empty) {
+        resize: horizontal;
+        overflow: hidden;
+    }
 
-/*Details*/
-details {
-    text-align: left;
-}
+    /*Details*/
+    details {
+        text-align: left;
+    }
 
-summary>h2 {
-    width: 100%;
-    text-align: center;
-    margin: 0px;
-    margin-bottom: 4px;
-}
+    summary>h2 {
+        width: 100%;
+        text-align: center;
+        margin: 0px;
+        margin-bottom: 4px;
+    }
 
-details.section>div:not(:only-of-type) {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: 4px;
-}
+    details.section>div:not(:only-of-type) {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 4px;
+    }
 
-mmr-resize-handle > details > summary {
-    gap: 4px;
-    padding-block: 12px;
-    padding-inline: 12px;
-}
+    mmr-resize-handle > details > summary {
+        gap: 4px;
+        padding-block: 12px;
+        padding-inline: 12px;
+    }
 
-details.rules>summary {
-    width: min-content;
-    border-bottom: 1px solid black;
-    font-weight: normal;
-    font-style: italic;
-}
+    details.rules>summary {
+        width: min-content;
+        border-bottom: 1px solid black;
+        font-weight: normal;
+        font-style: italic;
+    }
 
-details.section>summary>*:first-child {
-    border-bottom: 1px solid black;
-}
+    details.section>summary>*:first-child {
+        border-bottom: 1px solid black;
+    }
 
-details:not(.section):not(.rules):not([open])>summary::before {
-    content: '▷';
-}
+    details:not(.section):not(.rules):not([open])>summary::before {
+        content: '▷';
+    }
 
-details:not(.section):not(.rules)[open]>summary::before {
-    content: '▽';
-}
+    details:not(.section):not(.rules)[open]>summary::before {
+        content: '▽';
+    }
 
-#name {
-    width: 100%;
-    flex-grow: initial
-}
+    #name {
+        width: 100%;
+        flex-grow: initial
+    }
 
-div:has(> #name) {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column
-}
+    div:has(> #name) {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column
+    }
 
-div:has(> #name)>* {
-    margin: 0px;
-    font-size: 14pt;
-    text-align: center
-}
+    div:has(> #name)>* {
+        margin: 0px;
+        font-size: 14pt;
+        text-align: center
+    }
 
-td:first-of-type:has(+ td >.ob-dice){
-    text-align: left;
-}
-
-/*The control panel's buttons are inked on the parchment like the rest of the sheet: black lines on a lighter scrap of paper*/
-:root {
-    --rpg-field-height: 24px;
-    --rpg-header-width: 312;
-    --rpg-header-height: 406;
-
-    --rpg-control-fg: black;
-    --rpg-control-bg: rgb(244, 232, 208);
-    --rpg-control-border: black;
-    --rpg-control-radius: 3px;
-    --rpg-control-shadow: 0 1px 2px rgba(60, 40, 10, 0.4);
-    --rpg-control-hover-bg: rgb(252, 245, 230);
-    --rpg-control-focus: black;
-    --rpg-control-pressed-fg: rgb(244, 232, 208);
-    --rpg-control-pressed-bg: black;
-    --rpg-control-pressed-hover-bg: rgb(60, 45, 25);
-    --rpg-control-highlight: rgb(120, 80, 30);
-    --rpg-control-highlight-opacity: 0.15;
+    td:first-of-type:has(+ td >.ob-dice){
+        text-align: left;
+    }
 }

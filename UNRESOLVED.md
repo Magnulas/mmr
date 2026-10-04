@@ -11,12 +11,6 @@ A pure `upgradeSheet(html, latestTag): string`, with tests: URLs and the declare
 
 ### A1. Saved sheets pinned to a release, with an upgrade page — steps 1, 3–6
 Step 2 (the pin in `characterSheetDocument`) and the "every URL starts with `SITE_BASE`" check are done, and so is the library's save-time rewrite: both of @mmr/document's save paths now pin (its P9, 2026-10-04). Rooms are also met under the pinned release (its A9), so the upgrade page only has to re-mint `data-room`/`data-password` on each synced element. Open:
-1. Tag the current release. Pinned sheets load from the tagged commit through jsDelivr.
+1. Tag the current release. Pinned sheets load from the tagged commit through jsDelivr. *The owner decided on 2026-10-04 not to tag one until the site is officially published.*
 3. Build `samples/upgrade.html` (does not exist), with an `upgrade` entry in `lib/` using shared-page's `mintRoom()`. Tests: T1b.
 4. Run migrations once at boot when a sheet's schema is older (@mmr/document NEW-FEATURES F1).
-
-
-### A3. CSS layering and neutral tokens
-No `@layer` yet. Declare `@layer mmr-default, rpg-base, rpg-components, game-theme, game-sheet;` in `rpg.css`, move the shared rules into `rpg-components`, rename `--eon-*`, `--primary-color` and `--line-color` to the neutral set, and remove MC's five `!important`s. One step at a time, with screenshots (T5). Keep the old token names as aliases while any supported tag uses them.
-
-*Why left:* the owner chose on 2026-10-04 to leave the large items for a later run. One step is taken: R1 (`af1fd60`) put the ruled fields behind the neutral `--rpg-field-line-height`, `--rpg-field-line-color` and `--rpg-field-rows`, and Eon III's `--eon-field-line-*` and MC's `--field-line-height` are gone.

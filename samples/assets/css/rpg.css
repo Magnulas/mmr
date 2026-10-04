@@ -1,144 +1,304 @@
-.flex-form {
-    display: flex;
-    flex-direction: column;
-}
+/*The cascade layers of a sheet, from the components' defaults up to one game's sheet: a later layer wins over an
+earlier one whatever the specificity, so a game overrides these shared rules without !important. print.css
+stays outside them, and so above them all (ARCHITECTURE A3)*/
+@layer mmr-default, rpg-base, rpg-components, game-theme, game-sheet;
 
-.flex-form>* {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    gap: 5px;
-}
-
-.flex-form.grow>*>*:last-child {
-    flex-grow: 1;
-}
-
-.flex-grid {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-}
-
-.flex-grid>* {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.flex-grid>*>* {
-    flex: 1;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-
-.flex-grid>*>*>input:not([type]) {
-    width: 40px;
-}
-
-input:not(:hover)::-webkit-outer-spin-button,
-input:not(:hover)::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-input[type=number]:not(:hover) {
-    -moz-appearance: textfield;
-}
-
-input[type="number"] {
-    width: var(--rpg-number-width, 4ch);
-    text-align: center;
-}
-
-/*The dice and modifier fields either side of the "T6" read as one value*/
-.ob-dice > input:first-of-type {
-    text-align: right
-}
-
-.ob-dice > input:last-of-type {
-    text-align: left
-}
-
-td>div {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-input,
-textarea,
-*[contenteditable] {
-    min-width: 1ch;
-}
-
-/*Ruled writing fields: a field carries a whole note section rather than a stack of one-line boxes, so the
-writing lines are painted into it and follow the text. A game sets --rpg-field-line-height and
---rpg-field-line-color to rule its textareas, and --rpg-field-rows for how many lines an empty one shows (a
-field's own --rows wins); a game without them keeps its textareas as they are.
-Firefox cannot scroll a textarea background with its text (bugzilla 1007064: what scrolls is an anonymous
-element inside the control), so the field grows with its content rather than scrolling. resize would set a
-fixed height again, which is what brings the scrollbar back.*/
-@container style(--rpg-field-line-height) {
-    textarea {
-        field-sizing: content;
-        line-height: var(--rpg-field-line-height);
-        min-height: calc(var(--rpg-field-line-height) * var(--rows, var(--rpg-field-rows, 2)));
-        resize: none;
-        background-image: repeating-linear-gradient(to bottom,
-                transparent 0px,
-                transparent calc(var(--rpg-field-line-height) - 1px),
-                var(--rpg-field-line-color) calc(var(--rpg-field-line-height) - 1px),
-                var(--rpg-field-line-color) var(--rpg-field-line-height));
-        background-attachment: local;
+/*The tokens the shared rules read, which a game sets its own way*/
+@layer rpg-base {
+    /*The control panel's tokens, see the ::part rules in rpg-components*/
+    :root {
+        --rpg-control-size: 24px;
+        --rpg-control-icon-size: 16px;
+        --rpg-icon-unlocked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.5-2'/%3E%3C/svg%3E");
+        --rpg-icon-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+        --rpg-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2'/%3E%3Cpath d='M5 15V6a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E");
+        --rpg-icon-delete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E");
+        --rpg-icon-add: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+        --rpg-icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6M10 4v6l-3 4h10l-3-4V4M12 14v6'/%3E%3C/svg%3E");
     }
 }
 
-/*A section's summary lays its heading and controls out in a row; the chevron rules below assume it*/
-summary {
-    display: flex;
+/*What every game's sheet is made of*/
+@layer rpg-components {
+    .flex-form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .flex-form>* {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 5px;
+    }
+
+    .flex-form.grow>*>*:last-child {
+        flex-grow: 1;
+    }
+
+    .flex-grid {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .flex-grid>* {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .flex-grid>*>* {
+        flex: 1;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .flex-grid>*>*>input:not([type]) {
+        width: 40px;
+    }
+
+    input:not(:hover)::-webkit-outer-spin-button,
+    input:not(:hover)::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=number]:not(:hover) {
+        -moz-appearance: textfield;
+    }
+
+    input[type="number"] {
+        width: var(--rpg-number-width, 4ch);
+        text-align: center;
+    }
+
+    /*The dice and modifier fields either side of the "T6" read as one value*/
+    .ob-dice > input:first-of-type {
+        text-align: right
+    }
+
+    .ob-dice > input:last-of-type {
+        text-align: left
+    }
+
+    td>div {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    input,
+    textarea,
+    *[contenteditable] {
+        min-width: 1ch;
+    }
+
+    /*Ruled writing fields: a field carries a whole note section rather than a stack of one-line boxes, so the
+    writing lines are painted into it and follow the text. A game sets --rpg-field-line-height and
+    --rpg-field-line-color to rule its textareas, and --rpg-field-rows for how many lines an empty one shows (a
+    field's own --rows wins); a game without them keeps its textareas as they are.
+    Firefox cannot scroll a textarea background with its text (bugzilla 1007064: what scrolls is an anonymous
+    element inside the control), so the field grows with its content rather than scrolling. resize would set a
+    fixed height again, which is what brings the scrollbar back.*/
+    @container style(--rpg-field-line-height) {
+        textarea {
+            field-sizing: content;
+            line-height: var(--rpg-field-line-height);
+            min-height: calc(var(--rpg-field-line-height) * var(--rows, var(--rpg-field-rows, 2)));
+            resize: none;
+            background-image: repeating-linear-gradient(to bottom,
+                    transparent 0px,
+                    transparent calc(var(--rpg-field-line-height) - 1px),
+                    var(--rpg-field-line-color) calc(var(--rpg-field-line-height) - 1px),
+                    var(--rpg-field-line-color) var(--rpg-field-line-height));
+            background-attachment: local;
+        }
+    }
+
+    /*A section's summary lays its heading and controls out in a row; the chevron rules below assume it*/
+    summary {
+        display: flex;
+    }
+
+    /*A handle around one textarea is as high as the games' fields, where a game sets the height*/
+    mmr-resize-handle:has(>textarea:only-child) {
+        height: var(--rpg-field-height);
+    }
+
+    /*The portrait header: the game's size in px, shrunk to the cell on a screen narrower than that, with the
+    height following the width so the painter's canvas keeps its shape. The grid measures its cells by their
+    content, so the size must not depend on the cell's own: 100% is the one dependence, and it only ever shrinks*/
+    .character-sheet-header {
+        width: min(calc(var(--rpg-header-width) * 1px), 100%);
+        height: auto;
+        aspect-ratio: var(--rpg-header-width) / var(--rpg-header-height);
+    }
+
+    .flex-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    td:has(input[type="number"]) {
+        text-align: center;
+    }
+
+    td>input:not([type]):only-child {
+        width: 100%;
+    }
+
+    input:not([type]) {
+        flex-grow: 1;
+        flex-shrink: 1;
+    }
+
+    td:first-of-type:has(label) {
+        text-align: left;
+    }
+
+
+    /*A section's summary is a flex container, which drops the native disclosure marker: what toggles the
+    section says so on hover and focus instead. The chevron keeps its room while hidden, so showing it moves nothing.*/
+    summary,
+    [onclick] {
+        cursor: pointer;
+    }
+
+    /*Whatever takes the keyboard shows that it has it, editable text and counters as well as the fields*/
+    summary:focus-visible,
+    [contenteditable]:focus-visible,
+    [onclick]:focus-visible,
+    mmr-state-counter:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 1px;
+    }
+
+    details.section > summary::after,
+    [onclick]::after {
+        content: '▾';
+        margin-left: 4px;
+        font-size: 0.75em;
+        opacity: 0;
+    }
+
+    details.section:not([open]) > summary::after {
+        content: '▸';
+    }
+
+    details.section > summary:is(:hover, :focus-visible)::after,
+    [onclick]:is(:hover, :focus-visible)::after {
+        opacity: 1;
+    }
+
+    /*summary is a flex container, which drops the native disclosure marker, and clicking the input in it doesn't toggle, so the marker is the click area for expanding a row's portrait*/
+    td > details:not([open]) > summary::before {
+        content: '▷';
+    }
+
+    td > details[open] > summary::before {
+        content: '▽';
+    }
+
+    /*Control panel
+    The buttons over the hovered item, see CONTROL_PANEL_PARTS in draggable-control-panel.ts.
+    The emoji icons are swapped for line icons masked in currentColor, so each sheet only has to give the buttons its own colours and shape,
+    through the --rpg-control-* tokens*/
+    ::part(controls) {
+        gap: 2px;
+        padding-bottom: 2px;
+    }
+
+    /*The panel darkens a pressed button with a filter, the sheets show it in their own colours instead*/
+    ::part(control) {
+        appearance: none;
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--rpg-control-size);
+        height: var(--rpg-control-size);
+        margin: 0;
+        padding: 0;
+        cursor: pointer;
+        filter: none;
+        color: var(--rpg-control-fg);
+        background-color: var(--rpg-control-bg);
+        border: 1px solid var(--rpg-control-border);
+        border-radius: var(--rpg-control-radius);
+        box-shadow: var(--rpg-control-shadow, none);
+    }
+
+    ::part(control):hover {
+        background-color: var(--rpg-control-hover-bg);
+    }
+
+    ::part(control):focus-visible {
+        outline: 1px solid var(--rpg-control-focus);
+        outline-offset: 1px;
+    }
+
+    ::part(pressed) {
+        color: var(--rpg-control-pressed-fg);
+        background-color: var(--rpg-control-pressed-bg);
+    }
+
+    ::part(pressed):hover {
+        background-color: var(--rpg-control-pressed-hover-bg);
+    }
+
+    ::part(control-highlight) {
+        background: var(--rpg-control-highlight);
+        opacity: var(--rpg-control-highlight-opacity);
+        border-radius: var(--rpg-control-highlight-radius, 0);
+    }
+
+    ::part(drag-handle) {
+        cursor: grab;
+    }
+
+    ::part(control-icon) {
+        display: block;
+        width: var(--rpg-control-icon-size);
+        height: var(--rpg-control-icon-size);
+        font-size: 0;
+        background-color: currentColor;
+        mask: var(--rpg-control-icon) center / contain no-repeat;
+    }
+
+    ::part(lock) {
+        --rpg-control-icon: var(--rpg-icon-unlocked);
+    }
+
+    /*A locked item can't be dragged, so its lock is only pressed*/
+    ::part(lock pressed) {
+        --rpg-control-icon: var(--rpg-icon-locked);
+        cursor: pointer;
+    }
+
+    ::part(copy) {
+        --rpg-control-icon: var(--rpg-icon-copy);
+    }
+
+    ::part(delete) {
+        --rpg-control-icon: var(--rpg-icon-delete);
+    }
+
+    ::part(add) {
+        --rpg-control-icon: var(--rpg-icon-add);
+    }
+
+    ::part(pin) {
+        --rpg-control-icon: var(--rpg-icon-pin);
+    }
 }
 
-/*A handle around one textarea is as high as the games' fields, where a game sets the height*/
-mmr-resize-handle:has(>textarea:only-child) {
-    height: var(--rpg-field-height);
-}
-
-/*The portrait header: the game's size in px, shrunk to the cell on a screen narrower than that, with the
-height following the width so the painter's canvas keeps its shape. The grid measures its cells by their
-content, so the size must not depend on the cell's own: 100% is the one dependence, and it only ever shrinks*/
-.character-sheet-header {
-    width: min(calc(var(--rpg-header-width) * 1px), 100%);
-    height: auto;
-    aspect-ratio: var(--rpg-header-width) / var(--rpg-header-height);
-}
-
-.flex-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-}
-
-td:has(input[type="number"]) {
-    text-align: center;
-}
-
-td>input:not([type]):only-child {
-    width: 100%;
-}
-
-input:not([type]) {
-    flex-grow: 1;
-    flex-shrink: 1;
-}
-
-td:first-of-type:has(label) {
-    text-align: left;
-}
-
+/*What wins over every game's sheet: the marks the content puts on a field, and the narrow-screen layout. Outside the
+layers, which an unlayered rule outranks*/
 /*A field a formula fills in, see markDerived in character-sheet-content.ts: muted, on a dotted rule*/
 :is(input, select, textarea).rpg-derived:not([type="radio"]):not([type="checkbox"]) {
     background-color: color-mix(in srgb, currentColor 8%, transparent);
@@ -150,154 +310,9 @@ input.rpg-derived:is([type="radio"], [type="checkbox"]) {
     cursor: default;
 }
 
-/*A section's summary is a flex container, which drops the native disclosure marker: what toggles the
-section says so on hover and focus instead. The chevron keeps its room while hidden, so showing it moves nothing.*/
-summary,
-[onclick] {
-    cursor: pointer;
-}
-
-/*Whatever takes the keyboard shows that it has it, editable text and counters as well as the fields*/
-summary:focus-visible,
-[contenteditable]:focus-visible,
-[onclick]:focus-visible,
-mmr-state-counter:focus-visible {
-    outline: 1px solid currentColor;
-    outline-offset: 1px;
-}
-
-details.section > summary::after,
-[onclick]::after {
-    content: '▾';
-    margin-left: 4px;
-    font-size: 0.75em;
-    opacity: 0;
-}
-
-details.section:not([open]) > summary::after {
-    content: '▸';
-}
-
-details.section > summary:is(:hover, :focus-visible)::after,
-[onclick]:is(:hover, :focus-visible)::after {
-    opacity: 1;
-}
-
-/*summary is a flex container, which drops the native disclosure marker, and clicking the input in it doesn't toggle, so the marker is the click area for expanding a row's portrait*/
-td > details:not([open]) > summary::before {
-    content: '▷';
-}
-
-td > details[open] > summary::before {
-    content: '▽';
-}
-
-/*Control panel
-The buttons over the hovered item, see CONTROL_PANEL_PARTS in draggable-control-panel.ts.
-The emoji icons are swapped for line icons masked in currentColor, so each sheet only has to give the buttons its own colours and shape,
-through the --rpg-control-* tokens*/
-:root {
-    --rpg-control-size: 24px;
-    --rpg-control-icon-size: 16px;
-    --rpg-icon-unlocked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.5-2'/%3E%3C/svg%3E");
-    --rpg-icon-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
-    --rpg-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2'/%3E%3Cpath d='M5 15V6a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E");
-    --rpg-icon-delete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E");
-    --rpg-icon-add: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
-    --rpg-icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6M10 4v6l-3 4h10l-3-4V4M12 14v6'/%3E%3C/svg%3E");
-}
-
-::part(controls) {
-    gap: 2px;
-    padding-bottom: 2px;
-}
-
-/*The panel darkens a pressed button with a filter, the sheets show it in their own colours instead*/
-::part(control) {
-    appearance: none;
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--rpg-control-size);
-    height: var(--rpg-control-size);
-    margin: 0;
-    padding: 0;
-    cursor: pointer;
-    filter: none;
-    color: var(--rpg-control-fg);
-    background-color: var(--rpg-control-bg);
-    border: 1px solid var(--rpg-control-border);
-    border-radius: var(--rpg-control-radius);
-    box-shadow: var(--rpg-control-shadow, none);
-}
-
-::part(control):hover {
-    background-color: var(--rpg-control-hover-bg);
-}
-
-::part(control):focus-visible {
-    outline: 1px solid var(--rpg-control-focus);
-    outline-offset: 1px;
-}
-
-::part(pressed) {
-    color: var(--rpg-control-pressed-fg);
-    background-color: var(--rpg-control-pressed-bg);
-}
-
-::part(pressed):hover {
-    background-color: var(--rpg-control-pressed-hover-bg);
-}
-
-::part(control-highlight) {
-    background: var(--rpg-control-highlight);
-    opacity: var(--rpg-control-highlight-opacity);
-    border-radius: var(--rpg-control-highlight-radius, 0);
-}
-
-::part(drag-handle) {
-    cursor: grab;
-}
-
-::part(control-icon) {
-    display: block;
-    width: var(--rpg-control-icon-size);
-    height: var(--rpg-control-icon-size);
-    font-size: 0;
-    background-color: currentColor;
-    mask: var(--rpg-control-icon) center / contain no-repeat;
-}
-
-::part(lock) {
-    --rpg-control-icon: var(--rpg-icon-unlocked);
-}
-
-/*A locked item can't be dragged, so its lock is only pressed*/
-::part(lock pressed) {
-    --rpg-control-icon: var(--rpg-icon-locked);
-    cursor: pointer;
-}
-
-::part(copy) {
-    --rpg-control-icon: var(--rpg-icon-copy);
-}
-
-::part(delete) {
-    --rpg-control-icon: var(--rpg-icon-delete);
-}
-
-::part(add) {
-    --rpg-control-icon: var(--rpg-icon-add);
-}
-
-::part(pin) {
-    --rpg-control-icon: var(--rpg-icon-pin);
-}
-
 /*Narrow screens. Below 600px the sheets expect mmr-dynamic-grid to fall to a single column of cells;
 inside a cell, a label goes above its field, text in a table wraps, and a table wider than the
-screen scrolls on its own instead of the page. `body td` outweighs the games' own `td { text-wrap: nowrap }`.*/
+screen scrolls on its own instead of the page. Outside the layers, so these win over the games' own rules, such as `td { text-wrap: nowrap }`.*/
 @media (max-width: 600px) {
     .flex-form>* {
         flex-direction: column;
