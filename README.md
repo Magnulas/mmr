@@ -6,6 +6,7 @@ A collection of tools for html and javascript, published at https://magnulas.git
 - The sheets: [Eon III](https://magnulas.github.io/mmr/samples/docs/rpg/Eon-III/character-sheet.html), [Eon V](https://magnulas.github.io/mmr/samples/docs/rpg/Eon-V/character-sheet.html), [Mutant Chronicles III](https://magnulas.github.io/mmr/samples/docs/rpg/Mutant-Chronicles-III/character-sheet.html).
 - Fields with a muted background and a dotted rule are worked out by the sheet. A number you type into one is kept as an adjustment to what the sheet works out.
 - Ctrl+S saves the sheet as an html file. Open it again to go on, or send it to someone: the saved file carries a room, so whoever opens it edits the same sheet with you.
+- Edits made on the site without saving are kept in the browser, but only until the sheet is next updated on the site: a changed sheet no longer matches the copy, so it is not offered back. A saved file keeps its browser copy across updates of the site.
 - The sheet prints every section, open or closed, without the editing controls.
 - Below 600px wide, the sheets expect mmr-dynamic-grid to show its cells in a single column.
 
