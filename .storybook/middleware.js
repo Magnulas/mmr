@@ -73,9 +73,13 @@ const expressMiddleWare = router => {
         res.end(body)
     });
 
+    const samplesDir = path.resolve(__dirname, '../samples')
     router.get('/docs/*', (req, res, next) => {
-        let filePath = path.join(__dirname, '../samples', decodeURI(req.path))
-        let stats = fs.lstatSync(filePath)
+        /*Resolved and contained: a path that escapes samples/ is not served, and a missing one is a 404*/
+        let filePath = path.resolve(samplesDir, '.' + decodeURI(req.path))
+        if (!filePath.startsWith(samplesDir + path.sep)) return res.status(403).end()
+        let stats = fs.statSync(filePath, { throwIfNoEntry: false })
+        if (stats == null) return res.status(404).end()
         if (stats.isDirectory()) {
             fs.readdir(filePath, (err, files) => {
                 if (err) {

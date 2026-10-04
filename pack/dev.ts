@@ -40,7 +40,8 @@ async function respond(urlPath: string): Promise<{ status: number, type: string,
     if (sheet != null) return { status: 200, type: contentTypes['.html'], body: await buildSheet(sheet) }
 
     let file = path.join(repoRoot, urlPath)
-    if (!file.startsWith(repoRoot)) return { status: 403, type: 'text/plain', body: 'Forbidden' }
+    /*Only the working tree, and nothing in it that starts with a dot (.git, .cache)*/
+    if (!file.startsWith(repoRoot + path.sep) || urlPath.split('/').some(segment => segment.startsWith('.'))) return { status: 403, type: 'text/plain', body: 'Forbidden' }
     if (urlPath.startsWith('/lib/')) file = await devBundleFor(file, path.join(devLib, urlPath.slice('/lib/'.length)))
     if ((await fs.stat(file).catch(() => null))?.isDirectory()) file = path.join(file, 'index.html')
     const body = await fs.readFile(file).catch(() => null)
@@ -65,4 +66,4 @@ http.createServer(async (req, res) => {
     }
     res.writeHead(result.status, { 'Content-Type': result.type, 'Cache-Control': 'no-store' })
     res.end(result.body)
-}).listen(port, () => console.log(`Serving the site at ${origin}, lib/ from .cache/lib-dev where a bundle there is newer`))
+}).listen(port, '127.0.0.1', () => console.log(`Serving the site at ${origin}, lib/ from .cache/lib-dev where a bundle there is newer`))
