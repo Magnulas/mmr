@@ -340,6 +340,13 @@ tbody tr th {
     padding: 10px;
 }
 
+/*The painter sizes its canvas to its host (resize-mode "extend"), and a host sized by that canvas would grow
+without end; the diagram's painter gets the canvas's own size instead*/
+#hit-location mmr-svg-painter {
+    width: 400px;
+    height: 550px;
+}
+
 #hit-location svg {
     overflow: visible;
 }
