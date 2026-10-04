@@ -174,7 +174,7 @@
 </details>
 <details open="" class="section" draggable="true" slot="slot3">
     <summary>
-        <h2>Dread</h2>
+        <h2 id="rpg-label-21">Dread</h2>
     </summary>
     <div id="dread">
         <div style="display: grid; grid-template-areas:
@@ -183,12 +183,12 @@
 'c f f f f f i' 
 'd f f f f f j' 
 'e f f f f f k';" class="primary-background">
-            <label style="grid-area: a">20</label>
-            <label style="grid-area: b">19-20</label>
-            <label style="grid-area: c">18-20</label>
-            <label style="grid-area: d">17-20</label>
-            <label style="grid-area: e" id="rpg-label-20">16-20</label>
-            <mmr-state-counter max="15" columns="5" class="dread-counter" style="grid-area: f;" aria-labelledby="rpg-label-20">
+            <span style="grid-area: a">20</span>
+            <span style="grid-area: b">19-20</span>
+            <span style="grid-area: c">18-20</span>
+            <span style="grid-area: d">17-20</span>
+            <span style="grid-area: e">16-20</span>
+            <mmr-state-counter max="15" columns="5" class="dread-counter" style="grid-area: f;" aria-labelledby="rpg-label-21">
                 <template>
                     <svg width="24" height="24">
                         <circle cx="12" cy="12" r="11" stroke="#644423" fill="white" stroke-width="1"></circle>
@@ -208,10 +208,10 @@
                     </svg>
                 </template>
             </mmr-state-counter>
-            <label style="grid-area: h">D1</label>
-            <label style="grid-area: i">D2</label>
-            <label style="grid-area: j">D3</label>
-            <label style="grid-area: k">D4</label>
+            <span style="grid-area: h">D1</span>
+            <span style="grid-area: i">D2</span>
+            <span style="grid-area: j">D3</span>
+            <span style="grid-area: k">D4</span>
         </div>
     </div>
 </details>
@@ -252,8 +252,8 @@
         <div>
             <div class="flex-form">
                 <div>
-                    <label id="rpg-label-21">Soak</label>
-                    <input type="number" aria-labelledby="rpg-label-21">
+                    <label id="rpg-label-20">Soak</label>
+                    <input type="number" aria-labelledby="rpg-label-20">
                 </div>
             </div>
             <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-formula-selector-max="#mental-wounds -> wounds" data-formula-expression-max="wounds.max" aria-labelledby="rpg-label-22">

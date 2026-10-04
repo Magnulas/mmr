@@ -170,10 +170,11 @@ option {
     padding: 4px;
 }
 
-/*The dread track is a grid of filled cells, not a row of tabs*/
-#dread label {
-    clip-path: none;
-    padding-right: 4px;
+/*The dread track's captions are lettered like the labels, without the tab*/
+#dread span {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
 }
 
 mmr-state-counter.dread-counter {

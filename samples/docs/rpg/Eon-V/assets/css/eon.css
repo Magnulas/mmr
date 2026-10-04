@@ -27,6 +27,7 @@ h2 {
 
 /*Font apperance*/
 label,
+.flex-grid span,
 summary,
 th,
 td,
@@ -45,6 +46,7 @@ p {
 }
 
 label,
+.flex-grid span,
 th {
     font-weight: bold;
 }
