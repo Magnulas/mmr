@@ -23,14 +23,14 @@ let monitor: FormulaMonitorHandle | undefined
 const meta = {
     title: 'Example/DataFormula',
     tags: ['autodocs'],
-    afterEach: ({ canvasElement, args }) => {
+    afterEach: ({ canvasElement }) => {
+        /*A re-render runs this again without STORY_CHANGED, so the previous monitor goes first*/
+        monitor?.disconnect()
         monitor = monitorDataFormulas(canvasElement)
-        const channel = addons.getChannel();
-        const cleanup = () => {
+        addons.getChannel().once(STORY_CHANGED, () => {
             monitor?.disconnect()
             monitor = undefined
-        }
-        channel.on(STORY_CHANGED, cleanup);
+        })
     },
 
 } satisfies Meta<Args>;
