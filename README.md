@@ -18,6 +18,7 @@ npm ci
 npm run build      # lib/ from the submodule, the sheets from their fragments, then the checks
 npm run dev        # the site at http://localhost:8080/, sheets built on each request
 npm test
+npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwright
 ```
 
 - `npm run build-samples` rebuilds only the sheets, and `npm run validate` only checks them: the fragments' tags, every formula through the engine itself (its selector, the ids it names, the names its expression reads), the assets the sheets reference, the CSS that matches nothing (a warning), and that every URL of a built sheet is under `SITE_BASE`.
