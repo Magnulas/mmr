@@ -85,11 +85,13 @@ mmr-resize-handle:has(>textarea:only-child) {
     height: var(--rpg-field-height);
 }
 
-/*The portrait header, a fixed size: the grid measures its cells by their content, and a painter sizes its
-canvas to its host, so a size that depends on the cell's would chase itself*/
+/*The portrait header: the game's size in px, shrunk to the cell on a screen narrower than that, with the
+height following the width so the painter's canvas keeps its shape. The grid measures its cells by their
+content, so the size must not depend on the cell's own: 100% is the one dependence, and it only ever shrinks*/
 .character-sheet-header {
-    width: var(--rpg-header-width);
-    height: var(--rpg-header-height);
+    width: min(calc(var(--rpg-header-width) * 1px), 100%);
+    height: auto;
+    aspect-ratio: var(--rpg-header-width) / var(--rpg-header-height);
 }
 
 .flex-row {

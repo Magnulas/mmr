@@ -210,8 +210,8 @@ td:first-of-type:has(+ td >.ob-dice){
 /*The control panel's buttons are inked on the parchment like the rest of the sheet: black lines on a lighter scrap of paper*/
 :root {
     --rpg-field-height: 24px;
-    --rpg-header-width: 312px;
-    --rpg-header-height: 406px;
+    --rpg-header-width: 312;
+    --rpg-header-height: 406;
 
     --rpg-control-fg: black;
     --rpg-control-bg: rgb(244, 232, 208);

@@ -18,8 +18,8 @@ body {
     --panel-color: rgba(255, 255, 255, 0.18);
     --field-line-height: 20px;
     --rpg-number-width: 2ch;
-    --rpg-header-width: 312px;
-    --rpg-header-height: 312px;
+    --rpg-header-width: 312;
+    --rpg-header-height: 312;
 
     /*The control panel's buttons are filled like the banners, square and without rounding; a pressed one is turned out to a ruled box*/
     --rpg-control-fg: var(--secondary-color);
