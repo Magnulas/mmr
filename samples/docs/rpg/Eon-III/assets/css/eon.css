@@ -1,31 +1,31 @@
 /*Colours of the printed sheet: dark grey ink, translucent panels over the stone texture, white fields*/
 :root {
-    --eon-ink: #2e2e2e;
-    --eon-panel-background: rgba(255, 255, 255, 0.28);
-    --eon-panel-border: rgba(85, 85, 85, 0.55);
-    --eon-panel-highlight: rgba(255, 255, 255, 0.55);
-    --eon-panel-radius: 10px;
-    --eon-field-background: #ffffff;
-    --eon-field-radius: 8px;
+    --rpg-ink: #2e2e2e;
+    --rpg-panel-background: rgba(255, 255, 255, 0.28);
+    --rpg-panel-border: rgba(85, 85, 85, 0.55);
+    --rpg-panel-highlight: rgba(255, 255, 255, 0.55);
+    --rpg-panel-radius: 10px;
+    --rpg-field-background: #ffffff;
+    --rpg-field-radius: 8px;
     --rpg-field-line-height: 24px;
     --rpg-field-line-color: rgba(85, 85, 85, 0.35);
     --rpg-field-rows: 4;
     --rpg-field-height: 24px;
 
     /*The control panel's buttons are small versions of the sheet's panels: white over the stone, a grey outline and a soft shadow*/
-    --rpg-control-fg: var(--eon-ink);
+    --rpg-control-fg: var(--rpg-ink);
     --rpg-control-bg: rgba(255, 255, 255, 0.85);
-    --rpg-control-border: var(--eon-panel-border);
+    --rpg-control-border: var(--rpg-panel-border);
     --rpg-control-radius: 6px;
     --rpg-control-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-    --rpg-control-hover-bg: var(--eon-field-background);
-    --rpg-control-focus: var(--eon-ink);
-    --rpg-control-pressed-fg: var(--eon-field-background);
-    --rpg-control-pressed-bg: var(--eon-ink);
+    --rpg-control-hover-bg: var(--rpg-field-background);
+    --rpg-control-focus: var(--rpg-ink);
+    --rpg-control-pressed-fg: var(--rpg-field-background);
+    --rpg-control-pressed-bg: var(--rpg-ink);
     --rpg-control-pressed-hover-bg: #4a4a4a;
     --rpg-control-highlight: white;
     --rpg-control-highlight-opacity: 0.25;
-    --rpg-control-highlight-radius: var(--eon-panel-radius);
+    --rpg-control-highlight-radius: var(--rpg-panel-radius);
 }
 
 /**/
@@ -55,17 +55,17 @@ Stay on system fonts so a saved copy of the sheet still renders without network 
 body {
     background-image: url('../images/background.png');
     font-family: "Gill Sans MT", "Gill Sans", Candara, Optima, Calibri, "Trebuchet MS", sans-serif;
-    color: var(--eon-ink);
+    color: var(--rpg-ink);
 }
 
 /*Each section of the printed sheet sits in a rounded panel: a grey outline, a lighter
 inner ring and a soft shadow over the stone background*/
 mmr-dynamic-grid::part(cell) {
-    background-color: var(--eon-panel-background);
-    border: 1px solid var(--eon-panel-border);
-    border-radius: var(--eon-panel-radius);
+    background-color: var(--rpg-panel-background);
+    border: 1px solid var(--rpg-panel-border);
+    border-radius: var(--rpg-panel-radius);
     box-shadow:
-        inset 0 0 0 2px var(--eon-panel-highlight),
+        inset 0 0 0 2px var(--rpg-panel-highlight),
         0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
@@ -106,19 +106,19 @@ mmr-dynamic-grid::part(cell) {
 /*Fields on the printed sheet are plain white rounded boxes without an outline*/
 input:not([type="radio"]):not([type="checkbox"]),
 textarea {
-    background-color: var(--eon-field-background);
+    background-color: var(--rpg-field-background);
     border: none;
-    border-radius: var(--eon-field-radius);
+    border-radius: var(--rpg-field-radius);
     box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
     box-sizing: border-box;
-    color: var(--eon-ink);
+    color: var(--rpg-ink);
     font-family: inherit;
     font-size: inherit;
 }
 
 input:focus-visible,
 textarea:focus-visible {
-    outline: 1px solid var(--eon-ink);
+    outline: 1px solid var(--rpg-ink);
     outline-offset: 1px;
 }
 
@@ -219,8 +219,8 @@ mmr-block > mmr-resize-handle {
 mmr-embed {
     width: 200px;
     height: 260px;
-    background-color: var(--eon-field-background);
-    border-radius: var(--eon-field-radius);
+    background-color: var(--rpg-field-background);
+    border-radius: var(--rpg-field-radius);
     box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
 }
 

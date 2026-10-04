@@ -9,30 +9,30 @@ body {
     /*The scan of the page carries its own stained edges and lighting, which show as seams where it repeats.
     background-tile.webp is a patch of the same paper with the lighting flattened out and mirrored into itself, so opposite edges match.*/
     background: url('../images/background-tile.webp') repeat;
-    color: var(--primary-color);
-    --primary-color: rgb(100, 68, 35);
+    color: var(--rpg-ink);
+    --rpg-ink: rgb(100, 68, 35);
     --secondary-color: rgb(255, 255, 255);
     /*The printed sheet rules its lines and cell borders thinner and lighter than the filled banners*/
     /*0.7 keeps the rules at 3:1 against the panel, the contrast WCAG asks of a field's boundary*/
-    --line-color: rgba(100, 68, 35, 0.7);
+    --rpg-line-color: rgba(100, 68, 35, 0.7);
     --panel-color: rgba(255, 255, 255, 0.18);
     --rpg-field-line-height: 20px;
-    --rpg-field-line-color: var(--line-color);
+    --rpg-field-line-color: var(--rpg-line-color);
     --rpg-number-width: 2ch;
     --rpg-header-width: 312;
     --rpg-header-height: 312;
 
     /*The control panel's buttons are filled like the banners, square and without rounding; a pressed one is turned out to a ruled box*/
     --rpg-control-fg: var(--secondary-color);
-    --rpg-control-bg: var(--primary-color);
-    --rpg-control-border: var(--primary-color);
+    --rpg-control-bg: var(--rpg-ink);
+    --rpg-control-border: var(--rpg-ink);
     --rpg-control-radius: 0;
     --rpg-control-hover-bg: rgb(130, 92, 52);
-    --rpg-control-focus: var(--primary-color);
-    --rpg-control-pressed-fg: var(--primary-color);
+    --rpg-control-focus: var(--rpg-ink);
+    --rpg-control-pressed-fg: var(--rpg-ink);
     --rpg-control-pressed-bg: var(--secondary-color);
     --rpg-control-pressed-hover-bg: rgb(243, 219, 193);
-    --rpg-control-highlight: var(--primary-color);
+    --rpg-control-highlight: var(--rpg-ink);
     --rpg-control-highlight-opacity: 0.12;
 }
 
@@ -45,7 +45,7 @@ label,
 th,
 .primary-background,
 .attribute {
-    background-color: var(--primary-color);
+    background-color: var(--rpg-ink);
     color: var(--secondary-color);
 }
 
@@ -70,7 +70,7 @@ th {
 /*Banner tabs are cut off diagonally at their right edge*/
 label {
     align-self: start;
-    border: 1px solid var(--primary-color);
+    border: 1px solid var(--rpg-ink);
     padding-right: 14px;
     clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
 }
@@ -132,7 +132,7 @@ select {
 /*The dropdown list is painted by the system, so it needs an opaque colour of its own*/
 option {
     background-color: var(--secondary-color);
-    color: var(--primary-color);
+    color: var(--rpg-ink);
 }
 
 #attributes thead {
@@ -157,14 +157,14 @@ option {
 #attributes thead,
 #attributes thead th {
     background: none;
-    color: var(--primary-color);
+    color: var(--rpg-ink);
     font-size: 9px;
     padding-bottom: 0px;
 }
 
 #attributes th:nth-child(n+3),
 #attributes td:nth-child(n+3) {
-    border-left: 1px solid var(--line-color);
+    border-left: 1px solid var(--rpg-line-color);
 }
 
 #dread>* {
@@ -264,7 +264,7 @@ h2,
 h3 {
     margin: 0px;
     margin-right: auto;
-    color: var(--primary-color);
+    color: var(--rpg-ink);
     text-align: left;
     font-weight: normal;
     letter-spacing: 0.08em;
@@ -291,7 +291,7 @@ table {
 }
 
 h3 input {
-    color: var(--primary-color);
+    color: var(--rpg-ink);
     background: var(--secondary-color);
     border: none;
     text-align: center;
@@ -299,7 +299,7 @@ h3 input {
 
 thead,
 th {
-    background: var(--primary-color);
+    background: var(--rpg-ink);
     color: var(--secondary-color);
 }
 
@@ -318,7 +318,7 @@ tbody tr th {
 }
 
 #hit-location>div>div {
-    border: 1px solid var(--primary-color);
+    border: 1px solid var(--rpg-ink);
     padding: 10px;
 }
 
@@ -334,12 +334,12 @@ without end; the diagram's painter gets the canvas's own size instead*/
 }
 
 .svg-border {
-    stroke: var(--primary-color);
+    stroke: var(--rpg-ink);
     fill: none;
 }
 
 .svg-fill {
-    fill: var(--primary-color);
+    fill: var(--rpg-ink);
 }
 
 .svg-fill-secondary {
@@ -366,8 +366,8 @@ textarea,
 select {
     background-color: transparent;
     border: none;
-    border-bottom: 1px solid var(--line-color);
-    color: var(--primary-color);
+    border-bottom: 1px solid var(--rpg-line-color);
+    color: var(--rpg-ink);
     font-family: inherit;
     font-size: 15px;
     padding: 0px 2px;
@@ -395,11 +395,11 @@ input[type="checkbox"] {
     width: 13px;
     height: 13px;
     margin: 2px;
-    border: 1px solid var(--line-color);
+    border: 1px solid var(--rpg-line-color);
 }
 
 input[type="checkbox"]:checked {
-    background: var(--primary-color);
+    background: var(--rpg-ink);
 }
 
 input:focus,
@@ -411,12 +411,12 @@ select:focus {
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-    outline: 1px solid var(--primary-color);
+    outline: 1px solid var(--rpg-ink);
 }
 
 th,
 td {
-    border: 1px solid var(--line-color);
+    border: 1px solid var(--rpg-line-color);
 }
 
 th {
