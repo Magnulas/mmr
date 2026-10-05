@@ -5,18 +5,16 @@ import '@mmr/web-components/css/default.css'
 import '../samples/assets/css/fonts.css'
 import '../samples/assets/css/rpg.css'
 
-import { addons } from 'storybook/preview-api';
-import { STORY_CHANGED } from 'storybook/internal/core-events';
-
 import { bootDocument, cloneWithState, downloadBlob, type DocumentHandle, type Keymap } from '@mmr/document';
 import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document';
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content';
+import { storyInstance } from '@mmr/site/stories/story-instance';
 
 type StoryArgs = {
     path: string
 }
 
-let sheetDocument: DocumentHandle | undefined
+const sheetDocument = storyInstance<DocumentHandle>()
 
 /*Storybook serves this from .storybook/middleware.js, built from source on request; the published sheets load the same entry from the site's lib/*/
 const editorWindowScript = '/lib/formula-editor-window.bundle.js'
@@ -35,8 +33,7 @@ const meta = {
             // The published sheets boot in their <head>; the story renders
             // only the body, so boot here. The previous story's document is
             // disconnected first, or it keeps working on that canvas.
-            sheetDocument?.disconnect()
-            sheetDocument = await bootDocument({
+            const booted = await sheetDocument(() => bootDocument({
                 formulas: { root: context.canvasElement },
                 editor: { windowScript: editorWindowScript },
                 // Not the sheets' sharing Ctrl+S: the saver below writes plain
@@ -45,13 +42,8 @@ const meta = {
                 share: false,
                 download: false,
                 persistence: false,
-            })
-            bindSaveCharacterSheet(sheetDocument.keymap, context.canvasElement, context.args.path, context.loaded.styleSheets, context.loaded.sheet)
-
-            addons.getChannel().once(STORY_CHANGED, () => {
-                sheetDocument?.disconnect()
-                sheetDocument = undefined
-            })
+            }))
+            bindSaveCharacterSheet(booted.keymap, context.canvasElement, context.args.path, context.loaded.styleSheets, context.loaded.sheet)
         }
     ],
     loaders: [

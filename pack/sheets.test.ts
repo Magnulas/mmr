@@ -5,26 +5,25 @@
  */
 import { describe, expect, test } from "vitest"
 import fs from "fs/promises"
-import os from "os"
 import path from "path"
 import { buildSheet, discoverSheets, fileNames, siteBase } from "./sheets"
+import { tempFolder, writeFiles } from "./temp-files"
 
 async function gameFolder(root: string, name: string, fragments: Record<string, string>, css: string[] = []) {
     const dir = path.join(root, name)
-    await fs.mkdir(path.join(dir, "html"), { recursive: true })
-    await fs.mkdir(path.join(dir, "assets/css"), { recursive: true })
-    for (const [file, html] of Object.entries(fragments)) await fs.writeFile(path.join(dir, "html", file), html)
-    for (const file of css) await fs.writeFile(path.join(dir, "assets/css", file), "")
-    await fs.writeFile(path.join(dir, "sheet.json"), JSON.stringify({ lang: "sv", title: "Titel", description: "Beskrivning" }))
+    await writeFiles(dir, {
+        ...Object.fromEntries(Object.entries(fragments).map(([file, html]) => [`html/${file}`, html])),
+        ...Object.fromEntries(css.map(file => [`assets/css/${file}`, ""])),
+        "sheet.json": JSON.stringify({ lang: "sv", title: "Titel", description: "Beskrivning" }),
+    })
     return dir
 }
 
 describe("discoverSheets", () => {
     test("takes a folder with fragments and skips files and folders without them", async () => {
-        const root = await fs.mkdtemp(path.join(os.tmpdir(), "sheets-"))
+        const root = await tempFolder("sheets-", { "notes.txt": "" })
         await gameFolder(root, "Game", { "001 a.html": "<p></p>" })
         await fs.mkdir(path.join(root, "Empty"))
-        await fs.writeFile(path.join(root, "notes.txt"), "")
 
         expect((await discoverSheets(root)).map(s => s.dir)).toEqual(["Game"])
     })
@@ -32,8 +31,7 @@ describe("discoverSheets", () => {
 
 describe("fileNames", () => {
     test("takes only the files of the extension, sorted by code point", async () => {
-        const dir = await fs.mkdtemp(path.join(os.tmpdir(), "names-"))
-        for (const name of ["010 b.html", "009 a.html", "002 ä.html", "001 z.css", "003 c.html.bak"]) await fs.writeFile(path.join(dir, name), "")
+        const dir = await tempFolder("names-", Object.fromEntries(["010 b.html", "009 a.html", "002 ä.html", "001 z.css", "003 c.html.bak"].map(name => [name, ""])))
         await fs.mkdir(path.join(dir, "004 d.html"))
 
         expect(await fileNames(dir, ".html")).toEqual(["002 ä.html", "009 a.html", "010 b.html"])
@@ -46,7 +44,7 @@ describe("fileNames", () => {
 
 describe("buildSheet", () => {
     test("makes the fragments' URLs absolute against the site's base and links the game's stylesheets", async () => {
-        const root = await fs.mkdtemp(path.join(os.tmpdir(), "sheets-"))
+        const root = await tempFolder("sheets-")
         await gameFolder(root, "Game", { "001 a.html": '<img src="assets/images/frame.webp">' }, ["game.css"])
         const [sheet] = await discoverSheets(root)
 

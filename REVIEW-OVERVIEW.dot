@@ -1,0 +1,73 @@
+// Resolution order of the @mmr/site review items: resolve top first; an item made obsolete by another sits below it.
+digraph review {
+    rankdir=TB;
+    node [shape=box, fontsize=10];
+
+    subgraph cluster_naming_and_checks {
+        label="Sheets, naming and checks";
+        B1 [label="B1 Cascade layers hide drop/lock feedback\n1. BUGS.md:9"];
+        B3 [label="B3 Unnamed sheet has an empty title\n1. BUGS.md:27"];
+        B6 [label="B6 Spanning cell named after wrong heading\n1. BUGS.md:48"];
+        B7 [label="B7 Stylesheet check skips rule after @layer statement\n1. BUGS.md:54"];
+        T3 [label="T3 Regression tests for this review's bugs\n4. TEST-COVERAGE.md:32"];
+        P1 [label="P1 Name fields in a summary and a section's only field\n6. PACKAGE-IMPROVEMENTS.md:5"];
+        N1 [label="N1 validate warns about unnamed fields\nNEW-FEATURES.md:3"];
+        A3 [label="A3 Let document's fingerprint fix settle untouched sheets\n5. ARCHITECTURE-IMPROVEMENTS.md:24"];
+        docB3 [label="document B3 Formula outputs make an untouched page look edited\nmmr/1. BUGS.md:20", style=dashed];
+
+        B1 -> T3;
+        B3 -> T3;
+        B6 -> T3;
+        B7 -> T3;
+        B6 -> P1 -> N1;
+        B3 -> A3;
+        docB3 -> A3;
+    }
+
+    subgraph cluster_upgrade {
+        label="Upgrade page";
+        B2 [label="B2 Upgrade accepts files too old to run\n1. BUGS.md:18"];
+        B8 [label="B8 Upgrade rewrites typed text\n1. BUGS.md:60"];
+        T2 [label="T2 The upgrade page, end to end\n4. TEST-COVERAGE.md:23"];
+        B2 -> T2;
+        B8 -> T2;
+    }
+
+    subgraph cluster_storybook {
+        label="Storybook";
+        A2 [label="A2 Storybook builds sheets through pack/sheets.ts\n5. ARCHITECTURE-IMPROVEMENTS.md:18"];
+        B5 [label="B5 Storybook's defaults above the layers\n1. BUGS.md:42"];
+        R1 [label="R1 Imports that climb out or use undeclared paths\n2. CODE-REFACTOR.md:5"];
+        A2 -> B5 -> R1;
+    }
+
+    subgraph cluster_sharing {
+        label="Sharing";
+        B4 [label="B4 Peers strip images and heading handlers\n1. BUGS.md:33"];
+        SEC2 [label="SEC2 No Content-Security-Policy (ask owner)\n3. SECURITY-ISSUES.md:17"];
+        B4 -> SEC2;
+    }
+
+    subgraph cluster_lib {
+        label="lib/ bundles";
+        A1 [label="A1 Drop per-feature bundles no sheet loads\n5. ARCHITECTURE-IMPROVEMENTS.md:11"];
+        P4 [label="P4 README out of date\n6. PACKAGE-IMPROVEMENTS.md:25"];
+        docA5 [label="document A5 Per-feature lib entries still loaded?\nmmr/5. ARCHITECTURE-IMPROVEMENTS.md:29", style=dashed];
+        A1 -> P4;
+        A1 -> docA5;
+    }
+
+    subgraph cluster_independent {
+        label="Independent";
+        SEC1 [label="SEC1 Pin by commit rather than tag\n3. SECURITY-ISSUES.md:11"];
+        T1 [label="T1 Reopen the file Ctrl+S saves\n4. TEST-COVERAGE.md:17"];
+        T4 [label="T4 Test data taken from the sheets\n4. TEST-COVERAGE.md:39"];
+        R2 [label="R2 One committed-equals-built check\n2. CODE-REFACTOR.md:15"];
+        P2 [label="P2 One thead per table, no closed attribute\n6. PACKAGE-IMPROVEMENTS.md:15"];
+        P3 [label="P3 MC weapon formula in README style\n6. PACKAGE-IMPROVEMENTS.md:20"];
+        O1 [label="O1 Re-encode the three largest images\n7. OPTIMIZATION.md:5"];
+        O2 [label="O2 Shared fonts as WOFF2\n7. OPTIMIZATION.md:13"];
+        O3 [label="O3 Editor bundle fetched at boot\n7. OPTIMIZATION.md:18"];
+        O4 [label="O4 Upgrade page loads the save chunk\n7. OPTIMIZATION.md:23"];
+    }
+}

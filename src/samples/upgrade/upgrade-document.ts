@@ -3,6 +3,7 @@
  * in it, so the page needs no request to find it. Without a release there is nothing to upgrade to, and it says so.
  */
 import type { Release } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
+import { scriptJson } from '@mmr/site/src/samples/html-escape'
 
 export function upgradeDocument(release: Release | null): string {
     const form = release == null
@@ -18,7 +19,7 @@ export function upgradeDocument(release: Release | null): string {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Moves a saved character sheet to the latest release of the site.">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-    <script type="application/json" id="release">${JSON.stringify(release).replaceAll('</', '<\\/')}</script>
+    <script type="application/json" id="release">${scriptJson(release)}</script>
     <script src="../lib/upgrade.bundle.js" type="module"></script>
 </head>
 <body>

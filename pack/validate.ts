@@ -6,7 +6,7 @@ import path from 'path'
 import fs from 'fs/promises'
 
 import { buildSheet, buildUpgradePage, discoverSheets, fileNames, root, siteBase, upgradePagePath } from './sheets'
-import { checkAssets, checkFormulas, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet, type Finding, type UrlSource } from './checks'
+import { checkAssets, checkFormulas, error, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet, type Finding, type UrlSource } from './checks'
 
 const repoRoot = path.join(import.meta.dirname, '..')
 const relative = (file: string) => path.relative(repoRoot, file)
@@ -56,7 +56,7 @@ async function run() {
         try {
             built = await buildSheet(sheet)
         } catch (e) {
-            findings.push({ level: 'error', message: `${sheet.dir}: ${(e as Error).message}` })
+            findings.push(error(`${sheet.dir}: ${(e as Error).message}`))
             continue
         }
         findings.push(...checkFormulas(sheet.dir, built), ...checkPinnable(sheet.dir, built, siteBase))
@@ -67,12 +67,12 @@ async function run() {
         if (process.env.SITE_BASE == null) {
             const committedPath = path.join(dirPath, 'character-sheet.html')
             const committed = await fs.readFile(committedPath, 'utf8').catch(() => null)
-            if (committed !== built) findings.push({ level: 'error', message: `${relative(committedPath)} is not what its sources build, run npm run build-samples` })
+            if (committed !== built) findings.push(error(`${relative(committedPath)} is not what its sources build, run npm run build-samples`))
         }
     }
     for (const { file, text } of sharedCss) findings.push(...checkStylesheet(relative(file), text, builtSheets))
     if (process.env.SITE_BASE == null && await fs.readFile(upgradePagePath, 'utf8').catch(() => null) !== buildUpgradePage())
-        findings.push({ level: 'error', message: `${relative(upgradePagePath)} is not what its source builds, run npm run build-samples` })
+        findings.push(error(`${relative(upgradePagePath)} is not what its source builds, run npm run build-samples`))
     findings.push(...await checkAssets(urlSources, assetDirs, { siteBase, repoRoot }))
     findings.push(...await checkWasmReferences(path.join(repoRoot, 'lib')))
 

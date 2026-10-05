@@ -5,6 +5,8 @@
  * server's, so a sheet saved from a story loads this working tree's hooks
  * rather than the published ones.
  */
+import { escapeAttribute, escapeText, scriptJson } from '@mmr/site/src/samples/html-escape'
+
 export interface CharacterSheetDocumentOptions {
     /** The language the sheet is written in, ex "sv". */
     lang: string
@@ -45,27 +47,27 @@ export function characterSheetDocument({
     baseHref,
     pin,
 }: CharacterSheetDocumentOptions): string {
-    const base = baseHref == null ? '' : `\n    <base href="${attr(baseHref)}">`
-    const cssLinks = styleSheets.map(url => `<link rel="stylesheet" href="${attr(url)}">`).join('\n    ')
+    const base = baseHref == null ? '' : `\n    <base href="${escapeAttribute(baseHref)}">`
+    const cssLinks = styleSheets.map(url => `<link rel="stylesheet" href="${escapeAttribute(url)}">`).join('\n    ')
     /*Sharing touches the sheet only, never the rest of the page (@mmr/document's ARCHITECTURE A9)*/
     const share = [{ root: `#${SHEET_ID}` }]
-    const config = `\n    <script type="application/mmr+json">${json(pin == null ? { share } : { share, pin })}</script>`
+    const config = `\n    <script type="application/mmr+json">${scriptJson(pin == null ? { share } : { share, pin })}</script>`
 
     return `<!DOCTYPE html>
-<html lang="${attr(lang)}">
+<html lang="${escapeAttribute(lang)}">
 <head>
-    <title data-formula-selector-text="#name" data-formula-expression-text="name.value">${text(title)}</title>
+    <title data-formula-selector-text="#name" data-formula-expression-text="name.value">${escapeText(title)}</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="${attr(description)}">${base}
-    <link rel="icon" href="${attr(samplesRoot)}assets/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="${attr(samplesRoot)}assets/css/mmr.default.css">
-    <link rel="stylesheet" href="${attr(samplesRoot)}assets/css/fonts.css">
-    <link rel="stylesheet" href="${attr(samplesRoot)}assets/css/rpg.css">
+    <meta name="description" content="${escapeAttribute(description)}">${base}
+    <link rel="icon" href="${escapeAttribute(samplesRoot)}assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/mmr.default.css">
+    <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/fonts.css">
+    <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/rpg.css">
     ${cssLinks}
-    <link rel="stylesheet" href="${attr(samplesRoot)}assets/css/print.css" media="print">${config}
-    <script src="${attr(libRoot)}mmr.bundle.js" type="module"></script>
-    <script src="${attr(libRoot)}mmr.documents.js" type="module"></script>
+    <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/print.css" media="print">${config}
+    <script src="${escapeAttribute(libRoot)}mmr.bundle.js" type="module"></script>
+    <script src="${escapeAttribute(libRoot)}mmr.documents.js" type="module"></script>
 </head>
 <body spellcheck="false">
     <mmr-dynamic-grid id="${SHEET_ID}">
@@ -74,17 +76,4 @@ export function characterSheetDocument({
 </body>
 </html>
 `
-}
-
-function text(value: string): string {
-    return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-}
-
-function attr(value: string): string {
-    return text(value).replaceAll('"', '&quot;')
-}
-
-/*A script's content is raw text, where only an end tag could cut it short*/
-function json(value: unknown): string {
-    return JSON.stringify(value).replaceAll('</', '<\\/')
 }

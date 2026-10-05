@@ -4,9 +4,8 @@
  * silence, so each one is shown to catch its mistake and to let the valid form pass.
  */
 import { describe, expect, test } from "vitest"
-import fs from "fs/promises"
-import os from "os"
 import path from "path"
+import { tempFolder } from "./temp-files"
 import { checkAssets, checkFormulas, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, noProductionOrigin, parseSheet } from "./checks"
 
 const messages = (findings: { message: string }[]) => findings.map(f => f.message)
@@ -85,11 +84,7 @@ describe("checkFormulas", () => {
 describe("checkAssets", () => {
     let dir: string
     const setup = async () => {
-        dir = await fs.mkdtemp(path.join(os.tmpdir(), "assets-"))
-        await fs.mkdir(path.join(dir, "assets/fonts"), { recursive: true })
-        await fs.writeFile(path.join(dir, "assets/frame.png"), "")
-        await fs.writeFile(path.join(dir, "assets/a b.svg"), "")
-        await fs.writeFile(path.join(dir, "assets/fonts/unused.ttf"), "")
+        dir = await tempFolder("assets-", { "assets/frame.png": "", "assets/a b.svg": "", "assets/fonts/unused.ttf": "" })
     }
 
     test("reports a relative file that does not exist", async () => {
@@ -164,19 +159,13 @@ describe("checkPinnable", () => {
 })
 
 describe("checkWasmReferences", () => {
-    async function libWith(files: Record<string, string>) {
-        const dir = await fs.mkdtemp(path.join(os.tmpdir(), "lib-"))
-        for (const [name, text] of Object.entries(files)) await fs.writeFile(path.join(dir, name), text)
-        return dir
-    }
-
     test("passes the one chunk referencing the wasm", async () => {
-        const dir = await libWith({ "engine-abc.js": 'import "./formula_wasm_bg-abc.wasm"', "plain.bundle.js": "export {}" })
+        const dir = await tempFolder("lib-", { "engine-abc.js": 'import "./formula_wasm_bg-abc.wasm"', "plain.bundle.js": "export {}" })
         expect(messages(await checkWasmReferences(dir))).toEqual([])
     })
 
     test("reports two scripts referencing the wasm, each of which would instantiate an engine", async () => {
-        const dir = await libWith({ "engine.bundle.js": 'import "./formula_wasm_bg-abc.wasm"', "other.bundle.js": 'import "./formula_wasm_bg-abc.wasm"' })
+        const dir = await tempFolder("lib-", { "engine.bundle.js": 'import "./formula_wasm_bg-abc.wasm"', "other.bundle.js": 'import "./formula_wasm_bg-abc.wasm"' })
         expect(messages(await checkWasmReferences(dir))).toEqual(["the formula engine's wasm is referenced by lib/engine.bundle.js and lib/other.bundle.js in lib/, rather than by the one chunk its entries share"])
     })
 })

@@ -1,9 +1,8 @@
 import { html } from 'lit';
 import type { Meta, StoryObj } from '@storybook/web-components';
-import { addons } from 'storybook/preview-api';
-import { STORY_CHANGED } from 'storybook/internal/core-events';
 
 import { monitorDataFormulas, type FormulaMonitorHandle } from '@mmr/document';
+import { storyInstance } from '@mmr/site/stories/story-instance';
 
 type Variables = {
     [variable: string]: number
@@ -17,19 +16,13 @@ type Args = {
     }>
 }
 
-let monitor: FormulaMonitorHandle | undefined
+const monitor = storyInstance<FormulaMonitorHandle>()
 
 const meta = {
     title: 'Example/DataFormula',
     tags: ['autodocs'],
-    afterEach: ({ canvasElement }) => {
-        /*A re-render runs this again without STORY_CHANGED, so the previous monitor goes first*/
-        monitor?.disconnect()
-        monitor = monitorDataFormulas(canvasElement)
-        addons.getChannel().once(STORY_CHANGED, () => {
-            monitor?.disconnect()
-            monitor = undefined
-        })
+    afterEach: async ({ canvasElement }) => {
+        await monitor(() => monitorDataFormulas(canvasElement))
     },
 
 } satisfies Meta<Args>;

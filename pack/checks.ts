@@ -15,8 +15,8 @@ export interface Finding {
     message: string
 }
 
-const error = (message: string): Finding => ({ level: 'error', message })
-const warning = (message: string): Finding => ({ level: 'warning', message })
+export const error = (message: string): Finding => ({ level: 'error', message })
+export const warning = (message: string): Finding => ({ level: 'warning', message })
 
 const voidElements = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'])
 /*Closed by the parser when their parent closes, so leaving out their end tag is valid*/
