@@ -196,10 +196,13 @@ export function checkStylesheet(file: string, css: string, sheets: Document[]): 
     return findings
 }
 
-/*The selectors of every rule, @-rule preludes left out; a list is split at the commas outside parentheses*/
+/*
+The selectors of every rule, @-rule preludes left out; a list is split at the commas outside parentheses. Statement
+at-rules (`@layer a, b;`, `@import …;`) go first, or the rule after one would be read as part of its prelude.
+*/
 function selectorsOf(css: string): string[] {
     const selectors: string[] = []
-    for (const [, head] of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+    for (const [, head] of css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@[a-z-]+[^;{}]*;/gi, '').matchAll(/([^{}]+)\{[^{}]*\}/g)) {
         const list = head.trim()
         if (list.startsWith('@')) continue
         let depth = 0, start = 0

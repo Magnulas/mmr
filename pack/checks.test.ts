@@ -140,6 +140,12 @@ describe("checkStylesheet", () => {
         expect(checkStylesheet("s.css", "input:focus-visible, input:hover { x: y } ::part(cell) { x: y } :root { --t: 1 } @media (max-width: 600px) { .a { x: y } } @font-face { font-family: F }", sheets)).toEqual([])
     })
 
+    test("checks a rule after a statement at-rule, and a rule inside a layer block", () => {
+        expect(checkStylesheet("s.css", "@layer a, b;\n.missing { x: y }", sheets)).toEqual([{ level: "warning", message: 's.css: ".missing" matches nothing in the sheets' }])
+        expect(checkStylesheet("s.css", "@import url(x.css);\n.missing { x: y }", sheets)).toHaveLength(1)
+        expect(checkStylesheet("s.css", "@layer a { .missing { x: y } .a { x: y } }", sheets)).toEqual([{ level: "warning", message: 's.css: ".missing" matches nothing in the sheets' }])
+    })
+
     test("checks a shared stylesheet against every sheet", () => {
         const other = parseSheet('<!DOCTYPE html><html><body><p></p></body></html>')
         expect(checkStylesheet("s.css", "p { x: y }", [...sheets, other])).toEqual([])
