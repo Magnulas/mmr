@@ -80,6 +80,7 @@ around it. So the names are set through aria-labelledby, as a sighted reader fin
 - each label names the fields it stands beside: the next element, or the fields in it; the fields of the
   next cell, for a label alone in its cell; the element before it, for a label written after its field
 - the first cell of a table row, when it is text the player can edit, names the fields of that row
+- a field in a section's summary, and a section's only field, is named by the summary's heading, or the summary
 - a counter is named by the heading of its section
 A plain label also gets `for` its one field with an id, so clicking it focuses the field; an editable label
 doesn't, since clicking it is how its text is edited.
@@ -119,6 +120,15 @@ function nameFields(root: DocumentFragment, nextLabelId: () => string) {
     for (const cell of Array.from(root.querySelectorAll("tr > td:first-child[contenteditable]"))) {
         if (cell.children.length > 0 || cell.textContent!.trim() === "") continue
         name([cell], unnamed(Array.from(cell.parentElement!.children).slice(1).flatMap(c => Array.from(c.querySelectorAll(fieldSelector)))))
+    }
+    const summaryHeading = (summary: Element) => summary.querySelector(":is(h1, h2, h3, h4, label, [contenteditable])") ?? summary
+    //Innermost first, so a section's only field is named by its own summary rather than an enclosing one's
+    for (const details of Array.from(root.querySelectorAll("details")).reverse()) {
+        const summary = details.querySelector(":scope > summary")
+        if (summary == null) continue
+        name([summaryHeading(summary)], unnamed(summary.querySelectorAll(fieldSelector)))
+        const fields = Array.from(details.querySelectorAll(fieldSelector)).filter(field => !summary.contains(field))
+        if (fields.length === 1) name([summaryHeading(summary)], unnamed(fields))
     }
     for (const counter of unnamed(root.querySelectorAll("mmr-state-counter"))) {
         const heading = counter.closest("details")?.querySelector(":scope > summary :is(h1, h2, h3, h4, label)")

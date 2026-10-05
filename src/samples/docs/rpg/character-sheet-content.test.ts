@@ -97,6 +97,30 @@ describe("characterSheetContent's field names", () => {
         expect(label.htmlFor).toBe("name")
     })
 
+    describe("in a section", () => {
+        const nameOf = (host: HTMLElement, field: Element) => field.getAttribute("aria-labelledby")?.split(" ").map(id => host.querySelector(`#${id}`)!)
+
+        test("names a field in its summary by the summary's heading", () => {
+            const host = build("<details><summary><h3>Heading</h3><input></summary><input><input></details>")
+            expect(nameOf(host, host.querySelector("summary input")!)).toEqual([host.querySelector("h3")])
+        })
+
+        test("names a field in a summary without a heading by the summary", () => {
+            const host = build("<details><summary>Heading <input></summary></details>")
+            expect(nameOf(host, host.querySelector("input")!)).toEqual([host.querySelector("summary")])
+        })
+
+        test("names the only field of a section by its summary", () => {
+            const host = build("<details><summary>Outer</summary><details><summary>Inner</summary><textarea></textarea></details></details>")
+            expect(nameOf(host, host.querySelector("textarea")!)).toEqual([host.querySelector("details details > summary")])
+        })
+
+        test("leaves the fields of a section with several to the other rules", () => {
+            const host = build("<details><summary>Heading</summary><textarea></textarea><textarea></textarea></details>")
+            expect(Array.from(host.querySelectorAll("textarea"), field => nameOf(host, field))).toEqual([undefined, undefined])
+        })
+    })
+
     test("leaves clicking an editable label to editing it", () => {
         const host = build('<label contenteditable>Label</label><input id="field">')
         expect(host.querySelector("input")!.getAttribute("aria-labelledby")).toBe(host.querySelector("label")!.id)

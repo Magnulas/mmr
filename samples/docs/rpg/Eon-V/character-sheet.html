@@ -858,10 +858,10 @@
 <mmr-resize-handle draggable="true" slot="slot21">
     <details open="" class="section">
         <summary>
-            <h2 contenteditable="">Regelanteckningar</h2>
+            <h2 contenteditable="" id="rpg-label-97">Regelanteckningar</h2>
         </summary>
         <mmr-block>
-            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
+            <mmr-resize-handle draggable="true"><textarea aria-labelledby="rpg-label-97"></textarea></mmr-resize-handle>
         </mmr-block>
     </details>
 </mmr-resize-handle>
@@ -874,7 +874,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col" id="rpg-label-97"></th>
+                        <th scope="col" id="rpg-label-98"></th>
                         <th scope="col" contenteditable="">Summa</th>
                         <th scope="col" contenteditable="">Avdrag</th>
                         <th scope="col" contenteditable="">Grundutm.</th>
@@ -882,31 +882,31 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="total.value < 9" aria-labelledby="rpg-label-97" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="total.value < 9" aria-labelledby="rpg-label-98" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
                         <td>0-8</td>
                         <td>-</td>
                         <td>0</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="9 <= total.value &amp;&amp; total.value < 17" aria-labelledby="rpg-label-97" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="9 <= total.value &amp;&amp; total.value < 17" aria-labelledby="rpg-label-98" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
                         <td>9-16</td>
                         <td>-</td>
                         <td>1</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="17 <= total.value &amp;&amp; total.value < 25" aria-labelledby="rpg-label-97" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="17 <= total.value &amp;&amp; total.value < 25" aria-labelledby="rpg-label-98" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
                         <td>17-24</td>
                         <td>-1T6</td>
                         <td>2</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="25 <= total.value &amp;&amp; total.value < 33" aria-labelledby="rpg-label-97" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="25 <= total.value &amp;&amp; total.value < 33" aria-labelledby="rpg-label-98" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
                         <td>25-32</td>
                         <td>-2T6</td>
                         <td>4</td>
                     </tr>
                     <tr>
-                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="total.value >= 33" aria-labelledby="rpg-label-97" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
+                        <td><input type="radio" name="belastning" data-formula-selector-checked="#total-belastning -> total" data-formula-expression-checked="total.value >= 33" aria-labelledby="rpg-label-98" class="rpg-derived" aria-readonly="true" tabindex="-1"></td>
                         <td>33-40</td>
                         <td>-2T6</td>
                         <td>6</td>
@@ -930,73 +930,46 @@
             <table id="rustning" class="rustning">
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-98">Rustningsdel</th>
-                        <th scope="col" contenteditable="" id="rpg-label-100">Hugg</th>
-                        <th scope="col" contenteditable="" id="rpg-label-101">Kross</th>
-                        <th scope="col" contenteditable="" id="rpg-label-102">Stick</th>
-                        <th scope="col" contenteditable="" id="rpg-label-103">Belastning</th>
-                        <th scope="col" contenteditable="" id="rpg-label-104">Egenskaper</th>
+                        <th scope="col" contenteditable="" id="rpg-label-99">Rustningsdel</th>
+                        <th scope="col" contenteditable="" id="rpg-label-101">Hugg</th>
+                        <th scope="col" contenteditable="" id="rpg-label-102">Kross</th>
+                        <th scope="col" contenteditable="" id="rpg-label-103">Stick</th>
+                        <th scope="col" contenteditable="" id="rpg-label-104">Belastning</th>
+                        <th scope="col" contenteditable="" id="rpg-label-105">Egenskaper</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td id="rpg-label-99">
+                        <td id="rpg-label-100">
                             <div>
-                                <input type="checkbox" aria-labelledby="rpg-label-98">
+                                <input type="checkbox" aria-labelledby="rpg-label-99">
                                 <label contenteditable="">1 Huvud</label>
-                                <input aria-labelledby="rpg-label-98">
+                                <input aria-labelledby="rpg-label-99">
                             </div>
                         </td>
                         <td>
-                            <input type="number" aria-labelledby="rpg-label-99 rpg-label-100">
+                            <input type="number" aria-labelledby="rpg-label-100 rpg-label-101">
                         </td>
                         <td>
-                            <input type="number" aria-labelledby="rpg-label-99 rpg-label-101">
+                            <input type="number" aria-labelledby="rpg-label-100 rpg-label-102">
                         </td>
                         <td>
-                            <input type="number" aria-labelledby="rpg-label-99 rpg-label-102">
+                            <input type="number" aria-labelledby="rpg-label-100 rpg-label-103">
                         </td>
                         <td>
-                            <input type="number" aria-labelledby="rpg-label-99 rpg-label-103">
+                            <input type="number" aria-labelledby="rpg-label-100 rpg-label-104">
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-99 rpg-label-104"></textarea></mmr-resize-handle>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td id="rpg-label-105">
-                            <div>
-                                <input type="checkbox" aria-labelledby="rpg-label-98">
-                                <label contenteditable="">2-4 Torso</label>
-                                <input aria-labelledby="rpg-label-98">
-                            </div>
-                        </td>
-                        <td>
-                            <input type="number" aria-labelledby="rpg-label-105 rpg-label-100">
-                        </td>
-                        <td>
-                            <input type="number" aria-labelledby="rpg-label-105 rpg-label-101">
-                        </td>
-                        <td>
-                            <input type="number" aria-labelledby="rpg-label-105 rpg-label-102">
-                        </td>
-                        <td>
-                            <input type="number" aria-labelledby="rpg-label-105 rpg-label-103">
-                        </td>
-                        <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-105 rpg-label-104"></textarea></mmr-resize-handle>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-100 rpg-label-105"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                     <tr>
                         <td id="rpg-label-106">
                             <div>
-                                <input type="checkbox" aria-labelledby="rpg-label-98">
-                                <label contenteditable="">5-6 V. arm</label>
-                                <input aria-labelledby="rpg-label-98">
+                                <input type="checkbox" aria-labelledby="rpg-label-99">
+                                <label contenteditable="">2-4 Torso</label>
+                                <input aria-labelledby="rpg-label-99">
                             </div>
-                        </td>
-                        <td>
-                            <input type="number" aria-labelledby="rpg-label-106 rpg-label-100">
                         </td>
                         <td>
                             <input type="number" aria-labelledby="rpg-label-106 rpg-label-101">
@@ -1008,19 +981,19 @@
                             <input type="number" aria-labelledby="rpg-label-106 rpg-label-103">
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-106 rpg-label-104"></textarea></mmr-resize-handle>
+                            <input type="number" aria-labelledby="rpg-label-106 rpg-label-104">
+                        </td>
+                        <td>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-106 rpg-label-105"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                     <tr>
                         <td id="rpg-label-107">
                             <div>
-                                <input type="checkbox" aria-labelledby="rpg-label-98">
-                                <label contenteditable="">7-8 H. arm</label>
-                                <input aria-labelledby="rpg-label-98">
+                                <input type="checkbox" aria-labelledby="rpg-label-99">
+                                <label contenteditable="">5-6 V. arm</label>
+                                <input aria-labelledby="rpg-label-99">
                             </div>
-                        </td>
-                        <td>
-                            <input type="number" aria-labelledby="rpg-label-107 rpg-label-100">
                         </td>
                         <td>
                             <input type="number" aria-labelledby="rpg-label-107 rpg-label-101">
@@ -1032,19 +1005,19 @@
                             <input type="number" aria-labelledby="rpg-label-107 rpg-label-103">
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-107 rpg-label-104"></textarea></mmr-resize-handle>
+                            <input type="number" aria-labelledby="rpg-label-107 rpg-label-104">
+                        </td>
+                        <td>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-107 rpg-label-105"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                     <tr>
                         <td id="rpg-label-108">
                             <div>
-                                <input type="checkbox" aria-labelledby="rpg-label-98">
-                                <label contenteditable="">9 V. ben</label>
-                                <input aria-labelledby="rpg-label-98">
+                                <input type="checkbox" aria-labelledby="rpg-label-99">
+                                <label contenteditable="">7-8 H. arm</label>
+                                <input aria-labelledby="rpg-label-99">
                             </div>
-                        </td>
-                        <td>
-                            <input type="number" aria-labelledby="rpg-label-108 rpg-label-100">
                         </td>
                         <td>
                             <input type="number" aria-labelledby="rpg-label-108 rpg-label-101">
@@ -1056,19 +1029,19 @@
                             <input type="number" aria-labelledby="rpg-label-108 rpg-label-103">
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-108 rpg-label-104"></textarea></mmr-resize-handle>
+                            <input type="number" aria-labelledby="rpg-label-108 rpg-label-104">
+                        </td>
+                        <td>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-108 rpg-label-105"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                     <tr>
                         <td id="rpg-label-109">
                             <div>
-                                <input type="checkbox" aria-labelledby="rpg-label-98">
-                                <label contenteditable="">10 H. ben</label>
-                                <input aria-labelledby="rpg-label-98">
+                                <input type="checkbox" aria-labelledby="rpg-label-99">
+                                <label contenteditable="">9 V. ben</label>
+                                <input aria-labelledby="rpg-label-99">
                             </div>
-                        </td>
-                        <td>
-                            <input type="number" aria-labelledby="rpg-label-109 rpg-label-100">
                         </td>
                         <td>
                             <input type="number" aria-labelledby="rpg-label-109 rpg-label-101">
@@ -1080,7 +1053,34 @@
                             <input type="number" aria-labelledby="rpg-label-109 rpg-label-103">
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-109 rpg-label-104"></textarea></mmr-resize-handle>
+                            <input type="number" aria-labelledby="rpg-label-109 rpg-label-104">
+                        </td>
+                        <td>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-109 rpg-label-105"></textarea></mmr-resize-handle>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="rpg-label-110">
+                            <div>
+                                <input type="checkbox" aria-labelledby="rpg-label-99">
+                                <label contenteditable="">10 H. ben</label>
+                                <input aria-labelledby="rpg-label-99">
+                            </div>
+                        </td>
+                        <td>
+                            <input type="number" aria-labelledby="rpg-label-110 rpg-label-101">
+                        </td>
+                        <td>
+                            <input type="number" aria-labelledby="rpg-label-110 rpg-label-102">
+                        </td>
+                        <td>
+                            <input type="number" aria-labelledby="rpg-label-110 rpg-label-103">
+                        </td>
+                        <td>
+                            <input type="number" aria-labelledby="rpg-label-110 rpg-label-104">
+                        </td>
+                        <td>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-110 rpg-label-105"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                 </tbody>
@@ -1178,127 +1178,127 @@
             <table style="text-align: left;">
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-116">Närstridsvapen</th>
-                        <th scope="col" contenteditable="" id="rpg-label-111">Färdighet</th>
-                        <th scope="col" contenteditable="" id="rpg-label-112">Hugg</th>
-                        <th scope="col" contenteditable="" id="rpg-label-113">Kross</th>
-                        <th scope="col" contenteditable="" id="rpg-label-114">Stick</th>
-                        <th scope="col" contenteditable="" id="rpg-label-115">Egenskaper</th>
+                        <th scope="col" contenteditable="" id="rpg-label-117">Närstridsvapen</th>
+                        <th scope="col" contenteditable="" id="rpg-label-112">Färdighet</th>
+                        <th scope="col" contenteditable="" id="rpg-label-113">Hugg</th>
+                        <th scope="col" contenteditable="" id="rpg-label-114">Kross</th>
+                        <th scope="col" contenteditable="" id="rpg-label-115">Stick</th>
+                        <th scope="col" contenteditable="" id="rpg-label-116">Egenskaper</th>
                     </tr>
                 </thead>
                 <tbody class="narstrid">
                     <tr>
-                        <td contenteditable="" id="rpg-label-110">Slagsmål</td>
+                        <td contenteditable="" id="rpg-label-111">Slagsmål</td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-110 rpg-label-111">T6+<input type="number" aria-labelledby="rpg-label-110 rpg-label-111"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-111 rpg-label-112">T6+<input type="number" aria-labelledby="rpg-label-111 rpg-label-112"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-110 rpg-label-112">T6+<input type="number" aria-labelledby="rpg-label-110 rpg-label-112"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-111 rpg-label-113">T6+<input type="number" aria-labelledby="rpg-label-111 rpg-label-113"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-110 rpg-label-113">T6+<input type="number" aria-labelledby="rpg-label-110 rpg-label-113"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-111 rpg-label-114">T6+<input type="number" aria-labelledby="rpg-label-111 rpg-label-114"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-110 rpg-label-114">T6+<input type="number" aria-labelledby="rpg-label-110 rpg-label-114"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-111 rpg-label-115">T6+<input type="number" aria-labelledby="rpg-label-111 rpg-label-115"></span>
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-110 rpg-label-115"></textarea></mmr-resize-handle>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-111 rpg-label-116"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-117"><input aria-labelledby="rpg-label-116"></td>
+                        <td id="rpg-label-118"><input aria-labelledby="rpg-label-117"></td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-117 rpg-label-111">T6+<input type="number" aria-labelledby="rpg-label-117 rpg-label-111"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-118 rpg-label-112">T6+<input type="number" aria-labelledby="rpg-label-118 rpg-label-112"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-117 rpg-label-112">T6+<input type="number" aria-labelledby="rpg-label-117 rpg-label-112"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-118 rpg-label-113">T6+<input type="number" aria-labelledby="rpg-label-118 rpg-label-113"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-117 rpg-label-113">T6+<input type="number" aria-labelledby="rpg-label-117 rpg-label-113"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-118 rpg-label-114">T6+<input type="number" aria-labelledby="rpg-label-118 rpg-label-114"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-117 rpg-label-114">T6+<input type="number" aria-labelledby="rpg-label-117 rpg-label-114"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-118 rpg-label-115">T6+<input type="number" aria-labelledby="rpg-label-118 rpg-label-115"></span>
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-117 rpg-label-115"></textarea></mmr-resize-handle>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-118 rpg-label-116"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                 </tbody>
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-118">Avståndsvapen</th>
-                        <th scope="col" contenteditable="" id="rpg-label-120">Färdighet</th>
-                        <th scope="col" contenteditable="" id="rpg-label-121">Räckvidd</th>
-                        <th scope="col" contenteditable="" id="rpg-label-122">Typ</th>
-                        <th scope="col" contenteditable="" id="rpg-label-123">Skada</th>
-                        <th scope="col" contenteditable="" id="rpg-label-124">Egenskaper</th>
+                        <th scope="col" contenteditable="" id="rpg-label-119">Avståndsvapen</th>
+                        <th scope="col" contenteditable="" id="rpg-label-121">Färdighet</th>
+                        <th scope="col" contenteditable="" id="rpg-label-122">Räckvidd</th>
+                        <th scope="col" contenteditable="" id="rpg-label-123">Typ</th>
+                        <th scope="col" contenteditable="" id="rpg-label-124">Skada</th>
+                        <th scope="col" contenteditable="" id="rpg-label-125">Egenskaper</th>
                     </tr>
                 </thead>
                 <tbody class="avstand">
                     <tr>
-                        <td id="rpg-label-119"><input aria-labelledby="rpg-label-118"></td>
+                        <td id="rpg-label-120"><input aria-labelledby="rpg-label-119"></td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-119 rpg-label-120">T6+<input type="number" aria-labelledby="rpg-label-119 rpg-label-120"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-120 rpg-label-121">T6+<input type="number" aria-labelledby="rpg-label-120 rpg-label-121"></span>
                         </td>
                         <td>
-                            <input aria-labelledby="rpg-label-119 rpg-label-121">
+                            <input aria-labelledby="rpg-label-120 rpg-label-122">
                         </td>
                         <td>
-                            <input aria-labelledby="rpg-label-119 rpg-label-122">
+                            <input aria-labelledby="rpg-label-120 rpg-label-123">
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-119 rpg-label-123">T6+<input type="number" aria-labelledby="rpg-label-119 rpg-label-123"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-120 rpg-label-124">T6+<input type="number" aria-labelledby="rpg-label-120 rpg-label-124"></span>
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-119 rpg-label-124"></textarea></mmr-resize-handle>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-120 rpg-label-125"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                 </tbody>
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-131">Försvar</th>
-                        <th scope="col" contenteditable="" id="rpg-label-126">Färdighet</th>
-                        <th scope="col" contenteditable="" id="rpg-label-127">Närstrid</th>
-                        <th scope="col" contenteditable="" id="rpg-label-128">Avstånd</th>
-                        <th scope="col" contenteditable="" id="rpg-label-129">Skydd</th>
-                        <th scope="col" contenteditable="" id="rpg-label-130">Egenskaper</th>
+                        <th scope="col" contenteditable="" id="rpg-label-132">Försvar</th>
+                        <th scope="col" contenteditable="" id="rpg-label-127">Färdighet</th>
+                        <th scope="col" contenteditable="" id="rpg-label-128">Närstrid</th>
+                        <th scope="col" contenteditable="" id="rpg-label-129">Avstånd</th>
+                        <th scope="col" contenteditable="" id="rpg-label-130">Skydd</th>
+                        <th scope="col" contenteditable="" id="rpg-label-131">Egenskaper</th>
                     </tr>
                 </thead>
                 <tbody class="forsvar">
                     <tr>
-                        <td contenteditable="" id="rpg-label-125">Undvika</td>
+                        <td contenteditable="" id="rpg-label-126">Undvika</td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-125 rpg-label-126">T6+<input type="number" aria-labelledby="rpg-label-125 rpg-label-126"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-126 rpg-label-127">T6+<input type="number" aria-labelledby="rpg-label-126 rpg-label-127"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-125 rpg-label-127">T6+<input type="number" aria-labelledby="rpg-label-125 rpg-label-127"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-126 rpg-label-128">T6+<input type="number" aria-labelledby="rpg-label-126 rpg-label-128"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-125 rpg-label-128">T6+<input type="number" aria-labelledby="rpg-label-125 rpg-label-128"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-126 rpg-label-129">T6+<input type="number" aria-labelledby="rpg-label-126 rpg-label-129"></span>
                         </td>
                         <td>
-                            <input type="number" aria-labelledby="rpg-label-125 rpg-label-129">
+                            <input type="number" aria-labelledby="rpg-label-126 rpg-label-130">
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-125 rpg-label-130">Kontring kan ej väljas</textarea></mmr-resize-handle>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-126 rpg-label-131">Kontring kan ej väljas</textarea></mmr-resize-handle>
                         </td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-132"><input aria-labelledby="rpg-label-131"></td>
+                        <td id="rpg-label-133"><input aria-labelledby="rpg-label-132"></td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-132 rpg-label-126">T6+<input type="number" aria-labelledby="rpg-label-132 rpg-label-126"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-133 rpg-label-127">T6+<input type="number" aria-labelledby="rpg-label-133 rpg-label-127"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-132 rpg-label-127">T6+<input type="number" aria-labelledby="rpg-label-132 rpg-label-127"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-133 rpg-label-128">T6+<input type="number" aria-labelledby="rpg-label-133 rpg-label-128"></span>
                         </td>
                         <td>
-                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-132 rpg-label-128">T6+<input type="number" aria-labelledby="rpg-label-132 rpg-label-128"></span>
+                            <span class="ob-dice"><input type="number" aria-labelledby="rpg-label-133 rpg-label-129">T6+<input type="number" aria-labelledby="rpg-label-133 rpg-label-129"></span>
                         </td>
                         <td>
-                            <input type="number" aria-labelledby="rpg-label-132 rpg-label-129">
+                            <input type="number" aria-labelledby="rpg-label-133 rpg-label-130">
                         </td>
                         <td>
-                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-132 rpg-label-130"></textarea></mmr-resize-handle>
+                            <mmr-resize-handle><textarea aria-labelledby="rpg-label-133 rpg-label-131"></textarea></mmr-resize-handle>
                         </td>
                     </tr>
                 </tbody>
@@ -1309,9 +1309,9 @@
 <mmr-resize-handle draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot26">
     <details open="" class="section">
         <summary>
-            <h2 contenteditable="" id="rpg-label-140">Utmattning</h2>
+            <h2 contenteditable="" id="rpg-label-146">Utmattning</h2>
         </summary>
-        <mmr-state-counter max="40" columns="10" aria-labelledby="rpg-label-140">
+        <mmr-state-counter max="40" columns="10" aria-labelledby="rpg-label-146">
             <template>
                 <svg width="16" height="16">
                     <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
@@ -1345,8 +1345,8 @@
         </summary>
         <details>
             <summary>
-                <span contenteditable="">Smärta</span>
-                <mmr-state-counter max="4">
+                <span contenteditable="" id="rpg-label-145">Smärta</span>
+                <mmr-state-counter max="4" aria-labelledby="rpg-label-145">
                     <template>
                         <svg width="16" height="16">
                             <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
@@ -1363,9 +1363,9 @@
         </details>
         <details>
             <summary>
-                <span contenteditable="">Blödning</span>
+                <span contenteditable="" id="rpg-label-144">Blödning</span>
                 <span style="display: flex; align-items: center">
-                    <mmr-state-counter max="3">
+                    <mmr-state-counter max="3" aria-labelledby="rpg-label-144">
                         <template>
                             <svg width="19" height="25">
                                 <path stroke="black" stroke-width="1" fill="transparent" d="M 8.520887,24.293613 C 6.3602303,24.037319 4.4872052,23.156576 2.9717736,21.684283 1.2470434,20.00865 0.37482837,17.790146 0.5754502,15.589167 0.68763754,14.358384 1.0115522,13.208955 1.5686665,12.064687 2.1092118,10.954449 2.6986508,10.066696 3.8513754,8.6267021 4.2041859,8.185968 4.9222339,7.2890243 5.4470379,6.6334937 7.0150331,4.6749174 7.7526809,3.5982088 8.8706697,1.6361873 9.1901097,1.075584 9.4631017,0.61627518 9.477319,0.61550104 9.4915362,0.6147271 9.7228536,0.95707953 9.9913577,1.3762847 c 1.2688673,1.9810348 1.9899933,3.0079266 3.9206503,5.5830534 2.672748,3.5649349 3.431079,4.7621659 4.068778,6.4236729 0.933877,2.433193 0.654782,4.911109 -0.798788,7.091965 -1.292698,1.939493 -3.378555,3.253524 -5.895213,3.713819 -0.664869,0.121604 -2.1499351,0.177883 -2.765898,0.104818 z"></path>
@@ -1377,7 +1377,7 @@
                             </svg>
                         </template>
                     </mmr-state-counter>
-                    /<input type="number">
+                    /<input type="number" aria-labelledby="rpg-label-144">
                 </span>
             </summary>
             <p contenteditable="">Varje runda i slutfasen:</p>
@@ -1385,16 +1385,16 @@
         </details>
         <details>
             <summary>
-                <span contenteditable="">Antänd</span>
-                <div><input type="number" style="text-align: right;">/<input type="number"></div>
+                <span contenteditable="" id="rpg-label-143">Antänd</span>
+                <div><input type="number" style="text-align: right;" aria-labelledby="rpg-label-143">/<input type="number" aria-labelledby="rpg-label-143"></div>
             </summary>
             <p contenteditable="">Varje runda i slutfasen:</p>
             <p contenteditable="">Utmattningen ökar med Hettan</p>
         </details>
         <details>
             <summary>
-                <span contenteditable="">Infektion</span>
-                <div><input type="number" style="text-align: right;">/<input type="number"></div>
+                <span contenteditable="" id="rpg-label-142">Infektion</span>
+                <div><input type="number" style="text-align: right;" aria-labelledby="rpg-label-142">/<input type="number" aria-labelledby="rpg-label-142"></div>
             </summary>
             <p contenteditable="">Varje dygn:</p>
             <p contenteditable="">Dödsslag mot svårigheten</p>
@@ -1402,8 +1402,8 @@
         </details>
         <details>
             <summary>
-                <span contenteditable="">Inre skada</span>
-                <mmr-state-counter max="3">
+                <span contenteditable="" id="rpg-label-141">Inre skada</span>
+                <mmr-state-counter max="3" aria-labelledby="rpg-label-141">
                     <template>
                         <svg width="24" height="24">
                             <rect x="4" y="4" width="14" height="14" fill="transparent" stroke="black" stroke-width="1" transform-origin="center" transform="rotate(45)"></rect>
@@ -1429,27 +1429,7 @@
         <div>
             <table>
                 <tbody><tr>
-                    <td contenteditable="" id="rpg-label-134">Huvud</td>
-                    <td>
-                        <div>
-                            <mmr-state-counter max="3" aria-labelledby="rpg-label-134">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
-                        </div>
-                    </td>
-                    <td contenteditable="">Chockslag</td>
-                </tr>
-                <tr>
-                    <td contenteditable="" id="rpg-label-135">Torso</td>
+                    <td contenteditable="" id="rpg-label-135">Huvud</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3" aria-labelledby="rpg-label-135">
@@ -1466,10 +1446,10 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable="">Dödsslag</td>
+                    <td contenteditable="">Chockslag</td>
                 </tr>
                 <tr>
-                    <td contenteditable="" id="rpg-label-136">V. arm</td>
+                    <td contenteditable="" id="rpg-label-136">Torso</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3" aria-labelledby="rpg-label-136">
@@ -1486,10 +1466,10 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable="">Stridsfärdighet</td>
+                    <td contenteditable="">Dödsslag</td>
                 </tr>
                 <tr>
-                    <td contenteditable="" id="rpg-label-137">H. arm</td>
+                    <td contenteditable="" id="rpg-label-137">V. arm</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3" aria-labelledby="rpg-label-137">
@@ -1509,7 +1489,7 @@
                     <td contenteditable="">Stridsfärdighet</td>
                 </tr>
                 <tr>
-                    <td contenteditable="" id="rpg-label-138">V. ben</td>
+                    <td contenteditable="" id="rpg-label-138">H. arm</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3" aria-labelledby="rpg-label-138">
@@ -1526,10 +1506,10 @@
                             </mmr-state-counter>
                         </div>
                     </td>
-                    <td contenteditable="">Förflyttning</td>
+                    <td contenteditable="">Stridsfärdighet</td>
                 </tr>
                 <tr>
-                    <td contenteditable="" id="rpg-label-139">H. ben</td>
+                    <td contenteditable="" id="rpg-label-139">V. ben</td>
                     <td>
                         <div>
                             <mmr-state-counter max="3" aria-labelledby="rpg-label-139">
@@ -1548,10 +1528,30 @@
                     </td>
                     <td contenteditable="">Förflyttning</td>
                 </tr>
+                <tr>
+                    <td contenteditable="" id="rpg-label-140">H. ben</td>
+                    <td>
+                        <div>
+                            <mmr-state-counter max="3" aria-labelledby="rpg-label-140">
+                                <template>
+                                    <svg width="16" height="16">
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
+                                    </svg>
+                                </template>
+                                <template>
+                                    <svg width="16" height="16">
+                                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                                    </svg>
+                                </template>
+                            </mmr-state-counter>
+                        </div>
+                    </td>
+                    <td contenteditable="">Förflyttning</td>
+                </tr>
             </tbody></table>
         </div>
-        <label contenteditable="" id="rpg-label-133">Övriga skador</label>
-        <mmr-resize-handle><textarea aria-labelledby="rpg-label-133"></textarea></mmr-resize-handle>
+        <label contenteditable="" id="rpg-label-134">Övriga skador</label>
+        <mmr-resize-handle><textarea aria-labelledby="rpg-label-134"></textarea></mmr-resize-handle>
     </details>
 </mmr-resize-handle>
 <mmr-resize-handle draggable="true" slot="slot27">
@@ -1560,17 +1560,17 @@
             <h2 contenteditable="">Stridsvärden</h2>
         </summary>
         <div>
-            <label contenteditable="" id="rpg-label-141">Grundrustning</label>
-            <div><input type="number" aria-labelledby="rpg-label-141"></div>
+            <label contenteditable="" id="rpg-label-147">Grundrustning</label>
+            <div><input type="number" aria-labelledby="rpg-label-147"></div>
         </div>
         <div>
-            <label contenteditable="" id="rpg-label-142">Grundskada</label>
-            <div><span class="ob-dice"><input type="number" aria-labelledby="rpg-label-142">T6+<input type="number" aria-labelledby="rpg-label-142"></span></div>
+            <label contenteditable="" id="rpg-label-148">Grundskada</label>
+            <div><span class="ob-dice"><input type="number" aria-labelledby="rpg-label-148">T6+<input type="number" aria-labelledby="rpg-label-148"></span></div>
         </div>
         <details>
             <summary>
-                <span contenteditable="">Läkningstakt</span>
-                <input type="number">
+                <span contenteditable="" id="rpg-label-149">Läkningstakt</span>
+                <input type="number" aria-labelledby="rpg-label-149">
             </summary>
             <p contenteditable="">Läkningstakt påverkar läkning av benbrott, smärta och sår</p>
         </details>
@@ -1582,24 +1582,24 @@
             <h2 contenteditable="">Magi</h2>
         </summary>
         <div>
-            <label contenteditable="" id="rpg-label-143">Max antal vävar</label>
-            <div><input type="number" aria-labelledby="rpg-label-143"></div>
+            <label contenteditable="" id="rpg-label-150">Max antal vävar</label>
+            <div><input type="number" aria-labelledby="rpg-label-150"></div>
         </div>
         <div>
-            <label contenteditable="" id="rpg-label-144">Borttoning</label>
-            <div><input type="number" aria-labelledby="rpg-label-144"></div>
+            <label contenteditable="" id="rpg-label-151">Borttoning</label>
+            <div><input type="number" aria-labelledby="rpg-label-151"></div>
         </div>
         <div>
-            <label contenteditable="" id="rpg-label-145">Måttlig fältstörning</label>
-            <mmr-resize-handle><textarea aria-labelledby="rpg-label-145"></textarea></mmr-resize-handle>
+            <label contenteditable="" id="rpg-label-152">Måttlig fältstörning</label>
+            <mmr-resize-handle><textarea aria-labelledby="rpg-label-152"></textarea></mmr-resize-handle>
         </div>
         <div>
-            <label contenteditable="" id="rpg-label-146">Allvarlig fältstörning</label>
-            <mmr-resize-handle><textarea aria-labelledby="rpg-label-146"></textarea></mmr-resize-handle>
+            <label contenteditable="" id="rpg-label-153">Allvarlig fältstörning</label>
+            <mmr-resize-handle><textarea aria-labelledby="rpg-label-153"></textarea></mmr-resize-handle>
         </div>
         <div>
-            <label contenteditable="" id="rpg-label-147">Kritisk fältstörning</label>
-            <mmr-resize-handle><textarea aria-labelledby="rpg-label-147"></textarea></mmr-resize-handle>
+            <label contenteditable="" id="rpg-label-154">Kritisk fältstörning</label>
+            <mmr-resize-handle><textarea aria-labelledby="rpg-label-154"></textarea></mmr-resize-handle>
         </div>
     </details>
 </mmr-resize-handle>
@@ -1612,14 +1612,14 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-148">Religion</th>
-                        <th scope="col" contenteditable="" id="rpg-label-150">Avvisning/<br>Välsignelse</th>
+                        <th scope="col" contenteditable="" id="rpg-label-155">Religion</th>
+                        <th scope="col" contenteditable="" id="rpg-label-157">Avvisning/<br>Välsignelse</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td id="rpg-label-149"><input aria-labelledby="rpg-label-148"></td>
-                        <td><input type="number" aria-labelledby="rpg-label-149 rpg-label-150"></td>
+                        <td id="rpg-label-156"><input aria-labelledby="rpg-label-155"></td>
+                        <td><input type="number" aria-labelledby="rpg-label-156 rpg-label-157"></td>
                     </tr>
                 </tbody>
             </table>
@@ -1633,41 +1633,41 @@
         </summary>
         <details>
             <summary>
-                <span contenteditable="">Frånvarande</span>
-                <input type="checkbox">
+                <span contenteditable="" id="rpg-label-163">Frånvarande</span>
+                <input type="checkbox" aria-labelledby="rpg-label-163">
             </summary>
             <p contenteditable="">-2T6 Reaktion, Vaksamhet, Genomsöka, Speja och Spåra</p>
         </details>
         <details>
             <summary>
-                <span contenteditable="">Förnekelse</span>
-                <input type="checkbox">
+                <span contenteditable="" id="rpg-label-162">Förnekelse</span>
+                <input type="checkbox" aria-labelledby="rpg-label-162">
             </summary>
             <p contenteditable="">-1 fokus per scen vid konfrontation</p>
         </details>
         <details>
             <summary>
-                <span contenteditable="">Katatonisk</span>
-                <input type="checkbox">
+                <span contenteditable="" id="rpg-label-161">Katatonisk</span>
+                <input type="checkbox" aria-labelledby="rpg-label-161">
             </summary>
             <p contenteditable="">Kan ej agera</p>
         </details>
         <details>
             <summary>
-                <span contenteditable="">Orkeslös</span>
-                <input type="checkbox">
+                <span contenteditable="" id="rpg-label-160">Orkeslös</span>
+                <input type="checkbox" aria-labelledby="rpg-label-160">
             </summary>
             <p contenteditable="">Inga Fokus från Nivå I för samtliga karaktärsdrag</p>
         </details>
         <details>
             <summary>
-                <span contenteditable="">Svårkontaktbar</span>
-                <input type="checkbox">
+                <span contenteditable="" id="rpg-label-159">Svårkontaktbar</span>
+                <input type="checkbox" aria-labelledby="rpg-label-159">
             </summary>
             <p contenteditable="">-2T6 på Sociala färdigheter</p>
         </details>
-        <label contenteditable="" id="rpg-label-151">Störningar</label>
-        <mmr-resize-handle><textarea aria-labelledby="rpg-label-151"></textarea></mmr-resize-handle>
+        <label contenteditable="" id="rpg-label-158">Störningar</label>
+        <mmr-resize-handle><textarea aria-labelledby="rpg-label-158"></textarea></mmr-resize-handle>
     </details>
 </mmr-resize-handle>
 <mmr-resize-handle draggable="true" slot="slot31">
@@ -1691,14 +1691,14 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-152">Namn</th>
-                        <th scope="col" contenteditable="" id="rpg-label-154">Beskrivning</th>
+                        <th scope="col" contenteditable="" id="rpg-label-164">Namn</th>
+                        <th scope="col" contenteditable="" id="rpg-label-166">Beskrivning</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td id="rpg-label-153"><input aria-labelledby="rpg-label-152"></td>
-                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-153 rpg-label-154"></textarea></mmr-resize-handle></td>
+                        <td id="rpg-label-165"><input aria-labelledby="rpg-label-164"></td>
+                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-165 rpg-label-166"></textarea></mmr-resize-handle></td>
                     </tr>
                 </tbody>
             </table>
@@ -1714,26 +1714,26 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-155">Beskrivning</th>
-                        <th scope="col" contenteditable="" id="rpg-label-157">Vikt</th>
-                        <th scope="col" contenteditable="" id="rpg-label-158">Plats</th>
+                        <th scope="col" contenteditable="" id="rpg-label-167">Beskrivning</th>
+                        <th scope="col" contenteditable="" id="rpg-label-169">Vikt</th>
+                        <th scope="col" contenteditable="" id="rpg-label-170">Plats</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td id="rpg-label-156"><mmr-resize-handle><textarea aria-labelledby="rpg-label-155"></textarea></mmr-resize-handle></td>
-                        <td><input type="number" aria-labelledby="rpg-label-156 rpg-label-157"></td>
-                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-156 rpg-label-158"></textarea></mmr-resize-handle></td>
+                        <td id="rpg-label-168"><mmr-resize-handle><textarea aria-labelledby="rpg-label-167"></textarea></mmr-resize-handle></td>
+                        <td><input type="number" aria-labelledby="rpg-label-168 rpg-label-169"></td>
+                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-168 rpg-label-170"></textarea></mmr-resize-handle></td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-159"><mmr-resize-handle><textarea aria-labelledby="rpg-label-155"></textarea></mmr-resize-handle></td>
-                        <td><input type="number" aria-labelledby="rpg-label-159 rpg-label-157"></td>
-                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-159 rpg-label-158"></textarea></mmr-resize-handle></td>
+                        <td id="rpg-label-171"><mmr-resize-handle><textarea aria-labelledby="rpg-label-167"></textarea></mmr-resize-handle></td>
+                        <td><input type="number" aria-labelledby="rpg-label-171 rpg-label-169"></td>
+                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-171 rpg-label-170"></textarea></mmr-resize-handle></td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-160"><mmr-resize-handle><textarea aria-labelledby="rpg-label-155"></textarea></mmr-resize-handle></td>
-                        <td><input type="number" aria-labelledby="rpg-label-160 rpg-label-157"></td>
-                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-160 rpg-label-158"></textarea></mmr-resize-handle></td>
+                        <td id="rpg-label-172"><mmr-resize-handle><textarea aria-labelledby="rpg-label-167"></textarea></mmr-resize-handle></td>
+                        <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-169"></td>
+                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-172 rpg-label-170"></textarea></mmr-resize-handle></td>
                     </tr>
                 </tbody>
             </table>
@@ -1749,14 +1749,14 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-161">Datum</th>
-                        <th scope="col" contenteditable="" id="rpg-label-163">Händelse</th>
+                        <th scope="col" contenteditable="" id="rpg-label-173">Datum</th>
+                        <th scope="col" contenteditable="" id="rpg-label-175">Händelse</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td id="rpg-label-162"><mmr-resize-handle><textarea aria-labelledby="rpg-label-161"></textarea></mmr-resize-handle></td>
-                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-162 rpg-label-163"></textarea></mmr-resize-handle></td>
+                        <td id="rpg-label-174"><mmr-resize-handle><textarea aria-labelledby="rpg-label-173"></textarea></mmr-resize-handle></td>
+                        <td><mmr-resize-handle><textarea aria-labelledby="rpg-label-174 rpg-label-175"></textarea></mmr-resize-handle></td>
                     </tr>
                 </tbody>
             </table>
@@ -1772,18 +1772,18 @@
             <table>
                 <thead>
                     <tr>
-                        <th scope="col" contenteditable="" id="rpg-label-164">Förvaring</th>
-                        <th scope="col" contenteditable="" id="rpg-label-166">Värde i silver</th>
+                        <th scope="col" contenteditable="" id="rpg-label-176">Förvaring</th>
+                        <th scope="col" contenteditable="" id="rpg-label-178">Värde i silver</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td id="rpg-label-165"><input value="Silver i börs" aria-labelledby="rpg-label-164"></td>
-                        <td><input type="number" style="width: 100%" aria-labelledby="rpg-label-165 rpg-label-166"></td>
+                        <td id="rpg-label-177"><input value="Silver i börs" aria-labelledby="rpg-label-176"></td>
+                        <td><input type="number" style="width: 100%" aria-labelledby="rpg-label-177 rpg-label-178"></td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-167"><input value="Silver i förvar" aria-labelledby="rpg-label-164"></td>
-                        <td><input type="number" style="width: 100%" aria-labelledby="rpg-label-167 rpg-label-166"></td>
+                        <td id="rpg-label-179"><input value="Silver i förvar" aria-labelledby="rpg-label-176"></td>
+                        <td><input type="number" style="width: 100%" aria-labelledby="rpg-label-179 rpg-label-178"></td>
                     </tr>
                 </tbody>
             </table>
@@ -1797,20 +1797,20 @@
         </summary>
         <div class="flex-form grow">
             <div>
-                <label contenteditable="" id="rpg-label-168">Bostad</label>
-                <mmr-resize-handle><textarea aria-labelledby="rpg-label-168"></textarea></mmr-resize-handle>
+                <label contenteditable="" id="rpg-label-180">Bostad</label>
+                <mmr-resize-handle><textarea aria-labelledby="rpg-label-180"></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable="" id="rpg-label-169">Levnadskostnad</label>
-                <input aria-labelledby="rpg-label-169">
+                <label contenteditable="" id="rpg-label-181">Levnadskostnad</label>
+                <input aria-labelledby="rpg-label-181">
             </div>
             <div>
-                <label contenteditable="" id="rpg-label-170">Överskott</label>
-                <input aria-labelledby="rpg-label-170">
+                <label contenteditable="" id="rpg-label-182">Överskott</label>
+                <input aria-labelledby="rpg-label-182">
             </div>
             <div>
-                <label contenteditable="" id="rpg-label-171">Maximalt lån</label>
-                <input aria-labelledby="rpg-label-171">
+                <label contenteditable="" id="rpg-label-183">Maximalt lån</label>
+                <input aria-labelledby="rpg-label-183">
             </div>
         </div>
     </details>
@@ -1858,28 +1858,28 @@
         </summary>
         <div class="flex-form grow">
             <div>
-                <label contenteditable="" id="rpg-label-172">Släktnamn</label>
-                <input aria-labelledby="rpg-label-172">
+                <label contenteditable="" id="rpg-label-184">Släktnamn</label>
+                <input aria-labelledby="rpg-label-184">
             </div>
             <div>
-                <label contenteditable="" id="rpg-label-173">Moder</label>
-                <mmr-resize-handle><textarea aria-labelledby="rpg-label-173"></textarea></mmr-resize-handle>
+                <label contenteditable="" id="rpg-label-185">Moder</label>
+                <mmr-resize-handle><textarea aria-labelledby="rpg-label-185"></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable="" id="rpg-label-174">Fader</label>
-                <mmr-resize-handle><textarea aria-labelledby="rpg-label-174"></textarea></mmr-resize-handle>
+                <label contenteditable="" id="rpg-label-186">Fader</label>
+                <mmr-resize-handle><textarea aria-labelledby="rpg-label-186"></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable="" id="rpg-label-175">Syskon</label>
-                <mmr-resize-handle><textarea aria-labelledby="rpg-label-175"></textarea></mmr-resize-handle>
+                <label contenteditable="" id="rpg-label-187">Syskon</label>
+                <mmr-resize-handle><textarea aria-labelledby="rpg-label-187"></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable="" id="rpg-label-176">Egen familj</label>
-                <mmr-resize-handle><textarea aria-labelledby="rpg-label-176"></textarea></mmr-resize-handle>
+                <label contenteditable="" id="rpg-label-188">Egen familj</label>
+                <mmr-resize-handle><textarea aria-labelledby="rpg-label-188"></textarea></mmr-resize-handle>
             </div>
             <div>
-                <label contenteditable="" id="rpg-label-177">Om familjen</label>
-                <mmr-resize-handle><textarea aria-labelledby="rpg-label-177"></textarea></mmr-resize-handle>
+                <label contenteditable="" id="rpg-label-189">Om familjen</label>
+                <mmr-resize-handle><textarea aria-labelledby="rpg-label-189"></textarea></mmr-resize-handle>
             </div>
         </div>
     </details>
