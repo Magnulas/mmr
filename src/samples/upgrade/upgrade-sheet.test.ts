@@ -99,6 +99,29 @@ describe('upgradeSheet', () => {
         expect(upgradeSheet(legacy, latest)).not.toContain('__sharedpage_state')
     })
 
+    test('refuses a sheet from before the loader, which carries its hooks inline', () => {
+        const legacy = `<!DOCTYPE html><html><head><script src="${oldRelease}lib/mmr.bundle.js" type="text/javascript"></script>` +
+            `<script type="module">import { monitorDataFormulas } from "${oldRelease}lib/monitor-data-formulas.bundle.js"</script></head><body></body></html>`
+        expect(() => upgradeSheet(legacy, latest)).toThrow(/too old to upgrade/)
+    })
+
+    test('leaves text the player typed alone, however much it looks like markup', () => {
+        const typed = ` data-room="typed-room" data-password="typed-password" src="${oldRelease}typed"`
+        const shared = sharedCopy(savedPinned.replace('<input value="kept">', `<textarea>${typed}</textarea>`), [
+            { id: 'character-sheet', room: 'shared-page/first', password: 'first-password' },
+        ])
+
+        const upgraded = upgradeSheet(shared, latest)
+
+        expect(upgraded).toContain(`<textarea>${typed}</textarea>`)
+        expect(upgraded).not.toContain('shared-page/first')
+    })
+
+    test('rewrites a tag whose attribute value holds a ">"', () => {
+        const formula = savedPinned.replace('<img src=', '<img data-formula-expression-title="a > b" src=')
+        expect(upgradeSheet(formula, latest)).toContain(`data-formula-expression-title="a > b" src="${latest.release}samples/docs/rpg/game/assets/images/logo.png"`)
+    })
+
     test('adds no room to a sheet that was never shared', () => {
         expect(upgradeSheet(savedPinned, latest)).not.toContain('data-room')
     })
