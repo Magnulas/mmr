@@ -11,7 +11,7 @@ const config: StorybookConfig = {
     "options": {}
   },
   /*lib is served so a built storybook can load the editor window's bundle; `storybook dev` builds that one from source instead, see middleware.js*/
-  staticDirs: ['../samples', { from: '../lib', to: '/lib' }],
+  staticDirs: [{ from: '../samples', to: '/samples' }, { from: '../lib', to: '/lib' }],
   viteFinal(config) {
     /*Resolve the @mmr/* modules to their TypeScript source rather than their built dist. Setting
     conditions replaces vite's defaults, so they are spread back in.*/

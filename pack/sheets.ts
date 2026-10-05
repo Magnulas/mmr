@@ -1,6 +1,6 @@
 /*
 How a character sheet is put together from samples/docs/rpg/<game>/, and the upgrade page, shared by pack/build.ts,
-which writes them, and pack/validate.ts, which checks them.
+which writes them, pack/validate.ts, which checks them, and pack/dev.ts and the storybook middleware, which serve them.
 */
 import path from 'path'
 import fs from 'fs/promises'
@@ -12,7 +12,7 @@ import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
 
-/*`characterSheetContent` is written for the browser the sheets run in, which is where the storybook calls it. Here it is handed a dom to parse the fragments with.*/
+/*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with.*/
 globalThis.DOMParser = new JSDOM().window.DOMParser
 
 /*Where the site is published. A sheet is saved and opened anywhere, so it carries absolute URLs back to it.*/

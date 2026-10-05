@@ -49,11 +49,6 @@ describe("characterSheetDocument", () => {
         document.body.replaceChildren()
     })
 
-    test("writes a base only when given", () => {
-        expect(parse(characterSheetDocument(options)).querySelector("base")).toBeNull()
-        expect(parse(characterSheetDocument({ ...options, baseHref: "https://example.org/" })).querySelector("base")?.getAttribute("href")).toBe("https://example.org/")
-    })
-
     test("links the stylesheets in order, after rpg.css and before print.css", () => {
         const hrefs = Array.from(parse(characterSheetDocument(options)).querySelectorAll('link[rel="stylesheet"]'), link => link.getAttribute("href")!)
 

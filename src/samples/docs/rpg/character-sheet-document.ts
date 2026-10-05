@@ -1,7 +1,7 @@
 /**
  * The character sheet's document shell.
  *
- * mmr.github.io's `pack/build.ts` writes it with the site's URLs, the storybook with its own
+ * mmr.github.io's `pack/sheets.ts` writes it with the site's URLs, or, for the storybook, with its own
  * server's, so a sheet saved from a story loads this working tree's hooks
  * rather than the published ones.
  */
@@ -21,11 +21,6 @@ export interface CharacterSheetDocumentOptions {
     styleSheets: readonly string[]
     /** Markup for the inside of `<mmr-dynamic-grid id="character-sheet">`. */
     content: string
-    /**
-     * Written as `<base>`, so relative asset URLs still resolve once the file
-     * is saved and opened locally.
-     */
-    baseHref?: string
     /**
      * Declared to @mmr/document as its `pin` config: a saved copy has every `href` and `src`
      * under `from` rewritten to `to`, the release it keeps loading. The live page is not rewritten.
@@ -47,10 +42,8 @@ export function characterSheetDocument({
     samplesRoot,
     styleSheets,
     content,
-    baseHref,
     pin,
 }: CharacterSheetDocumentOptions): string {
-    const base = baseHref == null ? '' : `\n    <base href="${escapeAttribute(baseHref)}">`
     const cssLinks = styleSheets.map(url => `<link rel="stylesheet" href="${escapeAttribute(url)}">`).join('\n    ')
     /*Sharing touches the sheet only, never the rest of the page (@mmr/document's ARCHITECTURE A9)*/
     const share = [{ root: `#${SHEET_ID}` }]
@@ -62,7 +55,7 @@ export function characterSheetDocument({
     <title data-formula-selector-text="#name" data-formula-expression-text="${escapeAttribute(`if name.value == '' then ${formulaString(title)} else name.value`)}">${escapeText(title)}</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="${escapeAttribute(description)}">${base}
+    <meta name="description" content="${escapeAttribute(description)}">
     <link rel="icon" href="${escapeAttribute(samplesRoot)}assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/mmr.default.css">
     <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/fonts.css">

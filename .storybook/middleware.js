@@ -73,62 +73,29 @@ const expressMiddleWare = router => {
         res.end(body)
     });
 
-    const samplesDir = path.resolve(__dirname, '../samples')
-    router.get('/docs/*', (req, res, next) => {
-        /*Resolved and contained: a path that escapes samples/ is not served, and a missing one is a 404*/
-        let filePath = path.resolve(samplesDir, '.' + decodeURI(req.path))
-        if (!filePath.startsWith(samplesDir + path.sep)) return res.status(403).end()
-        let stats = fs.statSync(filePath, { throwIfNoEntry: false })
-        if (stats == null) return res.status(404).end()
-        if (stats.isDirectory()) {
-            fs.readdir(filePath, (err, files) => {
-                if (err) {
-                    console.error(err)
-                    res.status(500).json({ error: err.message });
-                } else {
-                    files.forEach(file => {
-                        const p = path.join(filePath, file)
-                        if (fs.lstatSync(p).isFile()) {
-                            res.write(file)
-                            res.write('\n')
-                        }
-                    });
-                }
-                res.end()
-            });
-        } else {
-            if (filePath.endsWith(".css") || filePath.endsWith(".html")) {
-                fs.readFile(filePath, 'utf8', (err, buffer) => {
-                    if (err) {
-                        console.error(err)
-                        res.status(500).json({ error: err.message });
-                    } else {
-                        let body = buffer
-                        if (filePath.endsWith(".html")) body = rootSheetRelativeUrls(body, req.path)
-                        res.write(body)
-                    }
-                    res.end()
-                })
-            } else {
-                next()
-            }
+    /*
+    A game's character-sheet.html, assembled by pack/sheets.ts as pack/build.ts and pack/dev.ts assemble it, against
+    this server: its links and image URLs point at the samples/ and lib/ that main.ts serves here.
+    */
+    router.get('/sheet/:dir.html', async (req, res) => {
+        //Read by pack/sheets.ts when it is first imported
+        process.env.SITE_BASE ??= `http://${req.headers.host}/`
+        const { buildSheet, discoverSheets } = await import('@mmr/site/pack/sheets')
+        const sheet = (await discoverSheets()).find(s => s.dir === req.params.dir)
+        if (sheet == null) return res.writeHead(404).end()
+        let status = 200
+        let body
+        try {
+            body = await buildSheet(sheet)
+        } catch (err) {
+            console.error(err)
+            status = 500
+            body = String(err)
         }
+        res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
+        res.end(body)
     });
 
 };
-
-/*
-A sheet carries URLs relative to the folder its character-sheet.html sits in --
-`html/`'s parent for one of the fragments that sheet is built from, the folder
-itself for the sheet. A story injects that markup into /iframe.html instead, where
-the browser resolves them against the server root, so root them at that folder here.
-The samples stay standalone this way, with no absolute URL back to the published site.
-*/
-function rootSheetRelativeUrls(html, requestPath) {
-    const dir = path.posix.dirname(requestPath)
-    const sheetRoot = path.posix.basename(dir) === "html" ? path.posix.dirname(dir) : dir
-    /*Absolute URLs, root-relative paths and fragments already resolve on their own, so they are left alone*/
-    return html.replace(/(\s)(href|src)="(?![a-z][a-z0-9+.-]*:|[\/#])/gi, `$1$2="${sheetRoot}/`)
-}
 
 export default expressMiddleWare;

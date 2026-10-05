@@ -6,8 +6,7 @@
  * Fields are named by the labels and headings beside them, see nameFields, and the ones a formula fills in are
  * marked, see markDerived.
  *
- * Shared by mmr.github.io's `pack/sheets.ts` and the storybook, so stories match the published
- * sheet.
+ * Called by mmr.github.io's `pack/sheets.ts`, which the storybook builds its sheets through too.
  */
 export interface CharacterSheetFragmentFile {
     /**The file's name within `html/`, ex "003 attribut.html"*/
