@@ -5,11 +5,16 @@ an error; warnings are only listed.
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildSheet, buildUpgradePage, discoverSheets, fileNames, root, siteBase, upgradePagePath } from './sheets'
+import { buildSheet, buildUpgradePage, discoverSheets, fileNames, repoRoot, root, siteBase, upgradePagePath } from './sheets'
 import { checkAssets, checkFormulas, error, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet, type Finding, type UrlSource } from './checks'
 
-const repoRoot = path.join(import.meta.dirname, '..')
 const relative = (file: string) => path.relative(repoRoot, file)
+
+/*The published site serves the committed file, so it has to be what its sources build today*/
+const stale = async (file: string, built: string): Promise<Finding[]> =>
+    process.env.SITE_BASE == null && await fs.readFile(file, 'utf8').catch(() => null) !== built
+        ? [error(`${relative(file)} is not what its sources build, run npm run build-samples`)]
+        : []
 
 async function readSources(dir: string, extension: string) {
     return Promise.all((await fileNames(dir, extension)).map(async name => {
@@ -63,16 +68,10 @@ async function run() {
         const document = parseSheet(built)
         builtSheets.push(document)
         for (const { file, text } of gameCss) findings.push(...checkStylesheet(relative(file), text, [document]))
-        /*The published site serves the committed sheet, so it has to be what its sources build today*/
-        if (process.env.SITE_BASE == null) {
-            const committedPath = path.join(dirPath, 'character-sheet.html')
-            const committed = await fs.readFile(committedPath, 'utf8').catch(() => null)
-            if (committed !== built) findings.push(error(`${relative(committedPath)} is not what its sources build, run npm run build-samples`))
-        }
+        findings.push(...await stale(path.join(dirPath, 'character-sheet.html'), built))
     }
     for (const { file, text } of sharedCss) findings.push(...checkStylesheet(relative(file), text, builtSheets))
-    if (process.env.SITE_BASE == null && await fs.readFile(upgradePagePath, 'utf8').catch(() => null) !== buildUpgradePage())
-        findings.push(error(`${relative(upgradePagePath)} is not what its source builds, run npm run build-samples`))
+    findings.push(...await stale(upgradePagePath, buildUpgradePage()))
     findings.push(...await checkAssets(urlSources, assetDirs, { siteBase, repoRoot }))
     findings.push(...await checkWasmReferences(path.join(repoRoot, 'lib')))
 

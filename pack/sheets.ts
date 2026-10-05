@@ -20,7 +20,8 @@ export const siteBase = process.env.SITE_BASE ?? "https://magnulas.github.io/mmr
 /*A release to pin saved copies to, see characterSheetDocument's pin: the base URL every siteBase URL of a saved copy is rewritten to*/
 export const sitePin = process.env.SITE_PIN
 export const samplesPath = 'samples/docs/rpg/'
-export const root = path.join(import.meta.dirname, `../${samplesPath}`)
+export const repoRoot = path.join(import.meta.dirname, '..')
+export const root = path.join(repoRoot, samplesPath)
 
 export interface Sheet {
     /**The game's folder name within samples/docs/rpg/, ex "Eon-V"*/
