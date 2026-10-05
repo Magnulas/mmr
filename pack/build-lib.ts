@@ -5,7 +5,7 @@ its stable name, the code they share as hash-named chunks beside them.
 */
 import path from 'path'
 
-import { buildLib } from '../mmr/build/lib.js'
+import { buildLib } from '@mmr/document/build/lib.js'
 import { entries } from './mmr-paths.js'
 
 const watch = process.argv.includes('--watch')

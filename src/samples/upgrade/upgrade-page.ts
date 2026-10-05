@@ -2,7 +2,7 @@
  * The upgrade page's script, built into lib/ as upgrade.bundle.js: a saved sheet chosen or dropped on the page is
  * upgraded and downloaded under its own name.
  */
-import { downloadBlob } from '@mmr/document/features/persistence/download'
+import { download } from '@mmr/common/download'
 import { NotASheetError, upgradeSheet, type Release } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
 
 const release = JSON.parse(document.getElementById('release')?.textContent ?? 'null') as Release | null
@@ -19,7 +19,7 @@ async function upgrade(file: File) {
             status.textContent = `${file.name} is already on the latest release.`
             return
         }
-        downloadBlob(new Blob([upgraded], { type: 'text/html' }), file.name)
+        download(new Blob([upgraded], { type: 'text/html' }), file.name)
         status.textContent = `${file.name} is upgraded, and the new copy downloaded.`
     } catch (error) {
         status.textContent = error instanceof NotASheetError ? error.message : `${file.name} could not be read.`

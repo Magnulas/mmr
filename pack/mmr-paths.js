@@ -8,7 +8,7 @@ JavaScript rather than TypeScript, so the storybook middleware, which node loads
 
 import path from 'path'
 
-import { libEntries } from '../mmr/build/lib-entries.js'
+import { libEntries } from '@mmr/document/build/lib-entries.js'
 
 /**The submodule's folder, relative to the repo root*/
 export const mmrDir = 'mmr'
