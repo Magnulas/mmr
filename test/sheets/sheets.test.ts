@@ -5,7 +5,9 @@
 
 import { spawn, type ChildProcess } from "node:child_process"
 import fs from "node:fs/promises"
+import os from "node:os"
 import path from "node:path"
+import { pathToFileURL } from "node:url"
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 import { chromium, firefox, type Browser, type Page } from "playwright"
 
@@ -118,7 +120,19 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         expect((await download).suggestedFilename()).toMatch(/\.html$/)
 
         expect(errors).toEqual([])
+
+        //Sharing's main path: the saved file, sent and opened from disk, starts and still computes from what was typed
+        const saved = path.join(await fs.mkdtemp(path.join(os.tmpdir(), "mmr-saved-")), "saved.html")
+        await (await download).saveAs(saved)
+        const reopened = await browser.newPage()
+        await reopened.goto(pathToFileURL(saved).href)
+        await reopened.waitForFunction(() => (document as { mmr?: { statuses?: unknown } }).mmr?.statuses != null)
+        const reopenedStatuses = await reopened.evaluate(() => (document as unknown as { mmr: { statuses: { name: string, ok: boolean }[] } }).mmr.statuses)
+        expect(reopenedStatuses.filter(status => !status.ok)).toEqual([])
+        await expect.poll(() => reopened.locator('[data-test="derived"]').inputValue()).toBe(derived.expected)
+        await reopened.close()
         await page.close()
+        await fs.rm(path.dirname(saved), { recursive: true })
     })
 
     for (const game of ["Eon-III", "Mutant-Chronicles-III"]) test(`${game} tints a locked cell, its panel colour notwithstanding`, async () => {

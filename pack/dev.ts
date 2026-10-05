@@ -64,6 +64,7 @@ http.createServer(async (req, res) => {
         //A fragment that does not build is shown in the page rather than only in the terminal
         result = { status: 500, type: 'text/plain; charset=utf-8', body: String(e) }
     }
-    res.writeHead(result.status, { 'Content-Type': result.type, 'Cache-Control': 'no-store' })
+    //As GitHub Pages does: a sheet saved and opened from disk loads its module scripts from here
+    res.writeHead(result.status, { 'Content-Type': result.type, 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' })
     res.end(result.body)
 }).listen(port, '127.0.0.1', () => console.log(`Serving the site at ${origin}, lib/ from .cache/lib-dev where a bundle there is newer`))
