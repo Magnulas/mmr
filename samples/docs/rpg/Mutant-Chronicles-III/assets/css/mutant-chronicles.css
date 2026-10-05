@@ -287,8 +287,12 @@
 
     /*Every section sits on a panel of lighter paper. Outlined rather than bordered, so the cell keeps the size the grid measured.*/
     mmr-dynamic-grid::part(cell) {
-        background-color: var(--panel-color);
         outline: 1px solid rgba(100, 68, 35, 0.3);
+    }
+
+    /*Not while something is dragged over it or it is locked: the components' tint for those comes from a lower layer*/
+    mmr-dynamic-grid:not(:state(dragover))::part(cell):not(:state(dragover), :state(locked)) {
+        background-color: var(--panel-color);
     }
 
     table {

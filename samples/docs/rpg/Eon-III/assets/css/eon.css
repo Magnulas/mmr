@@ -66,12 +66,16 @@
     /*Each section of the printed sheet sits in a rounded panel: a grey outline, a lighter
     inner ring and a soft shadow over the stone background*/
     mmr-dynamic-grid::part(cell) {
-        background-color: var(--rpg-panel-background);
         border: 1px solid var(--rpg-panel-border);
         border-radius: var(--rpg-panel-radius);
         box-shadow:
             inset 0 0 0 2px var(--rpg-panel-highlight),
             0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    /*Not while something is dragged over it or it is locked: the components' tint for those comes from a lower layer*/
+    mmr-dynamic-grid:not(:state(dragover))::part(cell):not(:state(dragover), :state(locked)) {
+        background-color: var(--rpg-panel-background);
     }
 
     #rollperson {

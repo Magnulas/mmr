@@ -110,6 +110,17 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await page.close()
     })
 
+    for (const game of ["Eon-III", "Mutant-Chronicles-III"]) test(`${game} tints a locked cell, its panel colour notwithstanding`, async () => {
+        const { page } = await open(game)
+        const [locked, unlocked] = await page.evaluate(() => {
+            const cells = [...document.querySelector("mmr-dynamic-grid")!.shadowRoot!.querySelectorAll("mmr-dynamic-grid-cell")] as (HTMLElement & { locked: boolean })[]
+            cells[0]!.locked = true
+            return cells.slice(0, 2).map(cell => getComputedStyle(cell).backgroundColor)
+        })
+        expect(locked).not.toBe(unlocked)
+        await page.close()
+    })
+
     test("a copied Eon III item computes from its own fields, not the original's (S1)", async () => {
         const { page } = await open("Eon-III")
         const item = page.locator("mmr-dynamic-grid > *").filter({ has: page.locator('input[name="FÖR"]') })

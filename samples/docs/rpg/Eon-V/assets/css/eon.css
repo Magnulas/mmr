@@ -143,6 +143,11 @@
     mmr-embed {
         min-width: 64px;
         min-height: 64px;
+    }
+
+    /*Not while something is dragged over an embed: the components place their drop badge from a lower layer*/
+    img,
+    mmr-embed:not(:state(dragover)) {
         background-position: center;
         background-size: auto;
     }
