@@ -180,6 +180,15 @@ describe("nameFields in tables", () => {
         expect(nameOf(host, host.querySelector("input")!)).toEqual(["Svärd", "Skada"])
     })
 
+    test("names a field in a cell spanning columns by its row alone", () => {
+        const host = parse(characterSheetContent([{
+            name: "001 a.html",
+            html: "<table><thead><tr><th>Column</th><th>Second</th><th>Third</th></tr></thead><tbody><tr><th scope='row'>Row</th><td colspan='2'><textarea></textarea></td></tr></tbody></table>",
+        }]))
+
+        expect(nameOf(host, host.querySelector("textarea")!)).toEqual(["Row"])
+    })
+
     test("names a field in the first cell by its column's heading alone", () => {
         const host = parse(characterSheetContent([{
             name: "001 vapen.html",

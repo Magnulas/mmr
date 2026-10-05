@@ -104,7 +104,9 @@ function nameFields(root: DocumentFragment, nextLabelId: () => string) {
         if (headings.length === 0) continue
         for (const row of Array.from(body.querySelectorAll(":scope > tr"))) {
             const cells = Array.from(row.children)
-            cells.forEach((cell, index) => name([...(index > 0 ? [cells[0]] : []), ...(headings[index] == null ? [] : [headings[index]])], unnamed(cell.querySelectorAll(fieldSelector))))
+            //A cell spanning columns has no one column heading to be named after
+            const columnOf = (cell: Element, index: number) => headings[index] == null || (cell as HTMLTableCellElement).colSpan > 1 ? [] : [headings[index]]
+            cells.forEach((cell, index) => name([...(index > 0 ? [cells[0]] : []), ...columnOf(cell, index)], unnamed(cell.querySelectorAll(fieldSelector))))
         }
     }
     for (const label of Array.from(root.querySelectorAll("label"))) {
