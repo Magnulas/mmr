@@ -32,8 +32,8 @@
                             </select>
                         </td>
                         <td><input type="number"
-                                data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee"
-                                data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)">+<input
+                                data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage -> ranged, #melee-damage -> melee"
+                                data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged.value else (if rng.value == '-' then sum melee.value else 0)">+<input
                                 type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
                         <td><input style="width: 10ch"></td>
                         <td><input type="number"></td>
@@ -100,8 +100,8 @@
                             </select>
                         </td>
                         <td><input type="number"
-                                data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee"
-                                data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)">+<input
+                                data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage -> ranged, #melee-damage -> melee"
+                                data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged.value else (if rng.value == '-' then sum melee.value else 0)">+<input
                                 type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
                         <td><input style="width: 10ch"></td>
                         <td><input type="number"></td>
@@ -168,8 +168,8 @@
                             </select>
                         </td>
                         <td><input type="number"
-                                data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage@value -> ranged, #melee-damage@value -> melee"
-                                data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged else (if rng.value == '-' then sum melee else 0)">+<input
+                                data-formula-selector-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage -> ranged, #melee-damage -> melee"
+                                data-formula-expression-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged.value else (if rng.value == '-' then sum melee.value else 0)">+<input
                                 type="number"><span role="img" aria-label="Dark Symmetry dice">ā</span></td>
                         <td><input style="width: 10ch"></td>
                         <td><input type="number"></td>
