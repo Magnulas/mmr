@@ -1,9 +1,10 @@
 import { html, svg, TemplateResult, css } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import type { Meta, StoryObj } from '@storybook/web-components';
-import '@mmr/web-components/css/default.css'
-import '../samples/assets/css/fonts.css'
-import '../samples/assets/css/rpg.css'
+//The layered copy the published sheets link, so the stories cascade as they do
+import '@mmr/site/samples/assets/css/mmr.default.css'
+import '@mmr/site/samples/assets/css/fonts.css'
+import '@mmr/site/samples/assets/css/rpg.css'
 
 import { bootDocument, cloneWithState, downloadBlob, type DocumentHandle, type Keymap } from '@mmr/document';
 import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document';
