@@ -4,14 +4,24 @@
  */
 
 import { spawn, type ChildProcess } from "node:child_process"
+import fs from "node:fs/promises"
+import path from "node:path"
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 import { chromium, firefox, type Browser, type Page } from "playwright"
+
+import { upgradeDocument } from "@mmr/site/src/samples/upgrade/upgrade-document"
 
 const port = 8000 + Math.floor(Math.random() * 900)
 const origin = `http://localhost:${port}/`
 let server: ChildProcess
 
+/*The upgrade page, built with a release of the test's own beside the real one*/
+const repoRoot = path.join(import.meta.dirname, "../..")
+const upgradeRelease = { siteBase: "https://magnulas.github.io/mmr/", release: "https://cdn.example/gh/owner/repo@v2.0.0/" }
+const upgradePage = path.join(repoRoot, "samples/upgrade-test.html")
+
 beforeAll(async () => {
+    await fs.writeFile(upgradePage, upgradeDocument(upgradeRelease))
     server = spawn("npx", ["tsx", "pack/dev.ts"], { env: { ...process.env, PORT: String(port) }, stdio: "ignore" })
     for (let tries = 0; tries < 120; tries++) {
         if (await fetch(origin).then(() => true, () => false)) return
@@ -20,8 +30,9 @@ beforeAll(async () => {
     throw new Error("pack/dev.ts did not start")
 })
 
-afterAll(() => {
+afterAll(async () => {
     server?.kill()
+    await fs.rm(upgradePage, { force: true })
 })
 
 /**
@@ -118,6 +129,23 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
             return cells.slice(0, 2).map(cell => getComputedStyle(cell).backgroundColor)
         })
         expect(locked).not.toBe(unlocked)
+        await page.close()
+    })
+
+    test("the upgrade page moves a saved sheet to its release, with a fresh room, and refuses a page that is no sheet", async () => {
+        const page = await browser.newPage({ acceptDownloads: true })
+        await page.goto(`${origin}samples/upgrade-test.html`)
+        const saved = (await fs.readFile(path.join(repoRoot, "samples/docs/rpg/Eon-V/character-sheet.html"), "utf8"))
+            .replace('id="character-sheet"', 'id="character-sheet" data-room="shared-page/old" data-password="old"')
+
+        const download = page.waitForEvent("download")
+        await page.setInputFiles("#sheet", { name: "saved.html", mimeType: "text/html", buffer: Buffer.from(saved) })
+        const upgraded = await fs.readFile(await (await download).path(), "utf8")
+        expect(upgraded).toContain(`src="${upgradeRelease.release}lib/mmr.bundle.js"`)
+        expect(upgraded).not.toContain("shared-page/old")
+
+        await page.setInputFiles("#sheet", { name: "note.html", mimeType: "text/html", buffer: Buffer.from("<p>a page</p>") })
+        await expect.poll(() => page.textContent("#status")).toContain("not a character sheet")
         await page.close()
     })
 
