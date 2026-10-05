@@ -211,17 +211,6 @@
         align-items: center;
     }
 
-    /*A section that closes from a heading inside it hides its summary while open. Only from sight: the
-    summary stays in the tab order, and shows when it takes the focus, so the keyboard can still close the section.*/
-    details[open]:has([onclick]) > summary:not(:focus-visible) {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-    }
-
     mmr-block > mmr-resize-handle {
         width: 100%;
     }

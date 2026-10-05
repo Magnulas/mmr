@@ -164,22 +164,19 @@ stays outside them, and so above them all (ARCHITECTURE A3)*/
 
     /*A section's summary is a flex container, which drops the native disclosure marker: what toggles the
     section says so on hover and focus instead. The chevron keeps its room while hidden, so showing it moves nothing.*/
-    summary,
-    [onclick] {
+    summary {
         cursor: pointer;
     }
 
     /*Whatever takes the keyboard shows that it has it, editable text and counters as well as the fields*/
     summary:focus-visible,
     [contenteditable]:focus-visible,
-    [onclick]:focus-visible,
     mmr-state-counter:focus-visible {
         outline: 1px solid currentColor;
         outline-offset: 1px;
     }
 
-    details.section > summary::after,
-    [onclick]::after {
+    details.section > summary::after {
         content: '▾';
         margin-left: 4px;
         font-size: 0.75em;
@@ -190,8 +187,7 @@ stays outside them, and so above them all (ARCHITECTURE A3)*/
         content: '▸';
     }
 
-    details.section > summary:is(:hover, :focus-visible)::after,
-    [onclick]:is(:hover, :focus-visible)::after {
+    details.section > summary:is(:hover, :focus-visible)::after {
         opacity: 1;
     }
 

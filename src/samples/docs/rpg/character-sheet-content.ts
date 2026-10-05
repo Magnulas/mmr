@@ -45,7 +45,6 @@ export function characterSheetContent(files: readonly CharacterSheetFragmentFile
         if (roots.length === 0) throw new Error(`${file.name} holds no elements`)
         nameFields(template.content, nextLabelId)
         markDerived(template.content)
-        reachClickable(template.content)
 
         if (baseUrl != null) {
             for (const element of template.content.querySelectorAll("[href], [src]")) {
@@ -123,17 +122,6 @@ function nameFields(root: DocumentFragment, nextLabelId: () => string) {
     for (const counter of unnamed(root.querySelectorAll("mmr-state-counter"))) {
         const heading = counter.closest("details")?.querySelector(":scope > summary :is(h1, h2, h3, h4, label)")
         if (heading != null) name([heading], [counter])
-    }
-}
-
-/*
-A heading that closes its section on click is reached from the keyboard as well: it takes the focus, and Enter
-or Space clicks it. It stays a heading, so it is still found as one.
-*/
-function reachClickable(root: DocumentFragment) {
-    for (const element of Array.from(root.querySelectorAll("[onclick]:not([tabindex])"))) {
-        element.setAttribute("tabindex", "0")
-        element.setAttribute("onkeydown", "if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click() }")
     }
 }
 
