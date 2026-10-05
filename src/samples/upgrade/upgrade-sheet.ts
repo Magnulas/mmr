@@ -7,7 +7,7 @@
  * a freshly minted room and password and loses its saved sync state. Everything else in the file is left byte for
  * byte, which is why this works on the text rather than on a parsed document.
  */
-import { LEGACY_STATE_ELEMENT_ID, PASSWORD_ATTRIBUTE, ROOM_ATTRIBUTE, STATE_MIME_TYPE, mintRoom, type Room } from '@mmr/shared-page/file'
+import { LEGACY_STATE_ELEMENT_ID, PASSWORD_ATTRIBUTE, ROOM_ATTRIBUTE, STATE_MIME_TYPE, mintRoom, type Room } from '@mmr/shared-page/file/format'
 
 export interface Release {
     /** Where the site is published, which a copy saved before pinning loads from. Ends in "/". */
