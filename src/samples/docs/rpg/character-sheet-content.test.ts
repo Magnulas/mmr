@@ -16,7 +16,7 @@ function slotsOf(content: string): (string | null)[] {
 describe("characterSheetContent", () => {
     test("gives every root element of a file the same slot", () => {
         const content = characterSheetContent([{
-            name: "012 stridsvärden.html",
+            name: "001 a.html",
             html: "<mmr-table id='a'></mmr-table>\n<mmr-table id='b'></mmr-table>",
         }])
 
@@ -25,8 +25,8 @@ describe("characterSheetContent", () => {
 
     test("numbers the slots by the files' order rather than their names", () => {
         const content = characterSheetContent([
-            { name: "003 attribut.html", html: "<mmr-table id='a'></mmr-table>" },
-            { name: "004 karaktärsdrag.html", html: "<mmr-table id='b'></mmr-table>" },
+            { name: "003 c.html", html: "<mmr-table id='a'></mmr-table>" },
+            { name: "004 d.html", html: "<mmr-table id='b'></mmr-table>" },
         ])
 
         expect(slotsOf(content)).toEqual(["slot1", "slot2"])
@@ -34,8 +34,8 @@ describe("characterSheetContent", () => {
 
     test("keeps the files in the order they were given", () => {
         const content = characterSheetContent([
-            { name: "002 rollpersonen.html", html: "<mmr-table id='a'></mmr-table>" },
-            { name: "001 header.html", html: "<mmr-table id='b'></mmr-table>" },
+            { name: "002 b.html", html: "<mmr-table id='a'></mmr-table>" },
+            { name: "001 a.html", html: "<mmr-table id='b'></mmr-table>" },
         ])
 
         const host = document.createElement("div")
@@ -45,11 +45,11 @@ describe("characterSheetContent", () => {
 
     test("leaves the markup of a fragment otherwise alone", () => {
         const content = characterSheetContent([{
-            name: "023 magi.html",
-            html: '<mmr-resize-handle draggable="true"><label contenteditable>Magi</label></mmr-resize-handle>',
+            name: "001 a.html",
+            html: '<mmr-resize-handle draggable="true"><label contenteditable>Label</label></mmr-resize-handle>',
         }])
 
-        expect(content).toBe('<mmr-resize-handle draggable="true" slot="slot1"><label contenteditable="">Magi</label></mmr-resize-handle>')
+        expect(content).toBe('<mmr-resize-handle draggable="true" slot="slot1"><label contenteditable="">Label</label></mmr-resize-handle>')
     })
 
     /*A document would move these into <head>, or drop them outside a table*/
@@ -68,16 +68,16 @@ describe("characterSheetContent", () => {
     })
 
     test("refuses a file with no elements", () => {
-        expect(() => characterSheetContent([{ name: "012 smärta.html", html: "\n" }])).toThrow("012 smärta.html")
+        expect(() => characterSheetContent([{ name: "001 a.html", html: "\n" }])).toThrow("001 a.html")
     })
 
     test("resolves relative asset URLs against the base URL", () => {
         const content = characterSheetContent([{
-            name: "001 header.html",
-            html: '<svg><image href="assets/images/frame.png"></image><a href="#top"></a></svg><img src="https://example.com/a.png">',
-        }], { baseUrl: "https://site.example/samples/docs/rpg/Eon-V/" })
+            name: "001 a.html",
+            html: '<svg><image href="assets/images/image.png"></image><a href="#top"></a></svg><img src="https://example.com/a.png">',
+        }], { baseUrl: "https://site.example/samples/docs/rpg/game/" })
 
-        expect(content).toContain('href="https://site.example/samples/docs/rpg/Eon-V/assets/images/frame.png"')
+        expect(content).toContain('href="https://site.example/samples/docs/rpg/game/assets/images/image.png"')
         expect(content).toContain('href="#top"')
         expect(content).toContain('src="https://example.com/a.png"')
     })
@@ -91,38 +91,38 @@ describe("characterSheetContent's field names", () => {
     }
 
     test("names the field after a label by it", () => {
-        const host = build('<label>Namn</label><input id="name">')
+        const host = build('<label>Label</label><input id="name">')
         const label = host.querySelector("label")!
         expect(host.querySelector("input")!.getAttribute("aria-labelledby")).toBe(label.id)
         expect(label.htmlFor).toBe("name")
     })
 
     test("leaves clicking an editable label to editing it", () => {
-        const host = build('<label contenteditable>Folkslag</label><input id="folk">')
+        const host = build('<label contenteditable>Label</label><input id="field">')
         expect(host.querySelector("input")!.getAttribute("aria-labelledby")).toBe(host.querySelector("label")!.id)
         expect(host.querySelector("label")!.hasAttribute("for")).toBe(false)
     })
 
     test("names the fields of the next cell after a label alone in its cell", () => {
-        const host = build('<table><tr><td><label>STY</label></td><td><input></td></tr></table>')
+        const host = build('<table><tr><td><label>Label</label></td><td><input></td></tr></table>')
         expect(host.querySelector("input")!.getAttribute("aria-labelledby")).toBe(host.querySelector("label")!.id)
     })
 
     test("names every field in the element after the label", () => {
-        const host = build('<label>Hugg</label><span><input type="number">T6+<input type="number"></span>')
+        const host = build('<label>Label</label><span><input type="number">+<input type="number"></span>')
         const id = host.querySelector("label")!.id
         expect(Array.from(host.querySelectorAll("input"), i => i.getAttribute("aria-labelledby"))).toEqual([id, id])
     })
 
     test("names a row's fields after its editable first cell", () => {
-        const host = build('<table><tr><td contenteditable>Charm</td><td><input type="number"></td><td><input></td></tr></table>')
+        const host = build('<table><tr><td contenteditable>Row</td><td><input type="number"></td><td><input></td></tr></table>')
         const id = host.querySelector("td")!.id
         expect(id).not.toBe("")
         expect(Array.from(host.querySelectorAll("input"), i => i.getAttribute("aria-labelledby"))).toEqual([id, id])
     })
 
     test("leaves a field inside a label of its own alone", () => {
-        const host = build('<label>Vapenarm</label><div><label><input type="radio">Höger</label></div>')
+        const host = build('<label>Label</label><div><label><input type="radio">Option</label></div>')
         expect(host.querySelector("input")!.hasAttribute("aria-labelledby")).toBe(false)
     })
 
@@ -173,11 +173,11 @@ describe("nameFields in tables", () => {
 
     test("names a field by its row's first cell and its column's heading", () => {
         const host = parse(characterSheetContent([{
-            name: "001 vapen.html",
-            html: "<table><thead><tr><th>Vapen</th><th>Skada</th></tr></thead><tbody><tr><td contenteditable>Svärd</td><td><input type='number'></td></tr></tbody></table>",
+            name: "001 a.html",
+            html: "<table><thead><tr><th>Column</th><th>Second</th></tr></thead><tbody><tr><td contenteditable>Row</td><td><input type='number'></td></tr></tbody></table>",
         }]))
 
-        expect(nameOf(host, host.querySelector("input")!)).toEqual(["Svärd", "Skada"])
+        expect(nameOf(host, host.querySelector("input")!)).toEqual(["Row", "Second"])
     })
 
     test("names a field in a cell spanning columns by its row alone", () => {
@@ -191,34 +191,34 @@ describe("nameFields in tables", () => {
 
     test("names a field in the first cell by its column's heading alone", () => {
         const host = parse(characterSheetContent([{
-            name: "001 vapen.html",
-            html: "<table><thead><tr><th>Vapen</th><th>Skada</th></tr></thead><tbody><tr><td><input></td><td><input type='number'></td></tr></tbody></table>",
+            name: "001 a.html",
+            html: "<table><thead><tr><th>Column</th><th>Second</th></tr></thead><tbody><tr><td><input></td><td><input type='number'></td></tr></tbody></table>",
         }]))
 
-        const [nameField, damageField] = Array.from(host.querySelectorAll("input"))
-        expect(nameOf(host, nameField)).toEqual(["Vapen"])
-        expect(nameOf(host, damageField)).toEqual(["", "Skada"])
+        const [nameField, valueField] = Array.from(host.querySelectorAll("input"))
+        expect(nameOf(host, nameField)).toEqual(["Column"])
+        expect(nameOf(host, valueField)).toEqual(["", "Second"])
     })
 
     test("names a field by the headings over its own section, in a table heading each section", () => {
         const host = parse(characterSheetContent([{
-            name: "001 vapen.html",
-            html: "<table><thead><tr><th>Närstrid</th><th>Hugg</th></tr></thead><tbody><tr><td contenteditable>Svärd</td><td><input type='number'></td></tr></tbody>"
-                + "<thead><tr><th>Avstånd</th><th>Räckvidd</th></tr></thead><tbody><tr><td contenteditable>Båge</td><td><input type='number'></td></tr></tbody></table>",
+            name: "001 a.html",
+            html: "<table><thead><tr><th>First</th><th>First column</th></tr></thead><tbody><tr><td contenteditable>Row</td><td><input type='number'></td></tr></tbody>"
+                + "<thead><tr><th>Second</th><th>Second column</th></tr></thead><tbody><tr><td contenteditable>Second row</td><td><input type='number'></td></tr></tbody></table>",
         }]))
 
-        const [melee, ranged] = Array.from(host.querySelectorAll("input"))
-        expect(nameOf(host, melee)).toEqual(["Svärd", "Hugg"])
-        expect(nameOf(host, ranged)).toEqual(["Båge", "Räckvidd"])
+        const [first, second] = Array.from(host.querySelectorAll("input"))
+        expect(nameOf(host, first)).toEqual(["Row", "First column"])
+        expect(nameOf(host, second)).toEqual(["Second row", "Second column"])
     })
 
         test("leaves a table without column headings to the row's editable first cell", () => {
         const host = parse(characterSheetContent([{
-            name: "001 vapen.html",
-            html: "<table><tbody><tr><td contenteditable>Svärd</td><td><input></td></tr></tbody></table>",
+            name: "001 a.html",
+            html: "<table><tbody><tr><td contenteditable>Row</td><td><input></td></tr></tbody></table>",
         }]))
 
-        expect(nameOf(host, host.querySelector("input")!)).toEqual(["Svärd"])
+        expect(nameOf(host, host.querySelector("input")!)).toEqual(["Row"])
     })
 
     test("names a counter by the heading of its section", () => {
@@ -232,8 +232,8 @@ describe("nameFields in tables", () => {
 
     test("keeps a name a fragment gives itself", () => {
         const host = parse(characterSheetContent([{
-            name: "001 vapen.html",
-            html: "<table><thead><tr><th>Vapen</th></tr></thead><tbody><tr><td><input aria-labelledby='own'></td></tr></tbody></table><span id='own'>Own</span>",
+            name: "001 a.html",
+            html: "<table><thead><tr><th>Column</th></tr></thead><tbody><tr><td><input aria-labelledby='own'></td></tr></tbody></table><span id='own'>Own</span>",
         }]))
 
         expect(host.querySelector("input")!.getAttribute("aria-labelledby")).toBe("own")
