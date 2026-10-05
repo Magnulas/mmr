@@ -2,18 +2,18 @@
 wherever its stylesheets are served: the site, a mirror or a working copy.*/
 @font-face {
     font-family: UncialAntiqua;
-    src: url("../fonts/uncial-antiqua/UncialAntiqua-Regular.ttf") format("truetype");
+    src: url("../fonts/uncial-antiqua/UncialAntiqua-Regular.woff2") format("woff2"), url("../fonts/uncial-antiqua/UncialAntiqua-Regular.ttf") format("truetype");
     font-display: swap;
 }
 
 @font-face {
     font-family: GoudyDaval;
-    src: url("../fonts/sorts-mill-goudy-master/OFLGoudyStM.otf") format("opentype");
+    src: url("../fonts/sorts-mill-goudy-master/OFLGoudyStM.woff2") format("woff2"), url("../fonts/sorts-mill-goudy-master/OFLGoudyStM.otf") format("opentype");
     font-display: swap;
 }
 
 @font-face {
     font-family: PirataOne;
-    src: url("../fonts/pirata-one/PirataOne-Regular.ttf") format("truetype");
+    src: url("../fonts/pirata-one/PirataOne-Regular.woff2") format("woff2"), url("../fonts/pirata-one/PirataOne-Regular.ttf") format("truetype");
     font-display: swap;
 }
