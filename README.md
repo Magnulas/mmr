@@ -25,7 +25,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 - `npm test` runs the tests of `src/` and of the checks and the build in `pack/`.
 - `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`'s while they are newer.
 - `SITE_BASE=https://example.org/ npm run build-samples` builds the sheets for another host.
-- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<tag>/ npm run build-samples` declares that release as the sheets' pin: a copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Not set by default, since sharing's own save does not pin yet. It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
+- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit sha>/ npm run build-samples` declares that release as the sheets' pin. Pin the release tag's full 40-character commit hash, not the tag: a tag can be moved, and every copy pinned to it would then run whatever it points at; jsDelivr serves a hash unchanged. The tag stays the release's human name. A copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Not set by default, since sharing's own save does not pin yet. It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
 
 ## Layout
 
