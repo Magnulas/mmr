@@ -36,6 +36,9 @@ export interface CharacterSheetDocumentOptions {
 /*The sheet's grid, the one element shared with other players*/
 const SHEET_ID = "character-sheet"
 
+/** `text` as a string in a formula: quoted, its backslashes and quotes escaped */
+const formulaString = (text: string) => `'${text.replace(/[\\']/g, '\\$&')}'`
+
 export function characterSheetDocument({
     lang,
     title,
@@ -56,7 +59,7 @@ export function characterSheetDocument({
     return `<!DOCTYPE html>
 <html lang="${escapeAttribute(lang)}">
 <head>
-    <title data-formula-selector-text="#name" data-formula-expression-text="name.value">${escapeText(title)}</title>
+    <title data-formula-selector-text="#name" data-formula-expression-text="${escapeAttribute(`if name.value == '' then ${formulaString(title)} else name.value`)}">${escapeText(title)}</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="${escapeAttribute(description)}">${base}

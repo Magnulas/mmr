@@ -35,6 +35,20 @@ describe("characterSheetDocument", () => {
         expect(doc.querySelector("title b")).toBeNull()
     })
 
+    test("titles the sheet after the character, keeping the static title while there is no name", async () => {
+        const { compileDataFormula } = await import("@mmr/data-formula")
+        const parsed = parse(characterSheetDocument({ ...options, title: "A sheet's \\ title", content: `<input id="name">` }))
+        document.body.replaceChildren(...[...parsed.body.childNodes].map(node => document.importNode(node, true)))
+        const title = parsed.querySelector("title")!
+        const formula = compileDataFormula(title.getAttribute("data-formula-selector-text")!, title.getAttribute("data-formula-expression-text")!)
+
+        expect(formula.evaluate(document.body)).toBe("A sheet's \\ title")
+        document.querySelector<HTMLInputElement>("#name")!.value = "a character"
+        expect(formula.evaluate(document.body)).toBe("a character")
+        formula.free()
+        document.body.replaceChildren()
+    })
+
     test("writes a base only when given", () => {
         expect(parse(characterSheetDocument(options)).querySelector("base")).toBeNull()
         expect(parse(characterSheetDocument({ ...options, baseHref: "https://example.org/" })).querySelector("base")?.getAttribute("href")).toBe("https://example.org/")
