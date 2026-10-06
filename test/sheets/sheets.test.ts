@@ -135,6 +135,22 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await fs.rm(path.dirname(saved), { recursive: true })
     })
 
+    for (const game of Object.keys(sheets)) test(`${game}: a field typed into and cleared leaves nothing to restore (A3)`, async () => {
+        const { page } = await open(game)
+        //The start settles (sharing joined or failed, a frame) before the page is taken as its file, see bootDocument
+        await page.waitForTimeout(1500)
+        const field = page.locator('mmr-dynamic-grid input[type="text"]:visible, mmr-dynamic-grid input:not([type]):visible').first()
+        await field.fill("typed")
+        await field.fill("")
+        //Past the autosave delay (3 s)
+        await page.waitForTimeout(3500)
+
+        await page.reload()
+        await page.waitForFunction(() => (document as { mmr?: { statuses?: unknown } }).mmr?.statuses != null)
+        expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/unsaved changes/i)
+        await page.close()
+    })
+
     for (const game of ["Eon-III", "Mutant-Chronicles-III"]) test(`${game} tints a locked cell, its panel colour notwithstanding`, async () => {
         const { page } = await open(game)
         const [locked, unlocked] = await page.evaluate(() => {
