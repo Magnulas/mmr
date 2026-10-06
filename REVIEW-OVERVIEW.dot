@@ -65,12 +65,10 @@ digraph review {
         SITE_A1 [label="SITE-A1 Drop the per-feature bundles; tag; migrations\ndecided / owner"];
         SITE_P4 [label="SITE-P4 README row for the hook bundles\nblocked by SITE-A1"];
         SITE_SEC2 [label="SITE-SEC2 Content-Security-Policy on the sheets\nowner"];
-        SITE_O1 [label="SITE-O1 Re-encoded images: body.png\nowner"];
         SITE_O2 [label="SITE-O2 WOFF2 fonts: licences\nowner"];
         SITE_P3 [label="SITE-P3 Rules pass over the formulas\nowner: needs the rulebooks"];
         SITE_P5 [label="SITE-P5 13 MB of unreferenced assets\nowner"];
         SITE_A1 -> SITE_P4;
-        SITE_O1 -> SITE_P5;
     }
 
     UH_SEC2 -> DOC_P10;

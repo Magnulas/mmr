@@ -168,14 +168,6 @@ Each item says why it is still open:
 - **Where:** `README.md` describes "The hook bundles a sheet imports", but no sheet imports one.
 - **Fix:** once the four entries are dropped, change it to "The bundles the loader fetches on demand".
 
-### SITE-O1. Re-encoded images: when `body.png` can go · Owner
-- **Done (2026-10-06):** lossy re-encode with Pillow, `method=6`. PSNR is measured composited on white:
-  - MC `background-tile.webp`: quality 80. 985 → 96 KiB, 38.9 dB.
-  - Eon V `frame.webp`: lossy with alpha, quality 85. 573 → 407 KiB, 43.6 dB.
-  - MC `body.png` → `body.webp`, 800×1100, quality 85. 382 → 197 KiB, 53.0 dB. `003 Wounds.html` links the WebP.
-- **Checked (2026-10-06):** the owner compared the images; they look good.
-- **Left:** decide when `body.png` can go. It stays because unpinned saved copies still load it from the live site, which `validate` warns about.
-
 ### SITE-O2. Fonts as WOFF2: the licences · Owner
 - **Done (2026-10-06):** format-only conversion with fontTools; tables, glyph order and character map read back the same. Uncial Antiqua 61 → 25 KiB, Sorts Mill Goudy 127 → 49 KiB, Pirata One 53 → 12 KiB. `fonts.css` lists each `.woff2` first and keeps the original as a fallback.
 - **Checked (2026-10-06):** the owner checked the faces on the sheets; they look good.
@@ -183,4 +175,4 @@ Each item says why it is still open:
 
 ### SITE-P3, SITE-P5. Left by the owner from the previous review · Owner
 - **P3:** a rules pass over the sheets' formulas, which needs the rulebooks.
-- **P5:** about 13 MB of assets no sheet references. Delete them or document them. They account for 45 of `npm run validate`'s 48 warnings. The other three are Eon V's `img` rule for dropped pictures (reported twice) and print.css's `body ~ *` for the runtime's notices, all of which match only at runtime.
+- **P5:** about 13 MB of assets no sheet references. Delete them or document them. They account for 44 of `npm run validate`'s 47 warnings. The other three are Eon V's `img` rule for dropped pictures (reported twice) and print.css's `body ~ *` for the runtime's notices, all of which match only at runtime.
