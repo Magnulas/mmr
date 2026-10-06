@@ -36,7 +36,7 @@ digraph review {
         SP_A1 [label="SP-A1 Own WebRTC transport over DocLink\ndecided (multi-week)"];
         SP_B8 [label="SP-B8 y-webrtc sends the full state unframed\nblocked by SP-A1"];
         SP_T8 [label="SP-T8 Save picker permission, state-size limit across engines\nmanual"];
-        SP_T1 [label="SP-T1 Session error event, probe's throwing constructor\nconditional: fakes"];
+        SP_T1 [label="SP-T1 Session error event\nconditional: fakes"];
         SP_O6 [label="SP-O6 Root conflict reports both trees as markup\ndecided"];
         SP_A1 -> SP_B8;
         SP_A1 -> SP_T8;
@@ -57,7 +57,7 @@ digraph review {
         DOC_A5 [label="DOC-A5 Per-feature lib entries still loaded?\nowner: keep for now"];
         DOC_A4 [label="DOC-A4 One tsconfig base\ndecided 2026-10-05"];
         DOC_P8 [label="DOC-P8 Cheaper autosave on large sheets\ndecided 2026-10-04"];
-        DOC_A9 [label="DOC-A9 note: single share form keeps the <body> default\nopen question: pre-A9 roots"];
+        DOC_A9 [label="DOC-A9 note: single share form keeps the <body> default\nchecked: the loader shares the grid"];
         DOC_N1 [label="@mmr/document N1 Schema version and migrations\nNEW-FEATURES-PLAN.md", style=dashed];
     }
 

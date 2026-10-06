@@ -96,9 +96,8 @@ Each item says why it is still open:
 - **Where:** `src/transport/peer-provider.ts` (`LARGE_STATE_BYTES`, `warnIfLarge`).
 - **What:** only mitigated: a warning once the state passes 200 KiB. Large sheets between Safari or older Firefox and Chrome may fail to sync over the default transport.
 
-### SP-T1 (rest). Untested paths · Conditional
+### SP-T1 (rest). An untested path · Conditional
 - The session-level `error` event. It needs a transport or binding failure that the jsdom doubles can't raise.
-- `probe`'s throwing-constructor branch (`src/transport/peer-provider.ts`). With a throwing `WebSocket`, y-webrtc's own signalling socket throws first, so this needs a fake y-webrtc.
 
 ### SP-T8. Browser-only verification still open · Manual
 - **Covered:** `npm run test:browser` runs `test/browser/` in Chromium, Firefox and WebKit, then the manual handshake between engines (`test/cross-engine/`). Two engines on one machine need mDNS obfuscation off; between machines the STUN candidates do that work.
@@ -150,7 +149,7 @@ Each item says why it is still open:
 
 ### DOC-A9 (note). The single `share` form keeps the `<body>` default
 - The list form needs each entry to name its `root`. The single form `share: { … }` still shares `root`, or else `<body>`, because every sheet saved so far declares no share root. Dropping the default would stop sharing in those files. The site's upgrade page re-mints rooms but changes nothing else in a file, so the default stays.
-- **Open question (from the site's review):** `mmr/src/mmr.document.ts` passes `root: "#character-sheet"` as the auto script's default, and every sheet since `fbd5361` (2026-09-26) has `<mmr-dynamic-grid id="character-sheet">`. Pre-A9 files that load the loader would then share the grid, not `<body>`. Check this before building anything on the default.
+- **Checked (2026-10-06):** the `<body>` default applies only to a `bootDocument` caller that gives no `root`. The loader (`mmr/src/mmr.document.ts`) passes `root: "#character-sheet"`, so a loader sheet without a share list shares the grid, and `resolveRoot` throws if the grid is missing. Every sheet that loads the loader has the grid and writes `share: [{ root: "#character-sheet" }]` itself (`src/samples/docs/rpg/character-sheet-document.ts`). The pages under `html/` have no grid, but they do not load the loader. Through the loader, no file in this repo relies on the `<body>` default.
 
 ---
 
