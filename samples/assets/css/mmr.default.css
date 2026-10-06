@@ -30,7 +30,7 @@ mmr-resize-handle:hover::part(left),
 mmr-resize-handle:hover::part(right),
 mmr-resize-handle:hover::part(top),
 mmr-resize-handle:hover::part(bottom) {
-    background: rgba(0, 0, 0, 0.1)
+    background: var(--mmr-shade, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)))
 }
 
 mmr-resize-handle>*:only-child {
@@ -105,17 +105,17 @@ mmr-dynamic-grid:not(:state(dragover))::part(placeholder) {
 
 /*Style the dragged over cell*/
 mmr-dynamic-grid::part(cell):state(dragover) {
-    background-color: rgba(0, 0, 0, 0.1)
+    background-color: var(--mmr-shade, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)))
 }
 
 /*Style the grid when drop focus is on the grid*/
 mmr-dynamic-grid:state(dragover) {
-    background-color: rgba(0, 0, 0, 0.1)
+    background-color: var(--mmr-shade, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)))
 }
 
 /*Style the cell when dragging focus is on the the grid*/
 mmr-dynamic-grid:state(dragover)::part(cell) {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: color-mix(in srgb, Canvas 10%, transparent);
 }
 
 /*Padding so we can drag to the left/right edge*/
@@ -126,12 +126,12 @@ mmr-dynamic-grid {
 /*A locked item of a block or a table shows it (P-GRID-1); a locked grid cell draws its own lock in its corner*/
 mmr-block > [mmr-locked],
 mmr-table [mmr-locked] {
-    outline: 1px dashed rgba(0, 0, 0, 0.35);
+    outline: 1px dashed color-mix(in srgb, CanvasText 35%, transparent);
     outline-offset: -1px;
 }
 
 mmr-dynamic-grid::part(cell):state(locked) {
-    background-color: rgba(0, 0, 0, 0.03);
+    background-color: color-mix(in srgb, CanvasText 3%, transparent);
 }
 
 @media print {
@@ -160,7 +160,7 @@ mmr-embed:state(dragover) {
 [data-mmr-loading] {
     min-width: 50px;
     min-height: 50px;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.12) 50%, rgba(0, 0, 0, 0.06) 75%);
+    background: linear-gradient(90deg, color-mix(in srgb, CanvasText 6%, transparent) 25%, color-mix(in srgb, CanvasText 12%, transparent) 50%, color-mix(in srgb, CanvasText 6%, transparent) 75%);
     background-size: 200% 100%;
     animation: mmr-shimmer 1.2s linear infinite;
 }
@@ -177,29 +177,27 @@ mmr-embed:state(dragover) {
     gap: 6px;
     margin: 0;
     padding: 4px 8px;
-    border: 1px solid #c62828;
+    --danger: var(--mmr-danger, light-dark(#c62828, #ef9a9a));
+    border: 1px solid var(--danger);
     border-radius: 4px;
-    background: rgba(198, 40, 40, 0.08);
-    color: #c62828;
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    color: var(--danger);
     font: 13px system-ui, sans-serif;
 }
 
 [data-mmr-download] {
     display: inline-block;
     padding: 4px 8px;
-    border: 1px solid rgba(0, 0, 0, 0.25);
+    border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
     border-radius: 4px;
     font: 13px system-ui, sans-serif;
 }
 
-/*The theming tokens (P-X-1), one set for every component. A page overrides them on :root or on a component;
-light-dark() picks the shade for the colour scheme the page declares.*/
+/*The colour tokens (--mmr-accent, --mmr-accent-text, --mmr-drop-fill, --mmr-focus-ring, --mmr-shade, --mmr-danger) have
+their light-dark() defaults in the components (utility/theme.ts), so a page themes them all on :root, and picks the
+scheme with color-scheme. The drop badges and the blocked-drop stripes are images, and keep their colours.*/
 mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-handle, mmr-rotation-handle, mmr-state-counter, mmr-context-menu {
-    --mmr-accent: light-dark(#2f57c9, #8fa8ff);
-    --mmr-drop-fill: light-dark(rgba(47, 87, 201, 0.2), rgba(143, 168, 255, 0.25));
-    --mmr-drop-outline: var(--mmr-accent);
     --mmr-handle-size: 8px;
-    --mmr-focus-ring: 2px solid var(--mmr-accent);
 }
 
 @media (pointer: coarse) {
