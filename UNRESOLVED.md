@@ -62,11 +62,6 @@ Each item says why it is still open:
 
 ## web-components (`mmr/packages/web-components`)
 
-### WC-T5. The drag image and the drop-effect cursor are checked by eye only · Manual
-- **Where:** `src/data-transfer/source/transfer-content.ts` (the slot's drag image), `src/components/svg-painter/svg-painter.ts` (the painter's), `src/components/data-transfer/drag-and-drop/drag-action-class.ts`.
-- **What:** the browser draws these, and a test cannot read them. The browser suite (`npm run test:browser`, in Chromium, Firefox and WebKit) covers the rest of the geometry and a real drag by an item's panel handle.
-- **Check before a release:** in a browser, drag a cell, a painter element, and an item with Ctrl held.
-
 ### WC-A4. A grid cell's tracks stretch once an item is placed · Decided
 - **Where:** `src/components/dynamic-grid/cell.ts` (`grid-template-columns: repeat(auto-fit, minmax(var(--grid-column-width), auto))`).
 - **What:** the placeholder and the drop come from one plan (`planDrop`). `auto-fit` tracks then stretch to fill the cell once an item is placed, so a dropped item lands a few pixels off the placeholder. In a 600px grid with one 300×200 item, a dropped 40×30 item lands 6px left and 7px up, as the 10px columns stretch to 27px.
@@ -173,16 +168,18 @@ Each item says why it is still open:
 - **Where:** `README.md` describes "The hook bundles a sheet imports", but no sheet imports one.
 - **Fix:** once the four entries are dropped, change it to "The bundles the loader fetches on demand".
 
-### SITE-O1. Re-encoded images: the owner's visual check · Owner
+### SITE-O1. Re-encoded images: when `body.png` can go · Owner
 - **Done (2026-10-06):** lossy re-encode with Pillow, `method=6`. PSNR is measured composited on white:
   - MC `background-tile.webp`: quality 80. 985 → 96 KiB, 38.9 dB.
   - Eon V `frame.webp`: lossy with alpha, quality 85. 573 → 407 KiB, 43.6 dB.
   - MC `body.png` → `body.webp`, 800×1100, quality 85. 382 → 197 KiB, 53.0 dB. `003 Wounds.html` links the WebP.
-- **For the owner to check:** each image against `git show <commit>^:<path>` at 2× zoom, and that the background tile's mirrored edges still meet where it repeats. Also decide when `body.png` can go. It stays because unpinned saved copies still load it from the live site, which `validate` warns about.
+- **Checked (2026-10-06):** the owner compared the images; they look good.
+- **Left:** decide when `body.png` can go. It stays because unpinned saved copies still load it from the live site, which `validate` warns about.
 
-### SITE-O2. Fonts as WOFF2: the owner's check · Owner
+### SITE-O2. Fonts as WOFF2: the licences · Owner
 - **Done (2026-10-06):** format-only conversion with fontTools; tables, glyph order and character map read back the same. Uncial Antiqua 61 → 25 KiB, Sorts Mill Goudy 127 → 49 KiB, Pirata One 53 → 12 KiB. `fonts.css` lists each `.woff2` first and keeps the original as a fallback.
-- **For the owner to check:** the faces on the sheets, and whether each licence (Uncial Antiqua's and Pirata One's `OFL.txt`, Goudy's `Open Font License.markdown`) allows a format-only conversion under the Reserved Font Name.
+- **Checked (2026-10-06):** the owner checked the faces on the sheets; they look good.
+- **Left:** whether each licence (Uncial Antiqua's and Pirata One's `OFL.txt`, Goudy's `Open Font License.markdown`) allows a format-only conversion under the Reserved Font Name.
 
 ### SITE-P3, SITE-P5. Left by the owner from the previous review · Owner
 - **P3:** a rules pass over the sheets' formulas, which needs the rulebooks.

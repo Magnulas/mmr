@@ -25,7 +25,6 @@ digraph review {
 
     subgraph cluster_components {
         label="web-components";
-        WC_T5 [label="WC-T5 Drag image and drop-effect cursor\nmanual, before a release"];
         WC_A4 [label="WC-A4 Cell tracks stretch once an item is placed\ndecided 2026-10-05"];
         WC_O5 [label="WC-O5 Max-content measure per resize tick\ndecided"];
         WC_O7 [label="WC-O7 In-page drag serializes data URLs\ndecided 2026-10-05"];
@@ -66,8 +65,8 @@ digraph review {
         SITE_A1 [label="SITE-A1 Drop the per-feature bundles; tag; migrations\ndecided / owner"];
         SITE_P4 [label="SITE-P4 README row for the hook bundles\nblocked by SITE-A1"];
         SITE_SEC2 [label="SITE-SEC2 Content-Security-Policy on the sheets\nowner"];
-        SITE_O1 [label="SITE-O1 Re-encoded images: visual check, body.png\nowner"];
-        SITE_O2 [label="SITE-O2 WOFF2 fonts: faces and licences\nowner"];
+        SITE_O1 [label="SITE-O1 Re-encoded images: body.png\nowner"];
+        SITE_O2 [label="SITE-O2 WOFF2 fonts: licences\nowner"];
         SITE_P3 [label="SITE-P3 Rules pass over the formulas\nowner: needs the rulebooks"];
         SITE_P5 [label="SITE-P5 13 MB of unreferenced assets\nowner"];
         SITE_A1 -> SITE_P4;
