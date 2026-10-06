@@ -224,11 +224,11 @@ describe("nameFields in tables", () => {
         expect(nameOf(host, valueField)).toEqual(["", "Second"])
     })
 
-    test("names a field by the headings over its own section, in a table heading each section", () => {
+    test("names a field by the headings over its own section, a later section headed by its first body row", () => {
         const host = parse(characterSheetContent([{
             name: "001 a.html",
             html: "<table><thead><tr><th>First</th><th>First column</th></tr></thead><tbody><tr><td contenteditable>Row</td><td><input type='number'></td></tr></tbody>"
-                + "<thead><tr><th>Second</th><th>Second column</th></tr></thead><tbody><tr><td contenteditable>Second row</td><td><input type='number'></td></tr></tbody></table>",
+                + "<tbody><tr><th>Second</th><th>Second column</th></tr><tr><td contenteditable>Second row</td><td><input type='number'></td></tr></tbody></table>",
         }]))
 
         const [first, second] = Array.from(host.querySelectorAll("input"))

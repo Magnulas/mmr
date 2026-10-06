@@ -100,7 +100,7 @@ function nameFields(root: DocumentFragment, nextLabelId: () => string) {
     }
 
     for (const body of Array.from(root.querySelectorAll("table > tbody"))) {
-        const headings = Array.from(headOf(body)?.querySelectorAll(":scope > tr > th") ?? [])
+        const headings = headingsOf(body)
         if (headings.length === 0) continue
         for (const row of Array.from(body.querySelectorAll(":scope > tr"))) {
             const cells = Array.from(row.children)
@@ -154,9 +154,13 @@ function markDerived(root: DocumentFragment) {
     }
 }
 
-/*The headings over a table body: the <thead> nearest before it, since a table may head each of its bodies (Eon V's Beväpning)*/
-function headOf(body: Element): Element | null {
-    for (let sibling = body.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling)
-        if (sibling.localName === "thead") return sibling
-    return null
+/*
+The headings over a table body's columns: its own first row when that is all header cells, as a table has one <thead>
+and a later section is headed so (Eon V's Beväpning), else the table's <thead>
+*/
+function headingsOf(body: Element): Element[] {
+    const first = body.querySelector(":scope > tr")
+    if (first != null && first.children.length > 0 && Array.from(first.children).every(cell => cell.localName === "th")) return Array.from(first.children)
+    const head = body.parentElement?.querySelector(":scope > thead")
+    return Array.from(head?.querySelectorAll(":scope > tr > th") ?? [])
 }

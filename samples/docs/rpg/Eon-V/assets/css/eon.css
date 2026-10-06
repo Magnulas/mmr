@@ -166,7 +166,8 @@
     }
 
     /*NOTE: This does not work in Firefox. We can work around it by nesting an element and resizing it, but then that element would have to apply its widht to the th element otherwise resizing columns wont work*/
-    thead th:not(:only-of-type):not(:empty) {
+    /*Beväpning heads its later sections with a first body row, as a table has one <thead>*/
+    :is(thead, tbody.avstand > tr:first-child, tbody.forsvar > tr:first-child) th:not(:only-of-type):not(:empty) {
         resize: horizontal;
         overflow: hidden;
     }
