@@ -77,9 +77,6 @@ Each item says why it is still open:
 - **What:** every `dragstart` writes the dragged content's `outerHTML` into the DataTransfer. A drop within the page never reads it.
 - **Decision (2026-10-05):** keep serializing everything. Dropped images are already downscaled by default (`transferPolicy.image`), so the data URLs stay small.
 
-### WC-C1. An unresolved question left in a comment · Owner
-- **Where:** `src/utility/grid.ts:89`: should rounding errors use 1 instead of 0?
-
 ---
 
 ## shared-page (`mmr/packages/shared-page`)

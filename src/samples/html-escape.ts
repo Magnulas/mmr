@@ -1,9 +1,7 @@
-/** `value` as HTML text content. */
 export function escapeText(value: string): string {
     return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 }
 
-/** `value` inside a double-quoted attribute. */
 export function escapeAttribute(value: string): string {
     return escapeText(value).replaceAll('"', '&quot;')
 }

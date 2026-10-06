@@ -2,7 +2,7 @@ import { html, svg, TemplateResult, css } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { bootDocument, cloneWithState, downloadBlob, type DocumentHandle, type Keymap } from '@mmr/document';
+import { bootDocument, cloneWithState, saveAsHook, saveBlob, serializeEpub, type DocumentHandle, type FileExtension, type SaveHandle } from '@mmr/document';
 import { storyInstance } from '@mmr/site/stories/story-instance';
 
 type StoryArgs = {
@@ -33,14 +33,15 @@ const meta = {
             const booted = await sheetDocument(() => bootDocument({
                 formulas: { root: context.canvasElement },
                 editor: { windowScript: editorWindowScript },
-                // Not the sheets' sharing Ctrl+S: the saver below writes plain
-                // markup, but in the sheet this server built, so the saved file
-                // loads this working tree's hooks.
+                // Not the sheets' sharing Ctrl+S: the savers below write plain
+                // markup or an e-book, but of the sheet this server built, so
+                // the saved file loads this working tree's hooks.
                 share: false,
                 download: false,
+                epub: false,
                 persistence: false,
             }))
-            bindSaveCharacterSheet(booted.keymap, context.canvasElement, context.args.path, context.loaded.sheet)
+            bindSaveCharacterSheet(booted, context.canvasElement, context.args.path, context.loaded.sheet)
         }
     ],
     loaders: [
@@ -54,15 +55,19 @@ const meta = {
     }
 } satisfies Meta<StoryArgs>;
 
-function bindSaveCharacterSheet(keymap: Keymap, canvasElement: HTMLElement, path: string, sheetPage: Document) {
-    keymap.bind({ key: "s" }, "Save the character sheet", () => {
-        const sheet = canvasElement.querySelector("#character-sheet")
-        if (sheet == null) return false
-
+function bindSaveCharacterSheet({ keymap, notifier }: DocumentHandle, canvasElement: HTMLElement, path: string, sheetPage: Document) {
+    const characterSheet = () => {
         const page = sheetPage.cloneNode(true) as Document
-        page.getElementById("character-sheet")!.innerHTML = cloneWithState(sheet).innerHTML
-        downloadBlob(new Blob([`<!DOCTYPE html>\n${page.documentElement.outerHTML}`], { type: "text/html" }), `${path}-character-sheet.html`)
+        page.getElementById("character-sheet")!.innerHTML = cloneWithState(canvasElement.querySelector("#character-sheet")!).innerHTML
+        return page
+    }
+    const saver = (extension: FileExtension, serialize: (page: Document) => Promise<Blob>): SaveHandle => ({
+        save: async target => saveBlob(await serialize(characterSheet()), `${path}-character-sheet.${extension}`, target),
+        disconnect() {},
     })
+    const html = saver("html", async page => new Blob([`<!DOCTYPE html>\n${page.documentElement.outerHTML}`], { type: "text/html" }))
+    const epub = saver("epub", page => serializeEpub(page))
+    saveAsHook({ keymap, notifier, htmlLabel: "Web page", html: () => html, epub: () => epub })
 }
 
 export default meta
