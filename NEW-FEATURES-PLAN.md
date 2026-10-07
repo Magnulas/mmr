@@ -49,8 +49,6 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 30 | ED-N6 | What-if values | 3 | 3 | 1 | REQ-DF-P5 | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` | – |
 | 31 | SP-N5 | Named versions in the saved file | 3 | 3 | 1 | REQ-SP-A10 | `mmr/packages/shared-page/NEW-FEATURES.md` | – |
 | 32 | SP-N10 | "Who changed this" (`authorOf`) | 3 | 3 | 1 | SP-N5 | `mmr/packages/shared-page/NEW-FEATURES.md` | – |
-| 33 | UH-N2 | `invalidate` and a pre-apply veto | 3 | 3 | 1 | – | `mmr/packages/dom-undo-history/NEW-FEATURES.md` | – |
-| 34 | **REQ-DOC-P10** | *Required change:* Sharing tells the undo history about replaced nodes | – | – | – | UH-N2 | `document` review, `6. PACKAGE-IMPROVEMENTS.md P10` | – |
 | 35 | WC-N13 | Presence hooks for shared editing | 3 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` | – |
 | 36 | WC-N15 | Tabular text and Markdown loaders | 3 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` | – |
 | 37 | WC-N5 | Properties inspector for SVG elements | 3 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` | – |
@@ -89,7 +87,7 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 70 | WC-N9 | Multi-selection across block, table and grid | 5 | 4 | 2 | – | `mmr/packages/web-components/NEW-FEATURES.md` | value; effort |
 | 71 | WC-N10 | Trash zone | 2 | 2 | 1 | WC-N11 (soft), WC-N9 (soft) | `mmr/packages/web-components/NEW-FEATURES.md` | – |
 | 72 | DF-N7 | Dates as values | 4 | 4 | 3 | DF-N6 (soft), DOC-N1 (soft) | `mmr/packages/data-formula/NEW-FEATURES.md` | value; effort; risk; Risk: owner decides |
-| 73 | SP-N3 | Per-person undo across peers (`Y.UndoManager`) | 4 | 4 | 3 | REQ-DOC-P10 | `mmr/packages/shared-page/NEW-FEATURES.md` | value; effort; risk; Owner: replace the DOM history? |
+| 73 | SP-N3 | Per-person undo across peers (`Y.UndoManager`) | 4 | 4 | 3 | – | `mmr/packages/shared-page/NEW-FEATURES.md` | value; effort; risk; Owner: replace the DOM history? |
 | 74 | SP-N4 | Roles: enforced read-only peers | 5 | 4 | 3 | SP B7 (existing review item), SP A1 (existing review item) | `mmr/packages/shared-page/NEW-FEATURES.md` | value; effort; risk |
 | 75 | DOC-N3 | Fill mode and layout mode | 3 | 3 | 4 | REQ-WC-P8 | `mmr/NEW-FEATURES.md` | risk; Risk: owner decides if the default mode is acceptable |
 | 76 | DOC-N8 | Document-level accessibility: focus after Restore, keyboard move | 3 | 3 | 2 | REQ-WC-P9, DOC-N3 (soft) | `mmr/NEW-FEATURES.md` | – |
@@ -126,7 +124,7 @@ Only features with something to add to the table row.
 ## Decisions that block more than one feature
 
 - **Retention (`gc: false`)** (REQ-SP-A10) decides SP-N2, SP-N5 and SP-N10 together: all three pay for it in memory or file size.
-- **Who owns undo while sharing** (SP-N3, UH-N2, REQ-DOC-P10): if `Y.UndoManager` replaces the DOM history while sharing is on, UH-N2's veto is needed only for the unshared case.
+- **Who owns undo while sharing** (SP-N3): if `Y.UndoManager` replaces the DOM history while sharing is on, the invalidation the sharing feature does today (REQ-DOC-P10, done 2026-10-07) is needed only for the unshared case.
 - **The three packages the sources ask about** (data-formula's dice functions, WC-N7/WC-N8, UH-N6/UH-N7, SP-N11): none is built until the owner says whether it is a new package.
 - **Schema versioning first** (DOC-N1): DF-N3, DF-N7 and WC-N7 change what markup means, so a migration should exist before they ship.
 

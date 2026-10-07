@@ -2,7 +2,7 @@
 
 Every review item still open after the review resolution runs of 2026-10-03 to 2026-10-06, in one place. This file replaces the per-package `UNRESOLVED.md` files, the review files `1.`–`7.` that were left, and the per-package `REVIEW-OVERVIEW.dot` files. Everything resolved is in the git history of this repository and of `mmr/`.
 
-`REVIEW-OVERVIEW.dot`, beside this file, shows the order the open items depend on each other in. The packages are listed bottom-up, as they depend on each other: @mmr/common (nothing open), dom-undo-history, data-formula, web-components, shared-page, formula-editor, @mmr/document, the site. Paths are relative to this repository's root.
+`REVIEW-OVERVIEW.dot`, beside this file, shows the order the open items depend on each other in. The packages are listed bottom-up, as they depend on each other: @mmr/common (nothing open), dom-undo-history, data-formula, web-components, shared-page, formula-editor, @mmr/document (nothing open), the site. Paths are relative to this repository's root.
 
 Each item says why it is still open:
 
@@ -21,10 +21,6 @@ Each item says why it is still open:
 - **What:** they have the same `isNoop`, the same `canApply` pattern ("current equals new on undo, old on redo") and nearly the same `merge`.
 - **Fix:** a `valueKind({ read, write, key })` factory producing `apply`/`canApply`/`foldKey`/`merge`/`isNoop`. The attribute kind keeps its extra `prefix` merge.
 - **Condition:** a third value kind, such as form state as an operation. It has not arrived.
-
-### UH-SEC2 (rest). Drop the entries that touch given nodes · Blocked (new feature)
-- **What:** expose `invalidate(predicate)`, so a host can drop entries whose nodes another writer replaced. The README half is done.
-- **Status:** a new feature, NEW-FEATURES N2 of this package (see `NEW-FEATURES-PLAN.md`). DOC-P10 waits for it.
 
 ### UH-A1. Two undo-key bindings with two "has native undo" rules — Medium · Decided
 - **Where:** `src/undo-keys.ts` (`bindUndoKeys`, `hasNativeUndo`, `textInputTypes`) against @mmr/document's `mmr/src/features/undo/undo.ts` (`Keymap` bindings, `takesCaret`).
@@ -95,15 +91,6 @@ Each item says why it is still open:
 ### ED-A3 (rest). Completions with their signatures · Blocked (new feature)
 - **Done:** the warnings, the builtin names from the engine (`welcome`, `useBuiltins`), and the mirror's first compound (data-formula's `SelectorScope.anchor`).
 - **Left:** showing the engine's `completions` with their signatures and docs, which is this package's NEW-FEATURES F-1/F-3.
-
----
-
-## @mmr/document (`mmr/`)
-
-### DOC-P10. Sharing tells the undo history about nodes a peer patch replaced · Blocked by UH-SEC2
-- **Where:** `mmr/src/features/sharing/sharing.ts` (peer batches applied through `ignore()`), `mmr/src/boot.ts` (`feature("undo")`).
-- **What:** a peer patch can replace nodes an undo entry still points at. Replay then lands approximately (`diverged`), and nothing in this repo reacts.
-- **Fix:** once dom-undo-history has `invalidate(predicate)`, the sharing feature calls it with the nodes the patch replaced. If shared-page N3 (`Y.UndoManager`) is built, decide here which history the keymap's undo drives while sharing is on. Required by dom-undo-history N2 and shared-page N3 (`NEW-FEATURES-PLAN.md`, REQ-DOC-P10).
 
 ---
 

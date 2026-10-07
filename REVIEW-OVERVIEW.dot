@@ -9,12 +9,9 @@ digraph review {
     subgraph cluster_undo {
         label="dom-undo-history";
         UH_R3 [label="UH-R3 Value kinds share their shape\nconditional: a third value kind"];
-        UH_SEC2 [label="UH-SEC2 invalidate(): drop entries touching given nodes\nblocked: new feature"];
-        UH_N2 [label="dom-undo-history N2 invalidate\nNEW-FEATURES-PLAN.md", style=dashed];
         UH_A1 [label="UH-A1 Two undo-key bindings, two native-undo rules\ndecided 2026-10-03"];
         UH_A2 [label="UH-A2 announceFrom: the dom-change bridge\nconditional: a second host"];
         UH_O3 [label="UH-O3 Per-batch cache of the masking walk\nconditional: profiling"];
-        UH_N2 -> UH_SEC2;
     }
 
     subgraph cluster_formula {
@@ -51,7 +48,6 @@ digraph review {
 
     subgraph cluster_document {
         label="@mmr/document";
-        DOC_P10 [label="DOC-P10 Sharing invalidates undo entries a peer patch replaced\nblocked by UH-SEC2"];
         DOC_A4 [label="DOC-A4 One tsconfig base\ndecided 2026-10-05"];
         DOC_P8 [label="DOC-P8 Cheaper autosave on large sheets\ndecided 2026-10-04"];
         DOC_A9 [label="DOC-A9 note: single share form keeps the <body> default\nchecked: the loader shares the grid"];
@@ -66,7 +62,6 @@ digraph review {
         SITE_P5 [label="SITE-P5 13 MB of unreferenced assets\nowner"];
     }
 
-    UH_SEC2 -> DOC_P10;
     DOC_N1 -> SITE_A1 [label="step 4", fontsize=8];
     DOC_A9 -> SITE_A1 [style=dotted, label="upgrade keeps\nthe default", fontsize=8];
 }

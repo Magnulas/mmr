@@ -49,7 +49,6 @@ digraph new_features {
         "UH-N8" [label="UH-N8 `perform(action)`\nE1 V2 R1", fillcolor="#fff2cc"];
         "UH-N5" [label="UH-N5 Opt-in open-shadow-root observation\nE3 V2 R1", fillcolor="#fff2cc"];
         "UH-N1" [label="UH-N1 Checkpoints\nE2 V3 R1", fillcolor="#fff2cc"];
-        "UH-N2" [label="UH-N2 `invalidate` and a pre-apply veto\nE3 V3 R1", fillcolor="#fff2cc"];
         "UH-N7" [label="UH-N7 Lossy persistence\nE5 V3 R1", fillcolor="#fff2cc"];
         "UH-N6" [label="UH-N6 Branching history\nE5 V4 R2", fillcolor="#fff2cc"];
     }
@@ -90,7 +89,6 @@ digraph new_features {
     "REQ-WC-P8" [label="REQ-WC-P8\nHosts respond to `data-mmr-mode`\nweb-components review 6. PACKAGE-IMPROVEMENTS.md P8", fillcolor="#ffffff", style="filled,dashed"];
     "REQ-WC-P9" [label="REQ-WC-P9\nKeyboard move up/move down commands on the hosts\nweb-components review 6. PACKAGE-IMPROVEMENTS.md P9", fillcolor="#ffffff", style="filled,dashed"];
     "REQ-DOC-P9" [label="REQ-DOC-P9\nRoom re-minting and state dropping as one shared step\ndocument review 6. PACKAGE-IMPROVEMENTS.md P9", fillcolor="#ffffff", style="filled,dashed"];
-    "REQ-DOC-P10" [label="REQ-DOC-P10\nSharing tells the undo history about replaced nodes\ndocument review 6. PACKAGE-IMPROVEMENTS.md P10", fillcolor="#ffffff", style="filled,dashed"];
     "REQ-SP-A10" [label="REQ-SP-A10\nRetention (`gc: false`) between a disconnect and a decision\nshared-page review 5. ARCHITECTURE-IMPROVEMENTS.md A10", fillcolor="#ffffff", style="filled,dashed"];
     "REQ-DF-P5" [label="REQ-DF-P5\n`evaluate` with per-element overrides\ndata-formula review 6. PACKAGE-IMPROVEMENTS.md P5", fillcolor="#ffffff", style="filled,dashed"];
     "REQ-DF-P6" [label="REQ-DF-P6\n`evaluateTrace` for sub-expression values\ndata-formula review 6. PACKAGE-IMPROVEMENTS.md P6", fillcolor="#ffffff", style="filled,dashed"];
@@ -104,8 +102,6 @@ digraph new_features {
     "REQ-WC-P8" -> "DOC-N3";
     "REQ-WC-P9" -> "DOC-N8";
     "REQ-DOC-P9" -> "DOC-N4";
-    "REQ-DOC-P10" -> "SP-N3";
-    "UH-N2" -> "REQ-DOC-P10";
     "REQ-SP-A10" -> "SP-N2";
     "REQ-SP-A10" -> "SP-N5";
     "SP-N5" -> "SP-N10";
