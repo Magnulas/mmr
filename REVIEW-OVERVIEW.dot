@@ -39,13 +39,6 @@ digraph review {
         SP_B8 -> SP_T8;
     }
 
-    subgraph cluster_editor {
-        label="formula-editor";
-        ED_A3 [label="ED-A3 Completions with signatures\nblocked: new feature"];
-        ED_F1 [label="formula-editor F-1/F-3 completions\nNEW-FEATURES-PLAN.md", style=dashed];
-        ED_F1 -> ED_A3;
-    }
-
     subgraph cluster_document {
         label="@mmr/document";
         DOC_A4 [label="DOC-A4 One tsconfig base\ndecided 2026-10-05"];

@@ -32,8 +32,6 @@ digraph new_features {
     }
     subgraph cluster_ED { label="ED"; style=dotted;
         "ED-N9" [label="ED-N9 Draft history\nE1 V1 R1", fillcolor="#e8d9f2"];
-        "ED-N1" [label="ED-N1 Autocomplete\nE3 V3 R1", fillcolor="#e8d9f2"];
-        "ED-N3" [label="ED-N3 Signature help and hover docs\nE2 V2 R1", fillcolor="#e8d9f2"];
         "ED-N2" [label="ED-N2 Pick a selector from the page\nE3 V3 R1", fillcolor="#e8d9f2"];
         "ED-N6" [label="ED-N6 What-if values\nE3 V3 R1", fillcolor="#e8d9f2"];
         "ED-N4" [label="ED-N4 Dependency view and find references\nE4 V4 R1", fillcolor="#e8d9f2"];
@@ -109,7 +107,6 @@ digraph new_features {
     "DF-N11" -> "ED-N5" [style=dashed];
     "DF-N11" -> "ED-N4" [style=dashed];
     "DF-N11" -> "REQ-DF-P6" [style=dashed];
-    "ED-N1" -> "ED-N3";
     "ED-N4" -> "ED-N7";
     "ED-N4" -> "ED-N8";
     "UH-N3" -> "ED-N7" [style=dashed];

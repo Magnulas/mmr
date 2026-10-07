@@ -2,7 +2,7 @@
 
 Every review item still open after the review resolution runs of 2026-10-03 to 2026-10-06, in one place. This file replaces the per-package `UNRESOLVED.md` files, the review files `1.`–`7.` that were left, and the per-package `REVIEW-OVERVIEW.dot` files. Everything resolved is in the git history of this repository and of `mmr/`.
 
-`REVIEW-OVERVIEW.dot`, beside this file, shows the order the open items depend on each other in. The packages are listed bottom-up, as they depend on each other: @mmr/common (nothing open), dom-undo-history, data-formula, web-components, shared-page, formula-editor, @mmr/document (nothing open), the site. Paths are relative to this repository's root.
+`REVIEW-OVERVIEW.dot`, beside this file, shows the order the open items depend on each other in. The packages are listed bottom-up, as they depend on each other: @mmr/common (nothing open), dom-undo-history, data-formula, web-components, shared-page, formula-editor (nothing open), @mmr/document (nothing open), the site. Paths are relative to this repository's root.
 
 Each item says why it is still open:
 
@@ -83,14 +83,6 @@ Each item says why it is still open:
 - **Where:** `src/binding/collapser.ts` (`describeTree(winner)` and `describeTree(loser)`).
 - **What:** a whole sheet is serialized twice for an event most hosts log or ignore.
 - **Decision:** left. The losing tree is deleted in the same transaction that reports it, so lazy getters would read a deleted `Y.Map`. Reporting ids instead changes the event, for a conflict that arises only when two windows seed on a first connection.
-
----
-
-## formula-editor (`mmr/packages/data-formula-browser-editor`)
-
-### ED-A3 (rest). Completions with their signatures · Blocked (new feature)
-- **Done:** the warnings, the builtin names from the engine (`welcome`, `useBuiltins`), and the mirror's first compound (data-formula's `SelectorScope.anchor`).
-- **Left:** showing the engine's `completions` with their signatures and docs, which is this package's NEW-FEATURES F-1/F-3.
 
 ---
 

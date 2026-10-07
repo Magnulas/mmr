@@ -43,8 +43,6 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 24 | **REQ-DF-P6** | *Required change:* `evaluateTrace` for sub-expression values | – | – | – | DF-N11 (soft) | `data-formula` review, `6. PACKAGE-IMPROVEMENTS.md P6` | – |
 | 25 | DOC-N4 | New sheet from this one | 3 | 3 | 1 | REQ-DOC-P9 | `mmr/NEW-FEATURES.md` | – |
 | 26 | DOC-N5 | Earlier versions (last N stored copies) | 3 | 3 | 1 | – | `mmr/NEW-FEATURES.md` | – |
-| 27 | ED-N1 | Autocomplete | 3 | 3 | 1 | – | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` | – |
-| 28 | ED-N3 | Signature help and hover docs | 2 | 2 | 1 | ED-N1 | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` | – |
 | 29 | ED-N2 | Pick a selector from the page | 3 | 3 | 1 | – | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` | – |
 | 30 | ED-N6 | What-if values | 3 | 3 | 1 | REQ-DF-P5 | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` | – |
 | 31 | SP-N5 | Named versions in the saved file | 3 | 3 | 1 | REQ-SP-A10 | `mmr/packages/shared-page/NEW-FEATURES.md` | – |
