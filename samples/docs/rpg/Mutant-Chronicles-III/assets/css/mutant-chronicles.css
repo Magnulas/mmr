@@ -33,6 +33,8 @@
         --rpg-control-focus: var(--rpg-ink);
         --rpg-control-pressed-fg: var(--rpg-ink);
         --rpg-control-pressed-bg: var(--secondary-color);
+        /*A state counter's drawings are inked for the paper, see ::part(control-drawing) in rpg.css*/
+        --rpg-control-drawing-bg: var(--secondary-color);
         --rpg-control-pressed-hover-bg: rgb(243, 219, 193);
         --rpg-control-highlight: var(--rpg-ink);
         --rpg-control-highlight-opacity: 0.12;

@@ -1,13 +1,16 @@
 /**
  * Moves a saved sheet to the latest release (ARCHITECTURE A1 step 5).
  *
- * The URLs a sheet loads its scripts, stylesheets and images from, and the pin it declares, go from the release it
- * was saved on, or from the site itself for a copy saved before pinning, to the latest release. A copy on another
+ * The URLs a sheet loads its scripts, stylesheets and images from, the pin it declares and the sources its
+ * Content-Security-Policy names go from the release it was saved on, or from the site itself for a copy saved before
+ * pinning, to the latest release. A copy saved before the policy gets the latest release's. A copy on another
  * release must not share with copies on the old one, since they run different scripts, so every synced element gets
  * a freshly minted room and password and loses its saved sync state. Everything else in the file is left byte for
  * byte, which is why this works on the text rather than on a parsed document.
  */
 import { freshRooms, inStartTags, startTags } from '@mmr/document/features/sharing/fresh-rooms'
+import { escapeAttribute } from '@mmr/site/src/samples/html-escape'
+import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
 
 export interface Release {
     /** Where the site is published, which a copy saved before pinning loads from. Ends in "/". */
@@ -30,9 +33,15 @@ export function upgradeSheet(html: string, { siteBase, release }: Release): stri
     if (loader == null || !/\stype="module"/.test(loader)) throw new NotASheetError("This sheet was saved with a version too old to upgrade.")
 
     const url = new RegExp(`(\\s(?:href|src)=")${escape(from)}`, 'g')
-    return freshRooms(inStartTags(html, tag => tag.replace(url, `$1${release}`))
-        .replace(/("pin":\{"from":"[^"]*","to":")[^"]*"/, `$1${release}"`))
+    const moved = inStartTags(html, tag => isPolicy(tag) ? tag.replaceAll(from, release) : tag.replace(url, `$1${release}`))
+        .replace(/("pin":\{"from":"[^"]*","to":")[^"]*"/, `$1${release}"`)
+    return freshRooms(startTags(html).some(isPolicy) ? moved : moved.replace('<meta charset="utf-8">', meta => `${meta}\n    ${policyMeta(release)}`))
 }
+
+const isPolicy = (tag: string) => tag.startsWith('<meta') && tag.includes(' http-equiv="Content-Security-Policy"')
+
+const policyMeta = (release: string) =>
+    `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(sheetPolicy({ libRoots: [`${release}lib/`], samplesRoots: [`${release}samples/`] }))}">`
 
 function escape(text: string): string {
     return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

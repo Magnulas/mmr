@@ -42,16 +42,16 @@ export const Addition: Story = {
             html`<li>
                     <label>${dataFormula.selector} | ${dataFormula.expression}</label>
                     <input  readonly
-                            data-formula-selector-value="${dataFormula.selector}"
-                            data-formula-expression-value="${dataFormula.expression}"
+                            data-fx-sel-value="${dataFormula.selector}"
+                            data-fx-expr-value="${dataFormula.expression}"
                             type="number">
                 </li>`
         )}
         </ul>
         <label>Total</label>
         <input readonly
-                data-formula-selector-value="ul input[type=number] -> values"
-                data-formula-expression-value="sum values.value"
+                data-fx-sel-value="ul input[type=number] -> values"
+                data-fx-expr-value="sum values.value"
                 type="number">`
     },
     args: {

@@ -20,4 +20,9 @@ describe('upgradeDocument', () => {
         expect(JSON.parse(page.querySelector('#release')!.textContent!)).toEqual(release)
         expect(page.querySelector('#sheet')).not.toBeNull()
     })
+
+    test('declares its Content-Security-Policy before its script', () => {
+        const policy = parse(upgradeDocument(null)).querySelector('meta[http-equiv="Content-Security-Policy"], script[src]')
+        expect(policy?.getAttribute('content')).toContain("script-src 'self'")
+    })
 })

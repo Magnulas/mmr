@@ -40,7 +40,7 @@ describe("characterSheetDocument", () => {
         const parsed = parse(characterSheetDocument({ ...options, title: "A sheet's \\ title", content: `<input id="name">` }))
         document.body.replaceChildren(...[...parsed.body.childNodes].map(node => document.importNode(node, true)))
         const title = parsed.querySelector("title")!
-        const formula = compileDataFormula(title.getAttribute("data-formula-selector-text")!, title.getAttribute("data-formula-expression-text")!)
+        const formula = compileDataFormula(title.getAttribute("data-fx-sel-text")!, title.getAttribute("data-fx-expr-text")!)
 
         expect(formula.evaluate(document.body)).toBe("A sheet's \\ title")
         document.querySelector<HTMLInputElement>("#name")!.value = "a character"
@@ -68,6 +68,14 @@ describe("characterSheetDocument", () => {
         const share = [{ root: "#character-sheet" }]
         expect(configOf(characterSheetDocument({ ...options, pin }))).toEqual({ share, pin })
         expect(configOf(characterSheetDocument(options))).toEqual({ share })
+    })
+
+    test("declares a Content-Security-Policy before any script, running scripts from the lib root and the pin's", () => {
+        const pin = { from: "https://example.org/site/", to: "https://cdn.example/site@v1.0.0/" }
+        const first = parse(characterSheetDocument({ ...options, pin })).querySelector('meta[http-equiv="Content-Security-Policy"], script')
+        const scriptSrc = first?.getAttribute("content")?.split("; ").find(directive => directive.startsWith("script-src "))
+
+        expect(scriptSrc).toBe("script-src https://example.org/site/lib/ https://cdn.example/site@v1.0.0/lib/ 'wasm-unsafe-eval'")
     })
 
     test("keeps an end tag in the pin's URLs from ending the script", () => {

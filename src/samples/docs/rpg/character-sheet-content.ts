@@ -8,6 +8,13 @@
  *
  * Called by mmr.github.io's `pack/sheets.ts`, which the storybook builds its sheets through too.
  */
+/*
+data-formula's attribute names, written out rather than imported: pack/build.ts and the storybook's node middleware
+load this file without the "source" condition the @mmr packages' TypeScript sources are behind.
+*/
+const EXPRESSION_PREFIX = "data-fx-expr-"
+const USE_ATTRIBUTE = "data-fx-use"
+
 export interface CharacterSheetFragmentFile {
     /**The file's name within `html/`, ex "003 attribut.html"*/
     name: string
@@ -37,16 +44,22 @@ export function characterSheetContent(files: readonly CharacterSheetFragmentFile
     let labelCount = 0
     const nextLabelId = () => `rpg-label-${++labelCount}`
 
-    return files.map((file, index) => {
+    //Parsed in full before anything is marked: the shared formula definition a field points at is in another fragment than the field
+    const fragments = files.map(file => {
         const template = doc.createElement("template")
         template.innerHTML = file.html
-        const roots = Array.from(template.content.children)
-        if (roots.length === 0) throw new Error(`${file.name} holds no elements`)
-        nameFields(template.content, nextLabelId)
-        markDerived(template.content)
+        if (template.content.children.length === 0) throw new Error(`${file.name} holds no elements`)
+        return template.content
+    })
+    const definitions = sharedDefinitions(fragments)
+
+    return fragments.map((content, index) => {
+        const roots = Array.from(content.children)
+        nameFields(content, nextLabelId)
+        markDerived(content, definitions)
 
         if (baseUrl != null) {
-            for (const element of template.content.querySelectorAll("[href], [src]")) {
+            for (const element of content.querySelectorAll("[href], [src]")) {
                 for (const name of ["href", "src"]) {
                     const url = element.getAttribute(name)
                     if (url != null && !url.startsWith("#")) element.setAttribute(name, new URL(url, baseUrl).href)
@@ -56,10 +69,20 @@ export function characterSheetContent(files: readonly CharacterSheetFragmentFile
 
         const slotName = fragmentSlotName(index)
         return roots.map(root => {
-            root.slot = slotName
+            //A shared formula definition is inert markup the fields point at, not an item of the grid, so it gets no slot and no cell
+            if (root.localName !== "template") root.slot = slotName
             return root.outerHTML
         }).join("\n")
     }).join("\n")
+}
+
+/**The targets each shared formula definition computes, by its id: a field pointing at one is derived too, see markDerived*/
+function sharedDefinitions(fragments: readonly DocumentFragment[]): Map<string, Set<string>> {
+    const targetsOf = (definition: Element) => Array.from(definition.attributes, ({ name }) => name)
+        .filter(name => name.startsWith(EXPRESSION_PREFIX))
+        .map(name => name.slice(EXPRESSION_PREFIX.length))
+    return new Map(fragments.flatMap(content =>
+        Array.from(content.querySelectorAll("template[id]"), definition => [definition.id, new Set(targetsOf(definition))] as const)))
 }
 
 /**
@@ -142,10 +165,16 @@ A number stays editable: the formula keeps the player's edit as an offset to wha
 checkbox would have the player's click undone, so it is taken out of reach of the pointer and the keyboard.
 An empty one shows a dash, so it reads as "not worked out yet" rather than as a field to fill in.
 */
-function markDerived(root: DocumentFragment) {
-    for (const field of Array.from(root.querySelectorAll("input[data-formula-expression-value], input[data-formula-expression-checked]"))) {
+function markDerived(root: DocumentFragment, definitions: ReadonlyMap<string, ReadonlySet<string>>) {
+    //A field's expression is its own, or that of the shared definition its data-fx-use points at
+    const computes = (field: Element, target: string) =>
+        field.hasAttribute(EXPRESSION_PREFIX + target) || (definitions.get(field.getAttribute(USE_ATTRIBUTE) ?? "")?.has(target) ?? false)
+
+    for (const field of Array.from(root.querySelectorAll("input"))) {
+        const computesChecked = computes(field, "checked")
+        if (!computesChecked && !computes(field, "value")) continue
         field.classList.add("rpg-derived")
-        if (field.hasAttribute("data-formula-expression-checked")) {
+        if (computesChecked) {
             field.setAttribute("aria-readonly", "true")
             field.setAttribute("tabindex", "-1")
         } else if (!field.hasAttribute("placeholder")) {

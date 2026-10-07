@@ -36,6 +36,11 @@ function sharedCopy(html: string, rooms: { id: string, room: string, password: s
 
 const savedPinned = builtSheet(oldRelease)
 
+/**The sources a sheet's Content-Security-Policy runs scripts from*/
+const scriptSources = (html: string) => new DOMParser().parseFromString(html, 'text/html')
+    .querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute('content')
+    ?.split('; ').find(directive => directive.startsWith('script-src '))?.split(' ').slice(1)
+
 describe('upgradeSheet', () => {
     test('moves the URLs and the declared pin from the old release to the latest', () => {
         const upgraded = upgradeSheet(savedPinned, latest)
@@ -94,11 +99,6 @@ describe('upgradeSheet', () => {
         expect(upgraded).not.toContain('application/x-shared-page-state')
     })
 
-    test('drops the one state blob of files from before format 4', () => {
-        const legacy = savedPinned.replace('</head>', '<script type="application/octet-stream" id="__sharedpage_state">QUJD</script></head>')
-        expect(upgradeSheet(legacy, latest)).not.toContain('__sharedpage_state')
-    })
-
     test('refuses a sheet from before the loader, which carries its hooks inline', () => {
         const legacy = `<!DOCTYPE html><html><head><script src="${oldRelease}lib/mmr.bundle.js" type="text/javascript"></script>` +
             `<script type="module">import { monitorDataFormulas } from "${oldRelease}lib/monitor-data-formulas.bundle.js"</script></head><body></body></html>`
@@ -118,8 +118,23 @@ describe('upgradeSheet', () => {
     })
 
     test('rewrites a tag whose attribute value holds a ">"', () => {
-        const formula = savedPinned.replace('<img src=', '<img data-formula-expression-title="a > b" src=')
-        expect(upgradeSheet(formula, latest)).toContain(`data-formula-expression-title="a > b" src="${latest.release}samples/docs/rpg/game/assets/images/logo.png"`)
+        const formula = savedPinned.replace('<img src=', '<img data-fx-expr-title="a > b" src=')
+        expect(upgradeSheet(formula, latest)).toContain(`data-fx-expr-title="a > b" src="${latest.release}samples/docs/rpg/game/assets/images/logo.png"`)
+    })
+
+    test("moves the policy's sources from the old release to the latest, keeping the site's", () => {
+        //Saved from the site: the policy names the site and the release, and the save moved the URLs to the release
+        const saved = builtSheet(siteBase).replaceAll(`src="${siteBase}`, `src="${oldRelease}`).replaceAll(`href="${siteBase}`, `href="${oldRelease}`)
+        expect(scriptSources(saved)).toEqual([`${siteBase}lib/`, `${oldRelease}lib/`, "'wasm-unsafe-eval'"])
+
+        expect(scriptSources(upgradeSheet(saved, latest))).toEqual([`${siteBase}lib/`, `${latest.release}lib/`, "'wasm-unsafe-eval'"])
+    })
+
+    test('gives a copy saved before the policy the latest release\'s', () => {
+        const unprotected = savedPinned.replace(/\n *<meta http-equiv="Content-Security-Policy"[^>]*>/, '')
+        expect(scriptSources(unprotected)).toBeUndefined()
+
+        expect(scriptSources(upgradeSheet(unprotected, latest))).toEqual([`${latest.release}lib/`, "'wasm-unsafe-eval'"])
     })
 
     test('adds no room to a sheet that was never shared', () => {

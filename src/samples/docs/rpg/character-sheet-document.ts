@@ -6,6 +6,7 @@
  * rather than the published ones.
  */
 import { escapeAttribute, escapeText, scriptJson } from '@mmr/site/src/samples/html-escape'
+import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
 
 export interface CharacterSheetDocumentOptions {
     /** The language the sheet is written in, ex "sv". */
@@ -48,12 +49,16 @@ export function characterSheetDocument({
     /*Sharing touches the sheet only, never the rest of the page (@mmr/document's ARCHITECTURE A9)*/
     const share = [{ root: `#${SHEET_ID}` }]
     const config = `\n    <script type="application/mmr+json">${scriptJson(pin == null ? { share } : { share, pin })}</script>`
+    /*The live page loads from the roots and a saved copy from the pin's, so the policy names both and a save leaves it as it is*/
+    const pinned = (root: string) => pin == null || !root.startsWith(pin.from) ? [root] : [root, pin.to + root.slice(pin.from.length)]
+    const csp = sheetPolicy({ libRoots: pinned(libRoot), samplesRoots: pinned(samplesRoot) })
 
     return `<!DOCTYPE html>
 <html lang="${escapeAttribute(lang)}">
 <head>
-    <title data-formula-selector-text="#name" data-formula-expression-text="${escapeAttribute(`if name.value == '' then ${formulaString(title)} else name.value`)}">${escapeText(title)}</title>
+    <title data-fx-sel-text="#name" data-fx-expr-text="${escapeAttribute(`if name.value == '' then ${formulaString(title)} else name.value`)}">${escapeText(title)}</title>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="${escapeAttribute(csp)}">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="${escapeAttribute(description)}">
     <link rel="icon" href="${escapeAttribute(samplesRoot)}assets/images/favicon.svg" type="image/svg+xml">

@@ -7,6 +7,7 @@ A collection of tools for html and javascript, published at https://magnulas.git
 - Fields with a muted background and a dotted rule are worked out by the sheet. A number you type into one is kept as an adjustment to what the sheet works out.
 - Ctrl+S saves the sheet as an html file. Open it again to go on, or send it to someone: the saved file carries a room, so whoever opens it edits the same sheet with you.
 - Edits made on the site without saving are kept in the browser, but only until the sheet is next updated on the site: a changed sheet no longer matches the copy, so it is not offered back. A saved file keeps its browser copy across updates of the site.
+- A sheet saved before 2026-09-26 cannot be opened against the live site: it imports scripts `lib/` no longer has.
 - The sheet prints every section, open or closed, without the editing controls.
 - Below 600px wide, the sheets expect mmr-dynamic-grid to show its cells in a single column.
 
@@ -45,6 +46,8 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 
 Fragments write URLs relative to their sheet's folder (`assets/images/frame.webp`). The build makes them absolute against `SITE_BASE`, so a sheet that is saved and opened elsewhere still finds its assets. Stylesheets use URLs relative to themselves.
 
+The sheets and the upgrade page declare a Content-Security-Policy (`src/samples/content-security-policy.ts`), which saved copies keep. Scripts run only from `lib/`, so a fragment carries no inline script, `on*` handler or `javascript:` URL. Anything a sheet loads from somewhere new needs a source in the policy.
+
 Fragments are plain HTML, written out in full even where that repeats markup, so they can be read and edited as they are. Don't add attributes, classes or elements whose only purpose is to make the markup more compact (includes, repeats, templating). Markup that a feature can't work without, such as the `data-formula-*` attributes, is the exception.
 
 ### Formula style
@@ -62,13 +65,13 @@ Every path into the submodule is in `pack/mmr-paths.js`.
 | The site needs | Taken from |
 |---|---|
 | lib/: the scripts the sheets load | the submodule's own lib build, `mmr/build/lib.ts`, which `pack/build-lib.ts` runs into `lib/` |
-| The hook bundles a sheet imports (`lib/<name>.bundle.js`) | `entries` of kind `hook`, the submodule's `build/lib-entries.js` (re-exported by `pack/mmr-paths.js`) |
+| The bundles the loader fetches on demand (`lib/<name>.bundle.js`) | `entries` of kind `hook`, the submodule's `build/lib-entries.js` (re-exported by `pack/mmr-paths.js`) |
 | The formula editor window's script | the entry of kind `window` |
 | The loader every sheet runs (`lib/mmr.documents.js`) | the entry of kind `loader`, `src/mmr.document.ts` |
 | The code the scripts share, the formula engine and its wasm among it | hash-named chunks beside them; one script references the wasm, which `npm run validate` checks |
 | The components' stylesheet | `defaultStyleSheet`, copied to `samples/assets/css/mmr.default.css` |
 | The elements the sheets use | `mmr-dynamic-grid`, `mmr-resize-handle`, `mmr-table`, `mmr-block`, `mmr-state-counter`, `mmr-embed`, `mmr-svg-painter` |
-| The attributes the sheets use | `data-formula-selector-*` / `data-formula-expression-*` for `value`, `checked`, `hidden`, `max` and `text` |
+| The attributes the sheets use | `data-fx-sel-*` / `data-fx-expr-*` for `value`, `checked`, `hidden`, `max` and `text`; `data-fx-use` where a field shares one of them, see `html/000 formler.html` |
 
 ## Licence
 

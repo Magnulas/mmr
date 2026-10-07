@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <title data-formula-selector-text="#name" data-formula-expression-text="if name.value == '' then 'Eon III – rollformulär' else name.value">Eon III – rollformulär</title>
+    <title data-fx-sel-text="#name" data-fx-expr-text="if name.value == '' then 'Eon III – rollformulär' else name.value">Eon III – rollformulär</title>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; style-src https://magnulas.github.io/mmr/samples/ 'unsafe-inline'; font-src https://magnulas.github.io/mmr/samples/; img-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; media-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; object-src https://magnulas.github.io/mmr/samples/ https: data: file:; connect-src https://magnulas.github.io/mmr/lib/ https://magnulas.github.io/mmr/samples/ https: wss://y-webrtc-eu.fly.dev; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Rollformulär för Eon III som räknar ut härledda värden medan du fyller i det.">
     <link rel="icon" href="https://magnulas.github.io/mmr/samples/assets/images/favicon.svg" type="image/svg+xml">
@@ -17,13 +18,15 @@
 </head>
 <body spellcheck="false">
     <mmr-dynamic-grid id="character-sheet">
-        <mmr-resize-handle draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot1">
+        <template id="ob-high" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="let t = sum points in if t < 0 then 0 else floor(t / 4)" data-fx-into-value="closest(.ob-dice)@dataset.points" data-fx-weight-value="4"></template>
+<template id="ob-low" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="let t = sum points in if t < 0 then t else mod(t, 4)" data-fx-into-value="closest(.ob-dice)@dataset.points"></template>
+<mmr-resize-handle draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot2">
     <details open="">
         <summary>Heraldisk sköld</summary>
         <mmr-embed></mmr-embed>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;" slot="slot1">
+<mmr-resize-handle draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;" slot="slot2">
     <details open="">
         <summary><h1>EON</h1></summary>
         <div id="rollperson">
@@ -46,13 +49,13 @@
         </div>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" style="grid-area: 1 / 3 / span 1 / span 1;" slot="slot1">
+<mmr-resize-handle draggable="true" style="grid-area: 1 / 3 / span 1 / span 1;" slot="slot2">
     <details open="">
         <summary>Porträtt</summary>
         <mmr-embed></mmr-embed>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot2">
+<mmr-resize-handle draggable="true" slot="slot3">
     <mmr-table id="attribut">
         <table>
             <tbody><tr>
@@ -98,7 +101,7 @@
         </tbody></table>
     </mmr-table>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot3">
+<mmr-resize-handle draggable="true" slot="slot4">
     <details open="">
         <summary>Karaktärsdrag</summary>
         <mmr-table>
@@ -144,19 +147,19 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<details open="" draggable="true" slot="slot4">
+<details open="" draggable="true" slot="slot5">
     <summary id="rpg-label-28">Speciella fördelar &amp; nackdelar</summary>
     <textarea aria-labelledby="rpg-label-28"></textarea>
 </details>
-<div draggable="true" slot="slot5">
+<div draggable="true" slot="slot6">
     <div class="flex-row"><label id="rpg-label-29">Tur [11]</label><input type="number" value="11" aria-labelledby="rpg-label-29"></div>
     <div class="flex-row"><label id="rpg-label-30">Qadosh</label><input type="number" aria-labelledby="rpg-label-30"></div>
 </div>
-<div draggable="true" slot="slot5">
+<div draggable="true" slot="slot6">
     <details>
         <summary id="rpg-label-36">
             FÖR
-            <input type="number" id="FÖR" name="FÖR" data-formula-selector-value="#RÖR, #TÅL" data-formula-expression-value="floor(sum [RÖR.value, TÅL.value, 10]/4)" aria-labelledby="rpg-label-36" class="rpg-derived" placeholder="—">
+            <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL" data-fx-expr-value="floor(sum [RÖR.value, TÅL.value, 10]/4)" aria-labelledby="rpg-label-36" class="rpg-derived" placeholder="—">
         </summary>
         <div>
             <math>
@@ -177,7 +180,7 @@
     <details>
         <summary id="rpg-label-35">
             Språng
-            <input type="number" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-formula-expression-value="FÖR.value*2" aria-labelledby="rpg-label-35" class="rpg-derived" placeholder="—">
+            <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*2" aria-labelledby="rpg-label-35" class="rpg-derived" placeholder="—">
         </summary>
         <div>
             <math>
@@ -191,7 +194,7 @@
     <details>
         <summary id="rpg-label-34">
             Spurt
-            <input type="number" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-formula-expression-value="FÖR.value*3" aria-labelledby="rpg-label-34" class="rpg-derived" placeholder="—">
+            <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*3" aria-labelledby="rpg-label-34" class="rpg-derived" placeholder="—">
         </summary>
         <div>
             <math>
@@ -203,36 +206,36 @@
         </div>
     </details>
 </div>
-<details open="" draggable="true" id="grundskada" slot="slot5">
+<details open="" draggable="true" id="grundskada" slot="slot6">
     <summary>Grundskada</summary>
     <div>
         <div style="text-align: center;">
             <label id="rpg-label-31">Hugg</label>
-            <span class="ob-dice">
-                <input type="number" aria-labelledby="rpg-label-31">
+            <span class="ob-dice" id="grundskada-hugg">
+                <input type="number" data-fx-use="ob-high" aria-labelledby="rpg-label-31" class="rpg-derived" placeholder="—">
                 <span>T6+</span>
-                <input type="number" aria-labelledby="rpg-label-31">
+                <input type="number" data-fx-use="ob-low" aria-labelledby="rpg-label-31" class="rpg-derived" placeholder="—">
             </span>
         </div>
         <div style="text-align: center;">
             <label id="rpg-label-32">Kross</label>
-            <span class="ob-dice">
-                <input type="number" aria-labelledby="rpg-label-32">
+            <span class="ob-dice" id="grundskada-kross">
+                <input type="number" data-fx-use="ob-high" aria-labelledby="rpg-label-32" class="rpg-derived" placeholder="—">
                 <span>T6+</span>
-                <input type="number" aria-labelledby="rpg-label-32">
+                <input type="number" data-fx-use="ob-low" aria-labelledby="rpg-label-32" class="rpg-derived" placeholder="—">
             </span>
         </div>
         <div style="text-align: center;">
             <label id="rpg-label-33">Stick</label>
-            <span class="ob-dice">
-                <input type="number" aria-labelledby="rpg-label-33">
+            <span class="ob-dice" id="grundskada-stick">
+                <input type="number" data-fx-use="ob-high" aria-labelledby="rpg-label-33" class="rpg-derived" placeholder="—">
                 <span>T6+</span>
-                <input type="number" aria-labelledby="rpg-label-33">
+                <input type="number" data-fx-use="ob-low" aria-labelledby="rpg-label-33" class="rpg-derived" placeholder="—">
             </span>
         </div>
     </div>
 </details>
-<mmr-resize-handle draggable="true" slot="slot6">
+<mmr-resize-handle draggable="true" slot="slot7">
     <details open="">
         <summary>Närstridsvapen</summary>
         <mmr-table>
@@ -259,23 +262,23 @@
                         <td><input aria-labelledby="rpg-label-38 rpg-label-40"></td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-38 rpg-label-41">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-hugg@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-38 rpg-label-41" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-38 rpg-label-41">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-hugg@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-38 rpg-label-41" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-38 rpg-label-42">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-38 rpg-label-42" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-38 rpg-label-42">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-38 rpg-label-42" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-38 rpg-label-43">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-stick@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-38 rpg-label-43" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-38 rpg-label-43">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-stick@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-38 rpg-label-43" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -283,8 +286,8 @@
                         </td>
                         <td>
                             <span class="si">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-38 rpg-label-45" class="rpg-derived" placeholder="—">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-38 rpg-label-45" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-38 rpg-label-45" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-38 rpg-label-45" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -299,23 +302,23 @@
                         <td><input aria-labelledby="rpg-label-47 rpg-label-40"></td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-47 rpg-label-41">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-hugg@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-47 rpg-label-41" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-47 rpg-label-41">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-hugg@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-47 rpg-label-41" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-47 rpg-label-42">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-47 rpg-label-42" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-47 rpg-label-42">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-47 rpg-label-42" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-47 rpg-label-43">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-stick@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-47 rpg-label-43" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-47 rpg-label-43">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-stick@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-47 rpg-label-43" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -323,8 +326,8 @@
                         </td>
                         <td>
                             <span class="si">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-47 rpg-label-45" class="rpg-derived" placeholder="—">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-47 rpg-label-45" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-47 rpg-label-45" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-47 rpg-label-45" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -339,23 +342,23 @@
                         <td><input aria-labelledby="rpg-label-48 rpg-label-40"></td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-48 rpg-label-41">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-hugg@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-48 rpg-label-41" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-48 rpg-label-41">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-hugg@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-48 rpg-label-41" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-48 rpg-label-42">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-48 rpg-label-42" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-48 rpg-label-42">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-48 rpg-label-42" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-48 rpg-label-43">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-stick@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-48 rpg-label-43" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-48 rpg-label-43">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-stick@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-48 rpg-label-43" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -363,8 +366,8 @@
                         </td>
                         <td>
                             <span class="si">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-48 rpg-label-45" class="rpg-derived" placeholder="—">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-48 rpg-label-45" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-48 rpg-label-45" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-48 rpg-label-45" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -376,7 +379,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot7">
+<mmr-resize-handle draggable="true" slot="slot8">
     <details open="">
         <summary>Avståndsvapen</summary>
         <mmr-table>
@@ -556,7 +559,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot8">
+<mmr-resize-handle draggable="true" slot="slot9">
     <details open="">
         <summary>Sköldar</summary>
         <mmr-table>
@@ -579,9 +582,9 @@
                         <td><input type="number" aria-labelledby="rpg-label-62 rpg-label-63"></td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-62 rpg-label-64">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-62 rpg-label-64" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-62 rpg-label-64">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-62 rpg-label-64" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -589,8 +592,8 @@
                         </td>
                         <td>
                             <span class="si">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-62 rpg-label-66" class="rpg-derived" placeholder="—">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-62 rpg-label-66" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-62 rpg-label-66" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-62 rpg-label-66" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -604,9 +607,9 @@
                         <td><input type="number" aria-labelledby="rpg-label-68 rpg-label-63"></td>
                         <td>
                             <span class="ob-dice">
-                                <input type="number" aria-labelledby="rpg-label-68 rpg-label-64">
+                                <input type="number" data-fx-use="ob-high" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-68 rpg-label-64" class="rpg-derived" placeholder="—">
                                 <span>T6+</span>
-                                <input type="number" aria-labelledby="rpg-label-68 rpg-label-64">
+                                <input type="number" data-fx-use="ob-low" data-fx-sel-value="#grundskada-kross@dataset.points -> points, closest(.ob-dice)@dataset.points -> points" aria-labelledby="rpg-label-68 rpg-label-64" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -614,8 +617,8 @@
                         </td>
                         <td>
                             <span class="si">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-68 rpg-label-66" class="rpg-derived" placeholder="—">
-                                <input type="number" data-formula-selector-value="#VINIT" data-formula-expression-value="VINIT.value" aria-labelledby="rpg-label-68 rpg-label-66" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-68 rpg-label-66" class="rpg-derived" placeholder="—">
+                                <input type="number" data-fx-sel-value="#VINIT" data-fx-expr-value="VINIT.value" aria-labelledby="rpg-label-68 rpg-label-66" class="rpg-derived" placeholder="—">
                             </span>
                         </td>
                         <td>
@@ -627,7 +630,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot9">
+<mmr-resize-handle draggable="true" slot="slot10">
     <details open="">
         <summary>Kroppsskydd</summary>
         <mmr-table>
@@ -754,9 +757,9 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<div draggable="true" slot="slot10"><label id="rpg-label-81" for="Stridsvana">Stridsvana [0]</label><input id="Stridsvana" type="number" value="0" aria-labelledby="rpg-label-81"></div>
-<details open="" draggable="true" slot="slot10">
-    <summary id="rpg-label-84">VINIT<input id="VINIT" type="number" data-formula-selector-value="#RÖR, #Stridsvana" data-formula-expression-value="floor((sum RÖR.value)/4 + (sum Stridsvana.value)/2)" aria-labelledby="rpg-label-84" class="rpg-derived" placeholder="—"></summary>
+<div draggable="true" slot="slot11"><label id="rpg-label-81" for="Stridsvana">Stridsvana [0]</label><input id="Stridsvana" type="number" value="0" aria-labelledby="rpg-label-81"></div>
+<details open="" draggable="true" slot="slot11">
+    <summary id="rpg-label-84">VINIT<input id="VINIT" type="number" data-fx-sel-value="#RÖR, #Stridsvana" data-fx-expr-value="floor((sum RÖR.value)/4 + (sum Stridsvana.value)/2)" aria-labelledby="rpg-label-84" class="rpg-derived" placeholder="—"></summary>
     <math>
         <mo>=</mo>
         <mfrac>
@@ -772,8 +775,8 @@
         </mfrac>
     </math>
 </details>
-<details open="" draggable="true" slot="slot10">
-    <summary id="rpg-label-83">Insikt<input type="number" data-formula-selector-value="#PSY, #SYN, #Stridsvana" data-formula-expression-value="floor(sum [PSY.value, SYN.value]/10 + (sum Stridsvana.value)/2)" aria-labelledby="rpg-label-83" class="rpg-derived" placeholder="—"></summary>
+<details open="" draggable="true" slot="slot11">
+    <summary id="rpg-label-83">Insikt<input type="number" data-fx-sel-value="#PSY, #SYN, #Stridsvana" data-fx-expr-value="floor(sum [PSY.value, SYN.value]/10 + (sum Stridsvana.value)/2)" aria-labelledby="rpg-label-83" class="rpg-derived" placeholder="—"></summary>
     <math>
         <mo>=</mo>
         <mfrac>
@@ -791,8 +794,8 @@
         </mfrac>
     </math>
 </details>
-<details open="" draggable="true" slot="slot10">
-    <summary id="rpg-label-82">Chockvärde<input type="number" data-formula-selector-value=":is(#STY, #TÅL, #VIL) -> values" data-formula-expression-value="floor( sum(values.value) / 3)" aria-labelledby="rpg-label-82" class="rpg-derived" placeholder="—"></summary>
+<details open="" draggable="true" slot="slot11">
+    <summary id="rpg-label-82">Chockvärde<input type="number" data-fx-sel-value=":is(#STY, #TÅL, #VIL) -> values" data-fx-expr-value="floor( sum(values.value) / 3)" aria-labelledby="rpg-label-82" class="rpg-derived" placeholder="—"></summary>
     <math>
         <mo>=</mo>
         <mfrac>
@@ -807,7 +810,7 @@
         </mfrac>
     </math>
 </details>
-<details open="" draggable="true" slot="slot11">
+<details open="" draggable="true" slot="slot12">
     <summary id="rpg-label-92">Utmattning</summary>
     <div id="utmattning">
         <div>Svårighet</div>
@@ -833,9 +836,9 @@
         </mmr-state-counter>
     </div>
 </details>
-<div draggable="true" slot="slot11">
+<div draggable="true" slot="slot12">
     <details open="">
-        <summary id="rpg-label-91">Total belastning<input type="number" readonly="" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-91" class="rpg-derived" placeholder="—"></summary>
+        <summary id="rpg-label-91">Total belastning<input type="number" readonly="" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-91" class="rpg-derived" placeholder="—"></summary>
         <div class="flex-form">
             <div>
                 <label contenteditable="" id="rpg-label-85">Kläder &amp; Pansar</label>
@@ -845,7 +848,7 @@
                         <mn>0.5</mn>
                         <mo>=</mo>
                     </math>
-                    <input type="number" id="klader_pansar" name="klader_pansar" data-formula-selector-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value * 0.5" aria-labelledby="rpg-label-85" class="rpg-derived" placeholder="—">
+                    <input type="number" id="klader_pansar" name="klader_pansar" data-fx-sel-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-fx-expr-value="sum total.value * 0.5" aria-labelledby="rpg-label-85" class="rpg-derived" placeholder="—">
                 </div>
             </div>
             <div>
@@ -854,7 +857,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="vapen_skoldar" name="vapen_skoldar" data-formula-selector-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-86" class="rpg-derived" placeholder="—">
+                    <input type="number" id="vapen_skoldar" name="vapen_skoldar" data-fx-sel-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-86" class="rpg-derived" placeholder="—">
                 </div>
             </div>
             <div>
@@ -863,7 +866,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="burna_foremal" name="burna_foremal" data-formula-selector-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-87" class="rpg-derived" placeholder="—">
+                    <input type="number" id="burna_foremal" name="burna_foremal" data-fx-sel-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-87" class="rpg-derived" placeholder="—">
                 </div>
             </div>
             <div>
@@ -872,7 +875,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="utrustning_proviant" name="utrustning_proviant" data-formula-selector-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-88" class="rpg-derived" placeholder="—">
+                    <input type="number" id="utrustning_proviant" name="utrustning_proviant" data-fx-sel-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-88" class="rpg-derived" placeholder="—">
                 </div>
             </div>
             <div>
@@ -881,7 +884,7 @@
                     <math>
                         <mo>=</mo>
                     </math>
-                    <input type="number" id="total_belastning" name="total_belastning" data-formula-selector-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total" data-formula-expression-value="sum total.value" aria-labelledby="rpg-label-89" class="rpg-derived" placeholder="—">
+                    <input type="number" id="total_belastning" name="total_belastning" data-fx-sel-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-89" class="rpg-derived" placeholder="—">
                 </div>
             </div>
         </div>
@@ -890,7 +893,7 @@
     <details draggable="true">
         <summary style="display: flex; justify-content: space-between" id="rpg-label-90">
             Bärförmåga (kg)
-            <input type="number" data-formula-selector-value="#STY, #TÅL" data-formula-expression-value="floor(sum [STY.value, TÅL.value]/2)" aria-labelledby="rpg-label-90" class="rpg-derived" placeholder="—">
+            <input type="number" data-fx-sel-value="#STY, #TÅL" data-fx-expr-value="floor(sum [STY.value, TÅL.value]/2)" aria-labelledby="rpg-label-90" class="rpg-derived" placeholder="—">
         </summary>
         <math>
             <mo>=</mo>
@@ -905,7 +908,7 @@
         </math>
     </details>
 </div>
-<details open="" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot12">
+<details open="" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot13">
     <summary id="rpg-label-96">Trauma</summary>
     <div id="trauma">
         <div>
@@ -937,7 +940,7 @@
         </mmr-state-counter>
     </div>
 </details>
-<details open="" draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;" slot="slot12">
+<details open="" draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;" slot="slot13">
     <summary id="rpg-label-95">Smärta</summary>
     <div id="smarta">
         <div>
@@ -971,7 +974,7 @@
         </mmr-state-counter>
     </div>
 </details>
-<details open="" draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;" slot="slot12">
+<details open="" draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;" slot="slot13">
     <summary id="rpg-label-94">Blödningstakt→</summary>
     <div id="blodningstakt">
         <h3 style="grid-column-end: span 2;">Blödningstakt→</h3>
@@ -999,7 +1002,7 @@
         <span>+9/runda</span>
     </div>
 </details>
-<details open="" draggable="true" style="grid-area: 2 / 2 / span 1 / span 1;" slot="slot12">
+<details open="" draggable="true" style="grid-area: 2 / 2 / span 1 / span 1;" slot="slot13">
     <summary id="rpg-label-93">Blodförlust</summary>
     <div id="blodforlust">
         <div>
@@ -1031,7 +1034,7 @@
         </mmr-state-counter>
     </div>
 </details>
-<mmr-resize-handle draggable="true" slot="slot13">
+<mmr-resize-handle draggable="true" slot="slot14">
     <details open="" style="width: min(400px, 100%)">
         <summary>Färdigheter</summary>
         <mmr-table>
@@ -1046,167 +1049,167 @@
                 <tbody>
                     <tr>
                         <td id="rpg-label-97">Berättarkonst</td>
-                        <td>[PP] <input type="number" data-formula-selector-value="#PP" data-formula-expression-value="PP.value" aria-labelledby="rpg-label-97 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PP] <input type="number" data-fx-sel-value="#PP" data-fx-expr-value="PP.value" aria-labelledby="rpg-label-97 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-97 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-100">Dansa</td>
-                        <td>[RP] <input type="number" data-formula-selector-value="#RP" data-formula-expression-value="RP.value" aria-labelledby="rpg-label-100 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[RP] <input type="number" data-fx-sel-value="#RP" data-fx-expr-value="RP.value" aria-labelledby="rpg-label-100 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-100 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-101">Fingerfärdighet </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-101 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-101 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-101 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-102">Fiske </td>
-                        <td>[P] <input type="number" data-formula-selector-value="#P" data-formula-expression-value="P.value" aria-labelledby="rpg-label-102 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[P] <input type="number" data-fx-sel-value="#P" data-fx-expr-value="P.value" aria-labelledby="rpg-label-102 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-102 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-103">Förföra </td>
-                        <td>[RP] <input type="number" data-formula-selector-value="#RP" data-formula-expression-value="RP.value" aria-labelledby="rpg-label-103 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[RP] <input type="number" data-fx-sel-value="#RP" data-fx-expr-value="RP.value" aria-labelledby="rpg-label-103 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-103 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-104">Förhöra </td>
-                        <td>[P] <input type="number" data-formula-selector-value="#P" data-formula-expression-value="P.value" aria-labelledby="rpg-label-104 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[P] <input type="number" data-fx-sel-value="#P" data-fx-expr-value="P.value" aria-labelledby="rpg-label-104 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-104 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-105">Gyckla </td>
-                        <td>[RP] <input type="number" data-formula-selector-value="#RP" data-formula-expression-value="RP.value" aria-labelledby="rpg-label-105 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[RP] <input type="number" data-fx-sel-value="#RP" data-fx-expr-value="RP.value" aria-labelledby="rpg-label-105 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-105 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-106">Gömma </td>
-                        <td>[RP] <input type="number" data-formula-selector-value="#RP" data-formula-expression-value="RP.value" aria-labelledby="rpg-label-106 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[RP] <input type="number" data-fx-sel-value="#RP" data-fx-expr-value="RP.value" aria-labelledby="rpg-label-106 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-106 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-107">Handel </td>
-                        <td>[PP] <input type="number" data-formula-selector-value="#PP" data-formula-expression-value="PP.value" aria-labelledby="rpg-label-107 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PP] <input type="number" data-fx-sel-value="#PP" data-fx-expr-value="PP.value" aria-labelledby="rpg-label-107 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-107 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-108">Hoppa </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-108 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-108 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-108 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-109">Kasta </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-109 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-109 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-109 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-110">Klättra </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-110 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-110 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-110 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-111">Köra vagn</td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-111 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-111 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-111 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-112">Ledarskap </td>
-                        <td>[PP] <input type="number" data-formula-selector-value="#PP" data-formula-expression-value="PP.value" aria-labelledby="rpg-label-112 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PP] <input type="number" data-fx-sel-value="#PP" data-fx-expr-value="PP.value" aria-labelledby="rpg-label-112 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-112 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-113">Marsch </td>
-                        <td>[T] <input type="number" data-formula-selector-value="#T" data-formula-expression-value="T.value" aria-labelledby="rpg-label-113 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[T] <input type="number" data-fx-sel-value="#T" data-fx-expr-value="T.value" aria-labelledby="rpg-label-113 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-113 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-114">Matlagning </td>
-                        <td>[P] <input type="number" data-formula-selector-value="#P" data-formula-expression-value="P.value" aria-labelledby="rpg-label-114 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[P] <input type="number" data-fx-sel-value="#P" data-fx-expr-value="P.value" aria-labelledby="rpg-label-114 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-114 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-115">Ockultism </td>
-                        <td>[B] <input type="number" data-formula-selector-value="#B" data-formula-expression-value="B.value" aria-labelledby="rpg-label-115 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[B] <input type="number" data-fx-sel-value="#B" data-fx-expr-value="B.value" aria-labelledby="rpg-label-115 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-115 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-116">Rida </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-116 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-116 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-116 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-117">Sjunga </td>
-                        <td>[PP] <input type="number" data-formula-selector-value="#PP" data-formula-expression-value="PP.value" aria-labelledby="rpg-label-117 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PP] <input type="number" data-fx-sel-value="#PP" data-fx-expr-value="PP.value" aria-labelledby="rpg-label-117 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-117 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-118">Skidor </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-118 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-118 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-118 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-119">Skådespel </td>
-                        <td>[PP] <input type="number" data-formula-selector-value="#PP" data-formula-expression-value="PP.value" aria-labelledby="rpg-label-119 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PP] <input type="number" data-fx-sel-value="#PP" data-fx-expr-value="PP.value" aria-labelledby="rpg-label-119 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-119 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-120">Slagsmål </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-120 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-120 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-120 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-121">Smyga </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-121 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-121 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-121 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-122">Speja </td>
-                        <td>[PS] <input type="number" data-formula-selector-value="#PS" data-formula-expression-value="PS.value" aria-labelledby="rpg-label-122 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PS] <input type="number" data-fx-sel-value="#PS" data-fx-expr-value="PS.value" aria-labelledby="rpg-label-122 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-122 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-123">Spel &amp; dobbel</td>
-                        <td>[P] <input type="number" data-formula-selector-value="#P" data-formula-expression-value="P.value" aria-labelledby="rpg-label-123 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[P] <input type="number" data-fx-sel-value="#P" data-fx-expr-value="P.value" aria-labelledby="rpg-label-123 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-123 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-124">Spåra </td>
-                        <td>[PS] <input type="number" data-formula-selector-value="#PS" data-formula-expression-value="PS.value" aria-labelledby="rpg-label-124 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PS] <input type="number" data-fx-sel-value="#PS" data-fx-expr-value="PS.value" aria-labelledby="rpg-label-124 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-124 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-125">Supa </td>
-                        <td>[T] <input type="number" data-formula-selector-value="#T" data-formula-expression-value="T.value" aria-labelledby="rpg-label-125 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[T] <input type="number" data-fx-sel-value="#T" data-fx-expr-value="T.value" aria-labelledby="rpg-label-125 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-125 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-126">Söka </td>
-                        <td>[PS] <input type="number" data-formula-selector-value="#PS" data-formula-expression-value="PS.value" aria-labelledby="rpg-label-126 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PS] <input type="number" data-fx-sel-value="#PS" data-fx-expr-value="PS.value" aria-labelledby="rpg-label-126 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-126 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-127">Undervisning </td>
-                        <td>[P] <input type="number" data-formula-selector-value="#P" data-formula-expression-value="P.value" aria-labelledby="rpg-label-127 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[P] <input type="number" data-fx-sel-value="#P" data-fx-expr-value="P.value" aria-labelledby="rpg-label-127 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-127 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-128">Undvika </td>
-                        <td>[R] <input type="number" data-formula-selector-value="#R" data-formula-expression-value="R.value" aria-labelledby="rpg-label-128 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[R] <input type="number" data-fx-sel-value="#R" data-fx-expr-value="R.value" aria-labelledby="rpg-label-128 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-128 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-129">Värdera </td>
-                        <td>[B] <input type="number" data-formula-selector-value="#B" data-formula-expression-value="B.value" aria-labelledby="rpg-label-129 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[B] <input type="number" data-fx-sel-value="#B" data-fx-expr-value="B.value" aria-labelledby="rpg-label-129 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-129 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-130">Överlevnad </td>
-                        <td>[P] <input type="number" data-formula-selector-value="#P" data-formula-expression-value="P.value" aria-labelledby="rpg-label-130 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[P] <input type="number" data-fx-sel-value="#P" data-fx-expr-value="P.value" aria-labelledby="rpg-label-130 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-130 rpg-label-99"></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-131">Övertala </td>
-                        <td>[PP] <input type="number" data-formula-selector-value="#PP" data-formula-expression-value="PP.value" aria-labelledby="rpg-label-131 rpg-label-98" class="rpg-derived" placeholder="—"></td>
+                        <td>[PP] <input type="number" data-fx-sel-value="#PP" data-fx-expr-value="PP.value" aria-labelledby="rpg-label-131 rpg-label-98" class="rpg-derived" placeholder="—"></td>
                         <td><input aria-labelledby="rpg-label-131 rpg-label-99"></td>
                     </tr>
                 </tbody>
@@ -1214,13 +1217,13 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<details open="" draggable="true" slot="slot13">
+<details open="" draggable="true" slot="slot14">
     <summary>Grundchanser för färdigheter</summary>
     <div id="grundchanser">
         <div class="flex-form">
             <div>
                 <label id="rpg-label-132" for="PP">[PP]</label>
-                <input type="number" id="PP" data-formula-selector-value="#PER, #PSY" data-formula-expression-value="floor(sum [PER.value, PSY.value]/4)" aria-labelledby="rpg-label-132" class="rpg-derived" placeholder="—">
+                <input type="number" id="PP" data-fx-sel-value="#PER, #PSY" data-fx-expr-value="floor(sum [PER.value, PSY.value]/4)" aria-labelledby="rpg-label-132" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mrow>
@@ -1234,7 +1237,7 @@
             </div>
             <div>
                 <label id="rpg-label-133" for="RP">[RP]</label>
-                <input type="number" id="RP" data-formula-selector-value="#RÖR, #PSY" data-formula-expression-value="floor(sum [RÖR.value, PSY.value]/4)" aria-labelledby="rpg-label-133" class="rpg-derived" placeholder="—">
+                <input type="number" id="RP" data-fx-sel-value="#RÖR, #PSY" data-fx-expr-value="floor(sum [RÖR.value, PSY.value]/4)" aria-labelledby="rpg-label-133" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mrow>
@@ -1248,7 +1251,7 @@
             </div>
             <div>
                 <label id="rpg-label-134" for="PS">[PS]</label>
-                <input type="number" id="PS" data-formula-selector-value="#PSY, #SYN" data-formula-expression-value="floor(sum [PSY.value, SYN.value]/4)" aria-labelledby="rpg-label-134" class="rpg-derived" placeholder="—">
+                <input type="number" id="PS" data-fx-sel-value="#PSY, #SYN" data-fx-expr-value="floor(sum [PSY.value, SYN.value]/4)" aria-labelledby="rpg-label-134" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mrow>
@@ -1262,7 +1265,7 @@
             </div>
             <div>
                 <label id="rpg-label-135">Modersmål</label>
-                <input type="number" data-formula-selector-value="#PSY" data-formula-expression-value="PSY.value" aria-labelledby="rpg-label-135" class="rpg-derived" placeholder="—">
+                <input type="number" data-fx-sel-value="#PSY" data-fx-expr-value="PSY.value" aria-labelledby="rpg-label-135" class="rpg-derived" placeholder="—">
                 <math>
                     <mn>PSY</mn>
                 </math>
@@ -1271,7 +1274,7 @@
         <div class="flex-form">
             <div>
                 <label id="rpg-label-136" for="R">[R]</label>
-                <input type="number" id="R" data-formula-selector-value="#RÖR" data-formula-expression-value="floor(RÖR.value/2)" aria-labelledby="rpg-label-136" class="rpg-derived" placeholder="—">
+                <input type="number" id="R" data-fx-sel-value="#RÖR" data-fx-expr-value="floor(RÖR.value/2)" aria-labelledby="rpg-label-136" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mn>RÖR</mn>
@@ -1281,7 +1284,7 @@
             </div>
             <div>
                 <label id="rpg-label-137" for="P">[P]</label>
-                <input type="number" id="P" data-formula-selector-value="#PSY" data-formula-expression-value="floor(PSY.value/2)" aria-labelledby="rpg-label-137" class="rpg-derived" placeholder="—">
+                <input type="number" id="P" data-fx-sel-value="#PSY" data-fx-expr-value="floor(PSY.value/2)" aria-labelledby="rpg-label-137" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mn>PSY</mn>
@@ -1291,7 +1294,7 @@
             </div>
             <div>
                 <label id="rpg-label-138" for="T">[T]</label>
-                <input type="number" id="T" data-formula-selector-value="#TÅL" data-formula-expression-value="floor(TÅL.value/2)" aria-labelledby="rpg-label-138" class="rpg-derived" placeholder="—">
+                <input type="number" id="T" data-fx-sel-value="#TÅL" data-fx-expr-value="floor(TÅL.value/2)" aria-labelledby="rpg-label-138" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mn>TÅL</mn>
@@ -1301,7 +1304,7 @@
             </div>
             <div>
                 <label id="rpg-label-139" for="B">[B]</label>
-                <input type="number" id="B" data-formula-selector-value="#BIL" data-formula-expression-value="floor(BIL.value/2)" aria-labelledby="rpg-label-139" class="rpg-derived" placeholder="—">
+                <input type="number" id="B" data-fx-sel-value="#BIL" data-fx-expr-value="floor(BIL.value/2)" aria-labelledby="rpg-label-139" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mn>BIL</mn>
@@ -1312,7 +1315,7 @@
         </div>
     </div>
 </details>
-<mmr-resize-handle draggable="true" slot="slot14">
+<mmr-resize-handle draggable="true" slot="slot15">
     <details open="" style="width: min(400px, 100%)">
         <summary>Övriga färdigheter</summary>
         <mmr-table>
@@ -1365,7 +1368,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot15">
+<mmr-resize-handle draggable="true" slot="slot16">
     <details open="" style="width: min(300px, 100%)">
         <summary>Språk</summary>
         <mmr-table>
@@ -1394,7 +1397,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot15">
+<mmr-resize-handle draggable="true" slot="slot16">
     <details open="" style="width: min(300px, 100%)">
         <summary>Skrift</summary>
         <mmr-table>
@@ -1423,7 +1426,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot16">
+<mmr-resize-handle draggable="true" slot="slot17">
     <details open="" style="width: min(400px, 100%)">
         <summary>Stridskonst<input aria-labelledby="rpg-label-168"><label id="rpg-label-168">Värde</label><input type="number" aria-labelledby="rpg-label-168"></summary>
         <div class="flex-form">
@@ -1474,7 +1477,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot17">
+<mmr-resize-handle draggable="true" slot="slot18">
     <details open="" style="width: min(800px, 100%)">
         <summary>Mynt</summary>
         <mmr-table>
@@ -1496,7 +1499,7 @@
                         <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-174"></td>
                         <td><input type="number" aria-labelledby="rpg-label-172 rpg-label-175"> g</td>
                         <td><input aria-labelledby="rpg-label-172 rpg-label-176"></td>
-                        <td><input type="number" readonly="" data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck" data-formula-expression-value="antal.value * viktPerStyck.value / 1000" aria-labelledby="rpg-label-172 rpg-label-177" class="rpg-derived" placeholder="—"> kg</td>
+                        <td><input type="number" readonly="" data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck" data-fx-expr-value="antal.value * viktPerStyck.value / 1000" aria-labelledby="rpg-label-172 rpg-label-177" class="rpg-derived" placeholder="—"> kg</td>
                     </tr>
                     <tr>
                         <td id="rpg-label-178"><div><input type="checkbox" aria-labelledby="rpg-label-171"><input aria-labelledby="rpg-label-171"></div></td>
@@ -1504,7 +1507,7 @@
                         <td><input type="number" aria-labelledby="rpg-label-178 rpg-label-174"></td>
                         <td><input type="number" aria-labelledby="rpg-label-178 rpg-label-175"> g</td>
                         <td><input aria-labelledby="rpg-label-178 rpg-label-176"></td>
-                        <td><input type="number" readonly="" data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck" data-formula-expression-value="antal.value * viktPerStyck.value / 1000" aria-labelledby="rpg-label-178 rpg-label-177" class="rpg-derived" placeholder="—"> kg</td>
+                        <td><input type="number" readonly="" data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck" data-fx-expr-value="antal.value * viktPerStyck.value / 1000" aria-labelledby="rpg-label-178 rpg-label-177" class="rpg-derived" placeholder="—"> kg</td>
                     </tr>
                     <tr>
                         <td id="rpg-label-179"><div><input type="checkbox" aria-labelledby="rpg-label-171"><input aria-labelledby="rpg-label-171"></div></td>
@@ -1512,14 +1515,14 @@
                         <td><input type="number" aria-labelledby="rpg-label-179 rpg-label-174"></td>
                         <td><input type="number" aria-labelledby="rpg-label-179 rpg-label-175"> g</td>
                         <td><input aria-labelledby="rpg-label-179 rpg-label-176"></td>
-                        <td><input type="number" readonly="" data-formula-selector-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck" data-formula-expression-value="antal.value * viktPerStyck.value / 1000" aria-labelledby="rpg-label-179 rpg-label-177" class="rpg-derived" placeholder="—"> kg</td>
+                        <td><input type="number" readonly="" data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck" data-fx-expr-value="antal.value * viktPerStyck.value / 1000" aria-labelledby="rpg-label-179 rpg-label-177" class="rpg-derived" placeholder="—"> kg</td>
                     </tr>
                 </tbody>
             </table>
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot18">
+<mmr-resize-handle draggable="true" slot="slot19">
     <details open="">
         <summary>Utrustning</summary>
         <mmr-table>
@@ -1562,7 +1565,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot19">
+<mmr-resize-handle draggable="true" slot="slot20">
     <details open="">
         <summary>Proviant</summary>
         <mmr-block>
@@ -1591,12 +1594,12 @@
             </div>
             <div>
                 <label id="rpg-label-190" for="proviant_vikt">Total vikt</label>
-                <div><input type="number" id="proviant_vikt" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=dagsransoner]! -> dagsransoner, closest(mmr-dynamic-grid > *) [name=ransonvikt]! -> ransonvikt" data-formula-expression-value="(sum dagsransoner.value) * (sum ransonvikt.value)" aria-labelledby="rpg-label-190" class="rpg-derived" placeholder="—"> kg</div>
+                <div><input type="number" id="proviant_vikt" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=dagsransoner]! -> dagsransoner, closest(mmr-dynamic-grid > *) [name=ransonvikt]! -> ransonvikt" data-fx-expr-value="(sum dagsransoner.value) * (sum ransonvikt.value)" aria-labelledby="rpg-label-190" class="rpg-derived" placeholder="—"> kg</div>
             </div>
         </div>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot20">
+<mmr-resize-handle draggable="true" slot="slot21">
     <details open="">
         <summary>Magi &amp; ceremonier</summary>
         <mmr-table>
@@ -1625,7 +1628,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot21">
+<mmr-resize-handle draggable="true" slot="slot22">
     <details open="">
         <summary>Rid- &amp; packdjur</summary>
         <mmr-block>
@@ -1666,7 +1669,7 @@
                             <tr>
                                 <td></td>
                                 <td></td>
-                                <td><input type="number" readonly="" data-formula-selector-value="closest(table) tbody tr td:last-of-type input -> rows" data-formula-expression-value="sum rows.value" class="rpg-derived" placeholder="—"></td>
+                                <td><input type="number" readonly="" data-fx-sel-value="closest(table) tbody tr td:last-of-type input -> rows" data-fx-expr-value="sum rows.value" class="rpg-derived" placeholder="—"></td>
                             </tr>
                         </tfoot>
                     </table>
@@ -1675,7 +1678,7 @@
         </mmr-block>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot22">
+<mmr-resize-handle draggable="true" slot="slot23">
     <details open="">
         <summary>Kontakt/fiende</summary>
         <mmr-table>
@@ -1767,7 +1770,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot23">
+<mmr-resize-handle draggable="true" slot="slot24">
     <details open="">
         <summary>Följeslagare</summary>
         <mmr-table>
@@ -1841,19 +1844,19 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<details open="" draggable="true" slot="slot24">
+<details open="" draggable="true" slot="slot25">
     <summary id="rpg-label-227">Utseende</summary>
     <textarea aria-labelledby="rpg-label-227"></textarea>
 </details>
-<details open="" draggable="true" slot="slot25">
+<details open="" draggable="true" slot="slot26">
     <summary id="rpg-label-228">Kläder</summary>
     <textarea aria-labelledby="rpg-label-228"></textarea>
 </details>
-<details open="" draggable="true" slot="slot26">
+<details open="" draggable="true" slot="slot27">
     <summary id="rpg-label-229">Skador &amp; lyten</summary>
     <textarea aria-labelledby="rpg-label-229"></textarea>
 </details>
-<details open="" draggable="true" slot="slot27">
+<details open="" draggable="true" slot="slot28">
     <summary>Familj &amp; släkt</summary>
     <div class="flex-form">
         <div>
@@ -1868,19 +1871,19 @@
     <label id="rpg-label-232">Övrig familj &amp; släkt</label>
     <textarea style="--rows: 3" aria-labelledby="rpg-label-232"></textarea>
 </details>
-<details open="" draggable="true" slot="slot28">
+<details open="" draggable="true" slot="slot29">
     <summary id="rpg-label-233">Bakgrund &amp; levnadsöde</summary>
     <textarea aria-labelledby="rpg-label-233"></textarea>
 </details>
-<details open="" draggable="true" slot="slot29">
+<details open="" draggable="true" slot="slot30">
     <summary id="rpg-label-234">Personlighet &amp; beteende</summary>
     <textarea aria-labelledby="rpg-label-234"></textarea>
 </details>
-<details open="" draggable="true" slot="slot30">
+<details open="" draggable="true" slot="slot31">
     <summary id="rpg-label-235">Laster &amp; egenheter</summary>
     <textarea aria-labelledby="rpg-label-235"></textarea>
 </details>
-<mmr-resize-handle draggable="true" slot="slot31">
+<mmr-resize-handle draggable="true" slot="slot32">
     <details open="">
         <summary>Viktiga händelser, strider &amp; möten</summary>
         <mmr-table>
@@ -1909,7 +1912,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<mmr-resize-handle draggable="true" slot="slot32">
+<mmr-resize-handle draggable="true" slot="slot33">
     <details open="">
         <summary>Inkomstkällor</summary>
         <mmr-table>
@@ -1942,7 +1945,7 @@
         </mmr-table>
     </details>
 </mmr-resize-handle>
-<details open="" draggable="true" slot="slot33">
+<details open="" draggable="true" slot="slot34">
     <summary id="rpg-label-247">Övrigt</summary>
     <textarea style="--rows: 3" aria-labelledby="rpg-label-247"></textarea>
 </details>

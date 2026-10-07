@@ -4,6 +4,7 @@
  */
 import type { Release } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
 import { scriptJson } from '@mmr/site/src/samples/html-escape'
+import { upgradePagePolicy } from '@mmr/site/src/samples/content-security-policy'
 
 export function upgradeDocument(release: Release | null): string {
     const form = release == null
@@ -16,6 +17,7 @@ export function upgradeDocument(release: Release | null): string {
 <head>
     <title>Upgrade a saved sheet</title>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="${upgradePagePolicy}">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Moves a saved character sheet to the latest release of the site.">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">

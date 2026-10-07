@@ -9,7 +9,11 @@
         </div>
         <div>
             <label contenteditable>Grundskada</label>
-            <div><span class="ob-dice"><input type="number" />T6+<input type="number" /></span></div>
+            <div><span class="ob-dice" id="grundskada">
+                <input type="number" data-fx-use="ob-high" />
+                T6+
+                <input type="number" data-fx-use="ob-low" />
+            </span></div>
         </div>
         <details>
             <summary>

@@ -169,14 +169,14 @@ describe("characterSheetContent's derived fields", () => {
     }
 
     test("marks a number a formula fills in, and leaves it editable", () => {
-        const field = build('<input type="number" data-formula-selector-value="#a" data-formula-expression-value="a.value">')
+        const field = build('<input type="number" data-fx-sel-value="#a" data-fx-expr-value="a.value">')
         expect(field.classList.contains("rpg-derived")).toBe(true)
         expect(field.placeholder).toBe("—")
         expect(field.readOnly).toBe(false)
     })
 
     test("takes a radio a formula checks out of the tab order", () => {
-        const field = build('<input type="radio" data-formula-selector-checked="#a" data-formula-expression-checked="a.value > 1">')
+        const field = build('<input type="radio" data-fx-sel-checked="#a" data-fx-expr-checked="a.value > 1">')
         expect(field.classList.contains("rpg-derived")).toBe(true)
         expect(field.getAttribute("aria-readonly")).toBe("true")
         expect(field.tabIndex).toBe(-1)
@@ -184,6 +184,28 @@ describe("characterSheetContent's derived fields", () => {
 
     test("leaves the fields the player fills in alone", () => {
         expect(build('<input type="number">').outerHTML).toBe('<input type="number">')
+    })
+
+    test("marks a field whose formula comes from a shared definition in another fragment", () => {
+        const host = document.createElement("div")
+        host.innerHTML = characterSheetContent([
+            { name: "000 formler.html", html: '<template id="shared" data-fx-sel-value="#a" data-fx-expr-value="a.value"></template>' },
+            { name: "001 a.html", html: '<div><input type="number" data-fx-use="shared"></div>' },
+        ])
+        const field = host.querySelector("input")!
+        expect(field.classList.contains("rpg-derived")).toBe(true)
+        expect(field.placeholder).toBe("—")
+    })
+
+    test("gives a shared definition no slot, so the grid makes it no cell of its own", () => {
+        const content = characterSheetContent([
+            { name: "000 formler.html", html: '<template id="shared" data-fx-expr-value="1"></template>' },
+            { name: "001 a.html", html: "<div></div>" },
+        ])
+        const host = document.createElement("div")
+        host.innerHTML = content
+        expect(host.querySelector("template")!.hasAttribute("slot")).toBe(false)
+        expect(host.querySelector("div")!.getAttribute("slot")).toBe("slot2")
     })
 })
 

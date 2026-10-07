@@ -15,6 +15,7 @@ stays outside them, and so above them all (ARCHITECTURE A3)*/
         --rpg-icon-delete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E");
         --rpg-icon-add: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
         --rpg-icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6M10 4v6l-3 4h10l-3-4V4M12 14v6'/%3E%3C/svg%3E");
+        --rpg-icon-subtract: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
     }
 }
 
@@ -290,6 +291,22 @@ stays outside them, and so above them all (ARCHITECTURE A3)*/
 
     ::part(pin) {
         --rpg-control-icon: var(--rpg-icon-pin);
+    }
+
+    /*A state counter's buttons, either side of the state they change. The state is drawn on the buttons' background, or on
+    --rpg-control-drawing-bg where that is too dark for drawings inked for the paper*/
+    ::part(control-drawing) {
+        background-color: var(--rpg-control-drawing-bg, var(--rpg-control-bg));
+        border: 1px solid var(--rpg-control-border);
+        border-radius: var(--rpg-control-radius);
+    }
+
+    ::part(increment) {
+        --rpg-control-icon: var(--rpg-icon-add);
+    }
+
+    ::part(decrement) {
+        --rpg-control-icon: var(--rpg-icon-subtract);
     }
 }
 

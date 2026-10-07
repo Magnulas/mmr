@@ -27,8 +27,8 @@
 
 <div draggable="true">
     <details open>
-        <summary>Total belastning<input type="number" readonly data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total"
-                data-formula-expression-value="sum total.value" /></summary>
+        <summary>Total belastning<input type="number" readonly data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total"
+                data-fx-expr-value="sum total.value" /></summary>
         <div class="flex-form">
             <div>
                 <label contenteditable>Kläder & Pansar</label>
@@ -39,8 +39,8 @@
                         <mo>=</mo>
                     </math>
                     <input type="number" id="klader_pansar" name="klader_pansar"
-                        data-formula-selector-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
-                        data-formula-expression-value="sum total.value * 0.5" />
+                        data-fx-sel-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
+                        data-fx-expr-value="sum total.value * 0.5" />
                 </div>
             </div>
             <div>
@@ -50,8 +50,8 @@
                         <mo>+</mo>
                     </math>
                     <input type="number" id="vapen_skoldar" name="vapen_skoldar"
-                        data-formula-selector-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
-                        data-formula-expression-value="sum total.value" />
+                        data-fx-sel-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
+                        data-fx-expr-value="sum total.value" />
                 </div>
             </div>
             <div>
@@ -61,8 +61,8 @@
                         <mo>+</mo>
                     </math>
                     <input type="number" id="burna_foremal" name="burna_foremal"
-                        data-formula-selector-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
-                        data-formula-expression-value="sum total.value" />
+                        data-fx-sel-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
+                        data-fx-expr-value="sum total.value" />
                 </div>
             </div>
             <div>
@@ -72,8 +72,8 @@
                         <mo>+</mo>
                     </math>
                     <input type="number" id="utrustning_proviant" name="utrustning_proviant"
-                        data-formula-selector-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total"
-                        data-formula-expression-value="sum total.value" />
+                        data-fx-sel-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total"
+                        data-fx-expr-value="sum total.value" />
                 </div>
             </div>
             <div>
@@ -83,8 +83,8 @@
                         <mo>=</mo>
                     </math>
                     <input type="number" id="total_belastning" name="total_belastning"
-                        data-formula-selector-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total"
-                        data-formula-expression-value="sum total.value" />
+                        data-fx-sel-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total"
+                        data-fx-expr-value="sum total.value" />
                 </div>
             </div>
         </div>
@@ -93,8 +93,8 @@
     <details draggable="true">
         <summary style="display: flex; justify-content: space-between">
             Bärförmåga (kg)
-            <input type="number" data-formula-selector-value="#STY, #TÅL"
-                    data-formula-expression-value="floor(sum [STY.value, TÅL.value]/2)" />
+            <input type="number" data-fx-sel-value="#STY, #TÅL"
+                    data-fx-expr-value="floor(sum [STY.value, TÅL.value]/2)" />
         </summary>
         <math>
             <mo>=</mo>

@@ -9,6 +9,7 @@ import { Tokenizer, TokenizerMode, type Token } from 'parse5'
 //@ts-ignore
 import { JSDOM } from 'jsdom'
 import { checkFormula } from '@mmr/data-formula'
+import { expressionPrefix, formulaAttribute, formulaAttributePrefixes, formulaDefinition, formulaTargets, offsetPrefix, referenceProblem, selectorPrefix, useAttribute } from '@mmr/data-formula/attributes'
 import { libFileOf } from '@mmr/document/build/lib-entries.js'
 
 import { entries } from './mmr-paths.js'
@@ -86,10 +87,15 @@ export function checkTags(file: string, html: string): Finding[] {
 
 export const parseSheet = (sheet: string): Document => new JSDOM(sheet).window.document
 
+/**Whether the element carries any of the attributes a formula is made of*/
+const hasFormulaAttributes = (element: Element): boolean =>
+    Array.from(element.attributes as NamedNodeMap).some(({ name }) => formulaAttributePrefixes.some(prefix => name.startsWith(prefix)))
+
 /**
  * Every formula's selector and expression come in pairs, every #id a selector names is in the sheet, no id is in it
  * twice, no table has two heads, and the engine accepts each formula: the selector parses, its CSS is valid, and
- * every name the expression reads is bound by the selector.
+ * every name the expression reads is bound by the selector. A field's attributes are read as the engine reads them,
+ * so the parts it shares through `data-fx-use` are checked where they are used.
  */
 export function checkFormulas(dir: string, sheet: string): Finding[] {
     const findings: Finding[] = []
@@ -100,20 +106,36 @@ export function checkFormulas(dir: string, sheet: string): Finding[] {
         if (count > 1) findings.push(error(`${dir}: the id "${id}" is on ${count} elements, a formula reading it sees only the first`))
     }
 
+    /*The definitions some field reads, so the ones no field reads can be listed*/
+    const used = new Set(Array.from(document.querySelectorAll(`[${useAttribute}]`), formulaDefinition).filter(definition => definition != null))
+
     for (const element of document.querySelectorAll('*')) {
         const describe = () => `<${element.localName}${element.id ? ` id="${element.id}"` : ''}>`
-        for (const { name, value } of Array.from(element.attributes as NamedNodeMap)) {
-            const [, kind, target] = name.match(/^data-formula-(selector|expression)-(.+)$/) ?? []
-            if (kind == null) continue
-            const other = `data-formula-${kind === 'selector' ? 'expression' : 'selector'}-${target}`
-            if (!element.hasAttribute(other)) findings.push(error(`${dir}: ${describe()} has ${name} but no ${other}`))
-            if (kind !== 'selector') continue
-            for (const [, id] of value.matchAll(/#([^\s,()>+~:\[\].#'"!?@]+)/g)) {
-                if (!ids.has(id)) findings.push(error(`${dir}: ${name}="${value}" names #${id}, which no element of the sheet has`))
+        /*A <template> defines formulas for other fields and is never one itself, so it is checked as a definition*/
+        if (element.localName === 'template') {
+            if (!hasFormulaAttributes(element)) continue
+            for (const { name } of Array.from(element.attributes as NamedNodeMap)) {
+                if (name.startsWith(offsetPrefix)) findings.push(error(`${dir}: ${describe()} has ${name}, which is one field's own adjustment and cannot be shared`))
             }
-            const expression = element.getAttribute(other)
-            if (expression == null) continue
-            for (const problem of withDocument(document, () => checkFormula(value, expression))) {
+            if (!used.has(element)) findings.push(warning(`${dir}: ${describe()} defines formulas no field reads with ${useAttribute}`))
+            continue
+        }
+
+        const problem = referenceProblem(element)
+        if (problem != null) findings.push(error(`${dir}: ${describe()} ${problem}`))
+
+        for (const target of new Set([...formulaTargets(element, selectorPrefix), ...formulaTargets(element, expressionPrefix)])) {
+            const selector = formulaAttribute(element, selectorPrefix + target)
+            const expression = formulaAttribute(element, expressionPrefix + target)
+            if (selector == null || expression == null) {
+                const [has, missing] = selector == null ? [expressionPrefix, selectorPrefix] : [selectorPrefix, expressionPrefix]
+                findings.push(error(`${dir}: ${describe()} has ${has}${target} but no ${missing}${target}`))
+                continue
+            }
+            for (const [, id] of selector.matchAll(/#([^\s,()>+~:\[\].#'"!?@]+)/g)) {
+                if (!ids.has(id)) findings.push(error(`${dir}: ${selectorPrefix}${target}="${selector}" names #${id}, which no element of the sheet has`))
+            }
+            for (const problem of withDocument(document, () => checkFormula(selector, expression))) {
                 findings.push((problem.severity === 'error' ? error : warning)(`${dir}: ${describe()} ${target}: ${problem.message}`))
             }
         }

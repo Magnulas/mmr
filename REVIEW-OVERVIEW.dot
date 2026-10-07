@@ -44,7 +44,6 @@ digraph review {
 
     subgraph cluster_editor {
         label="formula-editor";
-        ED_SEC1 [label="ED-SEC1 Check-on-demand mode\ndecided: won't do"];
         ED_A3 [label="ED-A3 Completions with signatures\nblocked: new feature"];
         ED_F1 [label="formula-editor F-1/F-3 completions\nNEW-FEATURES-PLAN.md", style=dashed];
         ED_F1 -> ED_A3;
@@ -53,7 +52,6 @@ digraph review {
     subgraph cluster_document {
         label="@mmr/document";
         DOC_P10 [label="DOC-P10 Sharing invalidates undo entries a peer patch replaced\nblocked by UH-SEC2"];
-        DOC_A5 [label="DOC-A5 Per-feature lib entries still loaded?\nowner: keep for now"];
         DOC_A4 [label="DOC-A4 One tsconfig base\ndecided 2026-10-05"];
         DOC_P8 [label="DOC-P8 Cheaper autosave on large sheets\ndecided 2026-10-04"];
         DOC_A9 [label="DOC-A9 note: single share form keeps the <body> default\nchecked: the loader shares the grid"];
@@ -62,17 +60,13 @@ digraph review {
 
     subgraph cluster_site {
         label="Site";
-        SITE_A1 [label="SITE-A1 Drop the per-feature bundles; tag; migrations\ndecided / owner"];
-        SITE_P4 [label="SITE-P4 README row for the hook bundles\nblocked by SITE-A1"];
-        SITE_SEC2 [label="SITE-SEC2 Content-Security-Policy on the sheets\nowner"];
+        SITE_A1 [label="SITE-A1 Tag a release; migrations\ndecided / owner"];
         SITE_O2 [label="SITE-O2 WOFF2 fonts: licences\nowner"];
         SITE_P3 [label="SITE-P3 Rules pass over the formulas\nowner: needs the rulebooks"];
         SITE_P5 [label="SITE-P5 13 MB of unreferenced assets\nowner"];
-        SITE_A1 -> SITE_P4;
     }
 
     UH_SEC2 -> DOC_P10;
-    SITE_A1 -> DOC_A5 [dir=both];
     DOC_N1 -> SITE_A1 [label="step 4", fontsize=8];
     DOC_A9 -> SITE_A1 [style=dotted, label="upgrade keeps\nthe default", fontsize=8];
 }

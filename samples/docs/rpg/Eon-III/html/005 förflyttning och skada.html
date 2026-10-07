@@ -7,8 +7,8 @@
     <details>
         <summary>
             FÖR
-            <input type="number" id="FÖR" name="FÖR" data-formula-selector-value="#RÖR, #TÅL"
-                data-formula-expression-value="floor(sum [RÖR.value, TÅL.value, 10]/4)" />
+            <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL"
+                data-fx-expr-value="floor(sum [RÖR.value, TÅL.value, 10]/4)" />
         </summary>
         <div>
             <math>
@@ -29,7 +29,7 @@
     <details>
         <summary>
             Språng
-            <input type="number" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-formula-expression-value="FÖR.value*2" />
+            <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*2" />
         </summary>
         <div>
             <math>
@@ -43,7 +43,7 @@
     <details>
         <summary>
             Spurt
-            <input type="number" data-formula-selector-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-formula-expression-value="FÖR.value*3" />
+            <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*3" />
         </summary>
         <div>
             <math>
@@ -61,26 +61,26 @@
     <div>
         <div style="text-align: center;">
             <label>Hugg</label>
-            <span class="ob-dice">
-                <input type="number" />
+            <span class="ob-dice" id="grundskada-hugg">
+                <input type="number" data-fx-use="ob-high" />
                 <span>T6+</span>
-                <input type="number" />
+                <input type="number" data-fx-use="ob-low" />
             </span>
         </div>
         <div style="text-align: center;">
             <label>Kross</label>
-            <span class="ob-dice">
-                <input type="number" />
+            <span class="ob-dice" id="grundskada-kross">
+                <input type="number" data-fx-use="ob-high" />
                 <span>T6+</span>
-                <input type="number" />
+                <input type="number" data-fx-use="ob-low" />
             </span>
         </div>
         <div style="text-align: center;">
             <label>Stick</label>
-            <span class="ob-dice">
-                <input type="number" />
+            <span class="ob-dice" id="grundskada-stick">
+                <input type="number" data-fx-use="ob-high" />
                 <span>T6+</span>
-                <input type="number" />
+                <input type="number" data-fx-use="ob-low" />
             </span>
         </div>
     </div>

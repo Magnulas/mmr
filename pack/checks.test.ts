@@ -40,12 +40,12 @@ describe("checkFormulas", () => {
     const sheet = (body: string) => `<!DOCTYPE html><html><body>${body}</body></html>`
 
     test("reports a selector without its expression", () => {
-        const findings = checkFormulas("game", sheet('<input id="a"><input data-formula-selector-value="#a">'))
-        expect(messages(findings)).toEqual(['game: <input> has data-formula-selector-value but no data-formula-expression-value'])
+        const findings = checkFormulas("game", sheet('<input id="a"><input data-fx-sel-value="#a">'))
+        expect(messages(findings)).toEqual(['game: <input> has data-fx-sel-value but no data-fx-expr-value'])
     })
 
     test("reports an id no element has", () => {
-        const findings = checkFormulas("game", sheet('<input id="out" data-formula-selector-value="#missing" data-formula-expression-value="missing.value">'))
+        const findings = checkFormulas("game", sheet('<input id="out" data-fx-sel-value="#missing" data-fx-expr-value="missing.value">'))
         expect(messages(findings).join("\n")).toContain("names #missing, which no element of the sheet has")
     })
 
@@ -55,23 +55,54 @@ describe("checkFormulas", () => {
     })
 
     test("finds the ids inside :is(...), closest(...) and before an alias", () => {
-        const findings = checkFormulas("game", sheet('<input id="a"><input id="b"><input data-formula-selector-value=":is(#a, #b) -> both, closest(#c) input -> c, #a -> alias" data-formula-expression-value="sum both.value">'))
-        expect(messages(findings).filter(m => m.includes("names #"))).toEqual(['game: data-formula-selector-value=":is(#a, #b) -> both, closest(#c) input -> c, #a -> alias" names #c, which no element of the sheet has'])
+        const findings = checkFormulas("game", sheet('<input id="a"><input id="b"><input data-fx-sel-value=":is(#a, #b) -> both, closest(#c) input -> c, #a -> alias" data-fx-expr-value="sum both.value">'))
+        expect(messages(findings).filter(m => m.includes("names #"))).toEqual(['game: data-fx-sel-value=":is(#a, #b) -> both, closest(#c) input -> c, #a -> alias" names #c, which no element of the sheet has'])
     })
 
     test("reports a name the expression reads that no selector binds", () => {
-        const findings = checkFormulas("game", sheet('<input id="a"><input data-formula-selector-value="#a" data-formula-expression-value="a.value + b.value">'))
+        const findings = checkFormulas("game", sheet('<input id="a"><input data-fx-sel-value="#a" data-fx-expr-value="a.value + b.value">'))
         expect(findings.map(f => f.level)).toEqual(["warning"])
         expect(messages(findings)[0]).toContain("'b' is not defined")
     })
 
     test("reports a selector the engine cannot parse", () => {
-        const findings = checkFormulas("game", sheet('<input id="a"><input data-formula-selector-value="#a >>> b" data-formula-expression-value="a.value">'))
+        const findings = checkFormulas("game", sheet('<input id="a"><input data-fx-sel-value="#a >>> b" data-fx-expr-value="a.value">'))
         expect(findings.some(f => f.level === "error")).toBe(true)
     })
 
     test("lets a sound formula pass", () => {
-        const findings = checkFormulas("game", sheet('<input id="a"><tr><td><select></select></td><td><input data-formula-selector-value="#a, closest(tr) select! -> kind" data-formula-expression-value="if kind.value == \'x\' then a.value else 0"></td></tr>'))
+        const findings = checkFormulas("game", sheet('<input id="a"><tr><td><select></select></td><td><input data-fx-sel-value="#a, closest(tr) select! -> kind" data-fx-expr-value="if kind.value == \'x\' then a.value else 0"></td></tr>'))
+        expect(findings).toEqual([])
+    })
+
+    test("checks a field's formula where the definition it names supplies it", () => {
+        const findings = checkFormulas("game", sheet('<input id="a"><template id="shared" data-fx-sel-value="#a" data-fx-expr-value="a.value + b.value"></template><input data-fx-use="shared">'))
+        expect(messages(findings)[0]).toContain("'b' is not defined")
+    })
+
+    test("reports a half pair the definition does not complete", () => {
+        const findings = checkFormulas("game", sheet('<input id="a"><template id="shared" data-fx-sel-value="#a"></template><input data-fx-use="shared">'))
+        expect(messages(findings)).toEqual(['game: <input> has data-fx-sel-value but no data-fx-expr-value'])
+    })
+
+    test("reports a reference that names no definition, and one that names several", () => {
+        const findings = checkFormulas("game", sheet('<p id="elsewhere"></p><input data-fx-use="gone"><input data-fx-use="elsewhere"><input data-fx-use="a b">'))
+        expect(messages(findings).filter(m => m.includes("no <template>"))).toHaveLength(2)
+        expect(messages(findings).join("\n")).toContain("names more than one definition")
+    })
+
+    test("reports an offset on a definition, which is one field's own adjustment", () => {
+        const findings = checkFormulas("game", sheet('<template id="shared" data-fx-offset-value="2"></template><input data-fx-use="shared">'))
+        expect(messages(findings).join("\n")).toContain("cannot be shared")
+    })
+
+    test("lists a definition no field reads", () => {
+        const findings = checkFormulas("game", sheet('<input id="a"><template id="shared" data-fx-sel-value="#a" data-fx-expr-value="a.value"></template>'))
+        expect(findings).toEqual([{ level: "warning", message: 'game: <template id="shared"> defines formulas no field reads with data-fx-use' }])
+    })
+
+    test("lets a field reading a sound definition pass", () => {
+        const findings = checkFormulas("game", sheet('<input id="a"><template id="shared" data-fx-sel-value="#a" data-fx-expr-value="a.value"></template><input data-fx-use="shared">'))
         expect(findings).toEqual([])
     })
 

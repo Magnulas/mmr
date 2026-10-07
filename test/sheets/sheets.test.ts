@@ -55,7 +55,7 @@ const sheets: Record<string, Derived> = {
     },
     "Eon-V": {
         mark: () => {
-            const derived = document.querySelector('input[data-formula-selector-value*=".rustning"]')!
+            const derived = document.querySelector('input[data-fx-sel-value*=".rustning"]')!
             const row = derived.closest("mmr-dynamic-grid > *")!.querySelector(".rustning tbody tr")!
             derived.setAttribute("data-test", "derived")
             row.querySelector("td:first-of-type input")!.setAttribute("data-test", "source-0")
@@ -66,7 +66,7 @@ const sheets: Record<string, Derived> = {
     },
     "Mutant-Chronicles-III": {
         mark: () => {
-            const derived = document.querySelector('input[data-formula-selector-value^="closest(details) h3.attribute input!"]')!
+            const derived = document.querySelector('input[data-fx-sel-value^="closest(details) h3.attribute input!"]')!
             derived.setAttribute("data-test", "derived")
             derived.closest("details")!.querySelector("h3.attribute input")!.setAttribute("data-test", "source-0")
             derived.closest("tr")!.querySelector("td:nth-of-type(3) input")!.setAttribute("data-test", "source-1")
@@ -74,6 +74,25 @@ const sheets: Record<string, Derived> = {
         inputs: ["3", "2"],
         expected: "5",
     },
+}
+
+/*A load or a script the Content-Security-Policy refuses is a console error in every engine, so the tests that expect none cover the policy too*/
+const reportViolations = () => document.addEventListener("securitypolicyviolation", event => console.error(`CSP: ${event.effectiveDirective} refused ${event.blockedURI}`))
+
+/*
+What markup can slip in, each recording into `ran` when it runs: an inline script, an event handler, a javascript: URL
+and a string compiled as code. Playwright exempts the code it evaluates from the eval check, so a string timer, which
+the page compiles itself, stands in for eval.
+*/
+async function injectScripts(followLink: boolean): Promise<string[]> {
+    const ran: string[] = []
+    Object.assign(window, { ran })
+    document.body.insertAdjacentHTML("beforeend", `<img src="data:," onerror="ran.push('handler')"><a id="injected-link" href="javascript:void ran.push('url')">link</a>`)
+    document.body.append(Object.assign(document.createElement("script"), { textContent: "ran.push('script')" }))
+    setTimeout("ran.push('eval')" as unknown as () => void)
+    if (followLink) document.getElementById("injected-link")!.click()
+    await new Promise(resolve => setTimeout(resolve, 500))
+    return [...new Set(ran)].sort()
 }
 
 for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] as const) describe(engine, () => {
@@ -92,6 +111,7 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         const errors: string[] = []
         page.on("console", message => { if (message.type() == "error") errors.push(message.text()) })
         page.on("pageerror", error => errors.push(String(error)))
+        await page.addInitScript(reportViolations)
         //A test cannot answer a save picker, so Ctrl+S takes the download path every browser has
         await page.addInitScript(() => delete (window as { showSaveFilePicker?: unknown }).showSaveFilePicker)
         await page.goto(`${origin}samples/docs/rpg/${game}/character-sheet.html`)
@@ -125,11 +145,15 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         const saved = path.join(await fs.mkdtemp(path.join(os.tmpdir(), "mmr-saved-")), "saved.html")
         await (await download).saveAs(saved)
         const reopened = await browser.newPage()
+        const violations: string[] = []
+        reopened.on("console", message => { if (message.text().startsWith("CSP:")) violations.push(message.text()) })
+        await reopened.addInitScript(reportViolations)
         await reopened.goto(pathToFileURL(saved).href)
         await reopened.waitForFunction(() => (document as { mmr?: { statuses?: unknown } }).mmr?.statuses != null)
         const reopenedStatuses = await reopened.evaluate(() => (document as unknown as { mmr: { statuses: { name: string, ok: boolean }[] } }).mmr.statuses)
         expect(reopenedStatuses.filter(status => !status.ok)).toEqual([])
         await expect.poll(() => reopened.locator('[data-test="derived"]').inputValue()).toBe(derived.expected)
+        expect(violations).toEqual([])
         await reopened.close()
         await page.close()
         await fs.rm(path.dirname(saved), { recursive: true })
@@ -162,6 +186,20 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await page.close()
     })
 
+    test("the Content-Security-Policy refuses the scripts markup slips in, which run without it", async () => {
+        const { page } = await open("Eon-V")
+        expect(await page.evaluate(injectScripts, true)).toEqual([])
+        await page.close()
+
+        const unprotected = await browser.newContext({ bypassCSP: true })
+        const control = await unprotected.newPage()
+        await control.goto(`${origin}samples/docs/rpg/Eon-V/character-sheet.html`)
+        //Firefox crashes following a javascript: URL in a page Playwright lifts the policy from
+        const followLink = engine != "firefox"
+        expect(await control.evaluate(injectScripts, followLink)).toEqual(followLink ? ["eval", "handler", "script", "url"] : ["eval", "handler", "script"])
+        await unprotected.close()
+    })
+
     test("the upgrade page moves a saved sheet to its release, with a fresh room, and refuses a page that is no sheet", async () => {
         const page = await browser.newPage({ acceptDownloads: true })
         await page.goto(`${origin}samples/upgrade-test.html`)
@@ -179,6 +217,60 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await page.close()
     })
 
+    test("Eon III dice fields add the Grundskada and carry flat points over into dice", async () => {
+        const { page } = await open("Eon-III")
+        await page.evaluate(() => document.querySelectorAll("details").forEach(details => (details as HTMLDetailsElement).open = true))
+        //A damage cell's dice and flat fields, by the table (or Grundskada) it is in, its row, and its column
+        const fields = (scope: string, column: number) => page.locator(`${scope} .ob-dice`).nth(column).locator("input[type=number]")
+        const weapon = (type: number) => fields("#narstridsvapen tbody tr:first-child", type)
+        const base = (type: number) => fields("#grundskada", type)
+        const shown = async (cell: ReturnType<typeof weapon>) => [await cell.nth(0).inputValue(), await cell.nth(1).inputValue()]
+        const [melee, shield] = [0, 0]
+
+        await base(melee).nth(1).fill("3")
+        await expect.poll(() => shown(weapon(melee))).toEqual(["0", "3"])
+
+        await base(melee).nth(1).fill("4")
+        await expect.poll(() => shown(base(melee))).toEqual(["1", "0"])
+        expect(await shown(weapon(melee))).toEqual(["1", "0"])
+
+        await weapon(melee).nth(0).fill("3")
+        await expect.poll(() => shown(weapon(melee))).toEqual(["3", "0"])
+        expect(await shown(base(melee))).toEqual(["1", "0"])
+
+        await weapon(melee).nth(1).fill("5")
+        await expect.poll(() => shown(weapon(melee))).toEqual(["4", "1"])
+
+        await base(1).nth(1).fill("2")
+        await expect.poll(() => shown(fields("#skoldar tbody tr:first-child", shield))).toEqual(["0", "2"])
+        await page.close()
+    })
+
+    test("Eon V adds its Grundskada to the melee weapons only, and carries over in every dice field", async () => {
+        const { page } = await open("Eon-V")
+        await page.evaluate(() => document.querySelectorAll("details").forEach(details => (details as HTMLDetailsElement).open = true))
+        const cell = (scope: string, index: number) => page.locator(`${scope} .ob-dice`).nth(index).locator("input[type=number]")
+        const shown = async (field: ReturnType<typeof cell>) => [await field.nth(0).inputValue(), await field.nth(1).inputValue()]
+        const base = page.locator("#grundskada input[type=number]")
+        const [skill, firstDamage, lastDamage] = [0, 1, 3]
+        const melee = (index: number) => cell("tbody.narstrid tr:first-child", index)
+        const ranged = (index: number) => cell("tbody.avstand tr:nth-child(2)", index)
+
+        await base.nth(1).fill("5")
+        await expect.poll(() => shown(base)).toEqual(["1", "1"])
+        await expect.poll(() => shown(melee(firstDamage))).toEqual(["1", "1"])
+        expect(await shown(melee(lastDamage))).toEqual(["1", "1"])
+        expect(await shown(melee(skill))).toEqual(["0", "0"])
+        expect(await shown(ranged(skill))).toEqual(["0", "0"])
+        expect(await shown(ranged(1))).toEqual(["0", "0"])
+
+        await melee(skill).nth(1).fill("6")
+        await expect.poll(() => shown(melee(skill))).toEqual(["1", "2"])
+        await melee(firstDamage).nth(0).fill("0")
+        await expect.poll(() => shown(melee(firstDamage))).toEqual(["0", "1"])
+        await page.close()
+    })
+
     test("a copied Eon III item computes from its own fields, not the original's (S1)", async () => {
         const { page } = await open("Eon-III")
         const item = page.locator("mmr-dynamic-grid > *").filter({ has: page.locator('input[name="FÖR"]') })
@@ -188,7 +280,7 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         const copies = page.locator("mmr-dynamic-grid > *").filter({ has: page.locator('input[name="FÖR"]') })
         await expect.poll(() => copies.count()).toBe(2)
 
-        const leap = (index: number) => copies.nth(index).locator('input[data-formula-expression-value="FÖR.value*2"]')
+        const leap = (index: number) => copies.nth(index).locator('input[data-fx-expr-value="FÖR.value*2"]')
         await page.evaluate(() => document.querySelectorAll("mmr-dynamic-grid > * details").forEach(details => (details as HTMLDetailsElement).open = true))
         await copies.nth(1).locator('input[name="FÖR"]').fill("20")
         await expect.poll(() => leap(1).inputValue()).toBe("40")
