@@ -9,6 +9,9 @@ import { Tokenizer, TokenizerMode, type Token } from 'parse5'
 //@ts-ignore
 import { JSDOM } from 'jsdom'
 import { checkFormula } from '@mmr/data-formula'
+import { libFileOf } from '@mmr/document/build/lib-entries.js'
+
+import { entries } from './mmr-paths.js'
 
 export interface Finding {
     level: 'error' | 'warning'
@@ -229,11 +232,15 @@ export function checkPinnable(dir: string, sheet: string, siteBase: string): Fin
     return findings
 }
 
-/**One script references the formula engine's wasm, the chunk the engine's entries share; another would instantiate a second engine*/
+/**
+ * One script references the formula engine's wasm, the chunk the engine's entries share; another would instantiate a
+ * second engine. Not the e-book's script, which carries its own engine and is never loaded beside them.
+ */
 export async function checkWasmReferences(libDir: string): Promise<Finding[]> {
+    const standalone = new Set(entries.filter(entry => entry.kind === 'book').map(libFileOf))
     const referencing: string[] = []
     for (const file of await fs.readdir(libDir)) {
-        if (file.endsWith('.js') && (await fs.readFile(path.join(libDir, file), 'utf8')).includes('formula_wasm_bg')) referencing.push(file)
+        if (file.endsWith('.js') && !standalone.has(file) && (await fs.readFile(path.join(libDir, file), 'utf8')).includes('formula_wasm_bg')) referencing.push(file)
     }
     return referencing.length == 1 ? [] : [error(`the formula engine's wasm is referenced by ${referencing.length == 0 ? 'no script' : referencing.map(file => `lib/${file}`).join(' and ')} in lib/, rather than by the one chunk its entries share`)]
 }
