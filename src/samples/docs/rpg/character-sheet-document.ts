@@ -5,6 +5,7 @@
  * server's, so a sheet saved from a story loads this working tree's hooks
  * rather than the published ones.
  */
+import { CURRENT_SCHEMA } from '@mmr/document/migrations'
 import { escapeAttribute, escapeText, scriptJson } from '@mmr/site/src/samples/html-escape'
 import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
 
@@ -48,7 +49,8 @@ export function characterSheetDocument({
     const cssLinks = styleSheets.map(url => `<link rel="stylesheet" href="${escapeAttribute(url)}">`).join('\n    ')
     /*Sharing touches the sheet only, never the rest of the page (@mmr/document's ARCHITECTURE A9)*/
     const share = [{ root: `#${SHEET_ID}` }]
-    const config = `\n    <script type="application/mmr+json">${scriptJson(pin == null ? { share } : { share, pin })}</script>`
+    /*A sheet built now holds the current markup, so a later release knows which migrations it needs*/
+    const config = `\n    <script type="application/mmr+json">${scriptJson({ share, ...(pin == null ? {} : { pin }), schema: CURRENT_SCHEMA })}</script>`
     /*The live page loads from the roots and a saved copy from the pin's, so the policy names both and a save leaves it as it is*/
     const pinned = (root: string) => pin == null || !root.startsWith(pin.from) ? [root] : [root, pin.to + root.slice(pin.from.length)]
     const csp = sheetPolicy({ libRoots: pinned(libRoot), samplesRoots: pinned(samplesRoot) })

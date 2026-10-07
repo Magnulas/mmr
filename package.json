@@ -22,13 +22,13 @@
     "build": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts && npm run build-samples && npm run validate",
     "build-dev": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts --mode=development --watch",
     "build-watch": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts --watch",
-    "build-samples": "tsx pack/build.ts",
+    "build-samples": "tsx --conditions=source pack/build.ts",
     "storybook": "npm run build:wasm -w @mmr/data-formula && storybook dev -p 6007 --host 127.0.0.1",
     "build-storybook": "npm run build:wasm -w @mmr/data-formula && storybook build",
     "test": "vitest run",
     "test:sheets": "vitest run --config vitest.sheets.config.ts",
     "validate": "node --import tsx --experimental-wasm-modules --conditions=source --no-warnings pack/validate.ts",
-    "dev": "tsx pack/dev.ts"
+    "dev": "tsx --conditions=source pack/dev.ts"
   },
   "license": "MIT",
   "devDependencies": {

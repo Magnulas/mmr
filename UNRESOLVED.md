@@ -96,9 +96,9 @@ Each item says why it is still open:
 
 ## Site (this repository)
 
-### SITE-A1. Saved sheets pinned to a release: the tag and migrations · Decided / Owner
+### SITE-A1. Saved sheets pinned to a release: the tag · Decided
 - **Step 1, tag a release:** pinned sheets load from the tagged commit through jsDelivr. Owner decision 2026-10-04: no tag until the site is officially published.
-- **Step 4, run migrations at boot when a sheet's schema is older:** this is @mmr/document's NEW-FEATURES DOC-N1 (schema version and migrations), a new feature.
+- Step 4, migrations at boot when a sheet's schema is older, was resolved by DOC-N1 (2026-10-08): `mmr/src/migrations.ts`, run by `bootDocument`; built sheets declare the current schema.
 
 ### SITE-P3, SITE-P5. Left by the owner from the previous review · Owner
 - **P3:** a rules pass over the sheets' formulas, which needs the rulebooks.

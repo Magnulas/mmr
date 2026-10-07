@@ -3,6 +3,7 @@
  * resources it loads come from the roots it is given.
  */
 import { describe, expect, test } from "vitest"
+import { CURRENT_SCHEMA } from "@mmr/document/migrations"
 import { characterSheetDocument, type CharacterSheetDocumentOptions } from "./character-sheet-document"
 
 const options: CharacterSheetDocumentOptions = {
@@ -62,12 +63,12 @@ describe("characterSheetDocument", () => {
         expect(scripts).toEqual(["https://example.org/site/lib/mmr.bundle.js", "https://example.org/site/lib/mmr.documents.js"])
     })
 
-    test("declares the sheet as the one shared element, and the pin when given one", () => {
+    test("declares the sheet as the one shared element, the schema it is built at, and the pin when given one", () => {
         const pin = { from: "https://example.org/site/", to: "https://cdn.example/site@v1.0.0/" }
         const configOf = (html: string) => JSON.parse(parse(html).head.querySelector('script[type="application/mmr+json"]')!.textContent!)
         const share = [{ root: "#character-sheet" }]
-        expect(configOf(characterSheetDocument({ ...options, pin }))).toEqual({ share, pin })
-        expect(configOf(characterSheetDocument(options))).toEqual({ share })
+        expect(configOf(characterSheetDocument({ ...options, pin }))).toEqual({ share, pin, schema: CURRENT_SCHEMA })
+        expect(configOf(characterSheetDocument(options))).toEqual({ share, schema: CURRENT_SCHEMA })
     })
 
     test("declares a Content-Security-Policy before any script, running scripts from the lib root and the pin's", () => {

@@ -73,20 +73,19 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 56 | DF-N5 | Number formatting (`TEXT`, optional sink format attribute) | 3 | 3 | 2 | – | `mmr/packages/data-formula/NEW-FEATURES.md` | – |
 | 57 | DF-N6 | Volatile functions and a refresh policy | 3 | 3 | 2 | – | `mmr/packages/data-formula/NEW-FEATURES.md` | – |
 | 58 | DF-N12 | Host-registered functions | 3 | 3 | 2 | DF-N6 | `mmr/packages/data-formula/NEW-FEATURES.md` | – |
-| 59 | DOC-N1 | Schema version and migrations | 3 | 3 | 2 | – | `mmr/NEW-FEATURES.md` | – |
 | 60 | WC-N1 | Paste into every host through the drop pipeline | 3 | 3 | 2 | – | `mmr/packages/web-components/NEW-FEATURES.md` | – |
 | 61 | WC-N6 | Template palette | 3 | 3 | 1 | WC-N1 | `mmr/packages/web-components/NEW-FEATURES.md` | – |
 | 62 | DF-N10 | References across roots (`monitor.linkRoot`) | 4 | 3 | 2 | – | `mmr/packages/data-formula/NEW-FEATURES.md` | effort |
 | 63 | DF-N9 | Sub-queries relative to a bound element (`QUERY`, `QUERYONE`) | 4 | 4 | 2 | DF-N1 | `mmr/packages/data-formula/NEW-FEATURES.md` | value; effort; Value: is it bloat? |
-| 64 | WC-N7 | `mmr-include`: shared fragments by URL | 4 | 4 | 2 | DOC-N1 (soft) | `mmr/packages/web-components/NEW-FEATURES.md` | value; effort; Owner: new package? |
-| 65 | DF-N3 | Named formulas (definitions block) | 5 | 4 | 2 | DF-N2 (soft), DOC-N1 (soft) | `mmr/packages/data-formula/NEW-FEATURES.md` | value; effort; Value: is it bloat next to DF-N2 + DF-N1? |
+| 64 | WC-N7 | `mmr-include`: shared fragments by URL | 4 | 4 | 2 | – | `mmr/packages/web-components/NEW-FEATURES.md` | value; effort; Owner: new package? |
+| 65 | DF-N3 | Named formulas (definitions block) | 5 | 4 | 2 | DF-N2 (soft) | `mmr/packages/data-formula/NEW-FEATURES.md` | value; effort; Value: is it bloat next to DF-N2 + DF-N1? |
 | 66 | ED-N10 | Copy as attributes | 1 | 1 | 1 | DF-N3 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` | – |
 | 67 | SP-N2 | Conflict review: mine, theirs or neither | 5 | 4 | 2 | REQ-SP-A10 | `mmr/packages/shared-page/NEW-FEATURES.md` | value; effort |
 | 68 | UH-N6 | Branching history | 5 | 4 | 2 | UH-N1 (soft) | `mmr/packages/dom-undo-history/NEW-FEATURES.md` | value; effort; Owner: new package? |
 | 69 | WC-N11 | Pointer-driven drag for touch and pen | 5 | 4 | 2 | – | `mmr/packages/web-components/NEW-FEATURES.md` | value; effort |
 | 70 | WC-N9 | Multi-selection across block, table and grid | 5 | 4 | 2 | – | `mmr/packages/web-components/NEW-FEATURES.md` | value; effort |
 | 71 | WC-N10 | Trash zone | 2 | 2 | 1 | WC-N11 (soft), WC-N9 (soft) | `mmr/packages/web-components/NEW-FEATURES.md` | – |
-| 72 | DF-N7 | Dates as values | 4 | 4 | 3 | DF-N6 (soft), DOC-N1 (soft) | `mmr/packages/data-formula/NEW-FEATURES.md` | value; effort; risk; Risk: owner decides |
+| 72 | DF-N7 | Dates as values | 4 | 4 | 3 | DF-N6 (soft) | `mmr/packages/data-formula/NEW-FEATURES.md` | value; effort; risk; Risk: owner decides |
 | 73 | SP-N3 | Per-person undo across peers (`Y.UndoManager`) | 4 | 4 | 3 | – | `mmr/packages/shared-page/NEW-FEATURES.md` | value; effort; risk; Owner: replace the DOM history? |
 | 74 | SP-N4 | Roles: enforced read-only peers | 5 | 4 | 3 | SP B7 (existing review item), SP A1 (existing review item) | `mmr/packages/shared-page/NEW-FEATURES.md` | value; effort; risk |
 | 75 | DOC-N3 | Fill mode and layout mode | 3 | 3 | 4 | REQ-WC-P8 | `mmr/NEW-FEATURES.md` | risk; Risk: owner decides if the default mode is acceptable |
@@ -110,7 +109,6 @@ Only features with something to add to the table row.
 - **ED-N5:** Has a fallback without engine support (evaluate selection).
 - **DF-N13:** Widens the write policy; finite numbers only.
 - **DF-N1:** New names can collide with existing aliases; the lazy forms need one registry design decision.
-- **DOC-N1:** Adds a `schema` field to saved files; files without one count as schema 0. Should land before any feature that changes a markup contract.
 - **DF-N9:** A second host callback and a `#children` dependency key.
 - **DF-N3:** Compilation, dependency tracking and the editor all see the definitions; the largest design in the package.
 - **SP-N2:** Keeps the losing side until decided; memory cost.
@@ -126,7 +124,7 @@ Only features with something to add to the table row.
 - **Retention (`gc: false`)** (REQ-SP-A10) decides SP-N2, SP-N5 and SP-N10 together: all three pay for it in memory or file size.
 - **Who owns undo while sharing** (SP-N3): if `Y.UndoManager` replaces the DOM history while sharing is on, the invalidation the sharing feature does today (REQ-DOC-P10, done 2026-10-07) is needed only for the unshared case.
 - **The three packages the sources ask about** (data-formula's dice functions, WC-N7/WC-N8, UH-N6/UH-N7, SP-N11): none is built until the owner says whether it is a new package.
-- **Schema versioning first** (DOC-N1): DF-N3, DF-N7 and WC-N7 change what markup means, so a migration should exist before they ship.
+- **Schema versioning** (DOC-N1, done 2026-10-08): DF-N3, DF-N7 and WC-N7 change what markup means, so each ships with a migration in `mmr/src/migrations.ts`.
 
 ## Not placed
 

@@ -12,7 +12,6 @@ digraph new_features {
         "DOC-N4" [label="DOC-N4 New sheet from this one\nE3 V3 R1", fillcolor="#cfe8ff"];
         "DOC-N5" [label="DOC-N5 Earlier versions (last N stored copies)\nE3 V3 R1", fillcolor="#cfe8ff"];
         "DOC-N2" [label="DOC-N2 Print: hide UI layers, release formula suspension on `beforeprint`\nE2 V2 R1", fillcolor="#cfe8ff"];
-        "DOC-N1" [label="DOC-N1 Schema version and migrations\nE3 V3 R2", fillcolor="#cfe8ff"];
         "DOC-N3" [label="DOC-N3 Fill mode and layout mode\nE3 V3 R4", fillcolor="#cfe8ff"];
         "DOC-N8" [label="DOC-N8 Document-level accessibility: focus after Restore, keyboard move\nE3 V3 R2", fillcolor="#cfe8ff"];
     }
@@ -118,9 +117,6 @@ digraph new_features {
     "DF-N6" -> "DF-N12";
     "DF-N6" -> "DF-N7" [style=dashed];
     "DF-N2" -> "DF-N3" [style=dashed];
-    "DOC-N1" -> "DF-N3" [style=dashed];
-    "DOC-N1" -> "DF-N7" [style=dashed];
-    "DOC-N1" -> "WC-N7" [style=dashed];
     "DF-N3" -> "ED-N10" [style=dashed];
     "WC-N1" -> "WC-N6";
     "WC-N11" -> "WC-N10" [style=dashed];
