@@ -2,7 +2,7 @@ import { html, svg, TemplateResult, css } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { bootDocument, cloneWithState, saveAsHook, saveBlob, serializeEpub, type DocumentHandle, type EpubExportOptions, type FileExtension, type SaveHandle } from '@mmr/document';
+import { bootDocument, cloneWithState, CURRENT_SCHEMA, saveAsHook, saveBlob, serializeEpub, type DocumentHandle, type EpubExportOptions, type FileExtension, type SaveHandle } from '@mmr/document';
 import { storyInstance } from '@mmr/site/stories/story-instance';
 
 type StoryArgs = {
@@ -32,6 +32,8 @@ const meta = {
             // disconnected first, or it keeps working on that canvas.
             const booted = await sheetDocument(() => bootDocument({
                 formulas: { root: context.canvasElement },
+                // The body rendered here was built at the current schema; the canvas's head declares none
+                schema: CURRENT_SCHEMA,
                 editor: { windowScript: editorWindowScript },
                 // Not the sheets' sharing Ctrl+S: the savers below write plain
                 // markup or an e-book, but of the sheet this server built, so
