@@ -1,10 +1,25 @@
 import fs from 'fs';
+import { Module } from 'module';
 import express, { urlencoded } from 'express';
 import path from 'path'
 import esbuild from 'esbuild'
 import { entries, mmrDir } from '@mmr/site/pack/mmr-paths.js'
 
 const __dirname = import.meta.dirname
+
+/*
+Whatever gives this process's plain `import()` the ability to load .ts files resolves them under
+node's default package.json conditions, so a bare `@mmr/*` specifier (like the sheet route's import
+of pack/sheets.ts, below) lands on its dist build rather than its TypeScript source. Only the dev
+server needs this: the browser side already resolves @mmr/* to source via this file's own esbuild
+and the vite config's `conditions`.
+*/
+Module.register(`data:text/javascript,${encodeURIComponent(`
+export async function resolve(specifier, context, nextResolve) {
+    if (!specifier.startsWith('@mmr/')) return nextResolve(specifier, context)
+    return nextResolve(specifier, { ...context, conditions: [...context.conditions, 'source'] })
+}
+`)}`, import.meta.url)
 
 /*
 The editor window loads its own script, so it needs a URL to load it from.
