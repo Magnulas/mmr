@@ -10,7 +10,25 @@ Written during the unattended implementation run of 2026-10-07 (UH-N2, REQ-DOC-P
 ## REQ-DOC-P10 — sharing invalidates (document)
 
 3. **Only nodes a peer patch removed from the synced root invalidate** (and their subtrees). A peer changing an attribute or text on a node one of your entries also touches does *not* invalidate it: your undo then overwrites the peer's value, as before. Widening this to attribute and text targets is possible but changes who wins a concurrent edit; your call.
-4. **Browser tests were not run.** `npm run test:browser` in `mmr/` (Playwright: Chromium, Firefox, WebKit) covers `test/browser/sharing-undo.test.ts`, which this change touches indirectly. The jsdom suites and typecheck pass.
+**Answer:** If we have a undo, which touches a value/attribute applied by another peer, we should not undo that value. we might have the following scenario though:
+- Peer 1 applies change A to C
+- Peer 2 applies change B to C
+- Peer 1 performs an undo of change A - nothing should happen
+- Peer 2 peforms an undo, change B is undone to C - this would put the element back in to the state change A left it in, even though Peer 1 back tracked through it. But this is intended, Peer 2 has assumed ownership of that attribute by editing it. 
+
+* This implies we need to track which user owns a entity that has been changed. Ownership should be tracked when appplying changes, so that ownership can be handed back to other peers, ex:
+
+- Peer 1 applies change A to C - assuming ownership over C
+- Peer 2 applies change B to C - assuming ownership over C
+- Peer 2 performs an undo of change B - Putting C back into the state change A left it in and the ownership is retunred to Peer 1
+- Peer 1 peforms an undo, change A is undone to C - Peer 1 gives up ownership of this item and C is tracked as having no owner.
+
+* On a redo step, when applying a change, the peer would assume ownership again if it edits aj item.
+
+* Simulatinous edits would also have to be handled of course and resvoled so they are applied in the same order on both sides of the peers. 
+
+**Plan (2026-10-08):** [UNDO-OWNERSHIP-PLAN.md](UNDO-OWNERSHIP-PLAN.md). Owner stacks for registers (attributes, form registers) in the Y document with a veto at replay time through `beforeApply`; text merged by character undone the way Yjs does it, by a `Y.UndoManager` scoped to the text types and paired with the DOM history's entries. It also compares the approach with Yjs's own undo manager. Its "Decisions taken" section lists the defaults to confirm or overrule before it is built.
+
 
 ## dom-undo-history review (after UH-N2)
 

@@ -23,6 +23,7 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 4 | **REQ-WC-P7** | *Required change:* Theme tokens through `light-dark()` | – | – | – | – | `web-components` review, `6. PACKAGE-IMPROVEMENTS.md P7` | – |
 | 5 | **REQ-WC-P8** | *Required change:* Hosts respond to `data-mmr-mode` | – | – | – | – | `web-components` review, `6. PACKAGE-IMPROVEMENTS.md P8` | – |
 | 6 | **REQ-WC-P9** | *Required change:* Keyboard move up/move down commands on the hosts | – | – | – | – | `web-components` review, `6. PACKAGE-IMPROVEMENTS.md P9` | – |
+| 6a | **DOC-P12** | *Review item:* Ownership-aware undo while sharing, plan in `UNDO-OWNERSHIP-PLAN.md` | 3 | 3 | 2 | REQ-DOC-P10 (done) | `document` review, `mmr/6-PACKAGE-IMPROVEMENTS.md P12` | Owner: the plan's eight defaults |
 | 7 | ED-N9 | Draft history | 1 | 1 | 1 | – | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` | – |
 | 8 | SITE-N1 | `validate` warns about fields with no accessible name | 1 | 1 | 1 | site PACKAGE-IMPROVEMENTS P1 | `NEW-FEATURES.md` | – |
 | 9 | SP-N8 | Invite links for served pages (`#room=`) | 1 | 1 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` | – |
