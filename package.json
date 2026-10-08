@@ -23,7 +23,7 @@
     "build-dev": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts --mode=development --watch",
     "build-watch": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts --watch",
     "build-samples": "tsx --conditions=source pack/build.ts",
-    "storybook": "npm run build:wasm -w @mmr/data-formula && storybook dev -p 6007 --host 127.0.0.1",
+    "storybook": "npm run build:wasm -w @mmr/data-formula && storybook dev -p 6006 --host 127.0.0.1",
     "build-storybook": "npm run build:wasm -w @mmr/data-formula && storybook build",
     "test": "vitest run",
     "test:sheets": "vitest run --config vitest.sheets.config.ts",
