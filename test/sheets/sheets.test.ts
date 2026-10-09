@@ -17,24 +17,24 @@ const port = 8000 + Math.floor(Math.random() * 900)
 const origin = `http://localhost:${port}/`
 let server: ChildProcess
 
-/*The upgrade page, built with a release of the test's own beside the real one*/
+/*The upgrade page, built with a release of the test's own beside the real one, and served by the test, never written into the published tree*/
 const repoRoot = path.join(import.meta.dirname, "../..")
 const upgradeRelease = { siteBase: "https://magnulas.github.io/mmr/", release: "https://cdn.example/gh/owner/repo@v2.0.0/" }
-const upgradePage = path.join(repoRoot, "samples/upgrade-test.html")
 
 beforeAll(async () => {
-    await fs.writeFile(upgradePage, upgradeDocument(upgradeRelease))
-    server = spawn("npx", ["tsx", "pack/dev.ts"], { env: { ...process.env, PORT: String(port) }, stdio: "ignore" })
+    //As npm run dev starts it: the sheets import @mmr/document's source, which has no dist until a build
+    server = spawn("npx", ["tsx", "--conditions=source", "pack/dev.ts"], { env: { ...process.env, PORT: String(port) }, stdio: ["ignore", "ignore", "pipe"] })
+    let stderr = ""
+    server.stderr?.on("data", chunk => stderr += chunk)
     for (let tries = 0; tries < 120; tries++) {
         if (await fetch(origin).then(() => true, () => false)) return
         await new Promise(resolve => setTimeout(resolve, 250))
     }
-    throw new Error("pack/dev.ts did not start")
+    throw new Error(`pack/dev.ts did not start${stderr === "" ? "" : `:\n${stderr}`}`)
 })
 
-afterAll(async () => {
+afterAll(() => {
     server?.kill()
-    await fs.rm(upgradePage, { force: true })
 })
 
 /**
@@ -135,8 +135,10 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         }
         await expect.poll(() => page.locator('[data-test="derived"]').inputValue()).toBe(derived.expected)
 
+        //Without a save picker, Ctrl+S asks for the format first
         const download = page.waitForEvent("download")
         await page.locator('[data-test="derived"]').press("Control+s")
+        await page.getByRole("button", { name: /web page/i }).click()
         expect((await download).suggestedFilename()).toMatch(/\.html$/)
 
         expect(errors).toEqual([])
@@ -157,6 +159,18 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await reopened.close()
         await page.close()
         await fs.rm(path.dirname(saved), { recursive: true })
+    })
+
+    test("Ctrl+S offers the e-book too, which is saved as a .epub", async () => {
+        const { page, errors } = await open("Eon-V")
+        const download = page.waitForEvent("download")
+        await page.keyboard.press("Control+s")
+        await page.getByRole("button", { name: /e-book/i }).click()
+        //The e-book's options, as they start
+        await page.getByRole("button", { name: /^save$/i }).click()
+        expect((await download).suggestedFilename()).toMatch(/\.epub$/)
+        expect(errors).toEqual([])
+        await page.close()
     })
 
     for (const game of Object.keys(sheets)) test(`${game}: a field typed into and cleared leaves nothing to restore (A3)`, async () => {
@@ -202,6 +216,7 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
 
     test("the upgrade page moves a saved sheet to its release, with a fresh room, and refuses a page that is no sheet", async () => {
         const page = await browser.newPage({ acceptDownloads: true })
+        await page.route(`${origin}samples/upgrade-test.html`, route => route.fulfill({ contentType: "text/html", body: upgradeDocument(upgradeRelease) }))
         await page.goto(`${origin}samples/upgrade-test.html`)
         const saved = (await fs.readFile(path.join(repoRoot, "samples/docs/rpg/Eon-V/character-sheet.html"), "utf8"))
             .replace('id="character-sheet"', 'id="character-sheet" data-room="shared-page/old" data-password="old"')

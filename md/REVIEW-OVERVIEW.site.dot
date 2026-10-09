@@ -57,13 +57,7 @@ digraph ReviewOverview {
 </table>>];
 
   // Group 1: the browser suite: 4 connected items
-  "SITE-T6" [label="SITE-T6\nnpm run test:sheets cannot start its\nserver\n4-TEST-COVERAGE.md:27", fillcolor="#e3d4f0"];
-  "SITE-T7" [label="SITE-T7\nThe save tests wait for a download\nthat Ctrl+S now puts behind a dialog\n4-TEST-COVERAGE.md:34", fillcolor="#e3d4f0"];
-  "SITE-T9" [label="SITE-T9\nThe browser suite writes a page into\nthe published tree\n4-TEST-COVERAGE.md:47", fillcolor="#e3d4f0"];
   "SITE-SEC3" [label="SITE-SEC3\nThe sheets' policy does not back up\nthe sanitizer against DOC-S12's same-\norigin embeds\n3-SECURITY-ISSUES.md:13", fillcolor="#f7c98b"];
-  "SITE-T6" -> "SITE-T7";
-  "SITE-T6" -> "SITE-T9";
-  "SITE-T7" -> "SITE-SEC3";
 
   // Group 3: the upgrade and the release: 3 connected items
   "SITE-A1" [label="SITE-A1\nSaved sheets pinned to a release: the\ntag\n5-ARCHITECTURE-IMPROVEMENTS.md:7", fillcolor="#b9d3f2"];
