@@ -39,14 +39,7 @@ The most severe items:
 **Answer:** 3
 - **SITE-P3, SITE-P5:** carried forward, still waiting for the owner.
 **Answer:** Drop SITE-P3, all the rules are correct. SITE-P5, remove the unused fonst, I removed the images assets myself, the images left should remain. Insert the logo.webp gor Mutant Chronicles into its' character sheet below the portrait frame, so it's slightly overlaps the bottom of the frame
-
 - **UH-A1 (Decided):** re-check its premise. The @mmr/document review found that the two "has native undo" rules are now one (`hasNativeUndo`, `mmr/packages/dom-undo-history/src/undo-keys.ts:63`), so only the two key bindings remain.
+**Answer:** Explain further, I do not understad that needs to be re-checked and what the implications of a change are.
 - **DOC-A12:** the site review answered the question it leaves to the owner. No sheet imports `shared-page.bundle.js` or `formula-editor.bundle.js` by name, so giving the lazy entries hashed names breaks nothing that loads.
-
-## Kept from the previous overview
-
-The previous `REVIEW-OVERVIEW.dot` held these three items, but no review file had them. This review did not re-check them; they stay on record as decided:
-
-- **WC-O7.** In-page drag serializes data URLs. Decided 2026-10-05.
-- **DOC-A4.** One tsconfig base. Decided 2026-10-05. Related: DOC-B20 (the build lacks the @mmr/common reference).
-- **DOC-P8.** Cheaper autosave on large sheets. Decided 2026-10-04. Related: DOC-O4 (each autosave serializes the page twice).
+**Answer:** We handle different version of a js library by pinning a saved sheet to a specific git tag instead of a hash and loading the scripts through cdn.jsdelivr.net which handles git tags. Or am I misunderstanding what this question is about?
