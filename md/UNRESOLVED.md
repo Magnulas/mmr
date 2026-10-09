@@ -12,7 +12,7 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 |---|---|---|---|---|---|---|---|---|---|
 | @mmr/common (CM) | `mmr/packages/common` | resolved 2026-10-09 | – | – | – | – | – | – | – |
 | dom-undo-history (UH) | `mmr/packages/dom-undo-history` | 3 | 4 | – | 5 | 2 | 1 | 2 | notes |
-| data-formula (DF) | `mmr/packages/data-formula` | 4 | 2 | 1 | 6 | 2 | 1 | 4 | – |
+| data-formula (DF) | `mmr/packages/data-formula` | – | – | – | – | 1 (skipped) | – | 2 (conditional) | – |
 | web-components (WC) | `mmr/packages/web-components` | 9 | 3 | – | 10 | 1 | 3 | 3 | – |
 | shared-page (SP) | `mmr/packages/shared-page` | 2 | – | 9 | 8 | 2 | 2 | 1 | – |
 | formula-editor (ED) | `mmr/packages/data-formula-browser-editor` | 6 | 2 | 1 | 5 | – | 1 | 2 | 2 |
@@ -22,7 +22,6 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 The most severe items:
 
 - **High:**
-  - DF-B12: a cycle whose reads change between passes never ends.
   - SP-S13: a peer can turn a password field into a text field, and then receives what is typed into it.
   - SP-S14: when a peer removes a formula, its last output stays in the page unmasked and replicates.
 - **Medium, the build:**
@@ -31,8 +30,6 @@ The most severe items:
 
 ## Waiting for the owner
 
-- **DF-A4:** remove `adjustNumericSuffix` and the `./suffix` entry? Nothing in the repository uses them.
-**Answer:** Remove it
 - **WC-B19:** should a lock hold against keyboard moves? DOC-N8 (keyboard move) depends on the answer.
 **Answer:** Yes
 - **SITE-B22:** which `stroke-width` is right in Eon V's `027 skador.html`, `1` (the fragment) or `3` (the hand-edited sheet)?
