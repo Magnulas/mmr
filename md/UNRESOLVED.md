@@ -17,15 +17,16 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 | shared-page (SP) | `mmr/packages/shared-page` | 1 (blocked) | – | – | 2 (manual, rest) | 1 (decided) | – | 1 (decided) | – |
 | formula-editor (ED) | `mmr/packages/data-formula-browser-editor` | – | – | – | – | – | – | – | 3 (features, out of scope) |
 | @mmr/document (DOC) | `mmr` | 1 (waits for DOC-N5) | – | 2 (S11 waits for the new S13) | 1 (rest) | 2 (conditional) | 1 (decided) | 1 (conditional) | notes |
-| Site (SITE) | `md` (graph: `REVIEW-OVERVIEW.site.dot`) | 3 | 3 | 3 | 4 | 1 | 6 | – | – |
+| Site (SITE) | `md` (graph: `REVIEW-OVERVIEW.site.dot`) | – | – | – | – | 1 (decided: waits for the first release tag) | – | – | – |
 
 The most severe items:
 
 - **High:** none left (DF-B12, SP-S13 and SP-S14 were resolved on 2026-10-09).
-- **Medium, the build:**
-  - SITE-B22: `npm run validate`, and so the site build, fails.
+- **Medium, the build:** none left (SITE-B22 was resolved on 2026-10-09; `npm run build` passes).
 
 ## Waiting for the owner
+
+The questions below were answered, and their items were resolved on 2026-10-09.
 
 - **SITE-B22:** which `stroke-width` is right in Eon V's `027 skador.html`, `1` (the fragment) or `3` (the hand-edited sheet)?
 **Answer:** 3
