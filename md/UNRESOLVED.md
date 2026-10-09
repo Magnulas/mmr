@@ -16,14 +16,13 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 | web-components (WC) | `mmr/packages/web-components` | – | – | – | – | 1 (decided) | – | 1 (decided) | – |
 | shared-page (SP) | `mmr/packages/shared-page` | 1 (blocked) | – | – | 2 (manual, rest) | 1 (decided) | – | 1 (decided) | – |
 | formula-editor (ED) | `mmr/packages/data-formula-browser-editor` | – | – | – | – | – | – | – | 3 (features, out of scope) |
-| @mmr/document (DOC) | `mmr` | 13 | 3 | 2 | 10 | 3 | 2 | 1 | notes |
+| @mmr/document (DOC) | `mmr` | 1 (waits for DOC-N5) | – | 2 (S11 waits for the new S13) | 1 (rest) | 2 (conditional) | 1 (decided) | 1 (conditional) | notes |
 | Site (SITE) | `md` (graph: `REVIEW-OVERVIEW.site.dot`) | 3 | 3 | 3 | 4 | 1 | 6 | – | – |
 
 The most severe items:
 
 - **High:** none left (DF-B12, SP-S13 and SP-S14 were resolved on 2026-10-09).
 - **Medium, the build:**
-  - DOC-B20: `npm run build` in `mmr/` fails.
   - SITE-B22: `npm run validate`, and so the site build, fails.
 
 ## Waiting for the owner
@@ -32,5 +31,3 @@ The most severe items:
 **Answer:** 3
 - **SITE-P3, SITE-P5:** carried forward, still waiting for the owner.
 **Answer:** Drop SITE-P3, all the rules are correct. SITE-P5, remove the unused fonst, I removed the images assets myself, the images left should remain. Insert the logo.webp gor Mutant Chronicles into its' character sheet below the portrait frame, so it's slightly overlaps the bottom of the frame
-- **DOC-A12:** the site review answered the question it leaves to the owner. No sheet imports `shared-page.bundle.js` or `formula-editor.bundle.js` by name, so giving the lazy entries hashed names breaks nothing that loads.
-**Answer:** We handle different version of a js library by pinning a saved sheet to a specific git tag instead of a hash and loading the scripts through cdn.jsdelivr.net which handles git tags. Or am I misunderstanding what this question is about?

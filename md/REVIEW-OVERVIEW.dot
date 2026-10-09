@@ -129,72 +129,22 @@ digraph ReviewOverview {
 
   subgraph cluster_document {
     label="@mmr/document (mmr/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
-    // Group 1: the boot and Restore
-    "DOC-T17" [label="DOC-T17\nA sharing script that cannot be loaded\nmmr/4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
-    "DOC-T16" [label="DOC-T16\nRestore after disconnect()\nmmr/4-TEST-COVERAGE.md:25", fillcolor="#e3d4f0"];
-    "DOC-B21" [label="DOC-B21\nA sharing script that fails to load stops the boot\nmmr/1-BUGS.md:12", fillcolor="#f4b6b6"];
-    "DOC-B22" [label="DOC-B22\nRestore after disconnect() restarts the features\nmmr/1-BUGS.md:19", fillcolor="#f4b6b6"];
-    "DOC-R9" [label="DOC-R9\nbootBook repeats bootDocument's feature start\nmmr/2-CODE-REFACTOR.md:5", fillcolor="#d8e8c4"];
-    "DOC-T17" -> "DOC-B21";
-    "DOC-T16" -> "DOC-B22";
-    "DOC-B21" -> "DOC-R9";
-    "DOC-B22" -> "DOC-R9";
-
-    // Group 2: the notifier after Restore
-    "DOC-T18" [label="DOC-T18\nA notice shown again after the page was replaced\nmmr/4-TEST-COVERAGE.md:37", fillcolor="#e3d4f0"];
-    "DOC-B23" [label="DOC-B23\nA notice shown before Restore never shows again\nmmr/1-BUGS.md:26", fillcolor="#f4b6b6"];
-    "DOC-T18" -> "DOC-B23";
-
-    // Group 3: what the e-book packs
-    "DOC-T19" [label="DOC-T19\nWhat the e-book packs, as a running page holds it\nmmr/4-TEST-COVERAGE.md:42", fillcolor="#e3d4f0"];
-    "DOC-B25" [label="DOC-B25\nAn <embed> child is not packed into the e-book\nmmr/1-BUGS.md:40", fillcolor="#f4b6b6"];
-    "DOC-B31" [label="DOC-B31\nURLs differing in query share one e-book path\nmmr/1-BUGS.md:82", fillcolor="#f4b6b6"];
-    "DOC-T19" -> "DOC-B25";
-    "DOC-T19" -> "DOC-B31";
-
-    // Group 4: the static e-book
-    "DOC-T20" [label="DOC-T20\nStatic book: two components, a viewport rule\nmmr/4-TEST-COVERAGE.md:48", fillcolor="#e3d4f0"];
-    "DOC-B24" [label="DOC-B24\nStatic e-book repeats shadow ids\nmmr/1-BUGS.md:33", fillcolor="#f4b6b6"];
-    "DOC-B28" [label="DOC-B28\nStatic e-book freezes viewport media rules\nmmr/1-BUGS.md:61", fillcolor="#f4b6b6"];
-    "DOC-T20" -> "DOC-B24";
-    "DOC-T20" -> "DOC-B28";
-
-    // Group 5: the e-book options
-    "DOC-T21" [label="DOC-T21\nE-book options without checkboxes\nmmr/4-TEST-COVERAGE.md:53", fillcolor="#e3d4f0"];
-    "DOC-B27" [label="DOC-B27\nE-book options default to interactive\nmmr/1-BUGS.md:54", fillcolor="#f4b6b6"];
-    "DOC-T21" -> "DOC-B27";
-
-    // Group 6: the e-book config
-    "DOC-T22" [label="DOC-T22\nA page that turns its editor off\nmmr/4-TEST-COVERAGE.md:58", fillcolor="#e3d4f0"];
-    "DOC-B26" [label="DOC-B26\neditor: false turned on in an interactive e-book\nmmr/1-BUGS.md:47", fillcolor="#f4b6b6"];
-    "DOC-T22" -> "DOC-B26";
 
     // Group 7: the stored copies
-    "DOC-T23" [label="DOC-T23\nAn offer left unanswered across two visits\nmmr/4-TEST-COVERAGE.md:63", fillcolor="#e3d4f0"];
-    "DOC-B29" [label="DOC-B29\nUnanswered offer replaced next visit (resolved by DOC-N5)\nmmr/1-BUGS.md:68", fillcolor="#f4b6b6"];
+    "DOC-T23" [label="DOC-T23\nAn offer left unanswered across two visits\nmmr/4-TEST-COVERAGE.md:25", fillcolor="#e3d4f0"];
+    "DOC-B29" [label="DOC-B29\nUnanswered offer replaced next visit (resolved by DOC-N5)\nmmr/1-BUGS.md:5", fillcolor="#f4b6b6"];
     "DOC-T23" -> "DOC-B29";
-
-    // Group 8: the autosave flag
-    "DOC-T24" [label="DOC-T24\nThe autosave failure flag per sheet\nmmr/4-TEST-COVERAGE.md:68", fillcolor="#e3d4f0"];
-    "DOC-B30" [label="DOC-B30\nOne autosave-failed flag for every sheet\nmmr/1-BUGS.md:75", fillcolor="#f4b6b6"];
-    "DOC-T24" -> "DOC-B30";
-
-    // Group 9: the docs
-    "DOC-P14" [label="DOC-P14\nThe docs lag the code\nmmr/6-PACKAGE-IMPROVEMENTS.md:12", fillcolor="#f2e6a7"];
 
     subgraph cluster_document_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "DOC-B32" [label="DOC-B32\nSaved copies keep modulepreload links\nmmr/1-BUGS.md:89", fillcolor="#f4b6b6"];
-      "DOC-B20" [label="DOC-B20\nBuild lacks the @mmr/common reference\nmmr/1-BUGS.md:5", fillcolor="#f4b6b6"];
       "DOC-S11" [label="DOC-S11\nNo contain: paint on the synced root (SP-S17)\nmmr/3-SECURITY-ISSUES.md:13", fillcolor="#f7c98b"];
-      "DOC-S12" [label="DOC-S12\nA peer's mmr-embed runs same-origin pages\nmmr/3-SECURITY-ISSUES.md:20", fillcolor="#f7c98b"];
-      "DOC-A12" [label="DOC-A12\nLazy code across a deploy\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:22", fillcolor="#b9d3f2"];
+      "DOC-S13" [label="DOC-S13\nOptions for sandboxing a shared document\nmmr/3-SECURITY-ISSUES.md:20", fillcolor="#f7c98b"];
+      "DOC-S13" -> "DOC-S11";
       "DOC-A10" [label="DOC-A10\nScope shared rooms by schema (Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:6", fillcolor="#b9d3f2"];
       "DOC-A11" [label="DOC-A11\nMigration contract inside a synced root (Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:14", fillcolor="#b9d3f2"];
       "DOC-P12" [label="DOC-P12\nPeer value changes vs undo entries (Decided: waits)\nmmr/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
-      "DOC-R11" [label="DOC-R11\nTwo leftovers\nmmr/2-CODE-REFACTOR.md:17", fillcolor="#d8e8c4"];
       "DOC-O4" [label="DOC-O4\nEach autosave serializes the page twice\nmmr/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
-      "DOC-T25" [label="DOC-T25\nPaths no test reaches\nmmr/4-TEST-COVERAGE.md:73", fillcolor="#e3d4f0"];
+      "DOC-T25" [label="DOC-T25 (rest)\nPaths no test reaches\nmmr/4-TEST-COVERAGE.md:73", fillcolor="#e3d4f0"];
     }
 
       "DOC-A4" [label="DOC-A4\nOne tsconfig base\ndecided 2026-10-05\nkept from the previous overview", fillcolor="#ffffff", style="rounded,dashed"];
