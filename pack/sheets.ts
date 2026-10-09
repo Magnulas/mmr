@@ -19,10 +19,35 @@ globalThis.DOMParser = new JSDOM().window.DOMParser
 
 /*Where the site is published. A sheet is saved and opened anywhere, so it carries absolute URLs back to it.*/
 export const siteBase = process.env.SITE_BASE ?? "https://magnulas.github.io/mmr/"
-/*A release to pin saved copies to, see characterSheetDocument's pin: the base URL every siteBase URL of a saved copy is rewritten to*/
-export const sitePin = process.env.SITE_PIN
 export const samplesPath = 'samples/docs/rpg/'
 export const repoRoot = path.join(import.meta.dirname, '..')
+
+/**
+ * The jsDelivr base of `siteBase`'s repository at `commit`: a GitHub Pages site `https://<owner>.github.io/<repo>/`
+ * is the repository `<owner>/<repo>`. Null for a site served from anywhere else.
+ */
+export function jsDelivrRelease(siteBase: string, commit: string): string | null {
+    const url = new URL(siteBase)
+    const owner = /^([^.]+)\.github\.io$/.exec(url.hostname)?.[1]
+    const repo = url.pathname.split('/').filter(Boolean)[0] ?? `${owner}.github.io`
+    return owner == null ? null : `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${commit}/`
+}
+
+/**
+ * The release the latest tag reachable from HEAD names, pinned by its full commit hash rather than the tag, which
+ * can be moved (see the README); null before the first release is tagged
+ */
+function taggedRelease(): string | null {
+    const git = (...args: string[]) => execFileSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    try {
+        return jsDelivrRelease(siteBase, git('rev-list', '-n', '1', git('describe', '--tags', '--abbrev=0')))
+    } catch {
+        return null
+    }
+}
+
+/*A release to pin saved copies to, see characterSheetDocument's pin: the base URL every siteBase URL of a saved copy is rewritten to. SITE_PIN names one by hand*/
+export const sitePin = process.env.SITE_PIN ?? taggedRelease() ?? undefined
 export const root = path.join(repoRoot, samplesPath)
 
 export interface Sheet {

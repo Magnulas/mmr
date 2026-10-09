@@ -6,7 +6,7 @@
 import { describe, expect, test } from "vitest"
 import fs from "fs/promises"
 import path from "path"
-import { buildSheet, discoverSheets, fileNames, siteBase } from "./sheets"
+import { buildSheet, discoverSheets, fileNames, jsDelivrRelease, siteBase } from "./sheets"
 import { tempFolder, writeFiles } from "./temp-files"
 
 async function gameFolder(root: string, name: string, fragments: Record<string, string>, css: string[] = []) {
@@ -52,5 +52,14 @@ describe("buildSheet", () => {
         expect(html).toContain(`src="${siteBase}samples/docs/rpg/Game/assets/images/frame.webp"`)
         expect(html).toContain(`href="${siteBase}samples/docs/rpg/Game/assets/css/game.css"`)
         expect(html).toContain('<html lang="sv">')
+    })
+})
+
+describe("jsDelivrRelease", () => {
+    test("names a GitHub Pages site's repository at a commit, and nothing for another host", () => {
+        const commit = "0123456789abcdef0123456789abcdef01234567"
+        expect(jsDelivrRelease("https://owner.github.io/repo/", commit)).toBe(`https://cdn.jsdelivr.net/gh/owner/repo@${commit}/`)
+        expect(jsDelivrRelease("https://owner.github.io/", commit)).toBe(`https://cdn.jsdelivr.net/gh/owner/owner.github.io@${commit}/`)
+        expect(jsDelivrRelease("https://example.org/sheets/", commit)).toBeNull()
     })
 })

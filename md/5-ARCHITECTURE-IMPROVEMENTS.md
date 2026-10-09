@@ -9,3 +9,4 @@ Reported elsewhere: **DOC-A12** (a tab open across a deploy loads lazy code from
 - **Step 1, tag a release:** pinned sheets load from the tagged commit through jsDelivr. Owner decision 2026-10-04: no tag until the site is officially published. Re-checked: the repository has no tag and `SITE_PIN` is not set, so every saved sheet loads `lib/` from the site (which DOC-A12 and DOC-B32 depend on).
 - Step 4 (migrations at boot) was resolved by DOC-N1 on 2026-10-08.
 - **Size:** S (the tag and the rebuild), when decided.
+- **Status (2026-10-09):** the build now pins by itself to the latest tag reachable from `HEAD`, by its full commit hash on jsDelivr (`pack/sheets.ts`, `taggedRelease`), as the owner asked when dropping DOC-A12. What is left is step 1: tagging the first release once the site is published, then `npm run build`.
