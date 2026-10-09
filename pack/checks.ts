@@ -107,7 +107,7 @@ export function checkFormulas(dir: string, sheet: string): Finding[] {
     }
 
     /*The definitions some field reads, so the ones no field reads can be listed*/
-    const used = new Set(Array.from(document.querySelectorAll(`[${useAttribute}]`), formulaDefinition).filter(definition => definition != null))
+    const used = new Set(Array.from(document.querySelectorAll(`[${useAttribute}]`), field => formulaDefinition(field)).filter(definition => definition != null))
 
     for (const element of document.querySelectorAll('*')) {
         const describe = () => `<${element.localName}${element.id ? ` id="${element.id}"` : ''}>`
