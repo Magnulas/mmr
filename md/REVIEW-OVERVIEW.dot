@@ -86,59 +86,12 @@ digraph ReviewOverview {
 
   subgraph cluster_components {
     label="web-components (mmr/packages/web-components/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
-    // Group 1: the painter's export markup
-    "WC-T6" [label="WC-T6\nExported markup parses as SVG\nmmr/packages/web-components/4-TEST-COVERAGE.md:28", fillcolor="#e3d4f0"];
-    "WC-B17" [label="WC-B17\nExports and drag-out markup are HTML-serialized\nmmr/packages/web-components/1-BUGS.md:3", fillcolor="#f4b6b6"];
-    "WC-T6" -> "WC-B17";
-
-    // Group 2: the default stylesheet
-    "WC-T7" [label="WC-T7\nHandle sizes with the default stylesheet\nmmr/packages/web-components/4-TEST-COVERAGE.md:34", fillcolor="#e3d4f0"];
-    "WC-B18" [label="WC-B18\nResize handle outside a grid has no handles\nmmr/packages/web-components/1-BUGS.md:10", fillcolor="#f4b6b6"];
-    "WC-P12" [label="WC-P12\nDefault stylesheet styles others' elements\nmmr/packages/web-components/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
-    "WC-T7" -> "WC-B18";
-    "WC-B18" -> "WC-P12";
-
-    // Group 3: locks and the keyboard
-    "WC-T8" [label="WC-T8\nA lock holds against the keyboard too\nmmr/packages/web-components/4-TEST-COVERAGE.md:40", fillcolor="#e3d4f0"];
-    "WC-B19" [label="WC-B19\nKeyboard moves locked items and cells\nmmr/packages/web-components/1-BUGS.md:17", fillcolor="#f4b6b6"];
-    "WC-T8" -> "WC-B19";
-
-    // Group 4: ungroup
-    "WC-T9" [label="WC-T9\nGroup and ungroup have no test\nmmr/packages/web-components/4-TEST-COVERAGE.md:46", fillcolor="#e3d4f0"];
-    "WC-B20" [label="WC-B20\nUngroup loses styling and definitions\nmmr/packages/web-components/1-BUGS.md:24", fillcolor="#f4b6b6"];
-    "WC-T9" -> "WC-B20";
-
-    // Group 5: masks under a viewBox
-    "WC-T10" [label="WC-T10\nRelease a mask under a viewBox (browser)\nmmr/packages/web-components/4-TEST-COVERAGE.md:52", fillcolor="#e3d4f0"];
-    "WC-B21" [label="WC-B21\nRelease misplaces a root-level shape\nmmr/packages/web-components/1-BUGS.md:31", fillcolor="#f4b6b6"];
-    "WC-T10" -> "WC-B21";
-
-    // Group 6: the painter's edge cases
-    "WC-T11" [label="WC-T11\nReadonly keys, untaken drop, no svg\nmmr/packages/web-components/4-TEST-COVERAGE.md:58", fillcolor="#e3d4f0"];
-    "WC-B22" [label="WC-B22\nReadonly painter edited from the keyboard\nmmr/packages/web-components/1-BUGS.md:38", fillcolor="#f4b6b6"];
-    "WC-B23" [label="WC-B23\nUntaken drop or paste clears the selection\nmmr/packages/web-components/1-BUGS.md:45", fillcolor="#f4b6b6"];
-    "WC-B24" [label="WC-B24\nPainter without an svg throws\nmmr/packages/web-components/1-BUGS.md:52", fillcolor="#f4b6b6"];
-    "WC-T11" -> "WC-B22";
-    "WC-T11" -> "WC-B23";
-    "WC-T11" -> "WC-B24";
 
     subgraph cluster_components_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
 
-      "WC-B25" [label="WC-B25\nWords localize can't reach\nmmr/packages/web-components/1-BUGS.md:59", fillcolor="#f4b6b6"];
-      "WC-R9" [label="WC-R9\nPolicy's attribute list drifted\nmmr/packages/web-components/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
-      "WC-R10" [label="WC-R10\nLeftover comments\nmmr/packages/web-components/2-CODE-REFACTOR.md:9", fillcolor="#d8e8c4"];
-      "WC-R11" [label="WC-R11\nGrid drop reads the wrap, not the flow\nmmr/packages/web-components/2-CODE-REFACTOR.md:15", fillcolor="#d8e8c4"];
-      "WC-T12" [label="WC-T12\nHalf of a grid cell's code untested\nmmr/packages/web-components/4-TEST-COVERAGE.md:64", fillcolor="#e3d4f0"];
-      "WC-T13" [label="WC-T13\nBlock drop, table header/footer drop\nmmr/packages/web-components/4-TEST-COVERAGE.md:70", fillcolor="#e3d4f0"];
-      "WC-T14" [label="WC-T14\nLoader paths no test reaches\nmmr/packages/web-components/4-TEST-COVERAGE.md:76", fillcolor="#e3d4f0"];
-      "WC-T15" [label="WC-T15\nA test that only checks nothing throws\nmmr/packages/web-components/4-TEST-COVERAGE.md:82", fillcolor="#e3d4f0"];
       "WC-A4" [label="WC-A4\nCell tracks stretch (Decided)\nmmr/packages/web-components/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
-      "WC-P10" [label="WC-P10\nCounter ignores disabled and restore\nmmr/packages/web-components/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
-      "WC-P11" [label="WC-P11\nStorybook Configure page and images\nmmr/packages/web-components/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
       "WC-O5" [label="WC-O5 (rest)\nCell resize measures at max-content (Decided)\nmmr/packages/web-components/7-OPTIMIZATION.md:3", fillcolor="#c9ecea"];
-      "WC-O8" [label="WC-O8\nGrid hover on every mouse move\nmmr/packages/web-components/7-OPTIMIZATION.md:9", fillcolor="#c9ecea"];
-      "WC-O9" [label="WC-O9\nCell copy scans the document per item\nmmr/packages/web-components/7-OPTIMIZATION.md:15", fillcolor="#c9ecea"];
     }
 
       "WC-O7" [label="WC-O7\nIn-page drag serializes data URLs\ndecided 2026-10-05\nkept from the previous overview", fillcolor="#ffffff", style="rounded,dashed"];

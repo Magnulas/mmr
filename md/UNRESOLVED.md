@@ -13,7 +13,7 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 | @mmr/common (CM) | `mmr/packages/common` | resolved 2026-10-09 | – | – | – | – | – | – | – |
 | dom-undo-history (UH) | `mmr/packages/dom-undo-history` | – | 1 (conditional) | – | – | 1 (conditional) | 1 (waits for the ownership plan) | 2 (conditional) | notes |
 | data-formula (DF) | `mmr/packages/data-formula` | – | – | – | – | 1 (skipped) | – | 2 (conditional) | – |
-| web-components (WC) | `mmr/packages/web-components` | 9 | 3 | – | 10 | 1 | 3 | 3 | – |
+| web-components (WC) | `mmr/packages/web-components` | – | – | – | – | 1 (decided) | – | 1 (decided) | – |
 | shared-page (SP) | `mmr/packages/shared-page` | 2 | – | 9 | 8 | 2 | 2 | 1 | – |
 | formula-editor (ED) | `mmr/packages/data-formula-browser-editor` | 6 | 2 | 1 | 5 | – | 1 | 2 | 2 |
 | @mmr/document (DOC) | `mmr` | 13 | 3 | 2 | 10 | 3 | 2 | 1 | notes |
@@ -30,8 +30,6 @@ The most severe items:
 
 ## Waiting for the owner
 
-- **WC-B19:** should a lock hold against keyboard moves? DOC-N8 (keyboard move) depends on the answer.
-**Answer:** Yes
 - **SITE-B22:** which `stroke-width` is right in Eon V's `027 skador.html`, `1` (the fragment) or `3` (the hand-edited sheet)?
 **Answer:** 3
 - **SITE-P3, SITE-P5:** carried forward, still waiting for the owner.
