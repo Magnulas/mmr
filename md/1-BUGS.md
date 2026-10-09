@@ -8,13 +8,6 @@ Reported elsewhere, with what they mean for the site:
 - **WC-B18** (0 px resize handles outside a grid): the sheets are not affected, since every `mmr-resize-handle` in them is inside `#character-sheet`, an `mmr-dynamic-grid` (in Chromium, a handle in Eon V measures 8 px). The demo page `samples/components/mmr-svg-painter.html:12` is affected: its handle wraps the painter outside any grid, `--handle-size` computes to nothing and every edge and grip measures 0 × 0 px (confirmed in Chromium). It is fixed by WC-B18 and needs no change here.
 - **DOC-B32** (a saved sheet carries the loader's `modulepreload` links to hash-named chunks): found in this review and filed in `mmr/1-BUGS.md`. Each Ctrl+S save of a site sheet writes ten such links; after a deploy they are 404s that pile up release after release.
 
-### SITE-B22. The committed Eon V sheet is not what its fragments build, so `npm run build` fails — Medium
-- **Where:** `samples/docs/rpg/Eon-V/character-sheet.html:1632` (`stroke-width="3"`) against its source `samples/docs/rpg/Eon-V/html/027 skador.html:17` (`stroke-width="1"`). The built file was edited by hand in `73113e4` ("Updated submodule").
-- **What:** `pack/validate.ts:14-17` (`stale`) compares each committed sheet with what its sources build, and reports the difference as an error.
-- **Failure scenario:** `npm run validate` (the last step of `npm run build`) ends with `error: samples/docs/rpg/Eon-V/character-sheet.html is not what its sources build` and exit code 1. Confirmed. The next `npm run build-samples` silently undoes the hand edit.
-- **Fix:** if the thicker stroke is wanted, make the change in `027 skador.html:17` and run `npm run build-samples`; otherwise run `build-samples` to restore the built file. The owner decides which.
-- **Size:** S.
-
 ### SITE-B23. `lib/` is behind the submodule commit the site pins — Medium
 - **Where:** `lib/` (last built in `9d955fa`, 2026-10-08 17:44, with the submodule at `c0940f5`) against the submodule commit recorded in `HEAD` (`b30c9f3`, "Bugfix state counter", 23:40). `pack/build-lib.ts` builds `lib/`, but nothing checks that the committed `lib/` matches the pinned submodule.
 - **What:** the state counter fix in `mmr/packages/web-components/src/components/state-counter.ts` and `draggable-control-panel.ts` (`disabledActions`, `data-stacked`) is in the pinned submodule but not in the published bundles: `grep disabledActions lib/*.js` finds nothing.

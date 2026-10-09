@@ -163,15 +163,13 @@ digraph ReviewOverview {
     "SITE-T7" -> "SITE-SEC3";
 
     // Group 2: the committed build output: 3 connected items
-    "SITE-B22" [label="SITE-B22\nThe committed Eon V sheet is not what\nits fragments build, so npm run build\nfails\nmd/1-BUGS.md:11", fillcolor="#f4b6b6"];
     "SITE-P8" [label="SITE-P8\nvalidate does not check that lib/ and\nmmr.default.css come from the pinned\nsubmodule\nmd/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
-    "SITE-B23" [label="SITE-B23\nlib/ is behind the submodule commit\nthe site pins\nmd/1-BUGS.md:18", fillcolor="#f4b6b6"];
-    "SITE-B22" -> "SITE-P8";
+    "SITE-B23" [label="SITE-B23\nlib/ is behind the submodule commit\nthe site pins\nmd/1-BUGS.md:11", fillcolor="#f4b6b6"];
     "SITE-P8" -> "SITE-B23";
 
     // Group 3: the upgrade and the release: 3 connected items
     "SITE-T8" [label="SITE-T8\nThe test for a copy saved before\npinning uses a copy that declares a\npin\nmd/4-TEST-COVERAGE.md:41", fillcolor="#e3d4f0"];
-    "SITE-B24" [label="SITE-B24\nAn upgraded copy that was saved before\npinning declares no pin\nmd/1-BUGS.md:25", fillcolor="#f4b6b6"];
+    "SITE-B24" [label="SITE-B24\nAn upgraded copy that was saved before\npinning declares no pin\nmd/1-BUGS.md:18", fillcolor="#f4b6b6"];
     "SITE-A1" [label="SITE-A1\nSaved sheets pinned to a release: the\ntag\nmd/5-ARCHITECTURE-IMPROVEMENTS.md:7", fillcolor="#b9d3f2"];
     "SITE-T8" -> "SITE-B24";
     "SITE-B24" -> "SITE-A1";

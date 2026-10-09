@@ -66,10 +66,8 @@ digraph ReviewOverview {
   "SITE-T7" -> "SITE-SEC3";
 
   // Group 2: the committed build output: 3 connected items
-  "SITE-B22" [label="SITE-B22\nThe committed Eon V sheet is not what\nits fragments build, so npm run build\nfails\n1-BUGS.md:11", fillcolor="#f4b6b6"];
   "SITE-P8" [label="SITE-P8\nvalidate does not check that lib/ and\nmmr.default.css come from the pinned\nsubmodule\n6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
   "SITE-B23" [label="SITE-B23\nlib/ is behind the submodule commit\nthe site pins\n1-BUGS.md:18", fillcolor="#f4b6b6"];
-  "SITE-B22" -> "SITE-P8";
   "SITE-P8" -> "SITE-B23";
 
   // Group 3: the upgrade and the release: 3 connected items
