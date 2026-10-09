@@ -1,11 +1,5 @@
 # 6-PACKAGE-IMPROVEMENTS — the site (mmr.github.io)
 
-### SITE-P5. About 13 MB of assets no sheet references — Owner (carried forward, re-checked 2026-10-08)
-- **Where:** `samples/assets/fonts/` (the Goudy italics and webfonts, MedievalSharp), `samples/docs/rpg/Eon-III/assets/fonts/eon-3.*`, `samples/docs/rpg/Eon-V/assets/images/frame2.png` and `helmgast/aspekter/*.svg`, six images of `samples/docs/rpg/Mutant-Chronicles-III/assets/images/`.
-- **What:** re-checked with `npm run validate`: still 44 of its 47 warnings. The other three are Eon V's `img` rule for dropped pictures (reported twice) and print.css's `body ~ *` for the runtime's notices, which match only at runtime.
-- **Left:** delete them, or document why they stay (unpinned saved copies may still load some from the live site).
-- **Size:** S.
-
 ### SITE-P9. The site runs vitest without declaring it, and has no coverage script — Low
 - **Where:** `package.json:28-29` (`test`, `test:sheets`) and its `devDependencies` (`:34-47`), which list neither `vitest`, `@vitest/coverage-v8` nor `typescript`.
 - **What:** they are installed only because workspace packages under `mmr/packages/` declare them and npm hoists them. A package that stops needing one, or a different hoisting, removes the site's test runner. The coverage numbers in `4-TEST-COVERAGE.md` needed a hand-written command.

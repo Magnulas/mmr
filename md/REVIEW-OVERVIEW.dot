@@ -159,10 +159,9 @@ digraph ReviewOverview {
 
     subgraph cluster_site_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "SITE-P5" [label="SITE-P5\nAbout 13 MB of assets no sheet\nreferences\nmd/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
-      "SITE-P9" [label="SITE-P9\nThe site runs vitest without declaring\nit, and has no coverage script\nmd/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
-      "SITE-P10" [label="SITE-P10\nThe new-features plan cites source\nfiles that were deleted\nmd/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
-      "SITE-P11" [label="SITE-P11\nThe docs leave out the policy module\nand point at moved files\nmd/6-PACKAGE-IMPROVEMENTS.md:21", fillcolor="#f2e6a7"];
+      "SITE-P9" [label="SITE-P9\nThe site runs vitest without declaring\nit, and has no coverage script\nmd/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
+      "SITE-P10" [label="SITE-P10\nThe new-features plan cites source\nfiles that were deleted\nmd/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
+      "SITE-P11" [label="SITE-P11\nThe docs leave out the policy module\nand point at moved files\nmd/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
     }
   }
 

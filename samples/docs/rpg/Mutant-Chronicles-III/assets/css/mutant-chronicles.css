@@ -22,7 +22,7 @@
         --rpg-field-line-color: var(--rpg-line-color);
         --rpg-number-width: 2ch;
         --rpg-header-width: 312;
-        --rpg-header-height: 312;
+        --rpg-header-height: 404;
 
         /*The control panel's buttons are filled like the banners, square and without rounding; a pressed one is turned out to a ruled box*/
         --rpg-control-fg: var(--secondary-color);
