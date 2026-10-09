@@ -8,12 +8,7 @@
  *
  * Called by mmr.github.io's `pack/sheets.ts`, which the storybook builds its sheets through too.
  */
-/*
-data-formula's attribute names, written out rather than imported: pack/build.ts and the storybook's node middleware
-load this file without the "source" condition the @mmr packages' TypeScript sources are behind.
-*/
-const EXPRESSION_PREFIX = "data-fx-expr-"
-const USE_ATTRIBUTE = "data-fx-use"
+import { expressionPrefix, useAttribute } from '@mmr/data-formula/attributes'
 
 export interface CharacterSheetFragmentFile {
     /**The file's name within `html/`, ex "003 attribut.html"*/
@@ -79,8 +74,8 @@ export function characterSheetContent(files: readonly CharacterSheetFragmentFile
 /**The targets each shared formula definition computes, by its id: a field pointing at one is derived too, see markDerived*/
 function sharedDefinitions(fragments: readonly DocumentFragment[]): Map<string, Set<string>> {
     const targetsOf = (definition: Element) => Array.from(definition.attributes, ({ name }) => name)
-        .filter(name => name.startsWith(EXPRESSION_PREFIX))
-        .map(name => name.slice(EXPRESSION_PREFIX.length))
+        .filter(name => name.startsWith(expressionPrefix))
+        .map(name => name.slice(expressionPrefix.length))
     return new Map(fragments.flatMap(content =>
         Array.from(content.querySelectorAll("template[id]"), definition => [definition.id, new Set(targetsOf(definition))] as const)))
 }
@@ -168,7 +163,7 @@ An empty one shows a dash, so it reads as "not worked out yet" rather than as a 
 function markDerived(root: DocumentFragment, definitions: ReadonlyMap<string, ReadonlySet<string>>) {
     //A field's expression is its own, or that of the shared definition its data-fx-use points at
     const computes = (field: Element, target: string) =>
-        field.hasAttribute(EXPRESSION_PREFIX + target) || (definitions.get(field.getAttribute(USE_ATTRIBUTE) ?? "")?.has(target) ?? false)
+        field.hasAttribute(expressionPrefix + target) || (definitions.get(field.getAttribute(useAttribute) ?? "")?.has(target) ?? false)
 
     for (const field of Array.from(root.querySelectorAll("input"))) {
         const computesChecked = computes(field, "checked")
