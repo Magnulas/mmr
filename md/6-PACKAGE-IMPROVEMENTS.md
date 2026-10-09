@@ -1,11 +1,5 @@
 # 6-PACKAGE-IMPROVEMENTS — the site (mmr.github.io)
 
-### SITE-P3. A rules pass over the sheets' formulas — Owner (carried forward, re-checked 2026-10-08)
-- **Where:** the `data-fx-*` attributes of `samples/docs/rpg/<game>/html/*.html`.
-- **What:** `validate` checks that each formula is sound (its selector, the ids it names, the names it reads), not that it computes what the rulebook says.
-- **Left:** the owner, who has the rulebooks.
-- **Size:** M.
-
 ### SITE-P5. About 13 MB of assets no sheet references — Owner (carried forward, re-checked 2026-10-08)
 - **Where:** `samples/assets/fonts/` (the Goudy italics and webfonts, MedievalSharp), `samples/docs/rpg/Eon-III/assets/fonts/eon-3.*`, `samples/docs/rpg/Eon-V/assets/images/frame2.png` and `helmgast/aspekter/*.svg`, six images of `samples/docs/rpg/Mutant-Chronicles-III/assets/images/`.
 - **What:** re-checked with `npm run validate`: still 44 of its 47 warnings. The other three are Eon V's `img` rule for dropped pictures (reported twice) and print.css's `body ~ *` for the runtime's notices, which match only at runtime.
