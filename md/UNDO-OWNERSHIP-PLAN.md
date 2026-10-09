@@ -126,6 +126,11 @@ The local pipeline turns the replayed DOM changes into Y writes on a microtask, 
   - `collect` removes the stacks of a deleted node;
   - `endReplay` without `beginReplay`, and a replay that touches nothing, leave both stores unchanged.
 - Docs: `docs/README.md` (`SharedPageSession` methods, Constants, a paragraph in Architecture beside the form model).
+- Three points from shared-page's review (SP-A11, 2026-10-08), which step 2 and its tests handle:
+  - **`me` is not a stable id.** Yjs gives a document a new `clientID` when a remote update advances the old one (`yjs/src/utils/Transaction.js:360-363`), which any peer can provoke by writing under this page's id. The awareness (`src/session.ts:286`) and the sync-id minter (`src/binding/dom-binding.ts:152`) keep the old one, so the page's own stacks would name an id that is no longer `me`: its own undo is vetoed, and the notice names nobody. Capture the id once at bind time (`const me = doc.clientID`, shared by the minter, the awareness and the owner store) and refuse remote structs under it rather than following Yjs's reassignment, or re-read `doc.clientID` at each write and map presence through the awareness id.
+  - **The stacks are written by peers.** A peer can put anything under `shared-page/owners`: non-arrays, thousands of ids, another client's id on top of every key. `replayable` reads a stack as "no owner" unless it is an array of at most 8 non-negative integers. The veto is cooperative, as `read-only.ts` says of read-only: a hostile peer can veto every undo in the room, and can hand ownership to itself. The docs say so.
+  - **The text undo looks like a peer to the applier.** `Y.UndoManager.undo()` writes with the manager as origin, which `isLocal` (`src/binding/dom-binding.ts:175`) does not list. The applier applies it to the DOM, as the plan wants, but `afterApply` (`:393-420`) also counts this page's own client as a returning writer, so while the room is empty an undo freezes the offline record and reports the page's own edits as a `concurrent-edit` conflict. Filter `clients` in `afterApply` to drop `this.doc.clientID`.
+  - Tests: a peer writing under this page's client id leaves the page's own undo replayable; a malformed or oversized stack reads as no owner; a text undo in an empty room reports no conflict.
 
 ### 3. @mmr/document (`mmr/src`) — the wiring
 

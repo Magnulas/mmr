@@ -90,6 +90,7 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 75 | DOC-N3 | Fill mode and layout mode | 3 | 3 | 4 | REQ-WC-P8 | `mmr/NEW-FEATURES.md` | risk; Risk: owner decides if the default mode is acceptable |
 | 76 | DOC-N8 | Document-level accessibility: focus after Restore, keyboard move | 3 | 3 | 2 | REQ-WC-P9, DOC-N3 (soft) | `mmr/NEW-FEATURES.md` | – |
 | 77 | SP-N13 | Share a whole document in a sandboxed iframe | 5 | 4 | 5 | SP SEC5 decision, DOC A9 (existing review item) | `mmr/packages/shared-page/NEW-FEATURES.md` | value; effort; risk; Owner decision; not a review item |
+| 78 | ED-N13 | Editing formulas in a shared sheet holds the editor's changes back from peers | 3 | 3 | 2 | – | `mmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md` | Owner's design (2026-10-09, from SP-S16); TODO: plan holding back only what the edited formulas reach |
 
 ## Notes per feature
 

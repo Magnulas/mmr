@@ -14,16 +14,14 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 | dom-undo-history (UH) | `mmr/packages/dom-undo-history` | – | 1 (conditional) | – | – | 1 (conditional) | 1 (waits for the ownership plan) | 2 (conditional) | notes |
 | data-formula (DF) | `mmr/packages/data-formula` | – | – | – | – | 1 (skipped) | – | 2 (conditional) | – |
 | web-components (WC) | `mmr/packages/web-components` | – | – | – | – | 1 (decided) | – | 1 (decided) | – |
-| shared-page (SP) | `mmr/packages/shared-page` | 2 | – | 9 | 8 | 2 | 2 | 1 | – |
+| shared-page (SP) | `mmr/packages/shared-page` | 1 (blocked) | – | – | 2 (manual, rest) | 1 (decided) | – | 1 (decided) | – |
 | formula-editor (ED) | `mmr/packages/data-formula-browser-editor` | 6 | 2 | 1 | 5 | – | 1 | 2 | 2 |
 | @mmr/document (DOC) | `mmr` | 13 | 3 | 2 | 10 | 3 | 2 | 1 | notes |
 | Site (SITE) | `md` (graph: `REVIEW-OVERVIEW.site.dot`) | 3 | 3 | 3 | 4 | 1 | 6 | – | – |
 
 The most severe items:
 
-- **High:**
-  - SP-S13: a peer can turn a password field into a text field, and then receives what is typed into it.
-  - SP-S14: when a peer removes a formula, its last output stays in the page unmasked and replicates.
+- **High:** none left (DF-B12, SP-S13 and SP-S14 were resolved on 2026-10-09).
 - **Medium, the build:**
   - DOC-B20: `npm run build` in `mmr/` fails.
   - SITE-B22: `npm run validate`, and so the site build, fails.

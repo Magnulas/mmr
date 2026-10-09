@@ -99,52 +99,18 @@ digraph ReviewOverview {
 
   subgraph cluster_sharing {
     label="shared-page (mmr/packages/shared-page/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
-    // Group 1: hostile shapes from a peer, one test item pinning five fixes
-    "SP-T12" [label="SP-T12\nHostile shapes from a peer\nmmr/packages/shared-page/4-TEST-COVERAGE.md:41", fillcolor="#e3d4f0"];
-    "SP-S15" [label="SP-S15\nshadowrootmode becomes a shadow root on reopen\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:29", fillcolor="#f7c98b"];
-    "SP-S18" [label="SP-S18\nOverlong position key breaks local inserts\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:48", fillcolor="#f7c98b"];
-    "SP-S19" [label="SP-S19\nPublished caret creates root types\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:55", fillcolor="#f7c98b"];
-    "SP-S20" [label="SP-S20\nPeer presence: own state, bookkeeping, no caps on y-webrtc\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:62", fillcolor="#f7c98b"];
-    "SP-S21" [label="SP-S21\nConflict markup not escaped\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:71", fillcolor="#f7c98b"];
-    "SP-T12" -> "SP-S15";
-    "SP-T12" -> "SP-S18";
-    "SP-T12" -> "SP-S19";
-    "SP-T12" -> "SP-S20";
-    "SP-T12" -> "SP-S21";
-
-    // Group 2: a sensitive field made ordinary by a peer
-    "SP-T10" [label="SP-T10\nPeer changes a sensitive field's type or autocomplete\nmmr/packages/shared-page/4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
-    "SP-S13" [label="SP-S13\nType flip reads what was typed\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:15", fillcolor="#f7c98b"];
-    "SP-T10" -> "SP-S13";
-
-    // Group 3: a formula's output left behind
-    "SP-T9" [label="SP-T9\nFormula removed by a peer\nmmr/packages/shared-page/4-TEST-COVERAGE.md:26", fillcolor="#e3d4f0"];
-    "SP-S14" [label="SP-S14\nLeftover formula output replicates\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:22", fillcolor="#f7c98b"];
-    "SP-T9" -> "SP-S14";
-
-    // Group 4: same-browser sync
-    "SP-T11" [label="SP-T11\nLate window's own state over BroadcastChannel\nmmr/packages/shared-page/4-TEST-COVERAGE.md:36", fillcolor="#e3d4f0"];
-    "SP-B18" [label="SP-B18\nNewcomer's own state never sent\nmmr/packages/shared-page/1-BUGS.md:11", fillcolor="#f4b6b6"];
-    "SP-T11" -> "SP-B18";
 
     // Group 5: the y-webrtc transport (decided)
     "SP-A1" [label="SP-A1\nOwn WebRTC transport (decided)\nmmr/packages/shared-page/5-ARCHITECTURE-IMPROVEMENTS.md:5", fillcolor="#b9d3f2"];
     "SP-B8" [label="SP-B8\ny-webrtc sends the full state unframed\nmmr/packages/shared-page/1-BUGS.md:5", fillcolor="#f4b6b6"];
-    "SP-T8" [label="SP-T8\nBrowser-only verification (manual)\nmmr/packages/shared-page/4-TEST-COVERAGE.md:21", fillcolor="#e3d4f0"];
+    "SP-T8" [label="SP-T8\nBrowser-only verification (manual)\nmmr/packages/shared-page/4-TEST-COVERAGE.md:15", fillcolor="#e3d4f0"];
     "SP-A1" -> "SP-B8";
     "SP-B8" -> "SP-T8";
 
     subgraph cluster_sharing_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
 
-      "SP-S16" [label="SP-S16\nPeer formulas can hang every tab\nblocked by DF-B12, DF-S5\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:36", fillcolor="#f7c98b"];
-      "SP-S17" [label="SP-S17\ncontain: paint unchecked, unset by the host\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:42", fillcolor="#f7c98b"];
-      "SP-T1" [label="SP-T1 (rest)\nSession-level error event\nmmr/packages/shared-page/4-TEST-COVERAGE.md:15", fillcolor="#e3d4f0"];
-      "SP-T13" [label="SP-T13\nSession paths no test reaches\nmmr/packages/shared-page/4-TEST-COVERAGE.md:51", fillcolor="#e3d4f0"];
-      "SP-T14" [label="SP-T14\nPerformance test asserts wall-clock times\nmmr/packages/shared-page/4-TEST-COVERAGE.md:57", fillcolor="#e3d4f0"];
-      "SP-A11" [label="SP-A11\nWhat the undo ownership plan has to handle\nmmr/packages/shared-page/5-ARCHITECTURE-IMPROVEMENTS.md:12", fillcolor="#b9d3f2"];
-      "SP-P12" [label="SP-P12\nDocs still describe format versions 1 to 4\nmmr/packages/shared-page/6-PACKAGE-IMPROVEMENTS.md:5", fillcolor="#f2e6a7"];
-      "SP-P13" [label="SP-P13\nspikes/origin-probe.html is orphaned\nmmr/packages/shared-page/6-PACKAGE-IMPROVEMENTS.md:11", fillcolor="#f2e6a7"];
+      "SP-T13" [label="SP-T13 (rest)\nSession paths needing a transport or RTC double\nmmr/packages/shared-page/4-TEST-COVERAGE.md:51", fillcolor="#e3d4f0"];
       "SP-O6" [label="SP-O6\nRoot conflict reports both trees as markup (decided)\nmmr/packages/shared-page/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
     }
   }
@@ -310,5 +276,4 @@ digraph ReviewOverview {
   }
 
   // Between modules
-  "DOC-S11" -> "SP-S17" [label="host side", fontsize=8, color="#aa3333"];
 }
