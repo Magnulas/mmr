@@ -11,6 +11,7 @@ Source files of the public interface:
 - [upgrade-document.ts](../src/samples/upgrade/upgrade-document.ts)
 - [upgrade-page.ts](../src/samples/upgrade/upgrade-page.ts)
 - [html-escape.ts](../src/samples/html-escape.ts)
+- [content-security-policy.ts](../src/samples/content-security-policy.ts)
 - [pack/sheets.ts](../pack/sheets.ts), the build that ties them together
 
 ## Architecture
@@ -69,8 +70,10 @@ Types: `CharacterSheetFragmentFile { name, html }`, `CharacterSheetContentOption
 ### `characterSheetDocument(options)`
 
 Returns the whole html document of a sheet: head with the title (filled from the character's name by a formula),
-description, stylesheets, the `application/mmr+json` config declaring that sharing touches only the sheet's grid, and
-the `mmr.bundle.js` and `mmr.documents.js` module scripts.
+description, stylesheets, the `application/mmr+json` config, the sheet's Content-Security-Policy (`sheetPolicy`) and
+the `mmr.bundle.js` and `mmr.documents.js` module scripts. The config declares that sharing touches only the sheet's
+grid, the pin when one is given, and the current schema, so a later release knows which migrations a saved copy needs.
+With a pin, the policy names both the site's roots and the pinned ones, so a saved copy keeps the same policy.
 
 ```ts
 import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
@@ -164,6 +167,43 @@ escapeText('a < b & c') // 'a &lt; b &amp; c'
 ```ts
 scriptJson({ html: '</script>' }) // '{"html":"<\\/script>"}'
 ```
+
+## Content-Security-Policy
+
+The policy the sheets and the upgrade page declare in a `<meta>`, which saved copies keep. A `<meta>` policy cannot
+set `frame-ancestors`, `sandbox` or `report-to`. The inline `<script>`s the pages carry are JSON data blocks, which a
+policy does not govern.
+
+### `sheetPolicy(roots)`
+
+A character sheet's policy, for the given `SheetRoots { libRoots, samplesRoots }`, each root ending in `/`.
+
+| Directive | Allows |
+|---|---|
+| `default-src` | nothing |
+| `script-src` | the lib roots, and `'wasm-unsafe-eval'` for the formula engine's wasm: no inline script, event handler, `javascript:` URL or `eval` |
+| `style-src` | the samples roots, and `'unsafe-inline'` for the runtime's `<style>` elements and the sheets' `style` attributes |
+| `font-src` | the samples roots |
+| `img-src`, `media-src` | the samples roots, any `https:` address, `data:` and `blob:` (as mmr-embed and the painter make them), and `file:` for a sheet opened from disk |
+| `object-src` | the same, without `blob:` |
+| `connect-src` | the lib and samples roots, any `https:` address and the signalling servers |
+| `base-uri`, `form-action` | nothing |
+
+```ts
+import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
+
+sheetPolicy({ libRoots: ['https://magnulas.github.io/mmr/lib/'], samplesRoots: ['https://magnulas.github.io/mmr/samples/'] })
+// "default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; ..."
+```
+
+### `upgradePagePolicy`
+
+The upgrade page's policy, a string: its own script and icon from where it is served (`'self'`), nothing else.
+
+### `SIGNALING`
+
+The signalling servers a sheet may connect to: shared-page's `PUBLIC_SIGNALING`, written out so the upgrade page's
+bundle does not take in y-webrtc. A test checks that the two agree.
 
 ## Build and checks
 

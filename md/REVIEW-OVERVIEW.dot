@@ -159,7 +159,6 @@ digraph ReviewOverview {
 
     subgraph cluster_site_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "SITE-P11" [label="SITE-P11\nThe docs leave out the policy module\nand point at moved files\nmd/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
     }
   }
 

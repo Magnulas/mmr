@@ -26,7 +26,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 - `npm test` runs the tests of `src/` and of the checks and the build in `pack/`.
 - `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`'s while they are newer.
 - `SITE_BASE=https://example.org/ npm run build-samples` builds the sheets for another host.
-- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit sha>/ npm run build-samples` declares that release as the sheets' pin. Pin the release tag's full 40-character commit hash, not the tag: a tag can be moved, and every copy pinned to it would then run whatever it points at; jsDelivr serves a hash unchanged. The tag stays the release's human name. A copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Without `SITE_PIN` the build pins to the latest git tag reachable from `HEAD`, by that tag's full commit hash on jsDelivr (the repository named by `SITE_BASE`'s `<owner>.github.io/<repo>`): tagging a release and running `npm run build` publishes sheets pinned to it. With no tag yet the sheets declare no pin and load from the site (`UNRESOLVED.md` SITE-A1). It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
+- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit sha>/ npm run build-samples` declares that release as the sheets' pin. Pin the release tag's full 40-character commit hash, not the tag: a tag can be moved, and every copy pinned to it would then run whatever it points at; jsDelivr serves a hash unchanged. The tag stays the release's human name. A copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Without `SITE_PIN` the build pins to the latest git tag reachable from `HEAD`, by that tag's full commit hash on jsDelivr (the repository named by `SITE_BASE`'s `<owner>.github.io/<repo>`): tagging a release and running `npm run build` publishes sheets pinned to it. With no tag yet the sheets declare no pin and load from the site (`md/UNRESOLVED.md` SITE-A1). It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
 
 ## Layout
 
@@ -37,9 +37,11 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 | `samples/docs/rpg/<game>/assets/` | The game's stylesheets, images and fonts |
 | `samples/docs/rpg/<game>/character-sheet.html` | The built sheet, committed because GitHub Pages serves the repo as it is |
 | `samples/assets/css/` | `rpg.css`, `fonts.css` and `print.css`, shared by every sheet, and the copy of `mmr.default.css`. `rpg.css` declares the cascade layers, `mmr-default, rpg-base, rpg-components, game-theme, game-sheet`, so a game overrides the shared rules by layer rather than specificity or `!important` |
+| `samples/assets/fonts/` | The fonts `fonts.css` declares, each with its licence |
 | `samples/components/` | Demo pages of single components |
 | `samples/upgrade.html` | The upgrade page, built from `src/samples/upgrade/`: a saved sheet moved to the release `SITE_PIN` names, with fresh sharing rooms. Its script is `lib/upgrade.bundle.js` |
 | `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
+| `md/` | The site's open review items (`UNRESOLVED.md` and the numbered review files), the new-features plan and the owner's plans and questions |
 | `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`) |
 
 ## Writing fragments

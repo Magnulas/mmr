@@ -59,8 +59,4 @@ digraph ReviewOverview {
   // Group 3: the upgrade and the release: 3 connected items
   "SITE-A1" [label="SITE-A1\nSaved sheets pinned to a release: the\ntag\n5-ARCHITECTURE-IMPROVEMENTS.md:7", fillcolor="#b9d3f2"];
 
-  subgraph cluster_independent {
-    label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-    "SITE-P11" [label="SITE-P11\nThe docs leave out the policy module\nand point at moved files\n6-PACKAGE-IMPROVEMENTS.md:33", fillcolor="#f2e6a7"];
-  }
 }
