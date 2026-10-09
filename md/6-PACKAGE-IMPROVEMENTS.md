@@ -1,11 +1,5 @@
 # 6-PACKAGE-IMPROVEMENTS — the site (mmr.github.io)
 
-### SITE-P9. The site runs vitest without declaring it, and has no coverage script — Low
-- **Where:** `package.json:28-29` (`test`, `test:sheets`) and its `devDependencies` (`:34-47`), which list neither `vitest`, `@vitest/coverage-v8` nor `typescript`.
-- **What:** they are installed only because workspace packages under `mmr/packages/` declare them and npm hoists them. A package that stops needing one, or a different hoisting, removes the site's test runner. The coverage numbers in `4-TEST-COVERAGE.md` needed a hand-written command.
-- **Fix:** add `vitest`, `@vitest/coverage-v8` and `typescript` to `devDependencies` at the versions the packages use, and `"test:coverage": "vitest run --coverage --coverage.include=src/** --coverage.include=pack/**"` (or a `coverage` block in `vitest.config.ts`).
-- **Size:** S.
-
 ### SITE-P10. The new-features plan cites source files that were deleted — Low
 - **Where:** `md/NEW-FEATURES-PLAN.md`, the Source column: WC-N1 to WC-N16 cite `mmr/packages/web-components/NEW-FEATURES.md`, and the other 49 feature rows cite `mmr/NEW-FEATURES.md`, `NEW-FEATURES.md` (SITE-N1) or another package's `NEW-FEATURES.md`. The required-change rows cite `6. PACKAGE-IMPROVEMENTS.md`-style names.
 - **What:** every one of those files was deleted on 2026-10-06 when the open items moved to `md/UNRESOLVED.md` (for web-components, `mmr` `45af403`). A feature's description now exists only in git history; the plan keeps a title and a one-line note. The paths are also relative to the repository root, while the plan sits in `md/`.

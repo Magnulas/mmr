@@ -3,3 +3,4 @@ storybook-static/
 .cache/
 *.log
 *.tsbuildinfo
+coverage/
