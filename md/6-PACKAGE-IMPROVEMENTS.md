@@ -1,11 +1,5 @@
 # 6-PACKAGE-IMPROVEMENTS — the site (mmr.github.io)
 
-### SITE-P10. The new-features plan cites source files that were deleted — Low
-- **Where:** `md/NEW-FEATURES-PLAN.md`, the Source column: WC-N1 to WC-N16 cite `mmr/packages/web-components/NEW-FEATURES.md`, and the other 49 feature rows cite `mmr/NEW-FEATURES.md`, `NEW-FEATURES.md` (SITE-N1) or another package's `NEW-FEATURES.md`. The required-change rows cite `6. PACKAGE-IMPROVEMENTS.md`-style names.
-- **What:** every one of those files was deleted on 2026-10-06 when the open items moved to `md/UNRESOLVED.md` (for web-components, `mmr` `45af403`). A feature's description now exists only in git history; the plan keeps a title and a one-line note. The paths are also relative to the repository root, while the plan sits in `md/`.
-- **Fix:** cite each source with the commit before its deletion (`` `mmr/packages/web-components/NEW-FEATURES.md` at `45af403^` ``, readable with `git -C mmr show 45af403^:packages/web-components/NEW-FEATURES.md`), or move each feature's description into its package's `8-NEW-FEATURES.md` and cite that. Point the required-change rows at `md/UNRESOLVED.md` or the current `N-*.md` file.
-- **Size:** S (the commits), M (moving the descriptions).
-
 ### SITE-P11. The docs leave out the policy module and point at moved files — Low
 - **Where:** `docs/README.md:6-14` (the public interface) and `:69-91` (`characterSheetDocument`); `README.md:29` and `:31-43` (Layout); `TODO.md` (empty).
 - **What:** `src/samples/content-security-policy.ts` (`sheetPolicy`, `upgradePagePolicy`, `SIGNALING`, `SheetRoots`), which three modules import, is not listed or described. `characterSheetDocument` is said to write the config "declaring that sharing touches only the sheet's grid", but it also declares the schema and the policy. The README cites `UNRESOLVED.md`, which is now `md/UNRESOLVED.md`, and its Layout table has no row for `samples/docs/rpg/<game>/characters/` (the legacy example `index.html` links), `samples/assets/fonts/` or `md/`. `TODO.md` is an empty file.
