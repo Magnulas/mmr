@@ -8,13 +8,6 @@ Reported elsewhere, with what they mean for the site:
 - **WC-B18** (0 px resize handles outside a grid): the sheets are not affected, since every `mmr-resize-handle` in them is inside `#character-sheet`, an `mmr-dynamic-grid` (in Chromium, a handle in Eon V measures 8 px). The demo page `samples/components/mmr-svg-painter.html:12` is affected: its handle wraps the painter outside any grid, `--handle-size` computes to nothing and every edge and grip measures 0 × 0 px (confirmed in Chromium). It is fixed by WC-B18 and needs no change here.
 - **DOC-B32** (a saved sheet carries the loader's `modulepreload` links to hash-named chunks): found in this review and filed in `mmr/1-BUGS.md`. Each Ctrl+S save of a site sheet writes ten such links; after a deploy they are 404s that pile up release after release.
 
-### SITE-B23. `lib/` is behind the submodule commit the site pins — Medium
-- **Where:** `lib/` (last built in `9d955fa`, 2026-10-08 17:44, with the submodule at `c0940f5`) against the submodule commit recorded in `HEAD` (`b30c9f3`, "Bugfix state counter", 23:40). `pack/build-lib.ts` builds `lib/`, but nothing checks that the committed `lib/` matches the pinned submodule.
-- **What:** the state counter fix in `mmr/packages/web-components/src/components/state-counter.ts` and `draggable-control-panel.ts` (`disabledActions`, `data-stacked`) is in the pinned submodule but not in the published bundles: `grep disabledActions lib/*.js` finds nothing.
-- **Failure scenario:** the published sheets run the state counters without the fix, while `npm test`, Storybook and `npm run dev` with `build-dev` all run the fixed source, so the bug cannot be reproduced locally.
-- **Fix:** run `npm run build` and commit `lib/` with the submodule bump. SITE-P8 makes `validate` catch it next time.
-- **Size:** S.
-
 ### SITE-B24. An upgraded copy that was saved before pinning declares no pin — Low (latent until SITE-A1's release)
 - **Where:** `src/samples/upgrade/upgrade-sheet.ts:35-38`: the pin is only rewritten where one exists (`:37`). Against `mmr/src/boot.ts:159-161`, where `scope` and `ownUrls` come from `config.pin` alone.
 - **What:** every sheet saved from the site today declares no `pin` (`SITE_PIN` is unset). Upgrading such a copy moves its URLs to the release but writes no `"pin"`, so the upgraded copy has no `ownUrls` and no room scope.

@@ -1,17 +1,7 @@
 @layer mmr-default {
-/*Resize*/
-mmr-dynamic-grid {
-    --resize-handle-size: 8px;
-}
-
-@media (pointer: coarse) {
-    mmr-dynamic-grid {
-        --resize-handle-size: 20px;
-    }
-}
-
+/*Resize: --mmr-handle-size (8px, 20px for a coarse pointer, set below) sizes every handle's edges and corners*/
 mmr-resize-handle {
-    --handle-size: var(--resize-handle-size)
+    --handle-size: var(--mmr-handle-size, 8px)
 }
 
 mmr-embed {
@@ -20,10 +10,10 @@ mmr-embed {
 }
 
 mmr-dynamic-grid>mmr-resize-handle {
-    padding-left: var(--resize-handle-size);
-    padding-right: var(--resize-handle-size);
-    padding-top: var(--resize-handle-size);
-    padding-bottom: var(--resize-handle-size);
+    padding-left: var(--mmr-handle-size);
+    padding-right: var(--mmr-handle-size);
+    padding-top: var(--mmr-handle-size);
+    padding-bottom: var(--mmr-handle-size);
 }
 
 mmr-resize-handle:hover::part(left),
@@ -64,9 +54,8 @@ mmr-resize-handle>mmr-svg-painter:only-child {
     width: 100%;
 }
 
-/*Override draggable grab cursor*/
-summary, 
-[contenteditable] {
+/*Override the grab cursor a draggable item or cell passes down, only inside the containers that set it*/
+:is(mmr-block, mmr-table, mmr-dynamic-grid) :is(summary, [contenteditable]) {
     cursor: auto;
 }
 
@@ -214,8 +203,7 @@ mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-h
     mmr-svg-painter::part(overlay),
     mmr-svg-painter::part(toolbar),
     mmr-svg-painter::part(status),
-    mmr-embed::part(empty),
-    mmr-context-menu {
+    mmr-embed::part(empty) {
         display: none !important;
     }
 }

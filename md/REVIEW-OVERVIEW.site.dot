@@ -65,9 +65,6 @@ digraph ReviewOverview {
   "SITE-T6" -> "SITE-T9";
   "SITE-T7" -> "SITE-SEC3";
 
-  // Group 2: the committed build output: 3 connected items
-  "SITE-B23" [label="SITE-B23\nlib/ is behind the submodule commit\nthe site pins\n1-BUGS.md:18", fillcolor="#f4b6b6"];
-
   // Group 3: the upgrade and the release: 3 connected items
   "SITE-T8" [label="SITE-T8\nThe test for a copy saved before\npinning uses a copy that declares a\npin\n4-TEST-COVERAGE.md:41", fillcolor="#e3d4f0"];
   "SITE-B24" [label="SITE-B24\nAn upgraded copy that was saved before\npinning declares no pin\n1-BUGS.md:25", fillcolor="#f4b6b6"];
