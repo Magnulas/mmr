@@ -52,8 +52,7 @@ input[type=number] {
 }
 
 /*The chevrons say a section toggles, which paper can't*/
-details.section > summary::after,
-[onclick]::after {
+details.section > summary::after {
     content: none;
 }
 

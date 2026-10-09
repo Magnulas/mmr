@@ -1,6 +1,6 @@
 import fs from 'fs';
 import { Module } from 'module';
-import express, { urlencoded } from 'express';
+import express from 'express';
 import path from 'path'
 import esbuild from 'esbuild'
 import { entries, mmrDir } from '@mmr/site/pack/mmr-paths.js'
@@ -46,8 +46,6 @@ const rawText = {
 }
 
 const expressMiddleWare = router => {
-    router.use(express.json()); // Ensure request parsing
-
     /*
     A sheet saved out of a story is opened from the desktop, so it imports
     these hooks from a `file://` page -- a null origin, which the browser will

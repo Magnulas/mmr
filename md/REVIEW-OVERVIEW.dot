@@ -159,7 +159,6 @@ digraph ReviewOverview {
 
     subgraph cluster_site_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "SITE-R21" [label="SITE-R21\nDead code: unused imports, an unused\nbody parser, a selector for handlers\nthe policy forbids\nmd/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
       "SITE-P3" [label="SITE-P3\nA rules pass over the sheets' formulas\nmd/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
       "SITE-P5" [label="SITE-P5\nAbout 13 MB of assets no sheet\nreferences\nmd/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
       "SITE-P9" [label="SITE-P9\nThe site runs vitest without declaring\nit, and has no coverage script\nmd/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
