@@ -1,58 +1,463 @@
-// The open review items of every package, @mmr/document and the site (UNRESOLVED.md, beside this file).
-// An item above an arrow is resolved first. Clusters follow the packages bottom-up; dashed nodes are new features
-// (NEW-FEATURES-PLAN.md) an item waits for. Each label ends in why the item is open:
-// owner (waits for the owner), decided (left by decision), conditional, blocked, manual.
-digraph review {
-    rankdir=TB;
-    node [shape=box, fontsize=10, fontname="Helvetica"];
+// Review resolution order
+// Read top to bottom: resolve an item before the items below it.
+// Solid edge A -> B: B depends on A. Dashed edge A -> B: resolving A makes B obsolete (resolve A first, then drop or re-check B).
+// Each label holds the item ID, its title and the review file and line.
+// Every module of the site and of @mmr/document, bottom-up. Each cluster is that module's own REVIEW-OVERVIEW.dot;
+// edges with a label cross between modules. Paths are relative to this repository's root.
+digraph ReviewOverview {
+  rankdir=TB; newrank=true; ranksep=0.5; nodesep=0.25;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge [color="#555555"];
+  legend [shape=plaintext, style="", 
+  label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+<tr>
+<td colspan="2">
+<b>Legend</b>
+</td>
+</tr>
+<tr>
+<td bgcolor="#f4b6b6">B</td>
+<td align="left">1-BUGS.md</td>
+</tr>
+<tr>
+<td bgcolor="#d8e8c4">C</td>
+<td align="left">2-CODE-REFACTOR.md</td>
+</tr>
+<tr>
+<td bgcolor="#f7c98b">S</td>
+<td align="left">3-SECURITY-ISSUES.md</td>
+</tr>
+<tr>
+<td bgcolor="#e3d4f0">T</td>
+<td align="left">4-TEST-COVERAGE.md</td>
+</tr>
+<tr>
+<td bgcolor="#b9d3f2">A</td>
+<td align="left">5-ARCHITECTURE-IMPROVEMENTS.md</td>
+</tr>
+<tr>
+<td bgcolor="#f2e6a7">P</td>
+<td align="left">6-PACKAGE-IMPROVEMENTS.md</td>
+</tr>
+<tr>
+<td bgcolor="#c9ecea">O</td>
+<td align="left">7-OPTIMIZATION.md</td>
+</tr>
+<tr>
+<td bgcolor="#e6e6e6">F</td>
+<td align="left">8-NEW-FEATURES.md</td>
+</tr>
+<tr>
+<td>solid →</td>
+<td align="left">depends on</td>
+</tr>
+<tr>
+<td>dashed →</td>
+<td align="left">made obsolete by</td>
+</tr>
+</table>>];
 
-    subgraph cluster_undo {
-        label="dom-undo-history";
-        UH_R3 [label="UH-R3 Value kinds share their shape\nconditional: a third value kind"];
-        UH_A1 [label="UH-A1 Two undo-key bindings, two native-undo rules\ndecided 2026-10-03"];
-        UH_A2 [label="UH-A2 announceFrom: the dom-change bridge\nconditional: a second host"];
-        UH_O3 [label="UH-O3 Per-batch cache of the masking walk\nconditional: profiling"];
+  subgraph cluster_common {
+    label="@mmr/common (mmr/packages/common/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    // Group 1: the form-state table
+    "CM-T4" [label="CM-T4\nsetLiveState on a toggle's value\nmmr/packages/common/4-TEST-COVERAGE.md:16", fillcolor="#e3d4f0"];
+    "CM-R3" [label="CM-R3\nOne stateProperty for read and write\nmmr/packages/common/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
+    "CM-B2" [label="CM-B2\nsetLiveState writes value onto a toggle\nmmr/packages/common/1-BUGS.md:3", fillcolor="#f4b6b6"];
+    "CM-T4" -> "CM-R3";
+    "CM-T4" -> "CM-B2";
+    "CM-R3" -> "CM-B2" [style=dashed];
+
+    // Group 2: radio groups
+    "CM-T5" [label="CM-T5\nradioGroup of a detached radio\nmmr/packages/common/4-TEST-COVERAGE.md:22", fillcolor="#e3d4f0"];
+    "CM-B3" [label="CM-B3\nradioGroup of its own root is empty\nmmr/packages/common/1-BUGS.md:10", fillcolor="#f4b6b6"];
+    "CM-T5" -> "CM-B3";
+
+    // Group 3: writing a file
+    "CM-T6" [label="CM-T6\nwriteFile when the write fails\nmmr/packages/common/4-TEST-COVERAGE.md:28", fillcolor="#e3d4f0"];
+    "CM-B4" [label="CM-B4\nwriteFile leaves the writable open\nmmr/packages/common/1-BUGS.md:17", fillcolor="#f4b6b6"];
+    "CM-T6" -> "CM-B4";
+
+    // Group 4: story-instance
+    "CM-T7" [label="CM-T7\nstoryInstance has no test\nmmr/packages/common/4-TEST-COVERAGE.md:34", fillcolor="#e3d4f0"];
+    "CM-B5" [label="CM-B5\nOverlapping async creates lose an instance\nmmr/packages/common/1-BUGS.md:24", fillcolor="#f4b6b6"];
+    "CM-A1" [label="CM-A1\nstory-instance: peer dependency, docs, style\nmmr/packages/common/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
+    "CM-T7" -> "CM-B5";
+    "CM-B5" -> "CM-A1";
+
+    subgraph cluster_common_independent {
+      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+      "CM-T8" [label="CM-T8\nRemaining form-state and download branches\nmmr/packages/common/4-TEST-COVERAGE.md:40", fillcolor="#e3d4f0"];
+      "CM-A2" [label="CM-A2\nDependents re-implement common's exports\nmmr/packages/common/5-ARCHITECTURE-IMPROVEMENTS.md:9", fillcolor="#b9d3f2"];
+      "CM-P3" [label="CM-P3\nrandomUuid in @mmr/common/random\nmmr/packages/common/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
+      "CM-P4" [label="CM-P4\nThe save-file picker in download\nmmr/packages/common/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
+      "CM-P5" [label="CM-P5\nAn isRadio type guard\nmmr/packages/common/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
+      "CM-P6" [label="CM-P6\nThe coverage report is checked in\nmmr/packages/common/6-PACKAGE-IMPROVEMENTS.md:21", fillcolor="#f2e6a7"];
+    }
+  }
+
+  subgraph cluster_undo {
+    label="dom-undo-history (mmr/packages/dom-undo-history/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    // Group 1: the form-state recorder
+    "UH-T7" [label="UH-T7\nA change made through a label\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:15", fillcolor="#e3d4f0"];
+    "UH-B12" [label="UH-B12\nA label press takes no snapshot\nmmr/packages/dom-undo-history/1-BUGS.md:3", fillcolor="#f4b6b6"];
+    "UH-R5" [label="UH-R5\nUse common's isWithheld (CM-A2)\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:10", fillcolor="#d8e8c4"];
+    "UH-R6" [label="UH-R6\nOne groupOf for radio or control\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:16", fillcolor="#d8e8c4"];
+    "UH-T7" -> "UH-B12";
+    "UH-B12" -> "UH-R5";
+    "UH-R5" -> "UH-R6";
+
+    // Group 2: what an entry shows a host
+    "UH-T9" [label="UH-T9\nEntry nodes include reactions\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:27", fillcolor="#e3d4f0"];
+    "UH-B13" [label="UH-B13\nHistoryEntry.nodes leaves out reactions\nmmr/packages/dom-undo-history/1-BUGS.md:10", fillcolor="#f4b6b6"];
+    "UH-P6" [label="UH-P6\nAn event when the entry list changes\nmmr/packages/dom-undo-history/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
+    "UH-T9" -> "UH-B13";
+    "UH-B13" -> "UH-P6";
+
+    // Group 3: depth 0
+    "UH-T8" [label="UH-T8\ndepth 0 with an edit pending\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:21", fillcolor="#e3d4f0"];
+    "UH-B14" [label="UH-B14\ndepth 0 lights canUndo for nothing\nmmr/packages/dom-undo-history/1-BUGS.md:17", fillcolor="#f4b6b6"];
+    "UH-T8" -> "UH-B14";
+
+    subgraph cluster_undo_independent {
+      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+      "UH-T10" [label="UH-T10\ninvalidate drops the reacting entry\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:33", fillcolor="#e3d4f0"];
+      "UH-T11" [label="UH-T11\nAction without nodes; late text change\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:39", fillcolor="#e3d4f0"];
+      "UH-R7" [label="UH-R7\nStories use common's storyInstance\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:22", fillcolor="#d8e8c4"];
+      "UH-R3" [label="UH-R3\nValue kinds share their shape (Conditional)\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
+      "UH-A1" [label="UH-A1\nTwo undo-key bindings (Decided)\nmmr/packages/dom-undo-history/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
+      "UH-A2" [label="UH-A2\nHost the dom-change bridge (Conditional)\nmmr/packages/dom-undo-history/5-ARCHITECTURE-IMPROVEMENTS.md:9", fillcolor="#b9d3f2"];
+      "UH-O3" [label="UH-O3\nAncestor walk per record (Conditional)\nmmr/packages/dom-undo-history/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
+      "UH-O5" [label="UH-O5\nMemoize the invalidate predicate (Conditional)\nmmr/packages/dom-undo-history/7-OPTIMIZATION.md:12", fillcolor="#c9ecea"];
+    }
+  }
+
+  subgraph cluster_formula {
+    label="data-formula (mmr/packages/data-formula/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    // Group 1: the cycle budget
+    "DF-T5" [label="DF-T5\nA cycle whose reads differ per pass\nmmr/packages/data-formula/4-TEST-COVERAGE.md:27", fillcolor="#e3d4f0"];
+    "DF-B12" [label="DF-B12\nCycle with changing reads never freezes\nmmr/packages/data-formula/1-BUGS.md:3", fillcolor="#f4b6b6"];
+    "DF-T5" -> "DF-B12";
+
+    // Group 2: the run's clock
+    "DF-T8" [label="DF-T8\nThe run's clock inside one batch\nmmr/packages/data-formula/4-TEST-COVERAGE.md:45", fillcolor="#e3d4f0"];
+    "DF-S5" [label="DF-S5\nClock and pass budget unchecked within a batch\nmmr/packages/data-formula/3-SECURITY-ISSUES.md:3", fillcolor="#f7c98b"];
+    "DF-T8" -> "DF-S5";
+
+    // Group 3: data-fx-into
+    "DF-T6" [label="DF-T6\nA data-fx-into that does not parse\nmmr/packages/data-formula/4-TEST-COVERAGE.md:33", fillcolor="#e3d4f0"];
+    "DF-B13" [label="DF-B13\nA bad data-fx-into swallows the edit\nmmr/packages/data-formula/1-BUGS.md:10", fillcolor="#f4b6b6"];
+    "DF-P7" [label="DF-P7\nReport unusable into / weight attributes\nmmr/packages/data-formula/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
+    "DF-T6" -> "DF-B13";
+    "DF-B13" -> "DF-P7";
+
+    // Group 4: shared definitions
+    "DF-T7" [label="DF-T7\nA definition outside the monitored node\nmmr/packages/data-formula/4-TEST-COVERAGE.md:39", fillcolor="#e3d4f0"];
+    "DF-B14" [label="DF-B14\nA definition outside the root is not live\nmmr/packages/data-formula/1-BUGS.md:17", fillcolor="#f4b6b6"];
+    "DF-T7" -> "DF-B14";
+
+    // Group 5: the numeric suffix
+    "DF-A4" [label="DF-A4\nadjustNumericSuffix has no user\nmmr/packages/data-formula/5-ARCHITECTURE-IMPROVEMENTS.md:9", fillcolor="#b9d3f2"];
+    "DF-R4" [label="DF-R4\nRe-export the engine functions\nmmr/packages/data-formula/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
+    "DF-A4" -> "DF-R4";
+
+    // Group 6: parsing per compile
+    "DF-O5" [label="DF-O5\nThe expression is parsed twice per compile\nmmr/packages/data-formula/7-OPTIMIZATION.md:18", fillcolor="#c9ecea"];
+    "DF-O4" [label="DF-O4\nBuild the expression parser once (decided)\nmmr/packages/data-formula/7-OPTIMIZATION.md:12", fillcolor="#c9ecea"];
+    "DF-O5" -> "DF-O4" [style=dashed];
+
+    subgraph cluster_formula_independent {
+      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+      "DF-B15" [label="DF-B15\nStories share one monitor per file\nmmr/packages/data-formula/1-BUGS.md:24", fillcolor="#f4b6b6"];
+      "DF-T9" [label="DF-T9\nnumberOf against parse_number\nmmr/packages/data-formula/4-TEST-COVERAGE.md:51", fillcolor="#e3d4f0"];
+      "DF-T10" [label="DF-T10\neditorEngine and rarer monitor paths\nmmr/packages/data-formula/4-TEST-COVERAGE.md:57", fillcolor="#e3d4f0"];
+      "DF-R5" [label="DF-R5\nOne-line reporting wrappers\nmmr/packages/data-formula/2-CODE-REFACTOR.md:9", fillcolor="#d8e8c4"];
+      "DF-A3" [label="DF-A3\nNamed exports instead of ./*\nmmr/packages/data-formula/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
+      "DF-O3" [label="DF-O3\nRe-resolve only the scopes a change reaches (conditional)\nmmr/packages/data-formula/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
+      "DF-O6" [label="DF-O6\nRebuild shared-definition fields only when a definition moved (conditional)\nmmr/packages/data-formula/7-OPTIMIZATION.md:24", fillcolor="#c9ecea"];
+    }
+  }
+
+  subgraph cluster_components {
+    label="web-components (mmr/packages/web-components/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    // Group 1: the painter's export markup
+    "WC-T6" [label="WC-T6\nExported markup parses as SVG\nmmr/packages/web-components/4-TEST-COVERAGE.md:28", fillcolor="#e3d4f0"];
+    "WC-B17" [label="WC-B17\nExports and drag-out markup are HTML-serialized\nmmr/packages/web-components/1-BUGS.md:3", fillcolor="#f4b6b6"];
+    "WC-T6" -> "WC-B17";
+
+    // Group 2: the default stylesheet
+    "WC-T7" [label="WC-T7\nHandle sizes with the default stylesheet\nmmr/packages/web-components/4-TEST-COVERAGE.md:34", fillcolor="#e3d4f0"];
+    "WC-B18" [label="WC-B18\nResize handle outside a grid has no handles\nmmr/packages/web-components/1-BUGS.md:10", fillcolor="#f4b6b6"];
+    "WC-P12" [label="WC-P12\nDefault stylesheet styles others' elements\nmmr/packages/web-components/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
+    "WC-T7" -> "WC-B18";
+    "WC-B18" -> "WC-P12";
+
+    // Group 3: locks and the keyboard
+    "WC-T8" [label="WC-T8\nA lock holds against the keyboard too\nmmr/packages/web-components/4-TEST-COVERAGE.md:40", fillcolor="#e3d4f0"];
+    "WC-B19" [label="WC-B19\nKeyboard moves locked items and cells\nmmr/packages/web-components/1-BUGS.md:17", fillcolor="#f4b6b6"];
+    "WC-T8" -> "WC-B19";
+
+    // Group 4: ungroup
+    "WC-T9" [label="WC-T9\nGroup and ungroup have no test\nmmr/packages/web-components/4-TEST-COVERAGE.md:46", fillcolor="#e3d4f0"];
+    "WC-B20" [label="WC-B20\nUngroup loses styling and definitions\nmmr/packages/web-components/1-BUGS.md:24", fillcolor="#f4b6b6"];
+    "WC-T9" -> "WC-B20";
+
+    // Group 5: masks under a viewBox
+    "WC-T10" [label="WC-T10\nRelease a mask under a viewBox (browser)\nmmr/packages/web-components/4-TEST-COVERAGE.md:52", fillcolor="#e3d4f0"];
+    "WC-B21" [label="WC-B21\nRelease misplaces a root-level shape\nmmr/packages/web-components/1-BUGS.md:31", fillcolor="#f4b6b6"];
+    "WC-T10" -> "WC-B21";
+
+    // Group 6: the painter's edge cases
+    "WC-T11" [label="WC-T11\nReadonly keys, untaken drop, no svg\nmmr/packages/web-components/4-TEST-COVERAGE.md:58", fillcolor="#e3d4f0"];
+    "WC-B22" [label="WC-B22\nReadonly painter edited from the keyboard\nmmr/packages/web-components/1-BUGS.md:38", fillcolor="#f4b6b6"];
+    "WC-B23" [label="WC-B23\nUntaken drop or paste clears the selection\nmmr/packages/web-components/1-BUGS.md:45", fillcolor="#f4b6b6"];
+    "WC-B24" [label="WC-B24\nPainter without an svg throws\nmmr/packages/web-components/1-BUGS.md:52", fillcolor="#f4b6b6"];
+    "WC-T11" -> "WC-B22";
+    "WC-T11" -> "WC-B23";
+    "WC-T11" -> "WC-B24";
+
+    subgraph cluster_components_independent {
+      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+
+      "WC-B25" [label="WC-B25\nWords localize can't reach\nmmr/packages/web-components/1-BUGS.md:59", fillcolor="#f4b6b6"];
+      "WC-R9" [label="WC-R9\nPolicy's attribute list drifted\nmmr/packages/web-components/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
+      "WC-R10" [label="WC-R10\nLeftover comments\nmmr/packages/web-components/2-CODE-REFACTOR.md:9", fillcolor="#d8e8c4"];
+      "WC-R11" [label="WC-R11\nGrid drop reads the wrap, not the flow\nmmr/packages/web-components/2-CODE-REFACTOR.md:15", fillcolor="#d8e8c4"];
+      "WC-T12" [label="WC-T12\nHalf of a grid cell's code untested\nmmr/packages/web-components/4-TEST-COVERAGE.md:64", fillcolor="#e3d4f0"];
+      "WC-T13" [label="WC-T13\nBlock drop, table header/footer drop\nmmr/packages/web-components/4-TEST-COVERAGE.md:70", fillcolor="#e3d4f0"];
+      "WC-T14" [label="WC-T14\nLoader paths no test reaches\nmmr/packages/web-components/4-TEST-COVERAGE.md:76", fillcolor="#e3d4f0"];
+      "WC-T15" [label="WC-T15\nA test that only checks nothing throws\nmmr/packages/web-components/4-TEST-COVERAGE.md:82", fillcolor="#e3d4f0"];
+      "WC-A4" [label="WC-A4\nCell tracks stretch (Decided)\nmmr/packages/web-components/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
+      "WC-P10" [label="WC-P10\nCounter ignores disabled and restore\nmmr/packages/web-components/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
+      "WC-P11" [label="WC-P11\nStorybook Configure page and images\nmmr/packages/web-components/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
+      "WC-O5" [label="WC-O5 (rest)\nCell resize measures at max-content (Decided)\nmmr/packages/web-components/7-OPTIMIZATION.md:3", fillcolor="#c9ecea"];
+      "WC-O8" [label="WC-O8\nGrid hover on every mouse move\nmmr/packages/web-components/7-OPTIMIZATION.md:9", fillcolor="#c9ecea"];
+      "WC-O9" [label="WC-O9\nCell copy scans the document per item\nmmr/packages/web-components/7-OPTIMIZATION.md:15", fillcolor="#c9ecea"];
     }
 
-    subgraph cluster_formula {
-        label="data-formula";
-        DF_O3 [label="DF-O3 Re-resolve only the scopes a structural change reaches\nconditional: a page shows the cost"];
-        DF_O4 [label="DF-O4 Build the expression parser once\ndecided"];
+      "WC-O7" [label="WC-O7\nIn-page drag serializes data URLs\ndecided 2026-10-05\nkept from the previous overview", fillcolor="#ffffff", style="rounded,dashed"];
+  }
+
+  subgraph cluster_sharing {
+    label="shared-page (mmr/packages/shared-page/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    // Group 1: hostile shapes from a peer, one test item pinning five fixes
+    "SP-T12" [label="SP-T12\nHostile shapes from a peer\nmmr/packages/shared-page/4-TEST-COVERAGE.md:41", fillcolor="#e3d4f0"];
+    "SP-S15" [label="SP-S15\nshadowrootmode becomes a shadow root on reopen\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:29", fillcolor="#f7c98b"];
+    "SP-S18" [label="SP-S18\nOverlong position key breaks local inserts\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:48", fillcolor="#f7c98b"];
+    "SP-S19" [label="SP-S19\nPublished caret creates root types\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:55", fillcolor="#f7c98b"];
+    "SP-S20" [label="SP-S20\nPeer presence: own state, bookkeeping, no caps on y-webrtc\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:62", fillcolor="#f7c98b"];
+    "SP-S21" [label="SP-S21\nConflict markup not escaped\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:71", fillcolor="#f7c98b"];
+    "SP-T12" -> "SP-S15";
+    "SP-T12" -> "SP-S18";
+    "SP-T12" -> "SP-S19";
+    "SP-T12" -> "SP-S20";
+    "SP-T12" -> "SP-S21";
+
+    // Group 2: a sensitive field made ordinary by a peer
+    "SP-T10" [label="SP-T10\nPeer changes a sensitive field's type or autocomplete\nmmr/packages/shared-page/4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
+    "SP-S13" [label="SP-S13\nType flip reads what was typed\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:15", fillcolor="#f7c98b"];
+    "SP-T10" -> "SP-S13";
+
+    // Group 3: a formula's output left behind
+    "SP-T9" [label="SP-T9\nFormula removed by a peer\nmmr/packages/shared-page/4-TEST-COVERAGE.md:26", fillcolor="#e3d4f0"];
+    "SP-S14" [label="SP-S14\nLeftover formula output replicates\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:22", fillcolor="#f7c98b"];
+    "SP-T9" -> "SP-S14";
+
+    // Group 4: same-browser sync
+    "SP-T11" [label="SP-T11\nLate window's own state over BroadcastChannel\nmmr/packages/shared-page/4-TEST-COVERAGE.md:36", fillcolor="#e3d4f0"];
+    "SP-B18" [label="SP-B18\nNewcomer's own state never sent\nmmr/packages/shared-page/1-BUGS.md:11", fillcolor="#f4b6b6"];
+    "SP-T11" -> "SP-B18";
+
+    // Group 5: the y-webrtc transport (decided)
+    "SP-A1" [label="SP-A1\nOwn WebRTC transport (decided)\nmmr/packages/shared-page/5-ARCHITECTURE-IMPROVEMENTS.md:5", fillcolor="#b9d3f2"];
+    "SP-B8" [label="SP-B8\ny-webrtc sends the full state unframed\nmmr/packages/shared-page/1-BUGS.md:5", fillcolor="#f4b6b6"];
+    "SP-T8" [label="SP-T8\nBrowser-only verification (manual)\nmmr/packages/shared-page/4-TEST-COVERAGE.md:21", fillcolor="#e3d4f0"];
+    "SP-A1" -> "SP-B8";
+    "SP-B8" -> "SP-T8";
+
+    subgraph cluster_sharing_independent {
+      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+
+      "SP-S16" [label="SP-S16\nPeer formulas can hang every tab\nblocked by DF-B12, DF-S5\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:36", fillcolor="#f7c98b"];
+      "SP-S17" [label="SP-S17\ncontain: paint unchecked, unset by the host\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:42", fillcolor="#f7c98b"];
+      "SP-T1" [label="SP-T1 (rest)\nSession-level error event\nmmr/packages/shared-page/4-TEST-COVERAGE.md:15", fillcolor="#e3d4f0"];
+      "SP-T13" [label="SP-T13\nSession paths no test reaches\nmmr/packages/shared-page/4-TEST-COVERAGE.md:51", fillcolor="#e3d4f0"];
+      "SP-T14" [label="SP-T14\nPerformance test asserts wall-clock times\nmmr/packages/shared-page/4-TEST-COVERAGE.md:57", fillcolor="#e3d4f0"];
+      "SP-A11" [label="SP-A11\nWhat the undo ownership plan has to handle\nmmr/packages/shared-page/5-ARCHITECTURE-IMPROVEMENTS.md:12", fillcolor="#b9d3f2"];
+      "SP-P12" [label="SP-P12\nDocs still describe format versions 1 to 4\nmmr/packages/shared-page/6-PACKAGE-IMPROVEMENTS.md:5", fillcolor="#f2e6a7"];
+      "SP-P13" [label="SP-P13\nspikes/origin-probe.html is orphaned\nmmr/packages/shared-page/6-PACKAGE-IMPROVEMENTS.md:11", fillcolor="#f2e6a7"];
+      "SP-O6" [label="SP-O6\nRoot conflict reports both trees as markup (decided)\nmmr/packages/shared-page/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
+    }
+  }
+
+  subgraph cluster_editor {
+    label="formula-editor (mmr/packages/data-formula-browser-editor/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    // Group 1: shared definitions
+    "ED-T11" [label="ED-T11\nShared definition changing while open\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:25", fillcolor="#e3d4f0"];
+    "ED-B22" [label="ED-B22\nShared definition changes never reach the card\nmmr/packages/data-formula-browser-editor/1-BUGS.md:5", fillcolor="#f4b6b6"];
+    "ED-T11" -> "ED-B22";
+
+    // Group 2: the page CSS the mirror gets
+    "ED-T12" [label="ED-T12\nConditional page CSS and fonts in the mirror\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
+    "ED-B23" [label="ED-B23\nMirror applies print-only and disabled sheets\nmmr/packages/data-formula-browser-editor/1-BUGS.md:12", fillcolor="#f4b6b6"];
+    "ED-B24" [label="ED-B24\n@font-face has no effect in the mirror\nmmr/packages/data-formula-browser-editor/1-BUGS.md:19", fillcolor="#f4b6b6"];
+    "ED-T12" -> "ED-B23";
+    "ED-T12" -> "ED-B24";
+
+    // Group 3: offset and reset replies
+    "ED-T13" [label="ED-T13\nAnswer to a refused set-offset or reset\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:37", fillcolor="#e3d4f0"];
+    "ED-R11" [label="ED-R11\nCan this card write: spelled three ways\nmmr/packages/data-formula-browser-editor/2-CODE-REFACTOR.md:11", fillcolor="#d8e8c4"];
+    "ED-B25" [label="ED-B25\nRefused offset or reset is dropped silently\nmmr/packages/data-formula-browser-editor/1-BUGS.md:25", fillcolor="#f4b6b6"];
+    "ED-T13" -> "ED-B25";
+    "ED-R11" -> "ED-B25";
+
+    // Group 4: the iframe opener
+    "ED-T14" [label="ED-T14\nSecond editor written into one iframe\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:43", fillcolor="#e3d4f0"];
+    "ED-B26" [label="ED-B26\nSecond editor in one iframe leaves the first running\nmmr/packages/data-formula-browser-editor/1-BUGS.md:32", fillcolor="#f4b6b6"];
+    "ED-T14" -> "ED-B26";
+
+    // Group 5: untested paths and the layer-attribute selector
+    "ED-T15" [label="ED-T15\nHost and editor paths no test reaches\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:49", fillcolor="#e3d4f0"];
+    "ED-B27" [label="ED-B27\nUnusual layerAttributes name: never connects\nmmr/packages/data-formula-browser-editor/1-BUGS.md:38", fillcolor="#f4b6b6"];
+    "ED-T15" -> "ED-B27";
+
+    // Group 6: completion list size
+    "ED-O9" [label="ED-O9\n# builds an item for every page id\nmmr/packages/data-formula-browser-editor/7-OPTIMIZATION.md:11", fillcolor="#c9ecea"];
+    "ED-N12" [label="ED-N12\nSelector completion: classes, @property\nmmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md:17", fillcolor="#e6e6e6"];
+    "ED-O9" -> "ED-N12";
+
+    subgraph cluster_editor_independent {
+      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+      "ED-S1" [label="ED-S1\njavascript: check misses split schemes\nmmr/packages/data-formula-browser-editor/3-SECURITY-ISSUES.md:5", fillcolor="#f7c98b"];
+      "ED-R10" [label="ED-R10\nOffset and reset handlers repeat guard-write-reply\nmmr/packages/data-formula-browser-editor/2-CODE-REFACTOR.md:5", fillcolor="#d8e8c4"];
+      "ED-P12" [label="ED-P12\nDocs leave out openEditorWindow and files\nmmr/packages/data-formula-browser-editor/6-PACKAGE-IMPROVEMENTS.md:5", fillcolor="#f2e6a7"];
+      "ED-O8" [label="ED-O8\nScroll lays out once per match, twice\nmmr/packages/data-formula-browser-editor/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
+      "ED-N11" [label="ED-N11\nHovering an alias shows its matches\nmmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md:11", fillcolor="#e6e6e6"];
+    }
+  }
+
+  subgraph cluster_document {
+    label="@mmr/document (mmr/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    // Group 1: the boot and Restore
+    "DOC-T17" [label="DOC-T17\nA sharing script that cannot be loaded\nmmr/4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
+    "DOC-T16" [label="DOC-T16\nRestore after disconnect()\nmmr/4-TEST-COVERAGE.md:25", fillcolor="#e3d4f0"];
+    "DOC-B21" [label="DOC-B21\nA sharing script that fails to load stops the boot\nmmr/1-BUGS.md:12", fillcolor="#f4b6b6"];
+    "DOC-B22" [label="DOC-B22\nRestore after disconnect() restarts the features\nmmr/1-BUGS.md:19", fillcolor="#f4b6b6"];
+    "DOC-R9" [label="DOC-R9\nbootBook repeats bootDocument's feature start\nmmr/2-CODE-REFACTOR.md:5", fillcolor="#d8e8c4"];
+    "DOC-T17" -> "DOC-B21";
+    "DOC-T16" -> "DOC-B22";
+    "DOC-B21" -> "DOC-R9";
+    "DOC-B22" -> "DOC-R9";
+
+    // Group 2: the notifier after Restore
+    "DOC-T18" [label="DOC-T18\nA notice shown again after the page was replaced\nmmr/4-TEST-COVERAGE.md:37", fillcolor="#e3d4f0"];
+    "DOC-B23" [label="DOC-B23\nA notice shown before Restore never shows again\nmmr/1-BUGS.md:26", fillcolor="#f4b6b6"];
+    "DOC-T18" -> "DOC-B23";
+
+    // Group 3: what the e-book packs
+    "DOC-T19" [label="DOC-T19\nWhat the e-book packs, as a running page holds it\nmmr/4-TEST-COVERAGE.md:42", fillcolor="#e3d4f0"];
+    "DOC-B25" [label="DOC-B25\nAn <embed> child is not packed into the e-book\nmmr/1-BUGS.md:40", fillcolor="#f4b6b6"];
+    "DOC-B31" [label="DOC-B31\nURLs differing in query share one e-book path\nmmr/1-BUGS.md:82", fillcolor="#f4b6b6"];
+    "DOC-T19" -> "DOC-B25";
+    "DOC-T19" -> "DOC-B31";
+
+    // Group 4: the static e-book
+    "DOC-T20" [label="DOC-T20\nStatic book: two components, a viewport rule\nmmr/4-TEST-COVERAGE.md:48", fillcolor="#e3d4f0"];
+    "DOC-B24" [label="DOC-B24\nStatic e-book repeats shadow ids\nmmr/1-BUGS.md:33", fillcolor="#f4b6b6"];
+    "DOC-B28" [label="DOC-B28\nStatic e-book freezes viewport media rules\nmmr/1-BUGS.md:61", fillcolor="#f4b6b6"];
+    "DOC-T20" -> "DOC-B24";
+    "DOC-T20" -> "DOC-B28";
+
+    // Group 5: the e-book options
+    "DOC-T21" [label="DOC-T21\nE-book options without checkboxes\nmmr/4-TEST-COVERAGE.md:53", fillcolor="#e3d4f0"];
+    "DOC-B27" [label="DOC-B27\nE-book options default to interactive\nmmr/1-BUGS.md:54", fillcolor="#f4b6b6"];
+    "DOC-T21" -> "DOC-B27";
+
+    // Group 6: the e-book config
+    "DOC-T22" [label="DOC-T22\nA page that turns its editor off\nmmr/4-TEST-COVERAGE.md:58", fillcolor="#e3d4f0"];
+    "DOC-B26" [label="DOC-B26\neditor: false turned on in an interactive e-book\nmmr/1-BUGS.md:47", fillcolor="#f4b6b6"];
+    "DOC-T22" -> "DOC-B26";
+
+    // Group 7: the stored copies
+    "DOC-T23" [label="DOC-T23\nAn offer left unanswered across two visits\nmmr/4-TEST-COVERAGE.md:63", fillcolor="#e3d4f0"];
+    "DOC-B29" [label="DOC-B29\nUnanswered offer replaced next visit (resolved by DOC-N5)\nmmr/1-BUGS.md:68", fillcolor="#f4b6b6"];
+    "DOC-T23" -> "DOC-B29";
+
+    // Group 8: the autosave flag
+    "DOC-T24" [label="DOC-T24\nThe autosave failure flag per sheet\nmmr/4-TEST-COVERAGE.md:68", fillcolor="#e3d4f0"];
+    "DOC-B30" [label="DOC-B30\nOne autosave-failed flag for every sheet\nmmr/1-BUGS.md:75", fillcolor="#f4b6b6"];
+    "DOC-T24" -> "DOC-B30";
+
+    // Group 9: the docs
+    "DOC-R10" [label="DOC-R10\nDrop the downloadBlob / writeFile re-exports (CM-A2)\nmmr/2-CODE-REFACTOR.md:11", fillcolor="#d8e8c4"];
+    "DOC-P14" [label="DOC-P14\nThe docs lag the code\nmmr/6-PACKAGE-IMPROVEMENTS.md:14", fillcolor="#f2e6a7"];
+    "DOC-R10" -> "DOC-P14";
+
+    subgraph cluster_document_independent {
+      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+      "DOC-B32" [label="DOC-B32\nSaved copies keep modulepreload links\nmmr/1-BUGS.md:89", fillcolor="#f4b6b6"];
+      "DOC-B20" [label="DOC-B20\nBuild lacks the @mmr/common reference\nmmr/1-BUGS.md:5", fillcolor="#f4b6b6"];
+      "DOC-S11" [label="DOC-S11\nNo contain: paint on the synced root (SP-S17)\nmmr/3-SECURITY-ISSUES.md:13", fillcolor="#f7c98b"];
+      "DOC-S12" [label="DOC-S12\nA peer's mmr-embed runs same-origin pages\nmmr/3-SECURITY-ISSUES.md:20", fillcolor="#f7c98b"];
+      "DOC-A12" [label="DOC-A12\nLazy code across a deploy\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:23", fillcolor="#b9d3f2"];
+      "DOC-A10" [label="DOC-A10\nScope shared rooms by schema (Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:7", fillcolor="#b9d3f2"];
+      "DOC-A11" [label="DOC-A11\nMigration contract inside a synced root (Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:15", fillcolor="#b9d3f2"];
+      "DOC-P12" [label="DOC-P12\nPeer value changes vs undo entries (Decided: waits)\nmmr/6-PACKAGE-IMPROVEMENTS.md:5", fillcolor="#f2e6a7"];
+      "DOC-R11" [label="DOC-R11\nTwo leftovers\nmmr/2-CODE-REFACTOR.md:17", fillcolor="#d8e8c4"];
+      "DOC-O4" [label="DOC-O4\nEach autosave serializes the page twice\nmmr/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
+      "DOC-T25" [label="DOC-T25\nPaths no test reaches\nmmr/4-TEST-COVERAGE.md:73", fillcolor="#e3d4f0"];
     }
 
-    subgraph cluster_components {
-        label="web-components";
-        WC_A4 [label="WC-A4 Cell tracks stretch once an item is placed\ndecided 2026-10-05"];
-        WC_O5 [label="WC-O5 Max-content measure per resize tick\ndecided"];
-        WC_O7 [label="WC-O7 In-page drag serializes data URLs\ndecided 2026-10-05"];
-    }
+      "DOC-A4" [label="DOC-A4\nOne tsconfig base\ndecided 2026-10-05\nkept from the previous overview", fillcolor="#ffffff", style="rounded,dashed"];
+      "DOC-P8" [label="DOC-P8\nCheaper autosave on large sheets\ndecided 2026-10-04\nkept from the previous overview", fillcolor="#ffffff", style="rounded,dashed"];
+  }
 
-    subgraph cluster_sharing {
-        label="shared-page";
-        SP_A1 [label="SP-A1 Own WebRTC transport over DocLink\ndecided (multi-week)"];
-        SP_B8 [label="SP-B8 y-webrtc sends the full state unframed\nblocked by SP-A1"];
-        SP_T8 [label="SP-T8 Save picker permission, state-size limit across engines\nmanual"];
-        SP_T1 [label="SP-T1 Session error event\nconditional: fakes"];
-        SP_O6 [label="SP-O6 Root conflict reports both trees as markup\ndecided"];
-        SP_A1 -> SP_B8;
-        SP_A1 -> SP_T8;
-        SP_B8 -> SP_T8;
-    }
+  subgraph cluster_site {
+    label="Site (md/REVIEW-OVERVIEW.site.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    // Group 1: the browser suite: 4 connected items
+    "SITE-T6" [label="SITE-T6\nnpm run test:sheets cannot start its\nserver\nmd/4-TEST-COVERAGE.md:27", fillcolor="#e3d4f0"];
+    "SITE-T7" [label="SITE-T7\nThe save tests wait for a download\nthat Ctrl+S now puts behind a dialog\nmd/4-TEST-COVERAGE.md:34", fillcolor="#e3d4f0"];
+    "SITE-T9" [label="SITE-T9\nThe browser suite writes a page into\nthe published tree\nmd/4-TEST-COVERAGE.md:47", fillcolor="#e3d4f0"];
+    "SITE-SEC3" [label="SITE-SEC3\nThe sheets' policy does not back up\nthe sanitizer against DOC-S12's same-\norigin embeds\nmd/3-SECURITY-ISSUES.md:13", fillcolor="#f7c98b"];
+    "SITE-T6" -> "SITE-T7";
+    "SITE-T6" -> "SITE-T9";
+    "SITE-T7" -> "SITE-SEC3";
 
-    subgraph cluster_document {
-        label="@mmr/document";
-        DOC_A4 [label="DOC-A4 One tsconfig base\ndecided 2026-10-05"];
-        DOC_P8 [label="DOC-P8 Cheaper autosave on large sheets\ndecided 2026-10-04"];
-        DOC_A9 [label="DOC-A9 note: single share form keeps the <body> default\nchecked: the loader shares the grid"];
-    }
+    // Group 2: the committed build output: 3 connected items
+    "SITE-B22" [label="SITE-B22\nThe committed Eon V sheet is not what\nits fragments build, so npm run build\nfails\nmd/1-BUGS.md:11", fillcolor="#f4b6b6"];
+    "SITE-P8" [label="SITE-P8\nvalidate does not check that lib/ and\nmmr.default.css come from the pinned\nsubmodule\nmd/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
+    "SITE-B23" [label="SITE-B23\nlib/ is behind the submodule commit\nthe site pins\nmd/1-BUGS.md:18", fillcolor="#f4b6b6"];
+    "SITE-B22" -> "SITE-P8";
+    "SITE-P8" -> "SITE-B23";
 
-    subgraph cluster_site {
-        label="Site";
-        SITE_A1 [label="SITE-A1 Tag a release\ndecided"];
-        SITE_O2 [label="SITE-O2 WOFF2 fonts: licences\nowner"];
-        SITE_P3 [label="SITE-P3 Rules pass over the formulas\nowner: needs the rulebooks"];
-        SITE_P5 [label="SITE-P5 13 MB of unreferenced assets\nowner"];
-    }
+    // Group 3: the upgrade and the release: 3 connected items
+    "SITE-T8" [label="SITE-T8\nThe test for a copy saved before\npinning uses a copy that declares a\npin\nmd/4-TEST-COVERAGE.md:41", fillcolor="#e3d4f0"];
+    "SITE-B24" [label="SITE-B24\nAn upgraded copy that was saved before\npinning declares no pin\nmd/1-BUGS.md:25", fillcolor="#f4b6b6"];
+    "SITE-A1" [label="SITE-A1\nSaved sheets pinned to a release: the\ntag\nmd/5-ARCHITECTURE-IMPROVEMENTS.md:7", fillcolor="#b9d3f2"];
+    "SITE-T8" -> "SITE-B24";
+    "SITE-B24" -> "SITE-A1";
 
-    DOC_A9 -> SITE_A1 [style=dotted, label="upgrade keeps\nthe default", fontsize=8];
+    subgraph cluster_site_independent {
+      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+      "SITE-R19" [label="SITE-R19\ncharacterSheetContent writes data-\nformula's attribute names out, for a\nreason that no longer holds\nmd/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
+      "SITE-R20" [label="SITE-R20\nComments name review items of review\nfiles that no longer exist\nmd/2-CODE-REFACTOR.md:9", fillcolor="#d8e8c4"];
+      "SITE-R21" [label="SITE-R21\nDead code: unused imports, an unused\nbody parser, a selector for handlers\nthe policy forbids\nmd/2-CODE-REFACTOR.md:15", fillcolor="#d8e8c4"];
+      "SITE-SEC4" [label="SITE-SEC4\nThe example character runs an old\nruntime with no policy, from a tag\nthat can be moved\nmd/3-SECURITY-ISSUES.md:20", fillcolor="#f7c98b"];
+      "SITE-SEC5" [label="SITE-SEC5\nThe dev server lets any web page read\nthe working tree\nmd/3-SECURITY-ISSUES.md:27", fillcolor="#f7c98b"];
+      "SITE-P3" [label="SITE-P3\nA rules pass over the sheets' formulas\nmd/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
+      "SITE-P5" [label="SITE-P5\nAbout 13 MB of assets no sheet\nreferences\nmd/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
+      "SITE-P9" [label="SITE-P9\nThe site runs vitest without declaring\nit, and has no coverage script\nmd/6-PACKAGE-IMPROVEMENTS.md:21", fillcolor="#f2e6a7"];
+      "SITE-P10" [label="SITE-P10\nThe new-features plan cites source\nfiles that were deleted\nmd/6-PACKAGE-IMPROVEMENTS.md:27", fillcolor="#f2e6a7"];
+      "SITE-P11" [label="SITE-P11\nThe docs leave out the policy module\nand point at moved files\nmd/6-PACKAGE-IMPROVEMENTS.md:33", fillcolor="#f2e6a7"];
+    }
+  }
+
+  // Between modules
+  "CM-P5" -> "UH-R6" [label="uses isRadio", fontsize=8, color="#aa3333"];
+  "CM-A1" -> "UH-R7" [label="peer dependency", fontsize=8, color="#aa3333"];
+  "UH-R5" -> "CM-A2" [label="part of", fontsize=8, color="#aa3333"];
+  "DOC-R10" -> "CM-A2" [label="part of", fontsize=8, color="#aa3333"];
+  "DF-B12" -> "SP-S16" [label="blocks", fontsize=8, color="#aa3333"];
+  "DF-S5" -> "SP-S16" [label="blocks", fontsize=8, color="#aa3333"];
+  "DOC-S11" -> "SP-S17" [label="host side", fontsize=8, color="#aa3333"];
 }

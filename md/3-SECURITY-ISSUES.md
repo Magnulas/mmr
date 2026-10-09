@@ -1,0 +1,31 @@
+# 3-SECURITY-ISSUES — the site (mmr.github.io)
+
+The threat model is @mmr/document's and shared-page's: a peer holding a sheet's room can write any markup into `#character-sheet`, which shared-page's sanitizer filters. What the site adds: the pages it hosts on `magnulas.github.io`, the Content-Security-Policy its sheets declare (`src/samples/content-security-policy.ts`), the upgrade page, and the dev servers.
+
+What was checked and holds:
+
+- **No page of the site reads its address into markup.** `index.html` has no script. The upgrade page writes only text (`src/samples/upgrade/upgrade-page.ts:19-25`, `textContent`) and reads only the file the player picks. The sheets run scripts from `lib/` alone (the policy's `script-src`); the runtime reads `#key=` as a room password (`mmr/packages/shared-page/src/session.ts:783-785`) and `?mmr-debug` as a flag, neither into markup. The component demos (`samples/components/*.html`) read nothing. So DOC-S12's worst case, a DOM-based XSS reached through `mmr-embed src`, has no target among the site's own pages. Other repositories the account publishes with Pages share the origin and were not checked here.
+- **The site's own sheets carry no room** until a player saves one, so a peer embedding `character-sheet.html#key=…` gets a page that joins nothing. It still boots a second sheet in the viewer's tab, with its own restore offer for the same stored copy (its fingerprint is the live sheet's): Discard pressed there discards the viewer's own unsaved edits of that sheet. That is DOC-S12's "boots a second sheet inside it", and its fix covers it.
+- **The policy and the upgrade**: `upgradeSheet` moves the policy's sources with the URLs (`upgrade-sheet.ts:36`) and adds one to a copy saved before it (`:38`); the escaping of the title, the description and the config is tested (`character-sheet-document.test.ts:30`, `:82`).
+
+Reported elsewhere: **DOC-S11 / SP-S17**, the synced root without `contain: paint`. The site's stylesheets do not set it on `#character-sheet` either (no `contain` in `samples/assets/css/` or a game's `assets/css/`). When DOC-S11 lands, check in a browser that the control panel over a hovered item in the sheet's first row is not clipped: the panel is drawn above the item (`mmr/packages/web-components/src/components/draggable-control-panel.ts:177-178`, `bottom: 100%`).
+
+### SITE-SEC3. The sheets' policy does not back up the sanitizer against DOC-S12's same-origin embeds — Medium (to confirm in a browser)
+- **Where:** `src/samples/content-security-policy.ts:38` (`'object-src': [...samplesRoots, 'https:', 'data:', 'file:']`).
+- **What:** the policy is meant as the second line behind the sanitizer (`:3`). `mmr-embed` shows anything that is not an image in an `<embed>`, which `object-src` governs. The policy admits the site's own `samples/` and any `https:` URL, so a peer's `<mmr-embed src="/mmr/samples/…/any.html">`, which the sanitizer passes as same-origin (DOC-S12), is admitted by the policy too, and the HTML page runs with the sheet's origin.
+- **Failure scenario:** DOC-S12's, unchanged by the policy: a peer makes every viewer's sheet run another same-origin page, such as the legacy `Volker.html` without a policy (SITE-SEC4).
+- **Fix:** `'object-src': ['data:']`: a dropped or pasted file reaches `mmr-embed` as a `data:` URL (`mmr/packages/web-components/src/components/embed.ts:205`), so dropped PDFs keep working, and a `data:` document runs in an opaque origin. The trade-off is that a PDF or a video linked by an `https:` URL no longer shows in an `mmr-embed`. The policy is copied into saved files, so it reaches copies saved after the change and copies moved by the upgrade page (`upgrade-sheet.ts:44`), not older ones. Pin it in `content-security-policy.test.ts`, and check in `test/sheets` that a peer-style `<mmr-embed src="…/character-sheet.html" type="text/html">` loads nothing.
+- **Size:** S.
+
+### SITE-SEC4. The example character runs an old runtime with no policy, from a tag that can be moved — Low
+- **Where:** `samples/docs/rpg/Eon-V/characters/Volker.html` (`<script src="https://cdn.jsdelivr.net/gh/magnulas/mmr@0.0.7/lib/mmr.bundle.js">` and the inline hooks script), linked from `index.html:23`.
+- **What:** the page has no Content-Security-Policy, runs inline script, and loads its runtime by the tag `0.0.7`. The README warns against exactly that for pins (`README.md:29`: a tag can be moved and every copy then runs what it points at). That runtime's `loadWebPageOnLoadHook` puts a stored page back with `document.documentElement.innerHTML = …` (`mmr` history, `src/utility/save-page.ts`), which runs inline handlers. The stored copy is written only by the page itself, so that alone is not an injection path.
+- **Failure scenario:** whoever controls the `magnulas/mmr` tag (or a jsDelivr cache of it) runs script with the site's origin, which can read every sheet's stored copies and room passwords in `localStorage`/IndexedDB. Through DOC-S12 a peer can also make every viewer run this page inside their sheet, with its `confirm` and its `beforeunload` writes to `localStorage`.
+- **Fix:** pin the script and stylesheets by the tag's full commit hash (`@<sha>`), as the README asks of releases, and add the page's own `<meta http-equiv="Content-Security-Policy">` with `script-src` that base and `'unsafe-inline'` (it needs its inline hooks). Or keep the example as a picture of the old sheet, a static copy without scripts.
+- **Size:** S.
+
+### SITE-SEC5. The dev server lets any web page read the working tree — Low
+- **Where:** `pack/dev.ts:68` (`'Access-Control-Allow-Origin': '*'` on every response), with `:42-46` (anything under the repository, except dot-folders).
+- **What:** the header is there so a saved sheet opened from disk (a `null` origin) can load its module scripts from the server (`:67`). Sent on every path, it also lets every page the developer visits while `npm run dev` runs `fetch` any file of the working tree, untracked ones included (saved characters, `md/` notes, `debug-storybook.log`). The Storybook middleware sends it for `/lib` only (`.storybook/middleware.js:57-60`).
+- **Fix:** send it only for `/lib/` and `/samples/`, which a saved sheet loads from.
+- **Size:** S.

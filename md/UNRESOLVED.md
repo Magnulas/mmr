@@ -1,97 +1,47 @@
 # UNRESOLVED — every package, @mmr/document and the site
 
-Every review item still open after the review resolution runs of 2026-10-03 to 2026-10-06, in one place. This file replaces the per-package `UNRESOLVED.md` files, the review files `1.`–`7.` that were left, and the per-package `REVIEW-OVERVIEW.dot` files. Everything resolved is in the git history of this repository and of `mmr/`.
+The review of 2026-10-08 (`mmr/skills/code-review/REVIEW.md`) wrote review files per module again, so this file is now an index of them. When a resolution run is done, the items it leaves open can be collected here again, as after the runs of 2026-10-03 to 2026-10-06.
 
-`REVIEW-OVERVIEW.dot`, beside this file, shows the order the open items depend on each other in. The packages are listed bottom-up, as they depend on each other: @mmr/common (nothing open), dom-undo-history, data-formula, web-components, shared-page, formula-editor (nothing open), @mmr/document (nothing open), the site. Paths are relative to this repository's root.
+Every open item from the previous version of this file was re-checked and carried forward, keeping its ID, into its module's review files. The one exception is SITE-O2 (WOFF2 font licences), which the owner removed in `3e7dce3`. `REVIEW-OVERVIEW.dot`, beside this file, combines the modules' `REVIEW-OVERVIEW.dot` graphs into one. It adds the edges between modules and three items the previous overview kept (see below). Paths are relative to this repository's root.
 
-Each item says why it is still open:
+## Review files
 
-- **Owner:** waits for a decision or a check by the owner.
-- **Decided:** left by an owner decision. Kept so the reason stays on record.
-- **Conditional:** worth doing only once the item's own condition arrives.
-- **Blocked:** waits for another item.
-- **Manual:** cannot be tested automatically, so it is checked by hand.
+Item counts per file, with the modules listed bottom-up, as they depend on each other (– means the module has no such file):
 
----
+| Module | Folder | 1 Bugs | 2 Refactor | 3 Security | 4 Tests | 5 Architecture | 6 Package | 7 Optimization | 8 Features |
+|---|---|---|---|---|---|---|---|---|---|
+| @mmr/common (CM) | `mmr/packages/common` | 4 | 1 | – | 5 | 2 | 4 | – | – |
+| dom-undo-history (UH) | `mmr/packages/dom-undo-history` | 3 | 4 | – | 5 | 2 | 1 | 2 | notes |
+| data-formula (DF) | `mmr/packages/data-formula` | 4 | 2 | 1 | 6 | 2 | 1 | 4 | – |
+| web-components (WC) | `mmr/packages/web-components` | 9 | 3 | – | 10 | 1 | 3 | 3 | – |
+| shared-page (SP) | `mmr/packages/shared-page` | 2 | – | 9 | 8 | 2 | 2 | 1 | – |
+| formula-editor (ED) | `mmr/packages/data-formula-browser-editor` | 6 | 2 | 1 | 5 | – | 1 | 2 | 2 |
+| @mmr/document (DOC) | `mmr` | 13 | 3 | 2 | 10 | 3 | 2 | 1 | notes |
+| Site (SITE) | `md` (graph: `REVIEW-OVERVIEW.site.dot`) | 3 | 3 | 3 | 4 | 1 | 6 | – | – |
 
-## dom-undo-history (`mmr/packages/dom-undo-history`)
+The most severe items:
 
-### UH-R3. Value kinds share their shape — Low · Conditional
-- **Where:** `src/operations.ts`: the `attribute` and `text` kinds.
-- **What:** they have the same `isNoop`, the same `canApply` pattern ("current equals new on undo, old on redo") and nearly the same `merge`.
-- **Fix:** a `valueKind({ read, write, key })` factory producing `apply`/`canApply`/`foldKey`/`merge`/`isNoop`. The attribute kind keeps its extra `prefix` merge.
-- **Condition:** a third value kind, such as form state as an operation. It has not arrived.
+- **High:**
+  - DF-B12: a cycle whose reads change between passes never ends.
+  - SP-S13: a peer can turn a password field into a text field, and then receives what is typed into it.
+  - SP-S14: when a peer removes a formula, its last output stays in the page unmasked and replicates.
+- **Medium, the build:**
+  - DOC-B20: `npm run build` in `mmr/` fails.
+  - SITE-B22: `npm run validate`, and so the site build, fails.
 
-### UH-A1. Two undo-key bindings with two "has native undo" rules — Medium · Decided
-- **Where:** `src/undo-keys.ts` (`bindUndoKeys`, `hasNativeUndo`, `textInputTypes`) against @mmr/document's `mmr/src/features/undo/undo.ts` (`Keymap` bindings, `takesCaret`).
-- **What:** the two predicates differ. The same field can defer to the browser in one binding and not in the other, so a deferral fix has to be made twice.
-- **Decision (2026-10-03):** the package keeps `bindUndoKeys` for hosts without a keymap. @mmr/document keeps its `Keymap` bindings, since every shortcut there goes through the `Keymap`, which also lists them in the help.
+## Waiting for the owner
 
-### UH-A2. Host the `dom-change` → `beginChange` / `endChange` bridge — Low · Conditional
-- **Where:** @mmr/document's `mmr/src/features/undo/undo.ts`, and the package's `src/dom-history.ts` (`beginChange`/`endChange`).
-- **What:** every host writes the same bridge: start → `beginChange`, end → `endChange`, abort on disconnect. Its pairing rule ("always from a `finally`") is easy to get wrong.
-- **Fix:** `announceFrom(history, target, { start, end, label })`, which comes off on disconnect.
-- **Condition:** a second host. Only @mmr/document uses the package. NEW-FEATURES N3 covers a simpler async-function form.
+- **DF-A4:** remove `adjustNumericSuffix` and the `./suffix` entry? Nothing in the repository uses them.
+- **WC-B19:** should a lock hold against keyboard moves? DOC-N8 (keyboard move) depends on the answer.
+- **SITE-B22:** which `stroke-width` is right in Eon V's `027 skador.html`, `1` (the fragment) or `3` (the hand-edited sheet)?
+- **SITE-P3, SITE-P5:** carried forward, still waiting for the owner.
+- **UH-A1 (Decided):** re-check its premise. The @mmr/document review found that the two "has native undo" rules are now one (`hasNativeUndo`, `mmr/packages/dom-undo-history/src/undo-keys.ts:63`), so only the two key bindings remain.
+- **DOC-A12:** the site review answered the question it leaves to the owner. No sheet imports `shared-page.bundle.js` or `formula-editor.bundle.js` by name, so giving the lazy entries hashed names breaks nothing that loads.
 
-### UH-O3. The ancestor walk for masking runs per record — Low · Conditional
-- **Where:** `src/dom-history.ts` (`toOperation`), `src/operations.ts` (`isIgnored`).
-- **What:** each record walks from its target to `root` looking for `data-undo-ignore`. A drag that rewrites `style` on many cells yields many records whose targets share ancestors.
-- **Fix:** a per-batch `Map<Element, boolean>` for the `isIgnored` result inside `recordInto`.
-- **Condition:** profiling shows `absorb` in a drag trace.
+## Kept from the previous overview
 
----
+The previous `REVIEW-OVERVIEW.dot` held these three items, but no review file had them. This review did not re-check them; they stay on record as decided:
 
-## data-formula (`mmr/packages/data-formula`)
-
-### DF-O3. A structural change re-resolves every formula's selectors · Conditional
-- **Where:** `src/dom-hook.ts`: `for (const target of this.targets()) if (this.sourcesChanged(target)) …`.
-- **What:** adding or removing any element (a table row, a moved card) runs every formula's `querySelector(All)` once, whether its scope can see the change or not. The cost grows as formulas × selector cost, per structural batch.
-- **Fix:** collect the parents of the added and removed nodes in `DomChangeSource.collect` (`src/dom-changes.ts`). For `self` and `closest` scopes, skip a target when neither its scope root contains one of those parents nor the host itself moved. Document-scope formulas still re-resolve.
-- **Condition:** a page that shows the cost.
-
----
-
-## web-components (`mmr/packages/web-components`)
-
-### WC-A4. A grid cell's tracks stretch once an item is placed · Decided
-- **Where:** `src/components/dynamic-grid/cell.ts` (`grid-template-columns: repeat(auto-fit, minmax(var(--grid-column-width), auto))`).
-- **What:** the placeholder and the drop come from one plan (`planDrop`). `auto-fit` tracks then stretch to fill the cell once an item is placed, so a dropped item lands a few pixels off the placeholder. In a 600px grid with one 300×200 item, a dropped 40×30 item lands 6px left and 7px up, as the 10px columns stretch to 27px.
-- **Decision (2026-10-05):** keep the tracks as they are. Pinning them to their minimum would change how every cell lays out its items. Paste beyond the painter is NEW-FEATURES N1.
-
-### WC-O5 (rest). Each cell resize measures every item at max-content · Decided
-- **Where:** `src/components/dynamic-grid/cell.ts`, `src/components/dynamic-grid/placement.ts`.
-- **Done:** the spans are written only when they changed.
-- **Left:** two `max-content` writes per item on each `ResizeObserver` tick. Skipping `measureUnconstrained` while the cell's width is unchanged would miss an item whose content grows. Measuring through a `::slotted` rule would lose to the page's own width rules.
-
----
-
-## shared-page (`mmr/packages/shared-page`)
-
-### SP-B8. y-webrtc sends the full state unframed — Medium · Blocked by SP-A1
-- **Where:** `src/transport/peer-provider.ts` (`LARGE_STATE_BYTES`, `warnIfLarge`).
-- **What:** only mitigated: a warning once the state passes 200 KiB. Large sheets between Safari or older Firefox and Chrome may fail to sync over the default transport.
-
-### SP-T1 (rest). An untested path · Conditional
-- The session-level `error` event. It needs a transport or binding failure that the jsdom doubles can't raise.
-
-### SP-T8. Browser-only verification still open · Manual
-- **Covered:** `npm run test:browser` runs `test/browser/` in Chromium, Firefox and WebKit, then the manual handshake between engines (`test/cross-engine/`). Two engines on one machine need mDNS obfuscation off; between machines the STUN candidates do that work.
-- **Open:**
-  - The y-webrtc state-size limit between Safari or older Firefox and Chrome (SP-B8). It needs a signalling server and a state past 200 KiB.
-
-### SP-O6. A `root` conflict reports both trees as full markup · Decided
-- **Where:** `src/binding/collapser.ts` (`describeTree(winner)` and `describeTree(loser)`).
-- **What:** a whole sheet is serialized twice for an event most hosts log or ignore.
-- **Decision:** left. The losing tree is deleted in the same transaction that reports it, so lazy getters would read a deleted `Y.Map`. Reporting ids instead changes the event, for a conflict that arises only when two windows seed on a first connection.
-
----
-
-## Site (this repository)
-
-### SITE-A1. Saved sheets pinned to a release: the tag · Decided
-- **Step 1, tag a release:** pinned sheets load from the tagged commit through jsDelivr. Owner decision 2026-10-04: no tag until the site is officially published.
-- Step 4, migrations at boot when a sheet's schema is older, was resolved by DOC-N1 (2026-10-08): `mmr/src/migrations.ts`, run by `bootDocument`; built sheets declare the current schema.
-
-### SITE-P3, SITE-P5. Left by the owner from the previous review · Owner
-- **P3:** a rules pass over the sheets' formulas, which needs the rulebooks.
-- **P5:** about 13 MB of assets no sheet references. Delete them or document them. They account for 44 of `npm run validate`'s 47 warnings. The other three are Eon V's `img` rule for dropped pictures (reported twice) and print.css's `body ~ *` for the runtime's notices, all of which match only at runtime.
+- **WC-O7.** In-page drag serializes data URLs. Decided 2026-10-05.
+- **DOC-A4.** One tsconfig base. Decided 2026-10-05. Related: DOC-B20 (the build lacks the @mmr/common reference).
+- **DOC-P8.** Cheaper autosave on large sheets. Decided 2026-10-04. Related: DOC-O4 (each autosave serializes the page twice).
