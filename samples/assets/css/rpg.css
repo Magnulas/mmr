@@ -1,6 +1,6 @@
 /*The cascade layers of a sheet, from the components' defaults up to one game's sheet: a later layer wins over an
 earlier one whatever the specificity, so a game overrides these shared rules without !important. print.css
-stays outside them, and so above them all (ARCHITECTURE A3)*/
+stays outside them, and so above them all*/
 @layer mmr-default, rpg-base, rpg-components, game-theme, game-sheet;
 
 /*The tokens the shared rules read, which a game sets its own way*/

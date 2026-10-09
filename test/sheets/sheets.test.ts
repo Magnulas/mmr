@@ -1,5 +1,5 @@
 /**
- * Each built sheet as a player meets it (TEST-COVERAGE T5): it starts with no console error and every feature ok, a
+ * Each built sheet as a player meets it: it starts with no console error and every feature ok, a
  * typed value reaches the field computed from it, and Ctrl+S saves a file. Runs through vitest.sheets.config.ts.
  */
 
@@ -173,7 +173,7 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await page.close()
     })
 
-    for (const game of Object.keys(sheets)) test(`${game}: a field typed into and cleared leaves nothing to restore (A3)`, async () => {
+    for (const game of Object.keys(sheets)) test(`${game}: a field typed into and cleared leaves nothing to restore`, async () => {
         const { page } = await open(game)
         //The start settles (sharing joined or failed, a frame) before the page is taken as its file, see bootDocument
         await page.waitForTimeout(1500)
@@ -286,7 +286,7 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await page.close()
     })
 
-    test("a copied Eon III item computes from its own fields, not the original's (S1)", async () => {
+    test("a copied Eon III item computes from its own fields, not the original's", async () => {
         const { page } = await open("Eon-III")
         const item = page.locator("mmr-dynamic-grid > *").filter({ has: page.locator('input[name="FÖR"]') })
 

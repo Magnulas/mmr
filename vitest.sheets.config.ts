@@ -1,5 +1,5 @@
 /*
-The built sheets in Chromium and Firefox (TEST-COVERAGE T5), through Playwright against pack/dev.ts, which serves them
+The built sheets in Chromium and Firefox, through Playwright against pack/dev.ts, which serves them
 from the working tree: `npm run test:sheets`, which needs `npx playwright install chromium firefox`. Kept out of
 `npm test`, since it starts a server and two browsers.
 */

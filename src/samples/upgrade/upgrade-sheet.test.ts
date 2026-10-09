@@ -1,4 +1,4 @@
-/** upgradeSheet: a saved sheet moved to the latest release (TEST-COVERAGE T1b, ARCHITECTURE A1 step 5). */
+/** upgradeSheet: a saved sheet moved to the latest release. */
 
 import { describe, expect, test } from 'vitest'
 

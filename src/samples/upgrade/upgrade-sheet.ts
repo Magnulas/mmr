@@ -1,5 +1,5 @@
 /**
- * Moves a saved sheet to the latest release (ARCHITECTURE A1 step 5).
+ * Moves a saved sheet to the latest release.
  *
  * The URLs a sheet loads its scripts, stylesheets and images from, the pin it declares and the sources its
  * Content-Security-Policy names go from the release it was saved on, or from the site itself for a copy saved before

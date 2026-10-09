@@ -1,4 +1,4 @@
-/** The pages' Content-Security-Policy (UNRESOLVED SITE-SEC2). */
+/** The pages' Content-Security-Policy. */
 
 import { describe, expect, test } from 'vitest'
 

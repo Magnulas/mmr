@@ -1,5 +1,5 @@
 /**
- * The upgrade page, samples/upgrade.html (ARCHITECTURE A1 step 5), written by pack/build.ts with the latest release
+ * The upgrade page, samples/upgrade.html, written by pack/build.ts with the latest release
  * in it, so the page needs no request to find it. Without a release there is nothing to upgrade to, and it says so.
  */
 import type { Release } from '@mmr/site/src/samples/upgrade/upgrade-sheet'

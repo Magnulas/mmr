@@ -1,6 +1,6 @@
 /**
  * The Content-Security-Policy the site's pages declare in a `<meta>`, the one form a static page on GitHub Pages
- * and a saved file both carry (UNRESOLVED SITE-SEC2). A second line behind the sanitizer, against markup a peer sends.
+ * and a saved file both carry. A second line behind the sanitizer, against markup a peer sends.
  *
  * Scripts run only from the lib roots given: no inline script or event handler, no javascript: URL, no eval.
  * `'wasm-unsafe-eval'` lets the formula engine compile its wasm. The inline `<script>`s the pages carry are JSON
