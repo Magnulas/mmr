@@ -57,14 +57,17 @@ async function devBundleFor(libFile: string, devFile: string): Promise<string> {
 
 http.createServer(async (req, res) => {
     let result
+    const pathname = decodeURIComponent(new URL(req.url ?? '/', origin).pathname)
     try {
-        result = await respond(decodeURIComponent(new URL(req.url ?? '/', origin).pathname))
+        result = await respond(pathname)
     } catch (e) {
         console.error(e)
         //A fragment that does not build is shown in the page rather than only in the terminal
         result = { status: 500, type: 'text/plain; charset=utf-8', body: String(e) }
     }
-    //As GitHub Pages does: a sheet saved and opened from disk loads its module scripts from here
-    res.writeHead(result.status, { 'Content-Type': result.type, 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' })
+    //As GitHub Pages does for what a sheet saved and opened from disk loads from here, and no more: any page the
+    //developer visits meanwhile could otherwise read the whole working tree
+    const shared = pathname.startsWith('/lib/') || pathname.startsWith('/samples/')
+    res.writeHead(result.status, { 'Content-Type': result.type, 'Cache-Control': 'no-store', ...(shared ? { 'Access-Control-Allow-Origin': '*' } : {}) })
     res.end(result.body)
 }).listen(port, '127.0.0.1', () => console.log(`Serving the site at ${origin}, lib/ from .cache/lib-dev where a bundle there is newer`))
