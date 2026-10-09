@@ -156,18 +156,14 @@ digraph ReviewOverview {
     // Group 1: the browser suite: 4 connected items
     "SITE-T6" [label="SITE-T6\nnpm run test:sheets cannot start its\nserver\nmd/4-TEST-COVERAGE.md:27", fillcolor="#e3d4f0"];
     "SITE-T7" [label="SITE-T7\nThe save tests wait for a download\nthat Ctrl+S now puts behind a dialog\nmd/4-TEST-COVERAGE.md:34", fillcolor="#e3d4f0"];
-    "SITE-T9" [label="SITE-T9\nThe browser suite writes a page into\nthe published tree\nmd/4-TEST-COVERAGE.md:47", fillcolor="#e3d4f0"];
+    "SITE-T9" [label="SITE-T9\nThe browser suite writes a page into\nthe published tree\nmd/4-TEST-COVERAGE.md:41", fillcolor="#e3d4f0"];
     "SITE-SEC3" [label="SITE-SEC3\nThe sheets' policy does not back up\nthe sanitizer against DOC-S12's same-\norigin embeds\nmd/3-SECURITY-ISSUES.md:13", fillcolor="#f7c98b"];
     "SITE-T6" -> "SITE-T7";
     "SITE-T6" -> "SITE-T9";
     "SITE-T7" -> "SITE-SEC3";
 
     // Group 3: the upgrade and the release: 3 connected items
-    "SITE-T8" [label="SITE-T8\nThe test for a copy saved before\npinning uses a copy that declares a\npin\nmd/4-TEST-COVERAGE.md:41", fillcolor="#e3d4f0"];
-    "SITE-B24" [label="SITE-B24\nAn upgraded copy that was saved before\npinning declares no pin\nmd/1-BUGS.md:11", fillcolor="#f4b6b6"];
     "SITE-A1" [label="SITE-A1\nSaved sheets pinned to a release: the\ntag\nmd/5-ARCHITECTURE-IMPROVEMENTS.md:7", fillcolor="#b9d3f2"];
-    "SITE-T8" -> "SITE-B24";
-    "SITE-B24" -> "SITE-A1";
 
     subgraph cluster_site_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";

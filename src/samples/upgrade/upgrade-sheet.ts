@@ -33,9 +33,20 @@ export function upgradeSheet(html: string, { siteBase, release }: Release): stri
     if (loader == null || !/\stype="module"/.test(loader)) throw new NotASheetError("This sheet was saved with a version too old to upgrade.")
 
     const url = new RegExp(`(\\s(?:href|src)=")${escape(from)}`, 'g')
-    const moved = inStartTags(html, tag => isPolicy(tag) ? tag.replaceAll(from, release) : tag.replace(url, `$1${release}`))
-        .replace(/("pin":\{"from":"[^"]*","to":")[^"]*"/, `$1${release}"`)
+    const moved = withPin(inStartTags(html, tag => isPolicy(tag) ? tag.replaceAll(from, release) : tag.replace(url, `$1${release}`)), siteBase, release)
     return freshRooms(startTags(html).some(isPolicy) ? moved : moved.replace('<meta charset="utf-8">', meta => `${meta}\n    ${policyMeta(release)}`))
+}
+
+const PIN = /("pin":\{"from":"[^"]*","to":")[^"]*"/
+
+/**
+ * The copy's declared pin moved to `release`, or one declared where the copy has none: a sheet saved from the site
+ * before its first release declares none, and without one the upgraded copy has no ownUrls and no room scope
+ */
+function withPin(html: string, siteBase: string, release: string): string {
+    if (PIN.test(html)) return html.replace(PIN, `$1${release}"`)
+    const pin = `"pin":${JSON.stringify({ from: siteBase, to: release })}`
+    return html.replace(/(application\/mmr\+json">\{)(\s*\})?/, (_, open: string, close?: string) => `${open}${pin}${close ?? ","}`)
 }
 
 const isPolicy = (tag: string) => tag.startsWith('<meta') && tag.includes(' http-equiv="Content-Security-Policy"')

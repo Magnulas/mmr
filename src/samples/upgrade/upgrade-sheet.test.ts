@@ -10,8 +10,8 @@ const releaseOf = (tag: string) => `https://cdn.example/gh/owner/repo@${tag}/`
 const oldRelease = releaseOf('v1.0.0')
 const latest = { siteBase, release: releaseOf('v2.0.0') }
 
-/**A sheet as built for `base`, its URLs under it and its pin declared, as the site's build writes it*/
-function builtSheet(base: string) {
+/**A sheet as built for `base`, its URLs under it and `pin` declared, as the site's build writes it; one built before a release declares none*/
+function builtSheet(base: string, pin: { from: string, to: string } | null = { from: siteBase, to: oldRelease }) {
     return characterSheetDocument({
         lang: 'en',
         title: 'Sheet',
@@ -20,7 +20,7 @@ function builtSheet(base: string) {
         samplesRoot: `${base}samples/`,
         styleSheets: [`${base}samples/docs/rpg/game/assets/css/game.css`],
         content: `<section slot="a"><img src="${base}samples/docs/rpg/game/assets/images/logo.png"><input value="kept"></section>`,
-        pin: { from: siteBase, to: oldRelease },
+        pin: pin ?? undefined,
     })
 }
 
@@ -57,14 +57,17 @@ describe('upgradeSheet', () => {
         expect(upgraded.replaceAll(latest.release, oldRelease)).toBe(savedPinned)
     })
 
-    test('pins a copy saved before pinning, which loads from the site itself', () => {
-        const unpinned = builtSheet(siteBase)
+    test('pins a copy saved before pinning, which loads from the site itself and declares no pin', () => {
+        const unpinned = builtSheet(siteBase, null)
+        expect(unpinned).not.toContain('"pin"')
         const upgraded = upgradeSheet(unpinned, latest)
 
         expect(upgraded).toContain(`src="${latest.release}lib/mmr.bundle.js"`)
         expect(upgraded).toContain(`href="${latest.release}samples/assets/css/rpg.css"`)
-        //The pin declares the site as what it rewrites; that stays
-        expect(upgraded).toContain(`"from":"${siteBase}"`)
+        //The pin declares the site as what it rewrites, and the release as what it now loads
+        expect(upgraded).toContain(`"pin":{"from":"${siteBase}","to":"${latest.release}"}`)
+        const declared = /<script type="application\/mmr\+json">([^<]*)<\/script>/.exec(upgraded)![1]!
+        expect(() => JSON.parse(declared)).not.toThrow()
     })
 
     test('returns a copy already on the latest release unchanged', () => {

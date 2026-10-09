@@ -38,12 +38,6 @@ The files at 0 are scripts: `validate.ts` and `build.ts` run in every `npm run b
 - **Fix:** click the web-page button after the key press, and add one case that picks "E-book (.epub)" and gets a `.epub` download, since the dialog now offers it on every sheet.
 - **Size:** S.
 
-### SITE-T8. The test for a copy saved before pinning uses a copy that declares a pin — Low
-- **Where:** `src/samples/upgrade/upgrade-sheet.test.ts:60-68`, built by `builtSheet` (`:14-25`), which always passes `pin: { from: siteBase, to: oldRelease }`.
-- **What:** a sheet saved from the site before a release declares no pin (`SITE_PIN` is unset, and `characterSheetDocument` then writes none, `character-sheet-document.ts:53`). The test's copy has one, so it passes on the line it checks (`"from":"<siteBase>"`) while the real case gets no pin at all (SITE-B24). The browser test (`test/sheets/sheets.test.ts:203-218`) upgrades a real unpinned sheet but checks only the script URL and the room.
-- **Fix:** give `builtSheet` a `pin` parameter, build the pre-pin copy without one, and expect `"pin":{"from":"<siteBase>","to":"<release>"}` in the upgraded copy. It fails until SITE-B24.
-- **Size:** S.
-
 ### SITE-T9. The browser suite writes a page into the published tree — Low
 - **Where:** `test/sheets/sheets.test.ts:23-26` (writes `samples/upgrade-test.html`) and `:37` (removes it in `afterAll`).
 - **What:** a run killed before `afterAll` (Ctrl+C, a crash, the 60 s hook timeout) leaves the file in `samples/`, which GitHub Pages publishes once it is committed: an upgrade page naming the made-up release `cdn.example`.
