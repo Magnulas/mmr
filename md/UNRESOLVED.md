@@ -11,7 +11,7 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 | Module | Folder | 1 Bugs | 2 Refactor | 3 Security | 4 Tests | 5 Architecture | 6 Package | 7 Optimization | 8 Features |
 |---|---|---|---|---|---|---|---|---|---|
 | @mmr/common (CM) | `mmr/packages/common` | resolved 2026-10-09 | – | – | – | – | – | – | – |
-| dom-undo-history (UH) | `mmr/packages/dom-undo-history` | 3 | 4 | – | 5 | 2 | 1 | 2 | notes |
+| dom-undo-history (UH) | `mmr/packages/dom-undo-history` | – | 1 (conditional) | – | – | 1 (conditional) | 1 (waits for the ownership plan) | 2 (conditional) | notes |
 | data-formula (DF) | `mmr/packages/data-formula` | – | – | – | – | 1 (skipped) | – | 2 (conditional) | – |
 | web-components (WC) | `mmr/packages/web-components` | 9 | 3 | – | 10 | 1 | 3 | 3 | – |
 | shared-page (SP) | `mmr/packages/shared-page` | 2 | – | 9 | 8 | 2 | 2 | 1 | – |
@@ -36,7 +36,5 @@ The most severe items:
 **Answer:** 3
 - **SITE-P3, SITE-P5:** carried forward, still waiting for the owner.
 **Answer:** Drop SITE-P3, all the rules are correct. SITE-P5, remove the unused fonst, I removed the images assets myself, the images left should remain. Insert the logo.webp gor Mutant Chronicles into its' character sheet below the portrait frame, so it's slightly overlaps the bottom of the frame
-- **UH-A1 (Decided):** re-check its premise. The @mmr/document review found that the two "has native undo" rules are now one (`hasNativeUndo`, `mmr/packages/dom-undo-history/src/undo-keys.ts:63`), so only the two key bindings remain.
-**Answer:** Explain further, I do not understad that needs to be re-checked and what the implications of a change are.
 - **DOC-A12:** the site review answered the question it leaves to the owner. No sheet imports `shared-page.bundle.js` or `formula-editor.bundle.js` by name, so giving the lazy entries hashed names breaks nothing that loads.
 **Answer:** We handle different version of a js library by pinning a saved sheet to a specific git tag instead of a hash and loading the scripts through cdn.jsdelivr.net which handles git tags. Or am I misunderstanding what this question is about?

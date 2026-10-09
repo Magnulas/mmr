@@ -60,32 +60,14 @@ digraph ReviewOverview {
 
   subgraph cluster_undo {
     label="dom-undo-history (mmr/packages/dom-undo-history/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
-    // Group 1: the form-state recorder
-    "UH-T7" [label="UH-T7\nA change made through a label\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:15", fillcolor="#e3d4f0"];
-    "UH-B12" [label="UH-B12\nA label press takes no snapshot\nmmr/packages/dom-undo-history/1-BUGS.md:3", fillcolor="#f4b6b6"];
-    "UH-R6" [label="UH-R6\nOne groupOf for radio or control\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:16", fillcolor="#d8e8c4"];
-    "UH-T7" -> "UH-B12";
 
     // Group 2: what an entry shows a host
-    "UH-T9" [label="UH-T9\nEntry nodes include reactions\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:27", fillcolor="#e3d4f0"];
-    "UH-B13" [label="UH-B13\nHistoryEntry.nodes leaves out reactions\nmmr/packages/dom-undo-history/1-BUGS.md:10", fillcolor="#f4b6b6"];
     "UH-P6" [label="UH-P6\nAn event when the entry list changes\nmmr/packages/dom-undo-history/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
-    "UH-T9" -> "UH-B13";
-    "UH-B13" -> "UH-P6";
-
-    // Group 3: depth 0
-    "UH-T8" [label="UH-T8\ndepth 0 with an edit pending\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:21", fillcolor="#e3d4f0"];
-    "UH-B14" [label="UH-B14\ndepth 0 lights canUndo for nothing\nmmr/packages/dom-undo-history/1-BUGS.md:17", fillcolor="#f4b6b6"];
-    "UH-T8" -> "UH-B14";
 
     subgraph cluster_undo_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "UH-T10" [label="UH-T10\ninvalidate drops the reacting entry\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:33", fillcolor="#e3d4f0"];
-      "UH-T11" [label="UH-T11\nAction without nodes; late text change\nmmr/packages/dom-undo-history/4-TEST-COVERAGE.md:39", fillcolor="#e3d4f0"];
-      "UH-R7" [label="UH-R7\nStories use common's storyInstance\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:22", fillcolor="#d8e8c4"];
       "UH-R3" [label="UH-R3\nValue kinds share their shape (Conditional)\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
-      "UH-A1" [label="UH-A1\nTwo undo-key bindings (Decided)\nmmr/packages/dom-undo-history/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
-      "UH-A2" [label="UH-A2\nHost the dom-change bridge (Conditional)\nmmr/packages/dom-undo-history/5-ARCHITECTURE-IMPROVEMENTS.md:9", fillcolor="#b9d3f2"];
+      "UH-A2" [label="UH-A2\nHost the dom-change bridge (Conditional)\nmmr/packages/dom-undo-history/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
       "UH-O3" [label="UH-O3\nAncestor walk per record (Conditional)\nmmr/packages/dom-undo-history/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
       "UH-O5" [label="UH-O5\nMemoize the invalidate predicate (Conditional)\nmmr/packages/dom-undo-history/7-OPTIMIZATION.md:12", fillcolor="#c9ecea"];
     }
