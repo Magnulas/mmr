@@ -32,9 +32,14 @@ The most severe items:
 ## Waiting for the owner
 
 - **DF-A4:** remove `adjustNumericSuffix` and the `./suffix` entry? Nothing in the repository uses them.
+**Answer:** Remove it
 - **WC-B19:** should a lock hold against keyboard moves? DOC-N8 (keyboard move) depends on the answer.
+**Answer:** Yes
 - **SITE-B22:** which `stroke-width` is right in Eon V's `027 skador.html`, `1` (the fragment) or `3` (the hand-edited sheet)?
+**Answer:** 3
 - **SITE-P3, SITE-P5:** carried forward, still waiting for the owner.
+**Answer:** Drop SITE-P3, all the rules are correct. SITE-P5, remove the unused fonst, I removed the images assets myself, the images left should remain. Insert the logo.webp gor Mutant Chronicles into its' character sheet below the portrait frame, so it's slightly overlaps the bottom of the frame
+
 - **UH-A1 (Decided):** re-check its premise. The @mmr/document review found that the two "has native undo" rules are now one (`hasNativeUndo`, `mmr/packages/dom-undo-history/src/undo-keys.ts:63`), so only the two key bindings remain.
 - **DOC-A12:** the site review answered the question it leaves to the owner. No sheet imports `shared-page.bundle.js` or `formula-editor.bundle.js` by name, so giving the lazy entries hashed names breaks nothing that loads.
 

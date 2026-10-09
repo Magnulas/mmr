@@ -33,7 +33,7 @@
     /*The printed sheet sets everything but the EON wordmark in a humanist sans (Gill Sans).
     Stay on system fonts so a saved copy of the sheet still renders without network access.*/
     body {
-        background-image: url('../images/background.png');
+        background-image: url('../images/background.webp');
         font-family: "Gill Sans MT", "Gill Sans", Candara, Optima, Calibri, "Trebuchet MS", sans-serif;
         color: var(--rpg-ink);
     }

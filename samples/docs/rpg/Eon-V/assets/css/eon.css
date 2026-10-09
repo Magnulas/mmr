@@ -2,7 +2,7 @@
 @layer game-theme {
     /*Fonts are declared in samples/assets/css/fonts.css*/
     body {
-        background-image: url('../images/background.jpg');
+        background-image: url('../images/background.webp');
         margin: 0px;
         font-family: PirataOne, "Old English Text MT", "UnifrakturMaguntia", fantasy;
     }
