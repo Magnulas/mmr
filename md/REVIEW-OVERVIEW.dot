@@ -58,44 +58,6 @@ digraph ReviewOverview {
 </tr>
 </table>>];
 
-  subgraph cluster_common {
-    label="@mmr/common (mmr/packages/common/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
-    // Group 1: the form-state table
-    "CM-T4" [label="CM-T4\nsetLiveState on a toggle's value\nmmr/packages/common/4-TEST-COVERAGE.md:16", fillcolor="#e3d4f0"];
-    "CM-R3" [label="CM-R3\nOne stateProperty for read and write\nmmr/packages/common/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
-    "CM-B2" [label="CM-B2\nsetLiveState writes value onto a toggle\nmmr/packages/common/1-BUGS.md:3", fillcolor="#f4b6b6"];
-    "CM-T4" -> "CM-R3";
-    "CM-T4" -> "CM-B2";
-    "CM-R3" -> "CM-B2" [style=dashed];
-
-    // Group 2: radio groups
-    "CM-T5" [label="CM-T5\nradioGroup of a detached radio\nmmr/packages/common/4-TEST-COVERAGE.md:22", fillcolor="#e3d4f0"];
-    "CM-B3" [label="CM-B3\nradioGroup of its own root is empty\nmmr/packages/common/1-BUGS.md:10", fillcolor="#f4b6b6"];
-    "CM-T5" -> "CM-B3";
-
-    // Group 3: writing a file
-    "CM-T6" [label="CM-T6\nwriteFile when the write fails\nmmr/packages/common/4-TEST-COVERAGE.md:28", fillcolor="#e3d4f0"];
-    "CM-B4" [label="CM-B4\nwriteFile leaves the writable open\nmmr/packages/common/1-BUGS.md:17", fillcolor="#f4b6b6"];
-    "CM-T6" -> "CM-B4";
-
-    // Group 4: story-instance
-    "CM-T7" [label="CM-T7\nstoryInstance has no test\nmmr/packages/common/4-TEST-COVERAGE.md:34", fillcolor="#e3d4f0"];
-    "CM-B5" [label="CM-B5\nOverlapping async creates lose an instance\nmmr/packages/common/1-BUGS.md:24", fillcolor="#f4b6b6"];
-    "CM-A1" [label="CM-A1\nstory-instance: peer dependency, docs, style\nmmr/packages/common/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
-    "CM-T7" -> "CM-B5";
-    "CM-B5" -> "CM-A1";
-
-    subgraph cluster_common_independent {
-      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "CM-T8" [label="CM-T8\nRemaining form-state and download branches\nmmr/packages/common/4-TEST-COVERAGE.md:40", fillcolor="#e3d4f0"];
-      "CM-A2" [label="CM-A2\nDependents re-implement common's exports\nmmr/packages/common/5-ARCHITECTURE-IMPROVEMENTS.md:9", fillcolor="#b9d3f2"];
-      "CM-P3" [label="CM-P3\nrandomUuid in @mmr/common/random\nmmr/packages/common/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
-      "CM-P4" [label="CM-P4\nThe save-file picker in download\nmmr/packages/common/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
-      "CM-P5" [label="CM-P5\nAn isRadio type guard\nmmr/packages/common/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
-      "CM-P6" [label="CM-P6\nThe coverage report is checked in\nmmr/packages/common/6-PACKAGE-IMPROVEMENTS.md:21", fillcolor="#f2e6a7"];
-    }
-  }
-
   subgraph cluster_undo {
     label="dom-undo-history (mmr/packages/dom-undo-history/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
     // Group 1: the form-state recorder
@@ -453,10 +415,6 @@ digraph ReviewOverview {
   }
 
   // Between modules
-  "CM-P5" -> "UH-R6" [label="uses isRadio", fontsize=8, color="#aa3333"];
-  "CM-A1" -> "UH-R7" [label="peer dependency", fontsize=8, color="#aa3333"];
-  "UH-R5" -> "CM-A2" [label="part of", fontsize=8, color="#aa3333"];
-  "DOC-R10" -> "CM-A2" [label="part of", fontsize=8, color="#aa3333"];
   "DF-B12" -> "SP-S16" [label="blocks", fontsize=8, color="#aa3333"];
   "DF-S5" -> "SP-S16" [label="blocks", fontsize=8, color="#aa3333"];
   "DOC-S11" -> "SP-S17" [label="host side", fontsize=8, color="#aa3333"];

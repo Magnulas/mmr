@@ -10,7 +10,7 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 
 | Module | Folder | 1 Bugs | 2 Refactor | 3 Security | 4 Tests | 5 Architecture | 6 Package | 7 Optimization | 8 Features |
 |---|---|---|---|---|---|---|---|---|---|
-| @mmr/common (CM) | `mmr/packages/common` | 4 | 1 | – | 5 | 2 | 4 | – | – |
+| @mmr/common (CM) | `mmr/packages/common` | resolved 2026-10-09 | – | – | – | – | – | – | – |
 | dom-undo-history (UH) | `mmr/packages/dom-undo-history` | 3 | 4 | – | 5 | 2 | 1 | 2 | notes |
 | data-formula (DF) | `mmr/packages/data-formula` | 4 | 2 | 1 | 6 | 2 | 1 | 4 | – |
 | web-components (WC) | `mmr/packages/web-components` | 9 | 3 | – | 10 | 1 | 3 | 3 | – |
