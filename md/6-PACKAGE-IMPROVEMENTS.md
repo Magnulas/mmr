@@ -12,12 +12,6 @@
 - **Left:** delete them, or document why they stay (unpinned saved copies may still load some from the live site).
 - **Size:** S.
 
-### SITE-P8. `validate` does not check that `lib/` and `mmr.default.css` come from the pinned submodule — Medium
-- **Where:** `pack/validate.ts:13-17` (`stale` covers the built sheets and the upgrade page only), `pack/build-lib.ts:16`, `pack/build.ts:10-11` (the copy of `mmr.default.css`).
-- **What:** both are committed build output of the submodule. Nothing records which submodule commit they were built from, so a submodule bump committed without `npm run build` publishes old bundles with no warning (SITE-B23).
-- **Fix:** have `build-lib.ts` write `lib/build.json` with `git -C mmr rev-parse HEAD` and whether the submodule's tree was clean (`git -C mmr status --porcelain` empty), and have `validate` report an error when it differs from the submodule's `HEAD` or the tree was dirty, and when `samples/assets/css/mmr.default.css` differs from what `build.ts` would write. Rebuilding `lib/` inside `validate` to compare would also work, but it takes a full vite build.
-- **Size:** S.
-
 ### SITE-P9. The site runs vitest without declaring it, and has no coverage script — Low
 - **Where:** `package.json:28-29` (`test`, `test:sheets`) and its `devDependencies` (`:34-47`), which list neither `vitest`, `@vitest/coverage-v8` nor `typescript`.
 - **What:** they are installed only because workspace packages under `mmr/packages/` declare them and npm hoists them. A package that stops needing one, or a different hoisting, removes the site's test runner. The coverage numbers in `4-TEST-COVERAGE.md` needed a hand-written command.

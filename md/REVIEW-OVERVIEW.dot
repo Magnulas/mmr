@@ -163,9 +163,7 @@ digraph ReviewOverview {
     "SITE-T7" -> "SITE-SEC3";
 
     // Group 2: the committed build output: 3 connected items
-    "SITE-P8" [label="SITE-P8\nvalidate does not check that lib/ and\nmmr.default.css come from the pinned\nsubmodule\nmd/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
     "SITE-B23" [label="SITE-B23\nlib/ is behind the submodule commit\nthe site pins\nmd/1-BUGS.md:11", fillcolor="#f4b6b6"];
-    "SITE-P8" -> "SITE-B23";
 
     // Group 3: the upgrade and the release: 3 connected items
     "SITE-T8" [label="SITE-T8\nThe test for a copy saved before\npinning uses a copy that declares a\npin\nmd/4-TEST-COVERAGE.md:41", fillcolor="#e3d4f0"];
@@ -183,9 +181,9 @@ digraph ReviewOverview {
       "SITE-SEC5" [label="SITE-SEC5\nThe dev server lets any web page read\nthe working tree\nmd/3-SECURITY-ISSUES.md:27", fillcolor="#f7c98b"];
       "SITE-P3" [label="SITE-P3\nA rules pass over the sheets' formulas\nmd/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
       "SITE-P5" [label="SITE-P5\nAbout 13 MB of assets no sheet\nreferences\nmd/6-PACKAGE-IMPROVEMENTS.md:9", fillcolor="#f2e6a7"];
-      "SITE-P9" [label="SITE-P9\nThe site runs vitest without declaring\nit, and has no coverage script\nmd/6-PACKAGE-IMPROVEMENTS.md:21", fillcolor="#f2e6a7"];
-      "SITE-P10" [label="SITE-P10\nThe new-features plan cites source\nfiles that were deleted\nmd/6-PACKAGE-IMPROVEMENTS.md:27", fillcolor="#f2e6a7"];
-      "SITE-P11" [label="SITE-P11\nThe docs leave out the policy module\nand point at moved files\nmd/6-PACKAGE-IMPROVEMENTS.md:33", fillcolor="#f2e6a7"];
+      "SITE-P9" [label="SITE-P9\nThe site runs vitest without declaring\nit, and has no coverage script\nmd/6-PACKAGE-IMPROVEMENTS.md:15", fillcolor="#f2e6a7"];
+      "SITE-P10" [label="SITE-P10\nThe new-features plan cites source\nfiles that were deleted\nmd/6-PACKAGE-IMPROVEMENTS.md:21", fillcolor="#f2e6a7"];
+      "SITE-P11" [label="SITE-P11\nThe docs leave out the policy module\nand point at moved files\nmd/6-PACKAGE-IMPROVEMENTS.md:27", fillcolor="#f2e6a7"];
     }
   }
 

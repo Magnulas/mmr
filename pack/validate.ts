@@ -5,7 +5,7 @@ an error; warnings are only listed.
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildSheet, buildUpgradePage, discoverSheets, fileNames, repoRoot, root, siteBase, upgradePagePath } from './sheets'
+import { buildSheet, buildUpgradePage, defaultStyleSheetCopy, defaultStyleSheetPath, discoverSheets, fileNames, libBuildPath, repoRoot, root, siteBase, submoduleState, upgradePagePath } from './sheets'
 import { checkAssets, checkFormulas, error, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet, type Finding, type UrlSource } from './checks'
 
 const relative = (file: string) => path.relative(repoRoot, file)
@@ -15,6 +15,16 @@ const stale = async (file: string, built: string): Promise<Finding[]> =>
     process.env.SITE_BASE == null && await fs.readFile(file, 'utf8').catch(() => null) !== built
         ? [error(`${relative(file)} is not what its sources build, run npm run build-samples`)]
         : []
+
+/*lib/ is committed build output of the submodule, so it has to come from the commit the site pins, built from a clean tree*/
+async function staleLib(): Promise<Finding[]> {
+    if (process.env.SITE_BASE != null) return []
+    const recorded = JSON.parse(await fs.readFile(libBuildPath, 'utf8').catch(() => 'null')) as { commit?: string, clean?: boolean } | null
+    const pinned = submoduleState().commit
+    if (recorded?.commit !== pinned) return [error(`lib/ was not built from the submodule's ${pinned.slice(0, 7)}, run npm run build`)]
+    if (recorded.clean !== true) return [error(`lib/ was built from a submodule with uncommitted changes, run npm run build on a clean one`)]
+    return []
+}
 
 async function readSources(dir: string, extension: string) {
     return Promise.all((await fileNames(dir, extension)).map(async name => {
@@ -72,6 +82,8 @@ async function run() {
     }
     for (const { file, text } of sharedCss) findings.push(...checkStylesheet(relative(file), text, builtSheets))
     findings.push(...await stale(upgradePagePath, buildUpgradePage()))
+    findings.push(...await stale(defaultStyleSheetPath, await defaultStyleSheetCopy()))
+    findings.push(...await staleLib())
     findings.push(...await checkAssets(urlSources, assetDirs, { siteBase, repoRoot }))
     findings.push(...await checkWasmReferences(path.join(repoRoot, 'lib')))
 

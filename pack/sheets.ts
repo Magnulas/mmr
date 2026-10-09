@@ -4,6 +4,7 @@ which writes them, pack/validate.ts, which checks them, and pack/dev.ts and the 
 */
 import path from 'path'
 import fs from 'fs/promises'
+import { execFileSync } from 'child_process'
 //jsdom carries no types of its own, and the build needs no more of it than the parser below
 //@ts-ignore
 import { JSDOM } from 'jsdom'
@@ -11,6 +12,7 @@ import { JSDOM } from 'jsdom'
 import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
+import { defaultStyleSheet, mmrDir } from './mmr-paths.js'
 
 /*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with.*/
 globalThis.DOMParser = new JSDOM().window.DOMParser
@@ -74,4 +76,21 @@ export const upgradePagePath = path.join(import.meta.dirname, '../samples/upgrad
 /**samples/upgrade.html, which moves saved sheets to the release sitePin names*/
 export function buildUpgradePage(): string {
     return upgradeDocument(sitePin == null ? null : { siteBase, release: sitePin })
+}
+
+/**Where the site publishes its copy of the web components' stylesheet, beside rpg.css for the sheets to load*/
+export const defaultStyleSheetPath = path.join(repoRoot, 'samples/assets/css/mmr.default.css')
+
+/**That copy, in the lowest of the sheets' cascade layers, see rpg.css: @mmr/web-components owns the stylesheet*/
+export async function defaultStyleSheetCopy(): Promise<string> {
+    const defaults = await fs.readFile(path.join(repoRoot, mmrDir, defaultStyleSheet), 'utf8')
+    return `@layer mmr-default {\n${defaults}\n}\n`
+}
+
+/**What lib/ was built from, which build-lib.ts writes beside it and validate checks: the submodule's commit, and whether its tree was clean*/
+export const libBuildPath = path.join(repoRoot, 'lib/build.json')
+
+export function submoduleState(): { readonly commit: string, readonly clean: boolean } {
+    const git = (...args: string[]) => execFileSync('git', ['-C', path.join(repoRoot, mmrDir), ...args], { encoding: 'utf8' }).trim()
+    return { commit: git('rev-parse', 'HEAD'), clean: git('status', '--porcelain') === '' }
 }
