@@ -117,46 +117,12 @@ digraph ReviewOverview {
 
   subgraph cluster_editor {
     label="formula-editor (mmr/packages/data-formula-browser-editor/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
-    // Group 1: shared definitions
-    "ED-T11" [label="ED-T11\nShared definition changing while open\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:25", fillcolor="#e3d4f0"];
-    "ED-B22" [label="ED-B22\nShared definition changes never reach the card\nmmr/packages/data-formula-browser-editor/1-BUGS.md:5", fillcolor="#f4b6b6"];
-    "ED-T11" -> "ED-B22";
-
-    // Group 2: the page CSS the mirror gets
-    "ED-T12" [label="ED-T12\nConditional page CSS and fonts in the mirror\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
-    "ED-B23" [label="ED-B23\nMirror applies print-only and disabled sheets\nmmr/packages/data-formula-browser-editor/1-BUGS.md:12", fillcolor="#f4b6b6"];
-    "ED-B24" [label="ED-B24\n@font-face has no effect in the mirror\nmmr/packages/data-formula-browser-editor/1-BUGS.md:19", fillcolor="#f4b6b6"];
-    "ED-T12" -> "ED-B23";
-    "ED-T12" -> "ED-B24";
-
-    // Group 3: offset and reset replies
-    "ED-T13" [label="ED-T13\nAnswer to a refused set-offset or reset\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:37", fillcolor="#e3d4f0"];
-    "ED-R11" [label="ED-R11\nCan this card write: spelled three ways\nmmr/packages/data-formula-browser-editor/2-CODE-REFACTOR.md:11", fillcolor="#d8e8c4"];
-    "ED-B25" [label="ED-B25\nRefused offset or reset is dropped silently\nmmr/packages/data-formula-browser-editor/1-BUGS.md:25", fillcolor="#f4b6b6"];
-    "ED-T13" -> "ED-B25";
-    "ED-R11" -> "ED-B25";
-
-    // Group 4: the iframe opener
-    "ED-T14" [label="ED-T14\nSecond editor written into one iframe\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:43", fillcolor="#e3d4f0"];
-    "ED-B26" [label="ED-B26\nSecond editor in one iframe leaves the first running\nmmr/packages/data-formula-browser-editor/1-BUGS.md:32", fillcolor="#f4b6b6"];
-    "ED-T14" -> "ED-B26";
-
-    // Group 5: untested paths and the layer-attribute selector
-    "ED-T15" [label="ED-T15\nHost and editor paths no test reaches\nmmr/packages/data-formula-browser-editor/4-TEST-COVERAGE.md:49", fillcolor="#e3d4f0"];
-    "ED-B27" [label="ED-B27\nUnusual layerAttributes name: never connects\nmmr/packages/data-formula-browser-editor/1-BUGS.md:38", fillcolor="#f4b6b6"];
-    "ED-T15" -> "ED-B27";
 
     // Group 6: completion list size
-    "ED-O9" [label="ED-O9\n# builds an item for every page id\nmmr/packages/data-formula-browser-editor/7-OPTIMIZATION.md:11", fillcolor="#c9ecea"];
     "ED-N12" [label="ED-N12\nSelector completion: classes, @property\nmmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md:17", fillcolor="#e6e6e6"];
-    "ED-O9" -> "ED-N12";
 
     subgraph cluster_editor_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "ED-S1" [label="ED-S1\njavascript: check misses split schemes\nmmr/packages/data-formula-browser-editor/3-SECURITY-ISSUES.md:5", fillcolor="#f7c98b"];
-      "ED-R10" [label="ED-R10\nOffset and reset handlers repeat guard-write-reply\nmmr/packages/data-formula-browser-editor/2-CODE-REFACTOR.md:5", fillcolor="#d8e8c4"];
-      "ED-P12" [label="ED-P12\nDocs leave out openEditorWindow and files\nmmr/packages/data-formula-browser-editor/6-PACKAGE-IMPROVEMENTS.md:5", fillcolor="#f2e6a7"];
-      "ED-O8" [label="ED-O8\nScroll lays out once per match, twice\nmmr/packages/data-formula-browser-editor/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
       "ED-N11" [label="ED-N11\nHovering an alias shows its matches\nmmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md:11", fillcolor="#e6e6e6"];
     }
   }
