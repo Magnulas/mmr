@@ -16,6 +16,7 @@
     "mmr/packages/data-formula-browser-editor",
     "mmr/packages/dom-undo-history",
     "mmr/packages/shared-page",
+    "mmr/packages/story-tools",
     "mmr/packages/web-components"
   ],
   "scripts": {
