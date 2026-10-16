@@ -15,7 +15,7 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 | data-formula (DF) | `mmr/packages/data-formula` | – | – | – | – | 1 (skipped) | – | 2 (conditional) | – |
 | web-components (WC) | `mmr/packages/web-components` | – | – | – | – | 1 (decided) | – | 1 (decided) | – |
 | shared-page (SP) | `mmr/packages/shared-page` | 1 (blocked) | – | – | 2 (manual, rest) | 1 (decided) | – | 1 (decided) | – |
-| formula-editor (ED) | `mmr/packages/data-formula-browser-editor` | – | – | – | – | – | – | – | 3 (features, out of scope) |
+| formula-editor (ED) | `mmr/packages/formula-editor` | – | – | – | – | – | – | – | 3 (features, out of scope) |
 | @mmr/document (DOC) | `mmr` | 1 (waits for DOC-N5) | – | 2 (S11 waits for the new S13) | 1 (rest) | 2 (conditional) | 1 (decided) | 1 (conditional) | notes |
 | Site (SITE) | `md` (graph: `REVIEW-OVERVIEW.site.dot`) | – | – | – | – | 1 (decided: waits for the first release tag) | – | – | – |
 

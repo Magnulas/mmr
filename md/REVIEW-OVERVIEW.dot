@@ -116,14 +116,14 @@ digraph ReviewOverview {
   }
 
   subgraph cluster_editor {
-    label="formula-editor (mmr/packages/data-formula-browser-editor/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    label="formula-editor (mmr/packages/formula-editor/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
 
     // Group 6: completion list size
-    "ED-N12" [label="ED-N12\nSelector completion: classes, @property\nmmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md:17", fillcolor="#e6e6e6"];
+    "ED-N12" [label="ED-N12\nSelector completion: classes, @property\nmmr/packages/formula-editor/8-NEW-FEATURES.md:17", fillcolor="#e6e6e6"];
 
     subgraph cluster_editor_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "ED-N11" [label="ED-N11\nHovering an alias shows its matches\nmmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md:11", fillcolor="#e6e6e6"];
+      "ED-N11" [label="ED-N11\nHovering an alias shows its matches\nmmr/packages/formula-editor/8-NEW-FEATURES.md:11", fillcolor="#e6e6e6"];
     }
   }
 
