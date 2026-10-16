@@ -14,7 +14,7 @@ Item counts per file, with the modules listed bottom-up, as they depend on each 
 | dom-undo-history (UH) | `mmr/packages/dom-undo-history` | – | 1 (conditional) | – | – | 1 (conditional) | 1 (waits for the ownership plan) | 2 (conditional) | notes |
 | data-formula (DF) | `mmr/packages/data-formula` | – | – | – | – | 1 (skipped) | – | 2 (conditional) | – |
 | web-components (WC) | `mmr/packages/web-components` | – | – | – | – | 1 (decided) | – | 1 (decided) | – |
-| shared-page (SP) | `mmr/packages/shared-page` | 1 (blocked) | – | – | 2 (manual, rest) | 1 (decided) | – | 1 (decided) | – |
+| shared-page (SP) | `mmr/packages/shared-page` | 1 (blocked) | – | 1 (open: a node budget for a peer's tree) | 1 (manual) | 1 (decided) | – | 3 (one decided, two declined after measuring) | – |
 | formula-editor (ED) | `mmr/packages/formula-editor` | – | – | – | – | – | – | – | 3 (features, out of scope) |
 | @mmr/document (DOC) | `mmr` | 1 (waits for DOC-N5) | – | 2 (S11 waits for the new S13) | 1 (rest) | 2 (conditional) | 1 (decided) | 1 (conditional) | notes |
 | Site (SITE) | `md` (graph: `REVIEW-OVERVIEW.site.dot`) | – | – | – | – | 1 (decided: waits for the first release tag) | – | – | – |
