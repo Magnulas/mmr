@@ -199,7 +199,6 @@ mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-canvas, mmr-resize-ha
     mmr-block::part(placeholder),
     mmr-table::part(placeholder),
     mmr-svg-canvas::part(overlay),
-    mmr-svg-canvas::part(toolbar),
     mmr-svg-canvas::part(status),
     mmr-embed::part(empty) {
         display: none !important;
