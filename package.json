@@ -19,6 +19,7 @@
     "mmr/packages/shared-page",
     "mmr/packages/story-tools",
     "mmr/packages/svg-canvas",
+    "mmr/packages/svg-editor",
     "mmr/packages/web-components"
   ],
   "scripts": {
