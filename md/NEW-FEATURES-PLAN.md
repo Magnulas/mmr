@@ -52,11 +52,11 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 32 | SP-N10 | "Who changed this" (`authorOf`) | 3 | 3 | 1 | SP-N5 | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
 | 35 | WC-N13 | Presence hooks for shared editing | 3 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | – |
 | 36 | WC-N15 | Tabular text and Markdown loaders | 3 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | – |
-| 37 | WC-N5 | Properties inspector for SVG elements | 3 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | – |
+| 37 | WC-N5 | Properties inspector for SVG elements | 3 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N8, SVG-N9 |
 | 38 | WC-N8 | `mmr-page`: page boxes for printing | 3 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | Owner: new package? |
 | 39 | DOC-N2 | Print: hide UI layers, release formula suspension on `beforeprint` | 2 | 2 | 1 | WC-N8 (soft) | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
-| 40 | WC-N4 | Layer panel for the painter | 4 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | effort |
-| 41 | WC-N14 | Symbol library for reused artwork | 3 | 3 | 1 | WC-N4 (soft) | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | – |
+| 40 | WC-N4 | Layer panel for the painter | 4 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N5, SVG-N6 |
+| 41 | WC-N14 | Symbol library for reused artwork | 3 | 3 | 1 | WC-N4 (soft) | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N22 |
 | 42 | SP-N11 | A relay for networks WebRTC cannot cross | 5 | 3 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | effort; Owner: new package? |
 | 43 | UH-N7 | Lossy persistence | 5 | 3 | 1 | – | `mmr/packages/dom-undo-history/NEW-FEATURES.md` at `mmr` `7d3aa7f^` | effort; Owner: new package, or drop? |
 | 44 | SP-N1 | Local persistence of unsaved edits | 3 | 4 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value |
@@ -66,8 +66,8 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 48 | ED-N8 | A list of every formula | 2 | 2 | 1 | ED-N4 | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 49 | ED-N7 | Find and replace across formulas | 3 | 3 | 1 | ED-N4, UH-N3 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 50 | ED-N5 | Step evaluation | 5 | 4 | 1 | REQ-DF-P6 (soft), DF-N11 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | value; effort; Value: is it bloat? |
-| 51 | WC-N2 | Drawing tools for the painter | 5 | 4 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | value; effort; Value: is it bloat? |
-| 52 | WC-N3 | Path and point editing | 5 | 4 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | value; effort; Value: is it bloat? |
+| 51 | WC-N2 | Drawing tools for the painter | 5 | 4 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | rect, ellipse and line done; the rest absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N1, SVG-N16, SVG-N17, SVG-N19 |
+| 52 | WC-N3 | Path and point editing | 5 | 4 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N15, SVG-N18 |
 | 53 | DF-N13 | New safe sinks (CSS custom properties, `<meter>` attributes) | 2 | 2 | 2 | – | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | – |
 | 54 | WC-N16 | `mmr-embed` holding an element written inside it | 2 | 2 | 2 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | – |
 | 55 | DF-N1 | More builtins (tiers P0–P2; lazy IFS/SWITCH; dice functions) | 3 | 3 | 2 | – | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | Dice functions: ask the owner, new package? |
@@ -93,6 +93,7 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 76 | DOC-N8 | Document-level accessibility: focus after Restore, keyboard move | 3 | 3 | 2 | REQ-WC-P9, DOC-N3 (soft) | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 77 | SP-N13 | Share a whole document in a sandboxed iframe | 5 | 4 | 5 | SP SEC5 decision, DOC A9 (existing review item) | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value; effort; risk; Owner decision; not a review item |
 | 78 | ED-N13 | Editing formulas in a shared sheet holds the editor's changes back from peers | 3 | 3 | 2 | – | `mmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md` | Owner's design (2026-10-09, from SP-S16); TODO: plan holding back only what the edited formulas reach |
+| 79 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter`; first step of [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md) | 4 | 3 | 3 | – | `mmr/packages/web-components/8-NEW-FEATURES.md` | risk; owner chose it (2026-10-17) |
 
 ## Notes per feature
 
@@ -120,6 +121,7 @@ Only features with something to add to the table row.
 - **SP-N4:** Signed updates; needs WebCrypto and a secure context.
 - **DOC-N3:** Changes who owns the pointer by default and starts the formula editor only in layout mode.
 - **SP-N13:** Changes how a sheet is opened and saved; touches shared-page, @mmr/document and the site.
+- **WC-N9 (row 79):** the current review's WC-N9, not the row 70 feature of the same number in the file at `45af403^`; WC-N7 and WC-N8 of the current review likewise differ from rows 64 and 38. The painter's further features are ranked in [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md).
 
 ## Decisions that block more than one feature
 

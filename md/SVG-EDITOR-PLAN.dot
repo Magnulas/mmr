@@ -1,0 +1,46 @@
+// Dependencies between the items of SVG-EDITOR-PLAN.md. An arrow means: the upper item is resolved first.
+// Dashed box: a bug fixed before the features. Dotted box: deferred by the owner.
+digraph svg_editor {
+    rankdir=TB;
+    node [shape=box, fontsize=10, fontname="Helvetica", style=filled, fillcolor="#e6e6e6"];
+    "WC-N9" [label="WC-N9 The painter becomes @mmr/svg-painter\nE4 V3 R3", fillcolor="#b9d3f2"];
+    "SVG-B2" [label="SVG-B2 Grouping a selection outside the scope throws", style="filled,dashed", fillcolor="#f4b6b6"];
+    "SVG-N1" [label="SVG-N1 Text tool\nE1 V2 R1"];
+    "SVG-N2" [label="SVG-N2 Stroke width\nE1 V2 R1"];
+    "SVG-N3" [label="SVG-N3 Panel seam\nE3 V3 R2"];
+    "SVG-N4" [label="SVG-N4 Hide and lock\nE2 V2 R2"];
+    "SVG-N5" [label="SVG-N5 <mmr-svg-layers> tree\nE3 V4 R1"];
+    "SVG-N6" [label="SVG-N6 Reorder in the tree\nE3 V3 R1"];
+    "SVG-N7" [label="SVG-N7 <mmr-svg-attributes>\nE3 V4 R1"];
+    "SVG-N8" [label="SVG-N8 <mmr-svg-inspector> geometry\nE3 V4 R1"];
+    "SVG-N9" [label="SVG-N9 Inspector style\nE3 V3 R1"];
+    "SVG-N10" [label="SVG-N10 <mmr-svg-editor> shell\nE3 V4 R1"];
+    "SVG-N11" [label="SVG-N11 Open, new, save, place image\nE3 V4 R1"];
+    "SVG-N12" [label="SVG-N12 <mmr-svg-source>\nE3 V3 R1"];
+    "SVG-N13" [label="SVG-N13 Rulers\nE3 V2 R1"];
+    "SVG-N14" [label="SVG-N14 Guides\nE3 V2 R1"];
+    "SVG-N15" [label="SVG-N15 Path-data utility\nE2 V2 R1"];
+    "SVG-N16" [label="SVG-N16 Polyline and polygon\nE3 V3 R1"];
+    "SVG-N17" [label="SVG-N17 Freehand\nE3 V3 R1"];
+    "SVG-N18" [label="SVG-N18 Node editing\nE5 V4 R1"];
+    "SVG-N19" [label="SVG-N19 Pen tool\nE4 V3 R1"];
+    "SVG-N20" [label="SVG-N20 Convert to path\nE2 V2 R1"];
+    "SVG-N21" [label="SVG-N21 Gradient editor\nE4 V3 R1"];
+    "SVG-N22" [label="SVG-N22 Symbols\nE3 V3 R1"];
+    "SVG-N23" [label="SVG-N23 Standalone undo (deferred)\nE3 V3 R1", style="filled,dotted"];
+
+    "WC-N9" -> {"SVG-B2" "SVG-N1" "SVG-N2" "SVG-N4" "SVG-N13" "SVG-N15"};
+    "SVG-B2" -> "SVG-N3";
+    "SVG-N3" -> {"SVG-N5" "SVG-N7" "SVG-N8" "SVG-N12"};
+    "SVG-N4" -> "SVG-N5";
+    "SVG-N5" -> {"SVG-N6" "SVG-N10"};
+    "SVG-N7" -> "SVG-N10";
+    "SVG-N8" -> {"SVG-N9" "SVG-N10"};
+    "SVG-N2" -> "SVG-N9";
+    "SVG-N9" -> "SVG-N21";
+    "SVG-N10" -> {"SVG-N11" "SVG-N22" "SVG-N23"};
+    "SVG-N11" -> "SVG-N12";
+    "SVG-N13" -> "SVG-N14";
+    "SVG-N15" -> {"SVG-N16" "SVG-N17" "SVG-N18" "SVG-N20"};
+    "SVG-N18" -> "SVG-N19";
+}
