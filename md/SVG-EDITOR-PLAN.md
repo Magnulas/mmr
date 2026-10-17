@@ -1,6 +1,6 @@
 # SVG-EDITOR-PLAN
 
-This plan takes `mmr-svg-painter` from a painter to a basic SVG editor that runs in the browser. With it you can draw shapes, move, group and order them, see the drawing as a tree, view and add attributes, style elements, and open, save and edit the markup. It is meant to be much smaller than Inkscape. The order of the items is in [SVG-EDITOR-PLAN.dot](SVG-EDITOR-PLAN.dot) (`dot -Tsvg SVG-EDITOR-PLAN.dot`).
+This plan takes `mmr-svg-painter`, now `mmr-svg-canvas` and its editor `mmr-svg-editor`, from a painter to a basic SVG editor that runs in the browser. With it you can draw shapes, move, group and order them, see the drawing as a tree, view and add attributes, style elements, and open, save and edit the markup. It is meant to be much smaller than Inkscape. The order of the items is in [SVG-EDITOR-PLAN.dot](SVG-EDITOR-PLAN.dot) (`dot -Tsvg SVG-EDITOR-PLAN.dot`).
 
 **Research baseline.** The features shared by SVG-Edit, Method Draw, Boxy SVG and a simplified Inkscape:
 - Selection, move, resize and rotate.
@@ -11,7 +11,15 @@ This plan takes `mmr-svg-painter` from a painter to a basic SVG editor that runs
 - Zoom and pan, grid and snapping, rulers and guides, hide and lock.
 - Copy, paste and duplicate; open and save SVG; canvas size and viewBox; keyboard shortcuts.
 
-The painter already has about half of this (see `mmr/packages/web-components/docs/painter.md`). This plan covers the rest.
+The painter already had about half of this. This plan covers the rest; what's built is in `mmr/packages/svg-canvas/docs/` and `mmr/packages/svg-editor/docs/`.
+
+## The split (2026-10-18)
+
+The owner's later plan split `@mmr/svg-painter` in two, which replaces the package decisions below where they differ:
+- **`@mmr/svg-canvas`** (`mmr-svg-canvas`, review prefix `SVG`), renamed from svg-painter: select, move, resize, rotate, drag and drop, copy, paste, duplicate and delete, the context menu and help, zoom, pan, snapping and the grid. Its tools take narrow interfaces, and an editor joins it through its keymap, `pressTool`, the `overlay` slot, `enterScope({ returnTo })`, `reveal` and `CanvasController` (SVG-A1, SVG-N3 and SVG-N26 done).
+- **`@mmr/svg-editor`** (`mmr-svg-editor`, review prefix `SVE`): opens a canvas's drawing in a window of its own, as `@mmr/formula-editor` does, edits a copy and applies it back as one change. It holds the toolbar, drawing, paint, text editing, masks, arranging, aligning, hide and lock, the canvas's size, exports and the tree (SVG-N4 and SVG-N5 done). The window's plumbing is `@mmr/common/editor-window`'s.
+- The editor's items moved to `mmr/packages/svg-editor/8-NEW-FEATURES.md` under the same numbers, SVG-N1, N2 and N6–N24 becoming SVE-N1, N2 and N6–N24, each with a Moved bullet. They are named by their new IDs below. Where an item says "the painter", read the canvas for its seams and the editor for its tools; the panels are the editor window's, and SVE-N10's shell is `mmr-svg-editor`.
+- `mmr` commits: the rename `d6e756f`, the editor package `11952b6`, the tools moved `1c2f11b` to `5f86273`, the tree `6b95b73`, the review items `0870a9f`.
 
 ## Owner decisions (2026-10-17)
 
@@ -21,7 +29,7 @@ The painter already has about half of this (see `mmr/packages/web-components/doc
   - A thin `<mmr-svg-editor>` lays the panels out with a menubar.
   - **Their own package (owner, 2026-10-17, from the package's first review):** the panels, the editor shell and the file handling go to `@mmr/svg-editor` (`mmr/packages/svg-editor`), which depends on `@mmr/svg-painter`. The painter keeps the canvas tools and the seam the panels bind to (`PainterController`, `reveal`). This is SVG-N26, built before the panels.
   - Each canvas tool is its own `tools/*.ts` with a narrow interface, so the painter class gains only delegates (SVG-A1, which was WC-A5).
-- **Undo is deferred.** It will be revisited later, and must build on `@mmr/dom-undo-history`'s `DomHistory` (SVG-N23).
+- **Undo is deferred.** It will be revisited later, and must build on `@mmr/dom-undo-history`'s `DomHistory` (SVE-N23).
   - Every edit is a `domChange`, so in an @mmr/document page undo keeps working through `undoHistoryHook`.
   - No command asks `confirm()`, not even Open, New or source Apply.
 - **Only well-known SVG.** The editor adds no attributes of its own: no `data-*` and no bookkeeping.
@@ -55,37 +63,37 @@ The painter already has about half of this (see `mmr/packages/web-components/doc
 | # | ID | Feature | E | V | R | Depends on | Where | Flags |
 |--:|----|---------|:-:|:-:|:-:|------------|-------|-------|
 | 1 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter` | 4 | 3 | 3 | – | done, `mmr` `0b2696a` | risk; owner chose it (2026-10-17) |
-| 2 | SVG-B2 | *Bug:* grouping a selection outside the scope throws | – | – | – | WC-N9 | `mmr/packages/svg-painter/1-BUGS.md` | – |
-| 2a | SVG-B3 | *Bug:* `nameOf` disagrees with the accessible name and reads `data-name` | – | – | – | WC-N9 | `mmr/packages/svg-painter/1-BUGS.md` | – |
-| 3 | SVG-N3 | Panel seam: `PainterController`, `reveal`, `PainterPanel` | 3 | 3 | 2 | SVG-B2 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 4 | SVG-N1 | Text tool (was WC-N7) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 5 | SVG-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 7 | SVG-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
-| 8 | SVG-N9 | Inspector style section | 3 | 3 | 1 | SVG-N8, SVG-N2 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 9 | SVG-N7 | `<mmr-svg-attributes>`: view, add and edit attributes | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
-| 10 | SVG-N5 | `<mmr-svg-layers>`: the drawing as a tree, with rename | 3 | 4 | 1 | SVG-N3, SVG-N4, SVG-B3 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
-| 11 | SVG-N6 | Reorder and regroup in the tree | 3 | 3 | 1 | SVG-N5 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 12 | SVG-N10 | `<mmr-svg-editor>` shell and menubar | 3 | 4 | 1 | SVG-N5, SVG-N7, SVG-N8 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
-| 13 | SVG-N11 | Open, new, save and place image | 3 | 4 | 1 | SVG-N10 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
-| 14 | SVG-N12 | `<mmr-svg-source>`: editable markup | 3 | 3 | 1 | SVG-N3, SVG-N11 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 15 | SVG-N13 | Rulers | 3 | 2 | 1 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 16 | SVG-N14 | Guides that moves snap to | 3 | 2 | 1 | SVG-N13 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 17 | SVG-N15 | Path-data utility (`d` and `points`) | 2 | 2 | 1 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 18 | SVG-N20 | Convert to path | 2 | 2 | 1 | SVG-N15 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 19 | SVG-N16 | Polyline and polygon tools | 3 | 3 | 1 | SVG-N15 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 20 | SVG-N17 | Freehand pencil | 3 | 3 | 1 | SVG-N15 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| 21 | SVG-N18 | Node editing | 5 | 4 | 1 | SVG-N15 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value; effort |
-| 22 | SVG-N19 | Pen tool (Bézier) | 4 | 3 | 1 | SVG-N18 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | effort |
-| 23 | SVG-N21 | Gradient editor | 4 | 3 | 1 | SVG-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | effort |
-| 24 | SVG-N22 | Symbols: make, detach, insert | 3 | 3 | 1 | SVG-N10 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
-| – | SVG-N23 | Standalone undo | 3 | 3 | 1 | SVG-N10 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | Deferred by the owner (2026-10-17) |
+| 2 | SVG-B2 | *Bug:* grouping a selection outside the scope throws | – | – | – | WC-N9 | done, `mmr` `9d105cc` | – |
+| 2a | SVG-B3 | *Bug:* `nameOf` disagrees with the accessible name and reads `data-name` | – | – | – | WC-N9 | done, `mmr` `3e477ba` | – |
+| 3 | SVG-N3 | Panel seam: `CanvasController`, `reveal`, `CanvasPanel` | 3 | 3 | 2 | SVG-B2 | done, `mmr` `547b19d`, `0870a9f` | – |
+| 4 | SVE-N1 | Text tool (was WC-N7) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 5 | SVE-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | done, `mmr` `ff56600` | – |
+| 7 | SVE-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
+| 8 | SVE-N9 | Inspector style section | 3 | 3 | 1 | SVE-N8, SVE-N2 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 9 | SVE-N7 | `<mmr-svg-attributes>`: view, add and edit attributes | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
+| 10 | SVG-N5 | `<mmr-svg-layers>`: the drawing as a tree, with rename | 3 | 4 | 1 | SVG-N3, SVG-N4, SVG-B3 | done, `mmr` `6b95b73` | value |
+| 11 | SVE-N6 | Reorder and regroup in the tree | 3 | 3 | 1 | SVG-N5 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 12 | SVE-N10 | `<mmr-svg-editor>` shell and menubar | 3 | 4 | 1 | SVG-N5, SVE-N7, SVE-N8 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
+| 13 | SVE-N11 | Open, new, save and place image | 3 | 4 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
+| 14 | SVE-N12 | `<mmr-svg-source>`: editable markup | 3 | 3 | 1 | SVG-N3, SVE-N11 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 15 | SVE-N13 | Rulers | 3 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 16 | SVE-N14 | Guides that moves snap to | 3 | 2 | 1 | SVE-N13 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 17 | SVE-N15 | Path-data utility (`d` and `points`) | 2 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 18 | SVE-N20 | Convert to path | 2 | 2 | 1 | SVE-N15 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 19 | SVE-N16 | Polyline and polygon tools | 3 | 3 | 1 | SVE-N15 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 20 | SVE-N17 | Freehand pencil | 3 | 3 | 1 | SVE-N15 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 21 | SVE-N18 | Node editing | 5 | 4 | 1 | SVE-N15 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value; effort |
+| 22 | SVE-N19 | Pen tool (Bézier) | 4 | 3 | 1 | SVE-N18 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | effort |
+| 23 | SVE-N21 | Gradient editor | 4 | 3 | 1 | SVE-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | effort |
+| 24 | SVE-N22 | Symbols: make, detach, insert | 3 | 3 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| – | SVE-N23 | Standalone undo | 3 | 3 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | Deferred by the owner (2026-10-17) |
 
-Rulers and guides (15, 16) depend only on the split, so they can be built earlier. Look at SVG-A1 again after node editing (21): that is where it becomes clear how to cut the class.
+Rulers and guides (15, 16) depend only on the split, so they can be built earlier. SVG-A1 was resolved by the split of 2026-10-18 rather than after node editing. SVE-N24 (a picked draw tool can't draw from the keyboard) came from the canvas's review and is in the editor's file too.
 
 ## The items
 
-Paths are in `packages/svg-painter/src` after the split. Before it they are in `packages/web-components/src/components/svg-painter`. The line numbers are from `mmr` `HEAD` on 2026-10-17.
+Paths are in `packages/svg-painter/src` after the first split, now `packages/svg-canvas/src` and, for the editor's tools, `packages/svg-editor/src`. Before it they are in `packages/web-components/src/components/svg-painter`. The line numbers are from `mmr` `HEAD` on 2026-10-17.
 
 ### Step 1: the split (WC-N9)
 
@@ -100,8 +108,8 @@ Everything that other elements use stays in web-components.
 `defineMmrElements`' core becomes a helper that `@mmr/svg-painter`'s `defineSvgPainter` shares, and @mmr/document imports `@mmr/svg-painter/define`. The tag name is unchanged.
 
 The items carried with it:
-- WC-N7 becomes SVG-N1.
-- WC-N8 becomes SVG-N2.
+- WC-N7 becomes SVE-N1.
+- WC-N8 becomes SVE-N2.
 - WC-A5 becomes SVG-A1.
 - Every item below goes into the new package's review files.
 
@@ -141,7 +149,7 @@ The items carried with it:
 
 ### Phase 1: drawing and style
 
-- **SVG-N1. Text tool (S)** and **SVG-N2. Stroke width (S):** carried as written in WC-N7 and WC-N8.
+- **SVE-N1. Text tool (S)** and **SVE-N2. Stroke width (S):** carried as written in WC-N7 and WC-N8.
 - **SVG-N4. Hide and lock (S).**
   - A `hide` command toggles `visibility="hidden"`. Visibility keeps the bounding box; `display` would not.
   - Click-through is relabelled "Lock".
@@ -155,19 +163,19 @@ The items carried with it:
   - A row whose name comes from `aria-labelledby` can't be renamed in the tree, since the name is the text of other elements.
   - A click calls `reveal`, and Shift or Mod extends the selection.
   - Each row has hide and lock toggles. Delete runs `run("delete")`.
-- **SVG-N6. Reorder in the tree (M).**
+- **SVE-N6. Reorder in the tree (M).**
   - Alt+↑/↓ moves an element by one sibling.
   - Dragging with `followPointer` moves it between rows or into a group. `applyTransformMatrix(el, userToUser(old, new))` keeps it where it is drawn.
   - Each move is one "z-order" change.
-- **SVG-N7. `<mmr-svg-attributes for>` (M).**
+- **SVE-N7. `<mmr-svg-attributes for>` (M).**
   - A name and value table for the primary selection, or for the scope or root `<svg>` when nothing is selected. Rows can be added and removed.
   - Each commit is one "attribute" change.
   - Each write is checked by parsing `<tag name="value"/>` with `parseSvgElement`; whatever the sanitizer removes is refused. The table is read-only where `canSanitize()` is false.
   - Renaming an `id` rewrites its references through an exported `renameReferences` (tools/references.ts).
-- **SVG-N8. `<mmr-svg-inspector for>`: geometry (M).**
+- **SVE-N8. `<mmr-svg-inspector for>`: geometry (M).**
   - x, y, w and h of the selection's union box, measured with `calculateClientSvgBBox` as `align` does, and written through `setSelectionBox`. Also the rotation.
   - With nothing selected it shows the canvas width, height and viewBox (`setCanvasSize`).
-- **SVG-N9. Inspector style (M).**
+- **SVE-N9. Inspector style (M).**
   - `setPresentation(name, value | null)`: a general `setPaintOf` that also drops the inline style of the same name.
   - Controls:
     - fill, stroke, opacity and stroke width
@@ -176,61 +184,61 @@ The items carried with it:
 
 ### Phase 3: document
 
-- **SVG-N10. `<mmr-svg-editor>` (M).**
+- **SVE-N10. `<mmr-svg-editor>` (M).**
   - A CSS grid: the tree on the left, the inspector and attributes on the right, and the source at the bottom.
   - A `role=menubar`:
     - File and View come from the editor's own `Command<SvgEditor>[]`.
     - The other menus come from the painter's `commandGroups`, opened with `ContextMenu.show`. tools/menu.ts exports an item builder for this.
-- **SVG-N11. Open, new, save, place image (M).**
+- **SVE-N11. Open, new, save, place image (M).**
   - **Open:** `parseSvgElement` replaces the painter's `<svg>` element in one "open" change. That is two operations, well under `DomHistory`'s 1000.
   - **New:** works the same way.
   - **Save and Save as:** `saveFilePicker` and `writeFile` (`@mmr/common/download`), falling back to `downloadSvg`.
   - **Place image:** `fromFiles`, then a new `painter.insertFiles`.
   - **Shortcuts:** these are menu entries. Mod+O and Mod+S work only while the editor has focus, so they don't take a document page's save.
-- **SVG-N12. `<mmr-svg-source for>` (M).**
+- **SVE-N12. `<mmr-svg-source for>` (M).**
   - A textarea holding `serializeSvg` of the selection, or of the drawing when nothing is selected.
   - Apply sanitizes the text and replaces what it shows in one "source" change, then calls `reveal` on the result.
   - It is read-only for a selection that holds a foreignObject.
 
 ### Phase 4: precision
 
-- **SVG-N13. Rulers (M).**
+- **SVE-N13. Rulers (M).**
   - A `rulers` attribute (added to the manifest) and `tools/rulers.ts`, drawn in user units through `userToOverlay`, as `paintDropSnapLines` draws.
   - They redraw on `setView` and when the host resizes.
-- **SVG-N14. Guides (M).**
+- **SVE-N14. Guides (M).**
   - Dragging from a ruler makes a guide; dragging it back onto the ruler removes it.
   - The property is named `rulerGuides`, because `guides` is the snap overlay (:1988). Guides last only for the visit and are not saved.
   - They are added to `measureSnapTargets()` (:958).
 
 ### Phase 5: paths
 
-- **SVG-N15. `utility/path-data.ts` (S).**
+- **SVE-N15. `utility/path-data.ts` (S).**
   - Parses `d` into absolute M, L, C, Q, A and Z, writes it back, and parses `points`.
   - Extends the jsdom `getBBox` polyfill to ellipse, polyline, polygon and path.
-- **SVG-N16. Polyline and polygon (M).**
+- **SVE-N16. Polyline and polygon (M).**
   - `tools/poly.ts`: a click adds a point; a double-click or Enter finishes; Backspace removes the last point; Escape cancels.
   - `drawTool` widens to `DrawKind`, and `handleMouseDown` (:1383) routes presses by kind.
-- **SVG-N17. Freehand (M).** `tools/freehand.ts` simplifies the stroke with Ramer–Douglas–Peucker into a `<path>`.
-- **SVG-N18. Node editing (L).**
+- **SVE-N17. Freehand (M).** `tools/freehand.ts` simplifies the stroke with Ramer–Douglas–Peucker into a `<path>`.
+- **SVE-N18. Node editing (L).**
   - `tools/node-edit.ts` with an `edit-nodes` command (Enter, F2 or double-click).
   - Anchors and handles can be dragged, with snapping. Delete removes an anchor. A double-click on a segment splits it.
   - Arcs can be edited only at their end points.
-- **SVG-N19. Pen tool (L).** `tools/pen.ts` draws cubic Béziers and reuses the dots of SVG-N18.
-- **SVG-N20. Convert to path (S).** For rect, circle, ellipse, line, polyline and polygon. Text is not converted.
+- **SVE-N19. Pen tool (L).** `tools/pen.ts` draws cubic Béziers and reuses the dots of SVE-N18.
+- **SVE-N20. Convert to path (S).** For rect, circle, ellipse, line, polyline and polygon. Text is not converted.
 
 ### Phase 6: defs
 
-- **SVG-N21. Gradient editor (L).**
+- **SVE-N21. Gradient editor (L).**
   - Fill and stroke each get a type: none, colour, linear or radial.
   - The gradient goes in `<defs>` through a shared `tools/defs.ts`, built from `defsOf` (mask.ts:42) and `uniqueId`.
   - There is a list of stops and an angle for linear gradients.
   - Copy and paste already carry referenced defs (references.ts).
-- **SVG-N22. Symbols (M).**
+- **SVE-N22. Symbols (M).**
   - Make symbol moves the selection into `<defs><symbol>` and leaves a `<use>` in its place.
   - Detach replaces a `<use>` with copies made by `freshCopies`.
   - The menubar gets Insert ▸ Symbol.
   - This replaces the old carried WC-N14.
-- **SVG-N23. Standalone undo, deferred.**
+- **SVE-N23. Standalone undo, deferred.**
   - The shell builds a `DomHistory` with the ignore rules of `undoHistoryHook` and adds Edit ▸ Undo and Redo.
   - Built when the owner takes it up.
 
