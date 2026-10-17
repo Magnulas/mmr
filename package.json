@@ -13,6 +13,7 @@
     "mmr",
     "mmr/packages/common",
     "mmr/packages/data-formula",
+    "mmr/packages/data-transfer",
     "mmr/packages/dom-undo-history",
     "mmr/packages/formula-editor",
     "mmr/packages/shared-page",

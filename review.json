@@ -5,6 +5,7 @@
     "@mmr/document",
     "@mmr/common",
     "@mmr/data-formula",
+    "@mmr/data-transfer",
     "@mmr/formula-editor",
     "@mmr/dom-undo-history",
     "@mmr/shared-page",
