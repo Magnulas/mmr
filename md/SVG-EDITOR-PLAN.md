@@ -19,6 +19,7 @@ The painter already has about half of this (see `mmr/packages/web-components/doc
 - **Panels and a shell.**
   - The tree, attributes, inspector and source panels are separate elements. Each binds to a painter with `for="id"` or a `painter` property, and each works on its own, for example in a character sheet.
   - A thin `<mmr-svg-editor>` lays the panels out with a menubar.
+  - **Their own package (owner, 2026-10-17, from the package's first review):** the panels, the editor shell and the file handling go to `@mmr/svg-editor` (`mmr/packages/svg-editor`), which depends on `@mmr/svg-painter`. The painter keeps the canvas tools and the seam the panels bind to (`PainterController`, `reveal`). This is SVG-N26, built before the panels.
   - Each canvas tool is its own `tools/*.ts` with a narrow interface, so the painter class gains only delegates (SVG-A1, which was WC-A5).
 - **Undo is deferred.** It will be revisited later, and must build on `@mmr/dom-undo-history`'s `DomHistory` (SVG-N23).
   - Every edit is a `domChange`, so in an @mmr/document page undo keeps working through `undoHistoryHook`.
@@ -39,6 +40,7 @@ The painter already has about half of this (see `mmr/packages/web-components/doc
   - A rename writes `aria-label` when the element has one, since that is the name in effect, and otherwise the `<title>` child.
 - **Opening a file drops its `<style>`.** The sanitizer's configuration removes it, so files styled by CSS classes lose that look. This is accepted and written in the docs.
 - **In scope:** open, new and save; an editable source view; rulers and guides; a gradient editor.
+- **The painter's words and states move into `@mmr/svg-painter`** (owner, 2026-10-17): SVG-A4, with its own `localize` that passes the other keys on to `@mmr/web-components`'. This replaces the split's choice of keeping them in web-components.
 
 **Scales, 1–5**, as in [NEW-FEATURES-PLAN.md](NEW-FEATURES-PLAN.md):
 
