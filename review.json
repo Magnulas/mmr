@@ -9,6 +9,7 @@
     "@mmr/formula-editor",
     "@mmr/dom-undo-history",
     "@mmr/shared-page",
+    "@mmr/svg-painter",
     "@mmr/web-components"
   ],
   "notes": "`lib/` is build output: rebuild it once at the end with `npx tsx pack/build-lib.ts`. Sheets are tested in Playwright against `pack/dev.ts`. A sheet's layout is checked by screenshots of the served sheet."

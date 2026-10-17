@@ -93,7 +93,7 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 76 | DOC-N8 | Document-level accessibility: focus after Restore, keyboard move | 3 | 3 | 2 | REQ-WC-P9, DOC-N3 (soft) | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 77 | SP-N13 | Share a whole document in a sandboxed iframe | 5 | 4 | 5 | SP SEC5 decision, DOC A9 (existing review item) | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value; effort; risk; Owner decision; not a review item |
 | 78 | ED-N13 | Editing formulas in a shared sheet holds the editor's changes back from peers | 3 | 3 | 2 | – | `mmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md` | Owner's design (2026-10-09, from SP-S16); TODO: plan holding back only what the edited formulas reach |
-| 79 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter`; first step of [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md) | 4 | 3 | 3 | – | `mmr/packages/web-components/8-NEW-FEATURES.md` | risk; owner chose it (2026-10-17) |
+| 79 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter`; first step of [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md) | 4 | 3 | 3 | – | done, `mmr` `0b2696a` | risk; owner chose it (2026-10-17) |
 
 ## Notes per feature
 

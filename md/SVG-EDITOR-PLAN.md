@@ -52,32 +52,32 @@ The painter already has about half of this (see `mmr/packages/web-components/doc
 
 | # | ID | Feature | E | V | R | Depends on | Where | Flags |
 |--:|----|---------|:-:|:-:|:-:|------------|-------|-------|
-| 1 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter` | 4 | 3 | 3 | – | `mmr/packages/web-components/8-NEW-FEATURES.md` | risk; owner chose it (2026-10-17) |
-| 2 | SVG-B2 | *Bug:* grouping a selection outside the scope throws | – | – | – | WC-N9 | `1-BUGS.md` of the new package | – |
-| 2a | SVG-B3 | *Bug:* `nameOf` disagrees with the accessible name and reads `data-name` | – | – | – | WC-N9 | `1-BUGS.md` of the new package | – |
-| 3 | SVG-N3 | Panel seam: `PainterController`, `reveal`, `PainterPanel` | 3 | 3 | 2 | SVG-B2 | carried by WC-N9 | – |
-| 4 | SVG-N1 | Text tool (was WC-N7) | 1 | 2 | 1 | WC-N9 | carried by WC-N9 | – |
-| 5 | SVG-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | carried by WC-N9 | – |
-| 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | carried by WC-N9 | – |
-| 7 | SVG-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | carried by WC-N9 | value |
-| 8 | SVG-N9 | Inspector style section | 3 | 3 | 1 | SVG-N8, SVG-N2 | carried by WC-N9 | – |
-| 9 | SVG-N7 | `<mmr-svg-attributes>`: view, add and edit attributes | 3 | 4 | 1 | SVG-N3 | carried by WC-N9 | value |
-| 10 | SVG-N5 | `<mmr-svg-layers>`: the drawing as a tree, with rename | 3 | 4 | 1 | SVG-N3, SVG-N4, SVG-B3 | carried by WC-N9 | value |
-| 11 | SVG-N6 | Reorder and regroup in the tree | 3 | 3 | 1 | SVG-N5 | carried by WC-N9 | – |
-| 12 | SVG-N10 | `<mmr-svg-editor>` shell and menubar | 3 | 4 | 1 | SVG-N5, SVG-N7, SVG-N8 | carried by WC-N9 | value |
-| 13 | SVG-N11 | Open, new, save and place image | 3 | 4 | 1 | SVG-N10 | carried by WC-N9 | value |
-| 14 | SVG-N12 | `<mmr-svg-source>`: editable markup | 3 | 3 | 1 | SVG-N3, SVG-N11 | carried by WC-N9 | – |
-| 15 | SVG-N13 | Rulers | 3 | 2 | 1 | WC-N9 | carried by WC-N9 | – |
-| 16 | SVG-N14 | Guides that moves snap to | 3 | 2 | 1 | SVG-N13 | carried by WC-N9 | – |
-| 17 | SVG-N15 | Path-data utility (`d` and `points`) | 2 | 2 | 1 | WC-N9 | carried by WC-N9 | – |
-| 18 | SVG-N20 | Convert to path | 2 | 2 | 1 | SVG-N15 | carried by WC-N9 | – |
-| 19 | SVG-N16 | Polyline and polygon tools | 3 | 3 | 1 | SVG-N15 | carried by WC-N9 | – |
-| 20 | SVG-N17 | Freehand pencil | 3 | 3 | 1 | SVG-N15 | carried by WC-N9 | – |
-| 21 | SVG-N18 | Node editing | 5 | 4 | 1 | SVG-N15 | carried by WC-N9 | value; effort |
-| 22 | SVG-N19 | Pen tool (Bézier) | 4 | 3 | 1 | SVG-N18 | carried by WC-N9 | effort |
-| 23 | SVG-N21 | Gradient editor | 4 | 3 | 1 | SVG-N9 | carried by WC-N9 | effort |
-| 24 | SVG-N22 | Symbols: make, detach, insert | 3 | 3 | 1 | SVG-N10 | carried by WC-N9 | – |
-| – | SVG-N23 | Standalone undo | 3 | 3 | 1 | SVG-N10 | carried by WC-N9 | Deferred by the owner (2026-10-17) |
+| 1 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter` | 4 | 3 | 3 | – | done, `mmr` `0b2696a` | risk; owner chose it (2026-10-17) |
+| 2 | SVG-B2 | *Bug:* grouping a selection outside the scope throws | – | – | – | WC-N9 | `mmr/packages/svg-painter/1-BUGS.md` | – |
+| 2a | SVG-B3 | *Bug:* `nameOf` disagrees with the accessible name and reads `data-name` | – | – | – | WC-N9 | `mmr/packages/svg-painter/1-BUGS.md` | – |
+| 3 | SVG-N3 | Panel seam: `PainterController`, `reveal`, `PainterPanel` | 3 | 3 | 2 | SVG-B2 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 4 | SVG-N1 | Text tool (was WC-N7) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 5 | SVG-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 7 | SVG-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
+| 8 | SVG-N9 | Inspector style section | 3 | 3 | 1 | SVG-N8, SVG-N2 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 9 | SVG-N7 | `<mmr-svg-attributes>`: view, add and edit attributes | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
+| 10 | SVG-N5 | `<mmr-svg-layers>`: the drawing as a tree, with rename | 3 | 4 | 1 | SVG-N3, SVG-N4, SVG-B3 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
+| 11 | SVG-N6 | Reorder and regroup in the tree | 3 | 3 | 1 | SVG-N5 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 12 | SVG-N10 | `<mmr-svg-editor>` shell and menubar | 3 | 4 | 1 | SVG-N5, SVG-N7, SVG-N8 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
+| 13 | SVG-N11 | Open, new, save and place image | 3 | 4 | 1 | SVG-N10 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value |
+| 14 | SVG-N12 | `<mmr-svg-source>`: editable markup | 3 | 3 | 1 | SVG-N3, SVG-N11 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 15 | SVG-N13 | Rulers | 3 | 2 | 1 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 16 | SVG-N14 | Guides that moves snap to | 3 | 2 | 1 | SVG-N13 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 17 | SVG-N15 | Path-data utility (`d` and `points`) | 2 | 2 | 1 | WC-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 18 | SVG-N20 | Convert to path | 2 | 2 | 1 | SVG-N15 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 19 | SVG-N16 | Polyline and polygon tools | 3 | 3 | 1 | SVG-N15 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 20 | SVG-N17 | Freehand pencil | 3 | 3 | 1 | SVG-N15 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| 21 | SVG-N18 | Node editing | 5 | 4 | 1 | SVG-N15 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | value; effort |
+| 22 | SVG-N19 | Pen tool (Bézier) | 4 | 3 | 1 | SVG-N18 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | effort |
+| 23 | SVG-N21 | Gradient editor | 4 | 3 | 1 | SVG-N9 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | effort |
+| 24 | SVG-N22 | Symbols: make, detach, insert | 3 | 3 | 1 | SVG-N10 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | – |
+| – | SVG-N23 | Standalone undo | 3 | 3 | 1 | SVG-N10 | `mmr/packages/svg-painter/8-NEW-FEATURES.md` | Deferred by the owner (2026-10-17) |
 
 Rulers and guides (15, 16) depend only on the split, so they can be built earlier. Look at SVG-A1 again after node editing (21): that is where it becomes clear how to cut the class.
 
@@ -87,7 +87,7 @@ Paths are in `packages/svg-painter/src` after the split. Before it they are in `
 
 ### Step 1: the split (WC-N9)
 
-The full item is in [mmr/packages/web-components/8-NEW-FEATURES.md](../mmr/packages/web-components/8-NEW-FEATURES.md). It moves:
+Done in `mmr` `0b2696a` (2026-10-17); the commit message says what moved and why. It moved:
 - the painter;
 - the two utilities that only the painter uses (`geometry.ts`, `math.ts`);
 - its selection event and its manifest entries;
