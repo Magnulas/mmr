@@ -92,17 +92,15 @@ mmr-dynamic-grid:not(:state(dragover))::part(placeholder) {
         rgba(46, 139, 69, 0.2);
 }
 
-/*Style the dragged over cell*/
 mmr-dynamic-grid::part(cell):state(dragover) {
     background-color: var(--mmr-shade, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)))
 }
 
-/*Style the grid when drop focus is on the grid*/
 mmr-dynamic-grid:state(dragover) {
     background-color: var(--mmr-shade, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)))
 }
 
-/*Style the cell when dragging focus is on the the grid*/
+/*Style the cells while a drop would go to the grid itself, between them*/
 mmr-dynamic-grid:state(dragover)::part(cell) {
     background-color: color-mix(in srgb, Canvas 10%, transparent);
 }
@@ -112,7 +110,7 @@ mmr-dynamic-grid {
     padding-left: 10px;
     padding-right: 10px;
 }
-/*A locked item of a block or a table shows it (P-GRID-1); a locked grid cell draws its own lock in its corner*/
+/*A locked item of a block or a table shows it; a locked grid cell draws its own lock in its corner*/
 mmr-block > [mmr-locked],
 mmr-table [mmr-locked] {
     outline: 1px dashed color-mix(in srgb, CanvasText 35%, transparent);
@@ -133,7 +131,7 @@ mmr-dynamic-grid::part(cell):state(locked) {
     }
 }
 
-/*What a drop onto an embed would do (P-EMBED-3): the badge of the grid, and a chain for a link*/
+/*What a drop onto an embed would do: the badge of the grid, and a chain for a link*/
 mmr-embed:state(dragover) {
     background-image: var(--mmr-drop-action-badge);
     background-repeat: no-repeat;
@@ -145,7 +143,7 @@ mmr-embed:state(dragover) {
     --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M10 14a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1M14 10a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1' fill='none' stroke='%232f57c9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
-/*A dropped file still being read (P-DT-1): a shimmering block the size the element will take*/
+/*A dropped file still being read: a shimmering block the size the element will take*/
 [data-mmr-loading] {
     min-width: 50px;
     min-height: 50px;
@@ -195,7 +193,7 @@ mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-h
     }
 }
 
-/*Nothing of the editing chrome goes to paper (P-X-1)*/
+/*Nothing of the editing chrome goes to paper*/
 @media print {
     mmr-dynamic-grid::part(placeholder),
     mmr-block::part(placeholder),
