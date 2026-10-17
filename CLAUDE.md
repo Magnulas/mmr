@@ -1,3 +1,1 @@
-# CLAUDE.md
-
-Read @mmr/CLAUDE.md
+@mmr/.claude/CLAUDE.md
