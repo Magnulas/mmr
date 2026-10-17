@@ -21,7 +21,7 @@
         <template id="ob-high" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="let t = sum points in if t < 0 then 0 else floor(t / 4)" data-fx-into-value="closest(.ob-dice)@dataset.points" data-fx-weight-value="4"></template>
 <template id="ob-low" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="let t = sum points in if t < 0 then t else mod(t, 4)" data-fx-into-value="closest(.ob-dice)@dataset.points"></template>
 <mmr-resize-handle class="character-sheet-header" slot="slot2">
-    <mmr-svg-painter label="Porträtt" snapx="20" snapy="20" snaprotate="10">
+    <mmr-svg-canvas label="Porträtt" snapx="20" snapy="20" snaprotate="10">
         <svg viewBox="0 0 312 406">
             <defs>
                 <radialGradient id="fadeGradient" cx="50%" cy="50%" r="50%">
@@ -52,7 +52,7 @@
                 </div>
             </foreignObject>
         </svg>
-    </mmr-svg-painter>
+    </mmr-svg-canvas>
 </mmr-resize-handle>
 <mmr-resize-handle draggable="true" slot="slot3">
     <details open="" class="section">

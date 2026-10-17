@@ -23,8 +23,8 @@ const policy = (directives: Record<string, readonly string[]>) =>
 
 /**
  * A character sheet's policy. Styles allow inline, for the runtime's `<style>` elements and the sheets' `style`
- * attributes. Pictures, media and embeds come from any https address, `data:` and `blob:` as mmr-embed and the
- * painter make them, and `file:` for a sheet opened from disk; the connections are those, the wasm and signalling.
+ * attributes. Pictures, media and embeds come from any https address, `data:` and `blob:` as mmr-embed and
+ * mmr-svg-canvas make them, and `file:` for a sheet opened from disk; the connections are those, the wasm and signalling.
  */
 export function sheetPolicy({ libRoots, samplesRoots }: SheetRoots): string {
     const media = [...samplesRoots, 'https:', 'data:', 'blob:', 'file:']

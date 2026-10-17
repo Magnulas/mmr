@@ -18,7 +18,7 @@
 </head>
 <body spellcheck="false">
     <mmr-dynamic-grid id="character-sheet">
-        <mmr-svg-painter class="character-sheet-header" resize-mode="scale" label="Portrait" snapx="20" snapy="20" snaprotate="10" slot="slot1">
+        <mmr-svg-canvas class="character-sheet-header" resize-mode="scale" label="Portrait" snapx="20" snapy="20" snaprotate="10" slot="slot1">
     <svg viewBox="0 0 312 404" width="312" height="404">
         <defs>
             <mask id="2cc169cb-67ed-460f-84cd-bf285bf8011c">
@@ -35,7 +35,7 @@
         <image width="260" height="113" transform="matrix(1, 0, 0, 1, 26, 250)" style="pointer-events: none;" href="https://magnulas.github.io/mmr/samples/docs/rpg/Mutant-Chronicles-III/assets/images/logo.webp">
         </image>
     </svg>
-</mmr-svg-painter>
+</mmr-svg-canvas>
 <details open="" slot="slot1">
     <summary>
         <h2>Character</h2>
@@ -312,7 +312,7 @@
                 </mmr-state-counter>
             </div>
         </div>
-        <mmr-svg-painter label="Hit locations" snapx="20" snapy="20" snaprotate="10">
+        <mmr-svg-canvas label="Hit locations" snapx="20" snapy="20" snaprotate="10">
             <svg width="400" height="550">
                 <title>Hit locations</title>
                 <image href="https://magnulas.github.io/mmr/samples/docs/rpg/Mutant-Chronicles-III/assets/images/body.webp" width="400" height="550">
@@ -504,7 +504,7 @@
                     </foreignObject>
                 </svg>
             </svg>
-        </mmr-svg-painter>
+        </mmr-svg-canvas>
     </div>
 </details>
 <mmr-resize-handle draggable="true" slot="slot4">

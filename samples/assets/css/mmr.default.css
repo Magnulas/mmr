@@ -50,7 +50,7 @@ mmr-resize-handle:has(mmr-resize-handle:last-child)::part(top) {
     display: none;
 }
 
-mmr-resize-handle>mmr-svg-painter:only-child {
+mmr-resize-handle>mmr-svg-canvas:only-child {
     width: 100%;
 }
 
@@ -183,12 +183,12 @@ mmr-embed:state(dragover) {
 /*The colour tokens (--mmr-accent, --mmr-accent-text, --mmr-drop-fill, --mmr-focus-ring, --mmr-shade, --mmr-danger) have
 their light-dark() defaults in the components (utility/theme.ts), so a page themes them all on :root, and picks the
 scheme with color-scheme. The drop badges and the blocked-drop stripes are images, and keep their colours.*/
-mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-handle, mmr-rotation-handle, mmr-state-counter, mmr-context-menu {
+mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-canvas, mmr-resize-handle, mmr-rotation-handle, mmr-state-counter, mmr-context-menu {
     --mmr-handle-size: 8px;
 }
 
 @media (pointer: coarse) {
-    mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-handle {
+    mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-canvas, mmr-resize-handle {
         --mmr-handle-size: 20px;
     }
 }
@@ -198,9 +198,9 @@ mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-painter, mmr-resize-h
     mmr-dynamic-grid::part(placeholder),
     mmr-block::part(placeholder),
     mmr-table::part(placeholder),
-    mmr-svg-painter::part(overlay),
-    mmr-svg-painter::part(toolbar),
-    mmr-svg-painter::part(status),
+    mmr-svg-canvas::part(overlay),
+    mmr-svg-canvas::part(toolbar),
+    mmr-svg-canvas::part(status),
     mmr-embed::part(empty) {
         display: none !important;
     }

@@ -72,7 +72,7 @@ Every path into the submodule is in `pack/mmr-paths.js`.
 | The loader every sheet runs (`lib/mmr.documents.js`) | the entry of kind `loader`, `src/mmr.document.ts` |
 | The code the scripts share, the formula engine and its wasm among it | hash-named chunks beside them; one script references the wasm, which `npm run validate` checks |
 | The components' stylesheet | `defaultStyleSheet`, copied to `samples/assets/css/mmr.default.css` |
-| The elements the sheets use | `mmr-dynamic-grid`, `mmr-resize-handle`, `mmr-table`, `mmr-block`, `mmr-state-counter`, `mmr-embed`, `mmr-svg-painter` |
+| The elements the sheets use | `mmr-dynamic-grid`, `mmr-resize-handle`, `mmr-table`, `mmr-block`, `mmr-state-counter`, `mmr-embed`, `mmr-svg-canvas` |
 | The attributes the sheets use | `data-fx-sel-*` / `data-fx-expr-*` for `value`, `checked`, `hidden`, `max` and `text`; `data-fx-use` where a field shares one of them, see `html/000 formler.html` |
 
 ## Licence

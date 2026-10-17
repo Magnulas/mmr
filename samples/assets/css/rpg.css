@@ -131,7 +131,7 @@ stays outside them, and so above them all*/
     }
 
     /*The portrait header: the game's size in px, shrunk to the cell on a screen narrower than that, with the
-    height following the width so the painter's canvas keeps its shape. The grid measures its cells by their
+    height following the width so the canvas's drawing keeps its shape. The grid measures its cells by their
     content, so the size must not depend on the cell's own: 100% is the one dependence, and it only ever shrinks*/
     .character-sheet-header {
         width: min(calc(var(--rpg-header-width) * 1px), 100%);

@@ -334,9 +334,9 @@
         padding: 10px;
     }
 
-    /*The painter sizes its canvas to its host (resize-mode "extend"), and a host sized by that canvas would grow
-    without end; the diagram's painter gets the canvas's own size instead*/
-    #hit-location mmr-svg-painter {
+    /*The canvas sizes its svg to its host (resize-mode "extend"), and a host sized by that svg would grow
+    without end; the diagram's canvas gets the svg's own size instead*/
+    #hit-location mmr-svg-canvas {
         width: 400px;
         height: 550px;
     }

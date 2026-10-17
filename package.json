@@ -18,7 +18,7 @@
     "mmr/packages/formula-editor",
     "mmr/packages/shared-page",
     "mmr/packages/story-tools",
-    "mmr/packages/svg-painter",
+    "mmr/packages/svg-canvas",
     "mmr/packages/web-components"
   ],
   "scripts": {
