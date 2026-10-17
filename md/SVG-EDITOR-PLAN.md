@@ -31,10 +31,12 @@ The painter already has about half of this (see `mmr/packages/web-components/doc
   - In the tree it is a leaf.
   - The attributes panel edits only its own attributes.
   - The source view is read-only when the selection holds one.
-- **No rename.**
-  - Tree rows are labelled from the element itself: the tag name and `#id`.
-  - Nothing new reads `<title>`.
-  - How the existing `nameOf` names elements is an open question in [QUESTIONS-FOR-OWNER.md](QUESTIONS-FOR-OWNER.md).
+- **Names are SVG's accessible names.**
+  - An element is named by `aria-labelledby`, then `aria-label`, then its own `<title>` child: the order of SVG-AAM. This is a `<title>` inside the element, not the page's `<title>` in `<head>`.
+  - SVG has no `name` attribute.
+  - The non-standard `data-name` is dropped (SVG-B3). No sheet uses it.
+  - Tree rows show `nameOf`, so they match what the painter announces.
+  - A rename writes `aria-label` when the element has one, since that is the name in effect, and otherwise the `<title>` child.
 - **Opening a file drops its `<style>`.** The sanitizer's configuration removes it, so files styled by CSS classes lose that look. This is accepted and written in the docs.
 - **In scope:** open, new and save; an editable source view; rulers and guides; a gradient editor.
 
@@ -52,6 +54,7 @@ The painter already has about half of this (see `mmr/packages/web-components/doc
 |--:|----|---------|:-:|:-:|:-:|------------|-------|-------|
 | 1 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter` | 4 | 3 | 3 | – | `mmr/packages/web-components/8-NEW-FEATURES.md` | risk; owner chose it (2026-10-17) |
 | 2 | SVG-B2 | *Bug:* grouping a selection outside the scope throws | – | – | – | WC-N9 | `1-BUGS.md` of the new package | – |
+| 2a | SVG-B3 | *Bug:* `nameOf` disagrees with the accessible name and reads `data-name` | – | – | – | WC-N9 | `1-BUGS.md` of the new package | – |
 | 3 | SVG-N3 | Panel seam: `PainterController`, `reveal`, `PainterPanel` | 3 | 3 | 2 | SVG-B2 | carried by WC-N9 | – |
 | 4 | SVG-N1 | Text tool (was WC-N7) | 1 | 2 | 1 | WC-N9 | carried by WC-N9 | – |
 | 5 | SVG-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | carried by WC-N9 | – |
@@ -59,7 +62,7 @@ The painter already has about half of this (see `mmr/packages/web-components/doc
 | 7 | SVG-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | carried by WC-N9 | value |
 | 8 | SVG-N9 | Inspector style section | 3 | 3 | 1 | SVG-N8, SVG-N2 | carried by WC-N9 | – |
 | 9 | SVG-N7 | `<mmr-svg-attributes>`: view, add and edit attributes | 3 | 4 | 1 | SVG-N3 | carried by WC-N9 | value |
-| 10 | SVG-N5 | `<mmr-svg-layers>`: the drawing as a tree | 3 | 4 | 1 | SVG-N3, SVG-N4 | carried by WC-N9 | value |
+| 10 | SVG-N5 | `<mmr-svg-layers>`: the drawing as a tree, with rename | 3 | 4 | 1 | SVG-N3, SVG-N4, SVG-B3 | carried by WC-N9 | value |
 | 11 | SVG-N6 | Reorder and regroup in the tree | 3 | 3 | 1 | SVG-N5 | carried by WC-N9 | – |
 | 12 | SVG-N10 | `<mmr-svg-editor>` shell and menubar | 3 | 4 | 1 | SVG-N5, SVG-N7, SVG-N8 | carried by WC-N9 | value |
 | 13 | SVG-N11 | Open, new, save and place image | 3 | 4 | 1 | SVG-N10 | carried by WC-N9 | value |
@@ -106,6 +109,17 @@ The items carried with it:
   - `select()` doesn't check the scope. `groupSelection` then finds no item in the scope and calls `inOrder.at(-1)!.after(group)` on undefined (svg-painter.ts:~1141).
   - This happens today through the public API. A tree panel would make it a normal click, so it is fixed test-first before the panels.
 
+- **SVG-B3. `nameOf` disagrees with the accessible name, and reads the non-standard `data-name`.**
+  - `nameOf` (svg-painter.ts:2016) reads the `<title>` child before `aria-label`. It ignores `aria-labelledby`. It also reads `data-name`, which isn't SVG.
+  - A screen reader therefore names an element with both a `<title>` and an `aria-label` by its label, while the painter announces it by its title.
+  - Fix: follow SVG-AAM:
+    1. the text of the elements `aria-labelledby` names, in order;
+    2. then `aria-label`;
+    3. then the `<title>` child;
+    4. then a text's words;
+    5. then the kind.
+  - Remove `data-name` from `nameOf`, its doc comment and the test at `test/svg-painter-a11y.test.ts:44`. No sample sheet uses it.
+
 ### Phase 0: a seam for panels
 
 - **SVG-N3. Panel seam (M).**
@@ -121,7 +135,7 @@ The items carried with it:
     - It finds its painter through `painter` or `for` (`getRootNode().getElementById`).
     - It listens to `mmr-selection-change` and watches the painter host with a MutationObserver, so a replaced `<svg>` is still seen.
     - It renders at most once per frame.
-  - **dom-change.ts:** add the labels that are used but not listed (draw, paint, opacity, align) and the new ones (attribute, visibility, open, new, source, path, gradient, symbol).
+  - **dom-change.ts:** add the labels that are used but not listed (draw, paint, opacity, align) and the new ones (attribute, rename, visibility, open, new, source, path, gradient, symbol).
 
 ### Phase 1: drawing and style
 
@@ -134,7 +148,9 @@ The items carried with it:
 ### Phase 2: structure panels
 
 - **SVG-N5. `<mmr-svg-layers for>` (M).**
-  - A `role=tree` with roving tabindex. `g`, nested `svg` and `a` can be expanded; foreignObject is a leaf. Rows are labelled with the tag name and `#id`.
+  - A `role=tree` with roving tabindex. `g`, nested `svg` and `a` can be expanded; foreignObject is a leaf. Rows are labelled with `nameOf`.
+  - F2 or a double-click renames a row, as one "rename" change. Rename writes `aria-label` when the element has one, since that is the name in effect. Otherwise it writes the `<title>` child, creating it first. A rename that empties the name removes what it wrote.
+  - A row whose name comes from `aria-labelledby` can't be renamed in the tree, since the name is the text of other elements.
   - A click calls `reveal`, and Shift or Mod extends the selection.
   - Each row has hide and lock toggles. Delete runs `run("delete")`.
 - **SVG-N6. Reorder in the tree (M).**

@@ -5,11 +5,12 @@ digraph svg_editor {
     node [shape=box, fontsize=10, fontname="Helvetica", style=filled, fillcolor="#e6e6e6"];
     "WC-N9" [label="WC-N9 The painter becomes @mmr/svg-painter\nE4 V3 R3", fillcolor="#b9d3f2"];
     "SVG-B2" [label="SVG-B2 Grouping a selection outside the scope throws", style="filled,dashed", fillcolor="#f4b6b6"];
+    "SVG-B3" [label="SVG-B3 nameOf disagrees with the accessible name, reads data-name", style="filled,dashed", fillcolor="#f4b6b6"];
     "SVG-N1" [label="SVG-N1 Text tool\nE1 V2 R1"];
     "SVG-N2" [label="SVG-N2 Stroke width\nE1 V2 R1"];
     "SVG-N3" [label="SVG-N3 Panel seam\nE3 V3 R2"];
     "SVG-N4" [label="SVG-N4 Hide and lock\nE2 V2 R2"];
-    "SVG-N5" [label="SVG-N5 <mmr-svg-layers> tree\nE3 V4 R1"];
+    "SVG-N5" [label="SVG-N5 <mmr-svg-layers> tree, with rename\nE3 V4 R1"];
     "SVG-N6" [label="SVG-N6 Reorder in the tree\nE3 V3 R1"];
     "SVG-N7" [label="SVG-N7 <mmr-svg-attributes>\nE3 V4 R1"];
     "SVG-N8" [label="SVG-N8 <mmr-svg-inspector> geometry\nE3 V4 R1"];
@@ -29,10 +30,11 @@ digraph svg_editor {
     "SVG-N22" [label="SVG-N22 Symbols\nE3 V3 R1"];
     "SVG-N23" [label="SVG-N23 Standalone undo (deferred)\nE3 V3 R1", style="filled,dotted"];
 
-    "WC-N9" -> {"SVG-B2" "SVG-N1" "SVG-N2" "SVG-N4" "SVG-N13" "SVG-N15"};
+    "WC-N9" -> {"SVG-B2" "SVG-B3" "SVG-N1" "SVG-N2" "SVG-N4" "SVG-N13" "SVG-N15"};
     "SVG-B2" -> "SVG-N3";
     "SVG-N3" -> {"SVG-N5" "SVG-N7" "SVG-N8" "SVG-N12"};
     "SVG-N4" -> "SVG-N5";
+    "SVG-B3" -> "SVG-N5";
     "SVG-N5" -> {"SVG-N6" "SVG-N10"};
     "SVG-N7" -> "SVG-N10";
     "SVG-N8" -> {"SVG-N9" "SVG-N10"};
