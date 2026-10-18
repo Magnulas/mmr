@@ -11,20 +11,52 @@ It starts from the owner's draft *Implementation Plan: Exposing the DOM as an In
 
 ## Status (2026-10-18): on the `WoT` branch
 
-The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`, starting with JSONPath and XPath. Done in `mmr`:
+The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 
-| Step | Commit |
+**Owner decisions made while building it**
+- **Keep `from(name)`.** It names a source, never a syntax.
+- **Parts of the page are sources.** An element in the body names itself (`data-fx-source="stats"`), and `from(stats) css` matches only inside it, so the parts of the page a formula can reach can be segmented. CSS alone cannot reach upwards. This is the DOM source.
+- **Sources versus languages.** A source is where data is: the page, a part of it, a WoT Thing, or a JSON or XML document. The owner kept the document kinds. A query language is how a source is searched, so one source may be searched in several. **This replaces "the language comes from the source" below.**
+- **The language is inferred from the query's start:**
+  - `$` is JSONPath;
+  - `SELECT`, `PREFIX` and the other keywords, with a `{`, are SPARQL;
+  - `/`, `./`, `../`, `(` or an axis is XPath;
+  - anything else is CSS.
+- **Coverage:**
+  - JSONPath on a Thing's property values;
+  - JSONPath on the TD, by declaring the TD as a `json` source;
+  - XPath on the page and its parts;
+  - XPath on a Thing, as `<properties><name>value</name>…`, with XML-valued properties parsed in;
+  - SPARQL on a Thing's TD graph, each property affordance holding `mmr:value`.
+
+**Done in `mmr`**
+
+| Step | Commits |
 |---|---|
-| A3 | `be5f07b0` data-selector: `from(source)` branches, each read in its source's language, and `!` and `?` after the alias |
-| B1 | `18470557` data-selector: the JSONPath language, on json-p3 in its strict RFC 9535 mode |
-| D1 | `af58fe8c` data-selector: the XPath 1.0 language |
-| G (data-selector) | `8376db07` Document the data-selector package |
+| A1 | `4f54dbaa` the dependency graph keys by handle |
+| A2 + B3 | `201b2bb5` the `Store` interface (`@mmr/data-store`, review prefix `DST`); formulas wait for their sources and report failed loads |
+| A3, B1, D1 | `be5f07b0`, `18470557`, `af58fe8c` `from(...)`, JSONPath and XPath in data-selector |
+| A4 | `3b92c841` the guarded fetch moves into `@mmr/common/fetch`; `149bbf5a` and `38f8483e` add `formulas.sources` in the config, loaded at boot only when declared |
+| B2, D2 | `949c22da` JSON stores; `c323d88c` XML stores |
+| C1 | `79034f43` the WoT consumer (TD forms, SSE and long polling, `nosec` only), with a node-wot servient test; `0464abae` `ThingStore` with JSONPath and XPath views |
+| Page roots | `b8f2b69c` `data-fx-source` roots; `e3ff714c` inferred languages and XPath on the page and its roots |
+| E1–E3 | `d5c6e559` SPARQL on a Thing: oxigraph and the TD's contexts load on first use; the e-book stubs oxigraph out |
+| G | `370d78d3`, `679e5ee9`, `3609fb29` docs (`data-formula/docs/SOURCES.md` is the authors' page) |
 
 **Where the implementation differs from the steps below**
-- `parseSourcePlan(selector, languageOf)` takes each source's `Language` object (`jsonPath`, `xPath`), not a kind name. So `plan` imports no language, and a page loads only the ones its config needs.
-- `-> !` and `-> ?` alone keep the inferred name.
+- **No `DomStore`.** The page and its roots stay page branches. They gained a `root` and an `xpath` scope, so their reads and change tracking are the page's own.
+- **`Store` interface.** It lists `languages`, and has `readyFor(language)` for SPARQL's lazy engine and a `column` for a query that names its results.
+- **SPARQL parsing.** The projection is read by a scanner of our own instead of sparqljs. oxigraph checks the query once it has loaded.
+- **E-book size.** The e-book script grew from 1,094 kB to 1,203 kB, mostly from the sources code it now carries. The plan allowed about 70 kB.
 
-**Next:** A1 and A2 (the store seam in data-formula), then B2 and D2 (JSON and XML stores). data-formula doesn't call `parseSourcePlan` yet, so pages can't use `from(...)` yet.
+**Left**
+- **B4.** The e-book doesn't snapshot its sources yet, so a book reading a source finds nothing in readers that block fetches.
+- **F.** The formula editor colours JSONPath, XPath and SPARQL as CSS, and has no preview of source values. Its mirror handles roots and XPath.
+- **C2.** No sample sheet reads a Thing yet.
+- **Open decisions:**
+  - whether saved sheets carry a snapshot;
+  - WoT security beyond `nosec`.
+- **`lib/` not rebuilt.**
 
 ## Where we start
 
