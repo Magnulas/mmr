@@ -69,6 +69,10 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | 4 | SVE-N1 | Text tool (was WC-N7) | 1 | 2 | 1 | WC-N9 | done, `mmr` `2a9537b` | – |
 | 4a | SVE-N25 | Attribute groups decide which controls are active | 2 | 3 | 2 | – | done, `mmr` `491eecc` | risk: a new line has no fill |
 | 4b | SVE-N26 | The toolbar's Text group: font family, size, bold, italic, anchor | 2 | 3 | 1 | SVE-N25, SVE-N1 | done, `mmr` `d9dd3ba` | – |
+| 4c | SVE-N27 | A rect's corner radius | 1 | 2 | 1 | – | done, `mmr` `e37d168` | – |
+| 4d | SVE-N28 | Circle tool | 1 | 2 | 1 | – | done, `mmr` `eee518c` | – |
+| 4e | SVE-N29 | An element's own opacity | 1 | 2 | 1 | – | done, `mmr` `844a24b` | – |
+| 4f | SVE-N30 | Stroke opacity | 1 | 2 | 1 | – | done, `mmr` `ce805a2` | – |
 | 5 | SVE-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
 | 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | done, `mmr` `ff56600` | – |
 | 7 | SVE-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
@@ -113,8 +117,8 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 |--:|---|---|---|---|---|---|
 | 1 | path | ✓ freehand, pen, from a shape | ✓ points | Draw ▸ Freehand, Pen | Draw ▸ …, Path ▸ Convert to path, Edit ▸ Edit points | – |
 | 2 | g | ✓ | ✓ | – | Arrange ▸ Group / Ungroup | – |
-| 3 | rect | ✓ | ✓; no corner radius | Draw | Draw | rx/ry not an item yet |
-| 4 | circle | ✗ (an ellipse is drawn) | as a whole | – | – | not an item yet |
+| 3 | rect | ✓ | ✓, corner radius ✓ | Draw, Corners group | Draw | – |
+| 4 | circle | ✓ | as a whole | Draw ▸ Circle | Draw ▸ Circle | – |
 | 5 | linearGradient, stop | ✗ | ✗ | – | – | SVE-N21 (panel) |
 | 6 | text | ✓ | words ✓, font ✓ | Draw ▸ Text, Text group | Draw ▸ Text, Edit ▸ Edit text, Text ▸ Bold / Italic | – |
 | 7 | tspan | a line each | ✗ per span | – | – | – |
@@ -144,8 +148,8 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 | 5 | id, class | – | ✗ | – | – | SVE-N7 |
 | 6 | x, y, width, height | – | handles, keys, Align ✓; not typed | – | Align ▸ … | SVE-N8 |
 | 7 | viewBox, the root's width and height | – | ✓ | size inputs | Canvas ▸ … | – |
-| 8 | opacity | compositing | ✗ (the slider is fill-opacity) | – | – | not an item yet |
-| 9 | cx, cy, r, rx, ry | – | handles ✓; a rect's rx, ry ✗ | – | Align ▸ … | SVE-N8; rx/ry not an item yet |
+| 8 | opacity | compositing | ✓ | Opacity group | – | – |
+| 9 | cx, cy, r, rx, ry | – | handles ✓; a rect's rx, ry ✓ | Corners group (a rect's rx, ry) | Align ▸ … | SVE-N8 (typed) |
 | 10 | style | – | ✗ | – | – | SVE-N7 |
 | 11 | points | – | ✓ by their dots | – | Edit ▸ Edit points | – |
 | 12 | fill-rule, clip-rule | fill / – | ✗ | – | – | SVE-N7 |
@@ -155,7 +159,7 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 | 16 | href | – | ✗ | – | – | SVE-N7, N22 |
 | 17 | font-weight, font-style | font | ✓ | Text group: Bold, Italic | Text ▸ Bold / Italic | – |
 | 18 | text-anchor | text | ✓ | Text group | – | – |
-| 19 | stroke-opacity | stroke | ✗ | – | – | not an item yet |
+| 19 | stroke-opacity | stroke | ✓ | stroke's slider | – | – |
 | 20 | fill-opacity | fill | ✓ | slider | – | – |
 | 21 | stroke-dasharray / -dashoffset | stroke | presets ✓ / ✗ | style select | – | SVE-N9 |
 | 22 | clip-path, mask, mask-type | compositing / – | ✓ | – | Mask ▸ … | – |
@@ -288,6 +292,7 @@ The items carried with it:
 
 ### Phase 5: paths
 
+- **SVE-N27 to SVE-N30, done (2026-10-18).** The toolbar's gaps the owner chose next: a Corners group while a rect is selected, a circle tool, an Opacity group for the selection's own opacity, and a stroke opacity slider in the stroke's controls.
 - **SVE-N15 to SVE-N20, done (2026-10-18).** Built as `tools/path-data.ts`, `freehand.ts`, `node-edit.ts`, `pen.ts`, `to-path.ts` and `poly.ts` of the editor; see the commits in the order table. The pen finds its first anchor by distance rather than a dot, and a freehand click draws nothing, keeping the tool.
 - **SVE-N15. `utility/path-data.ts` (S).**
   - Parses `d` into absolute M, L, C, Q, A and Z, writes it back, and parses `points`.
