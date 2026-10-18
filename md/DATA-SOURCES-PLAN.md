@@ -53,6 +53,7 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 | Part names | `04f8d760` a name several elements have is warned |
 | B4 | `87f0aa4b` a shared save keeps the values formulas wrote from a declared source (`keepsFormulaValue`); a plain save and the e-book already kept every field's value; `1587e7e1` steadies the servient test |
 | C2 | `84397e22` `Document/Data Sources`: the document reads a node-wot Thing that Storybook's middleware exposes on WOT_PORT (8095), with JSONPath, XPath and SPARQL; a technical demonstration only, as the owner asked, so no sample sheet |
+| F1–F3 | `5a536c59` `inferLanguage` in `@mmr/data-selector/language`; `68b53bd9` the editor's engine reads the page's sources (it had parsed selectors as CSS only, so `from(...)` and XPath branches showed as errors); `d3de3cd7` queries coloured in their language, `from(` and `from(name) $.` completed, a source branch's values on its chip, re-analysed as sources change (protocol 6); `650c3074` the document hands the editor its stores |
 | Stories | `bd4f9cf4` `DataFormula/Data Sources`: a mock WoT Thing, served in memory to `consumeThing`, searched with JSONPath, XPath and SPARQL; `DataFormula/Page Parts`: CSS and XPath on `data-fx-source` parts. They stand in for B2's story |
 
 **Where the implementation differs from the steps below**
@@ -62,7 +63,6 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 - **E-book size.** The e-book script grew from 1,094 kB to 1,203 kB, mostly from the sources code it now carries. The plan allowed about 70 kB.
 
 **Left**
-- **F.** The formula editor colours JSONPath, XPath and SPARQL as CSS, and has no preview of source values. Its mirror handles roots and XPath.
 - **`lib/` not rebuilt.**
 
 ## Where we start
