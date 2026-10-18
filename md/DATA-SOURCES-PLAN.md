@@ -34,6 +34,7 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 - **The e-book's growth is accepted**: 1,094 kB to 1,203 kB.
 - **Saved sheets keep references, not data.** A saved sheet keeps its source declarations and the values its formulas last wrote into the page, such as an input's value, but no copy of the source data. Opened, it connects to its sources again.
 - **WoT security stays `nosec`**, since there are no real data stores to connect to yet.
+- **E2 is deferred**: SPARQL endpoints and `rdf` sources wait for a real endpoint to point at. Until then SPARQL searches a Thing's TD only, and the end-to-end check below leaves the endpoint out.
 
 **Done in `mmr`**
 
@@ -50,6 +51,7 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 | G | `370d78d3`, `679e5ee9`, `3609fb29` docs (`data-formula/docs/SOURCES.md` is the authors' page) |
 | Part XPath | `b6606c31` an XPath on a part runs over the part as its own document |
 | Part names | `04f8d760` a name several elements have is warned |
+| B4 | `87f0aa4b` a shared save keeps the values formulas wrote from a declared source (`keepsFormulaValue`); a plain save and the e-book already kept every field's value; `1587e7e1` steadies the servient test |
 | Stories | `bd4f9cf4` `DataFormula/Data Sources`: a mock WoT Thing, served in memory to `consumeThing`, searched with JSONPath, XPath and SPARQL; `DataFormula/Page Parts`: CSS and XPath on `data-fx-source` parts. They stand in for B2's story |
 
 **Where the implementation differs from the steps below**
@@ -59,7 +61,6 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 - **E-book size.** The e-book script grew from 1,094 kB to 1,203 kB, mostly from the sources code it now carries. The plan allowed about 70 kB.
 
 **Left**
-- **B4, changed by the owner's decision.** Not a snapshot of the sources: a saved sheet or book keeps its source declarations and the values its formulas last wrote, and connects to its sources when opened. Still to check: that the values formulas write are kept when a sheet is saved.
 - **F.** The formula editor colours JSONPath, XPath and SPARQL as CSS, and has no preview of source values. Its mirror handles roots and XPath.
 - **C2.** No sample sheet reads a Thing yet.
 - **`lib/` not rebuilt.**
