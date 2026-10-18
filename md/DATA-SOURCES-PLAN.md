@@ -42,6 +42,7 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 | Page roots | `b8f2b69c` `data-fx-source` roots; `e3ff714c` inferred languages and XPath on the page and its roots |
 | E1–E3 | `d5c6e559` SPARQL on a Thing: oxigraph and the TD's contexts load on first use; the e-book stubs oxigraph out |
 | G | `370d78d3`, `679e5ee9`, `3609fb29` docs (`data-formula/docs/SOURCES.md` is the authors' page) |
+| Stories | `bd4f9cf4` `DataFormula/Data Sources`: a mock WoT Thing, served in memory to `consumeThing`, searched with JSONPath, XPath and SPARQL; `DataFormula/Page Parts`: CSS and XPath on `data-fx-source` parts. They stand in for B2's story |
 
 **Where the implementation differs from the steps below**
 - **No `DomStore`.** The page and its roots stay page branches. They gained a `root` and an `xpath` scope, so their reads and change tracking are the page's own.
