@@ -34,6 +34,7 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 - **The e-book's growth is accepted**: 1,094 kB to 1,203 kB.
 - **Saved sheets keep references, not data.** A saved sheet keeps its source declarations and the values its formulas last wrote into the page, such as an input's value, but no copy of the source data. Opened, it connects to its sources again.
 - **WoT security stays `nosec`**, since there are no real data stores to connect to yet.
+- **External data is a Thing's, and nothing is polled.** A JSON or XML source is an element of the page, read at once and observed; any data outside the browser context is reached through a WoT Thing. A Thing's property is read once and changes only as its `observeproperty` forms report (SSE or long polling, as the Thing serves them). URL documents and `refresh` are gone (`4adfc8e4`, `c4448180`).
 - **E2 is deferred**: SPARQL endpoints and `rdf` sources wait for a real endpoint to point at. Until then SPARQL searches a Thing's TD only, and the end-to-end check below leaves the endpoint out.
 
 **Done in `mmr`**
