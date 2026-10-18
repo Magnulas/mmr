@@ -324,10 +324,10 @@ Phases B to E depend only on A, so one can be dropped or reordered without the o
 
   Both need a server and the draft's security gate. A later plan can reuse the `Store` interface (the page as a store is the draft's `findElement` and `getElementState`) and shared-page's transports.
 
-## Open decisions for the owner
+## Open decisions for the owner (all settled, 2026-10-18)
 
-1. **Syntax.** Confirm `from(name)`, the language taken from the source's kind, and the alias decision above.
-2. **SPARQL over local graphs.** Is oxigraph's 4 MB wasm acceptable (lazy, never in books), or do we support endpoints only?
-3. **Saved sheets.** Should a saved sheet carry a snapshot of its sources as an offline fallback?
-4. **WoT security schemes** beyond `nosec`: is there anywhere a token may live?
-5. **Phase order** after A: B, C, D, E as listed (JSON first because WoT needs it), or another order.
+1. **Syntax.** `from(name)` kept; the language is inferred from how the query starts, not from the source's kind; the alias decision above holds.
+2. **SPARQL over local graphs.** oxigraph's 4 MB wasm is acceptable: it loads lazily and never goes into books. Endpoints (E2) are deferred.
+3. **Saved sheets.** No snapshot: a saved sheet keeps its source declarations and the values its formulas last wrote from a source.
+4. **WoT security schemes.** `nosec` only, until there are real data stores to connect to.
+5. **Phase order.** Moot: every phase is done but the deferred E2.
