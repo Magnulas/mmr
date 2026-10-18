@@ -6,7 +6,9 @@ digraph svg_editor {
     "WC-N9" [label="WC-N9 The painter becomes @mmr/svg-painter (done)\nE4 V3 R3", fillcolor="#b9d3f2"];
     "SVG-B2" [label="SVG-B2 Grouping a selection outside the scope throws (done)", style="filled,dashed", fillcolor="#f4b6b6"];
     "SVG-B3" [label="SVG-B3 nameOf disagrees with the accessible name, reads data-name (done)", style="filled,dashed", fillcolor="#f4b6b6"];
-    "SVE-N1" [label="SVE-N1 Text tool\nE1 V2 R1"];
+    "SVE-N1" [label="SVE-N1 Text tool (done)\nE1 V2 R1"];
+    "SVE-N25" [label="SVE-N25 Attribute groups (done)\nE2 V3 R2"];
+    "SVE-N26" [label="SVE-N26 Text toolbar: font (done)\nE2 V3 R1"];
     "SVE-N2" [label="SVE-N2 Stroke width\nE1 V2 R1"];
     "SVG-N3" [label="SVG-N3 Panel seam (done)\nE3 V3 R2"];
     "SVG-N4" [label="SVG-N4 Hide and lock (done)\nE2 V2 R2"];
@@ -45,4 +47,5 @@ digraph svg_editor {
     "SVE-N13" -> "SVE-N14";
     "SVE-N15" -> {"SVE-N16" "SVE-N17" "SVE-N18" "SVE-N20"};
     "SVE-N18" -> "SVE-N19";
+    {"SVE-N25" "SVE-N1"} -> "SVE-N26";
 }

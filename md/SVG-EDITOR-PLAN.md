@@ -66,7 +66,9 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | 2 | SVG-B2 | *Bug:* grouping a selection outside the scope throws | – | – | – | WC-N9 | done, `mmr` `9d105cc` | – |
 | 2a | SVG-B3 | *Bug:* `nameOf` disagrees with the accessible name and reads `data-name` | – | – | – | WC-N9 | done, `mmr` `3e477ba` | – |
 | 3 | SVG-N3 | Panel seam: `CanvasController`, `reveal`, `CanvasPanel` | 3 | 3 | 2 | SVG-B2 | done, `mmr` `547b19d`, `0870a9f` | – |
-| 4 | SVE-N1 | Text tool (was WC-N7) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 4 | SVE-N1 | Text tool (was WC-N7) | 1 | 2 | 1 | WC-N9 | done, `mmr` `2a9537b` | – |
+| 4a | SVE-N25 | Attribute groups decide which controls are active | 2 | 3 | 2 | – | done, `mmr` `491eecc` | risk: a new line has no fill |
+| 4b | SVE-N26 | The toolbar's Text group: font family, size, bold, italic, anchor | 2 | 3 | 1 | SVE-N25, SVE-N1 | done, `mmr` `d9dd3ba` | – |
 | 5 | SVE-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
 | 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | done, `mmr` `ff56600` | – |
 | 7 | SVE-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
@@ -90,6 +92,78 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | – | SVE-N23 | Standalone undo | 3 | 3 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | Deferred by the owner (2026-10-17) |
 
 Rulers and guides (15, 16) depend only on the split, so they can be built earlier. SVG-A1 was resolved by the split of 2026-10-18 rather than after node editing. SVE-N24 (a picked draw tool can't draw from the keyboard) came from the canvas's review and is in the editor's file too.
+
+## Coverage and priority (2026-10-18)
+
+Which elements and attributes the editor can't insert or edit yet, ranked by how common they are in real-world SVG (icon sets, Inkscape, Illustrator and Figma exports, Wikimedia; an estimate, not a measurement). The ranking sets the order from here. ✓ is there; *panel* is the inspector or attributes panel of SVE-N7, SVE-N8 and SVE-N9. Every drawn element also has the menu's Edit, Arrange, Align, Transform, Mask and View ▸ Hide / Lock.
+
+The toolbar holds the draw, paint and text groups' buttons, the paint's swatches, width, dash style and opacity, the font's family, size and anchor, and the canvas size. The context menu holds every labelled command, so the toolbar's buttons too, but not its inputs. A control of an attribute group is active while the selection uses it (SVE-N25):
+
+| Group | Attributes | Elements that use it |
+|---|---|---|
+| fill | fill, fill-opacity, fill-rule | rect, circle, ellipse, path, polyline, polygon, text, tspan, textPath |
+| stroke | stroke, stroke-width, stroke-opacity, stroke-dasharray, stroke-dashoffset, stroke-linecap, stroke-linejoin, stroke-miterlimit | as fill, and line |
+| marker | marker-start, marker-mid, marker-end | line, path, polyline, polygon |
+| font | font-family, font-size, font-size-adjust, font-stretch, font-style, font-variant, font-weight | text, tspan, textPath |
+| text | text-anchor, dominant-baseline, letter-spacing, word-spacing, writing-mode, direction, text-decoration | text, tspan, textPath |
+| compositing | opacity, clip-path, mask, filter | every selectable element |
+| (content) | – | g, svg, a, switch: their descendants'; use: its target's |
+
+| # | Element | Insert | Edit | Toolbar | Context menu | Item |
+|--:|---|---|---|---|---|---|
+| 1 | path | ✗ | as a whole only | – | – | SVE-N15, N17, N18, N19, N20 |
+| 2 | g | ✓ | ✓ | – | Arrange ▸ Group / Ungroup | – |
+| 3 | rect | ✓ | ✓; no corner radius | Draw | Draw | rx/ry not an item yet |
+| 4 | circle | ✗ (an ellipse is drawn) | as a whole | – | – | not an item yet |
+| 5 | linearGradient, stop | ✗ | ✗ | – | – | SVE-N21 (panel) |
+| 6 | text | ✓ | words ✓, font ✓ | Draw ▸ Text, Text group | Draw ▸ Text, Edit ▸ Edit text, Text ▸ Bold / Italic | – |
+| 7 | tspan | a line each | ✗ per span | – | – | – |
+| 8 | polygon | ✗ | ✗ points | – | – | SVE-N16, N18 |
+| 9 | use | ✗ | ✗ href | – | – | SVE-N22 |
+| 10 | clipPath | ✓ | ✓ | – | Mask ▸ … | – |
+| 11 | line, ellipse | ✓ | ✓ | Draw | Draw | – |
+| 12 | polyline | ✗ | ✗ points | – | – | SVE-N16, N18 |
+| 13 | title / desc | ✓ / ✗ | ✓ / ✗ | – | – (rename in the tree) | – |
+| 14 | image | a dropped or pasted file | ✗ href | – | Edit ▸ Paste | SVE-N11 |
+| 15 | radialGradient | ✗ | ✗ | – | – | SVE-N21 (panel) |
+| 16 | symbol | ✗ | ✗ | – | – | SVE-N22 |
+| 17 | mask | ✓ | ✓ | – | Mask ▸ … | – |
+| 18 | marker | ✗ | ✗ | – | – | not an item yet |
+| 19 | a | ✗ | ✗ href | – | – | SVE-N7 (panel) |
+| 20 | style | the sanitizer drops it | – | – | – | not planned |
+| 21 | pattern, filter / fe* | ✗ | ✗ | – | – | not planned |
+| 22 | foreignObject | dragged or pasted in | its content is written outside | – | Edit ▸ Paste | not planned |
+| 23 | textPath, switch, view | ✗ | ✗ | – | – | not planned |
+
+| # | Attribute | Group | Today | Toolbar | Context menu | Item |
+|--:|---|---|---|---|---|---|
+| 1 | d | – | only through transforms | – | – | SVE-N18, SVE-N7 |
+| 2 | fill | fill | colour or none ✓; `url(#…)` ✗ | swatch, No fill | Paint ▸ No fill | SVE-N21 |
+| 3 | transform | – | handles and keys ✓; not typed | – | Transform ▸ … | SVE-N7, N8 |
+| 4 | stroke, stroke-width | stroke | ✓ | swatch, No stroke, width | Paint ▸ No stroke | – |
+| 5 | id, class | – | ✗ | – | – | SVE-N7 |
+| 6 | x, y, width, height | – | handles, keys, Align ✓; not typed | – | Align ▸ … | SVE-N8 |
+| 7 | viewBox, the root's width and height | – | ✓ | size inputs | Canvas ▸ … | – |
+| 8 | opacity | compositing | ✗ (the slider is fill-opacity) | – | – | not an item yet |
+| 9 | cx, cy, r, rx, ry | – | handles ✓; a rect's rx, ry ✗ | – | Align ▸ … | SVE-N8; rx/ry not an item yet |
+| 10 | style | – | ✗ | – | – | SVE-N7 |
+| 11 | points | – | ✗ | – | – | SVE-N18 |
+| 12 | fill-rule, clip-rule | fill / – | ✗ | – | – | SVE-N7 |
+| 13 | stroke-linecap, -linejoin, -miterlimit | stroke | ✗ | – | – | SVE-N9 (cap, join) |
+| 14 | font-family, font-size | font | ✓ | Text group | – | – |
+| 15 | offset, stop-color, stop-opacity, gradientUnits, gradientTransform | – | ✗ | – | – | SVE-N21 |
+| 16 | href | – | ✗ | – | – | SVE-N7, N22 |
+| 17 | font-weight, font-style | font | ✓ | Text group: Bold, Italic | Text ▸ Bold / Italic | – |
+| 18 | text-anchor | text | ✓ | Text group | – | – |
+| 19 | stroke-opacity | stroke | ✗ | – | – | not an item yet |
+| 20 | fill-opacity | fill | ✓ | slider | – | – |
+| 21 | stroke-dasharray / -dashoffset | stroke | presets ✓ / ✗ | style select | – | SVE-N9 |
+| 22 | clip-path, mask, mask-type | compositing / – | ✓ | – | Mask ▸ … | – |
+| 23 | preserveAspectRatio | – | ✗ | – | – | SVE-N7 |
+| 24 | marker-start, -mid, -end | marker | ✗ | – | – | not an item yet |
+| 25 | dominant-baseline, letter-spacing, dx, dy | text / – | ✗ | – | – | SVE-N7 |
+| 26 | visibility, pointer-events | – | ✓ | – | View ▸ Hide / Lock | – |
+| 27 | aria-label, `<title>` | – | ✓ | – | – (rename in the tree) | – |
 
 ## The items
 
@@ -149,7 +223,9 @@ The items carried with it:
 
 ### Phase 1: drawing and style
 
-- **SVE-N1. Text tool (S)** and **SVE-N2. Stroke width (S):** carried as written in WC-N7 and WC-N8.
+- **SVE-N1. Text tool (S)** and **SVE-N2. Stroke width (S):** carried as written in WC-N7 and WC-N8. SVE-N1 is done (`mmr` `2a9537b`): a press puts a text where it went down, filled with the stroke colour, with its words' editor open. SVE-N2 is built too, though `8-NEW-FEATURES.md` still lists it.
+- **SVE-N25. Attribute groups (M), done (`mmr` `491eecc`).** Each selectable element uses groups of presentation attributes (fill, stroke, marker, font, text, compositing). A command or control of a group is disabled while no selected element uses it; with nothing selected the picked draw tool's shape decides, and every group applies with none picked. A "No …" toggle is pressed then too, which hides its controls. Writes skip the elements that don't use the group, and a new shape gets only its own groups.
+- **SVE-N26. The toolbar's Text group (M), done (`mmr` `d9dd3ba`).** Bold and Italic (no keys: Mod+B is Send backward), a family select, a size input and an anchor select, while the selection uses a font. This is the font half of SVE-N9, pulled forward on 2026-10-18.
 - **SVG-N4. Hide and lock (S).**
   - A `hide` command toggles `visibility="hidden"`. Visibility keeps the bounding box; `display` would not.
   - Click-through is relabelled "Lock".
@@ -252,5 +328,5 @@ The items carried with it:
 - A CSS stylesheet editor.
 - Patterns and gradient meshes.
 - Several artboards.
-- Editing foreignObject contents.
+- Editing foreignObject contents: a foreignObject is dragged or pasted in, its content written in any text editor (owner, 2026-10-18).
 - Attributes of the editor's own.
