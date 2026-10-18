@@ -3,7 +3,7 @@ import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import type { Meta, StoryObj } from '@storybook/web-components';
 
 import { bootDocument, cloneWithState, CURRENT_SCHEMA, saveAsHook, saveBlob, serializeEpub, type DocumentHandle, type EpubExportOptions, type FileExtension, type SaveHandle } from '@mmr/document';
-import { storyInstance } from '@mmr/common/story-instance';
+import { storyInstance } from '@mmr/story-tools/story-instance';
 
 type StoryArgs = {
     path: string
