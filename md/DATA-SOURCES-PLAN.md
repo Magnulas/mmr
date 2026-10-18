@@ -62,8 +62,14 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 - **SPARQL parsing.** The projection is read by a scanner of our own instead of sparqljs. oxigraph checks the query once it has loaded.
 - **E-book size.** The e-book script grew from 1,094 kB to 1,203 kB, mostly from the sources code it now carries. The plan allowed about 70 kB.
 
+**Verified at the end (2026-10-18)**
+- `lib/` rebuilt from a clean `mmr`; `npm run build` passes, validate with 0 errors.
+- Bundle sizes: the default sheet's `mmr.bundle.js` did not grow (66,407 to 66,165 bytes); the sources load in chunks of their own, only for a document declaring sources (about 75 kB of sources code, 72 kB of stores, and oxigraph's 21 kB of script and 4 MB of wasm on a first SPARQL query); the e-book grew from 1,094 kB to 1,206 kB, which the owner accepted; the editor's bundles by 1.5 kB and 3.4 kB.
+- Suites: `mmr` vitest (2622 tests), formula-editor's browser tests, the site's vitest and sheet tests, and both Storybooks build.
+- The security checks below are covered by `test/formula-sources.test.ts` (a refused URL, a response over the cap, no credentials) and data-selector's plan tests (an unknown source).
+
 **Left**
-- **`lib/` not rebuilt.**
+- Nothing in this plan. E2 is deferred; the generated TD for the page is the next plan.
 
 ## Where we start
 
