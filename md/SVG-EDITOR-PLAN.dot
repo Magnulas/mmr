@@ -13,6 +13,7 @@ digraph svg_editor {
     "SVE-N28" [label="SVE-N28 Circle tool (done)\nE1 V2 R1"];
     "SVE-N29" [label="SVE-N29 Element opacity (done)\nE1 V2 R1"];
     "SVE-N30" [label="SVE-N30 Stroke opacity (done)\nE1 V2 R1"];
+    "SVE-N31" [label="SVE-N31 Arrowheads (done)\nE2 V2 R1"];
     "SVE-N2" [label="SVE-N2 Stroke width (done)\nE1 V2 R1"];
     "SVG-N3" [label="SVG-N3 Panel seam (done)\nE3 V3 R2"];
     "SVG-N4" [label="SVG-N4 Hide and lock (done)\nE2 V2 R2"];
@@ -20,7 +21,7 @@ digraph svg_editor {
     "SVE-N6" [label="SVE-N6 Reorder in the tree\nE3 V3 R1"];
     "SVE-N7" [label="SVE-N7 <mmr-svg-attributes> (done)\nE3 V4 R1"];
     "SVE-N8" [label="SVE-N8 <mmr-svg-inspector> geometry (done)\nE3 V4 R1"];
-    "SVE-N9" [label="SVE-N9 Inspector style\nE3 V3 R1"];
+    "SVE-N9" [label="SVE-N9 Line caps and joins (done)\nE3 V3 R1"];
     "SVE-N10" [label="SVE-N10 <mmr-svg-editor> shell (done)\nE3 V4 R1"];
     "SVE-N11" [label="SVE-N11 Open, new, save, place image\nE3 V4 R1"];
     "SVE-N12" [label="SVE-N12 <mmr-svg-source>\nE3 V3 R1"];
@@ -32,7 +33,7 @@ digraph svg_editor {
     "SVE-N18" [label="SVE-N18 Node editing (done)\nE5 V4 R1"];
     "SVE-N19" [label="SVE-N19 Pen tool (done)\nE4 V3 R1"];
     "SVE-N20" [label="SVE-N20 Convert to path (done)\nE2 V2 R1"];
-    "SVE-N21" [label="SVE-N21 Gradient editor\nE4 V3 R1"];
+    "SVE-N21" [label="SVE-N21 Gradient editor (done)\nE4 V3 R1"];
     "SVE-N22" [label="SVE-N22 Symbols\nE3 V3 R1"];
     "SVE-N23" [label="SVE-N23 Standalone undo (done)\nE3 V3 R1"];
 

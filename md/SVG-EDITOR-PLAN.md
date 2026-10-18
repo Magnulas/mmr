@@ -73,10 +73,11 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | 4d | SVE-N28 | Circle tool | 1 | 2 | 1 | – | done, `mmr` `eee518c` | – |
 | 4e | SVE-N29 | An element's own opacity | 1 | 2 | 1 | – | done, `mmr` `844a24b` | – |
 | 4f | SVE-N30 | Stroke opacity | 1 | 2 | 1 | – | done, `mmr` `ce805a2` | – |
+| 4g | SVE-N31 | Arrowheads: an arrow or a dot at either end | 2 | 2 | 1 | – | done, `mmr` `1a48488` | – |
 | 5 | SVE-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | done, `mmr` `9f6a4a0` | – |
 | 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | done, `mmr` `ff56600` | – |
 | 7 | SVE-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | done, `mmr` `70439c1` | value |
-| 8 | SVE-N9 | Inspector style section | 3 | 3 | 1 | SVE-N8, SVE-N2 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 8 | SVE-N9 | Line caps and joins (was the inspector's style section) | 3 | 3 | 1 | SVE-N8, SVE-N2 | done, `mmr` `c3f1763` | – |
 | 9 | SVE-N7 | `<mmr-svg-attributes>`: view, add and edit attributes | 3 | 4 | 1 | SVG-N3 | done, `mmr` `8534b8d` | value |
 | 10 | SVG-N5 | `<mmr-svg-layers>`: the drawing as a tree, with rename | 3 | 4 | 1 | SVG-N3, SVG-N4, SVG-B3 | done, `mmr` `6b95b73` | value |
 | 11 | SVE-N6 | Reorder and regroup in the tree | 3 | 3 | 1 | SVG-N5 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
@@ -91,7 +92,7 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | 20 | SVE-N17 | Freehand pencil | 3 | 3 | 1 | SVE-N15 | done, `mmr` `3c904ca` | – |
 | 21 | SVE-N18 | Node editing | 5 | 4 | 1 | SVE-N15 | done, `mmr` `faa664e` | value; effort |
 | 22 | SVE-N19 | Pen tool (Bézier) | 4 | 3 | 1 | SVE-N18 | done, `mmr` `b6a1ceb` | effort |
-| 23 | SVE-N21 | Gradient editor | 4 | 3 | 1 | SVE-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | effort |
+| 23 | SVE-N21 | Gradient editor | 4 | 3 | 1 | SVE-N9 | done, `mmr` `06934a9` | effort |
 | 24 | SVE-N22 | Symbols: make, detach, insert | 3 | 3 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
 | – | SVE-N23 | Standalone undo | 3 | 3 | 1 | SVE-N10 | done, `mmr` `01e9871` | taken up by the owner (2026-10-18) |
 
@@ -119,7 +120,7 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 | 2 | g | ✓ | ✓ | – | Arrange ▸ Group / Ungroup | – |
 | 3 | rect | ✓ | ✓, corner radius ✓ | Draw, Corners group | Draw | – |
 | 4 | circle | ✓ | as a whole | Draw ▸ Circle | Draw ▸ Circle | – |
-| 5 | linearGradient, stop | ✗ | ✗ | – | – | SVE-N21 (panel) |
+| 5 | linearGradient, stop | ✓ | ✓ stops, angle | Fill / stroke type, stops | – | – |
 | 6 | text | ✓ | words ✓, font ✓ | Draw ▸ Text, Text group | Draw ▸ Text, Edit ▸ Edit text, Text ▸ Bold / Italic | – |
 | 7 | tspan | a line each | ✗ per span | – | – | – |
 | 8 | polygon | ✓ | ✓ points | Draw ▸ Polygon | Draw ▸ Polygon, Edit ▸ Edit points | – |
@@ -129,10 +130,10 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 | 12 | polyline | ✓ | ✓ points | Draw ▸ Polyline | Draw ▸ Polyline, Edit ▸ Edit points | – |
 | 13 | title / desc | ✓ / ✗ | ✓ / ✗ | – | – (rename in the tree) | – |
 | 14 | image | a dropped or pasted file | ✗ href | – | Edit ▸ Paste | SVE-N11 |
-| 15 | radialGradient | ✗ | ✗ | – | – | SVE-N21 (panel) |
+| 15 | radialGradient | ✓ | ✓ stops | Fill / stroke type, stops | – | – |
 | 16 | symbol | ✗ | ✗ | – | – | SVE-N22 |
 | 17 | mask | ✓ | ✓ | – | Mask ▸ … | – |
-| 18 | marker | ✗ | ✗ | – | – | not an item yet |
+| 18 | marker | ✓ arrow, dot | ✓ per end | stroke's Start, End | – | – |
 | 19 | a | ✗ | href ✓ | – | – (Attributes panel) | – |
 | 20 | style | the sanitizer drops it | – | – | – | not planned |
 | 21 | pattern, filter / fe* | ✗ | ✗ | – | – | not planned |
@@ -142,7 +143,7 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 | # | Attribute | Group | Today | Toolbar | Context menu | Item |
 |--:|---|---|---|---|---|---|
 | 1 | d | – | ✓ by its points' dots, and typed | – | Edit ▸ Edit points; Attributes panel | – |
-| 2 | fill | fill | colour or none ✓; `url(#…)` ✗ | swatch, No fill | Paint ▸ No fill | SVE-N21 |
+| 2 | fill | fill | ✓ colour, none or a gradient | type, swatch or stops, No fill | Paint ▸ No fill | – |
 | 3 | transform | – | ✓ handles, keys, typed; rotation typed | – | Transform ▸ …; Attributes panel, Inspector (rotation) | – |
 | 4 | stroke, stroke-width | stroke | ✓ | swatch, No stroke, width | Paint ▸ No stroke | – |
 | 5 | id, class | – | ✓ (an id renamed with its references) | – | Attributes panel | – |
@@ -153,18 +154,18 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 | 10 | style | – | ✓ | – | Attributes panel | – |
 | 11 | points | – | ✓ by their dots | – | Edit ▸ Edit points | – |
 | 12 | fill-rule, clip-rule | fill / – | ✓ typed | – | Attributes panel | – |
-| 13 | stroke-linecap, -linejoin, -miterlimit | stroke | ✗ | – | – | SVE-N9 (cap, join) |
+| 13 | stroke-linecap, -linejoin, -miterlimit | stroke | caps, joins ✓; miter limit typed | caps and joins selects | Attributes panel (miter limit) | – |
 | 14 | font-family, font-size | font | ✓ | Text group | – | – |
-| 15 | offset, stop-color, stop-opacity, gradientUnits, gradientTransform | – | ✗ | – | – | SVE-N21 |
+| 15 | offset, stop-color, stop-opacity, gradientUnits, gradientTransform | – | stops ✓, a linear angle ✓; units, transform typed | stops table, angle | Attributes panel (units, transform) | – |
 | 16 | href | – | ✓ typed, judged by the policy | – | Attributes panel | SVE-N22 (symbols) |
 | 17 | font-weight, font-style | font | ✓ | Text group: Bold, Italic | Text ▸ Bold / Italic | – |
 | 18 | text-anchor | text | ✓ | Text group | – | – |
 | 19 | stroke-opacity | stroke | ✓ | stroke's slider | – | – |
 | 20 | fill-opacity | fill | ✓ | slider | – | – |
-| 21 | stroke-dasharray / -dashoffset | stroke | presets ✓ / ✗ | style select | – | SVE-N9 |
+| 21 | stroke-dasharray / -dashoffset | stroke | presets ✓ / typed | style select | Attributes panel (offset) | – |
 | 22 | clip-path, mask, mask-type | compositing / – | ✓ | – | Mask ▸ … | – |
 | 23 | preserveAspectRatio | – | ✓ typed | – | Attributes panel | – |
-| 24 | marker-start, -mid, -end | marker | ✗ | – | – | not an item yet |
+| 24 | marker-start, -mid, -end | marker | start, end ✓; mid typed | Start, End selects | Attributes panel (mid) | – |
 | 25 | dominant-baseline, letter-spacing, dx, dy | text / – | ✓ typed | – | Attributes panel | – |
 | 26 | visibility, pointer-events | – | ✓ | – | View ▸ Hide / Lock | – |
 | 27 | aria-label, `<title>` | – | ✓ | – | – (rename in the tree) | – |
@@ -255,12 +256,7 @@ The items carried with it:
 - **SVE-N8. `<mmr-svg-inspector for>`: geometry (M).**
   - x, y, w and h of the selection's union box, measured with `calculateClientSvgBBox` as `align` does, and written through `setSelectionBox`. Also the rotation.
   - With nothing selected it shows the canvas width, height and viewBox (`setCanvasSize`).
-- **SVE-N9. Inspector style (M).**
-  - `setPresentation(name, value | null)`: a general `setPaintOf` that also drops the inline style of the same name.
-  - Controls:
-    - fill, stroke, opacity and stroke width
-    - a dash preset, linecap and linejoin
-    - font family and size for text
+- **SVE-N9. Inspector style (M), done (`mmr` `c3f1763`) as caps and joins in the toolbar.** Fill, stroke, their opacities, the width, the dash preset and the font were the toolbar's by then, so line caps and joins went beside them as two selects rather than into a second copy in the inspector. The miter limit and the dash offset are typed in the attributes panel.
 
 ### Phase 3: document
 
@@ -311,11 +307,12 @@ The items carried with it:
 
 ### Phase 6: defs
 
-- **SVE-N21. Gradient editor (L).**
-  - Fill and stroke each get a type: none, colour, linear or radial.
-  - The gradient goes in `<defs>` through a shared `tools/defs.ts`, built from `defsOf` (mask.ts:42) and `uniqueId`.
-  - There is a list of stops and an angle for linear gradients.
+- **SVE-N21. Gradient editor (L), done (`mmr` `06934a9`) in the toolbar.**
+  - Fill and stroke each get a type: colour, linear or radial (none is their No button), while something is selected.
+  - The gradient goes in `<defs>` (`defsOf`) under a random id, as masks do, and goes once nothing refers to it.
+  - There is a table of stops (colour, offset, opacity) and an angle for linear gradients in the bounding box's units. Stops are edited where they're held, through `href`.
   - Copy and paste already carry referenced defs (references.ts).
+- **SVE-N31. Arrowheads (M), done (`mmr` `1a48488`).** An arrow or a dot at a line's start or end from the stroke's Start and End selects: a `<marker>` filled with the stroke, since WebKit draws `context-stroke` black, swapped when the stroke's colour changes and shared by colour.
 - **SVE-N22. Symbols (M).**
   - Make symbol moves the selection into `<defs><symbol>` and leaves a `<use>` in its place.
   - Detach replaces a `<use>` with copies made by `freshCopies`.
