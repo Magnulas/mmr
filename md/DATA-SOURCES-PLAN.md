@@ -35,7 +35,10 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 - **Saved sheets keep references, not data.** A saved sheet keeps its source declarations and the values its formulas last wrote into the page, such as an input's value, but no copy of the source data. Opened, it connects to its sources again.
 - **WoT security stays `nosec`**, since there are no real data stores to connect to yet.
 - **External data is a Thing's, and nothing is polled.** A JSON or XML source is an element of the page, read at once and observed; any data outside the browser context is reached through a WoT Thing. A Thing's property is read once and changes only as its `observeproperty` forms report (SSE or long polling, as the Thing serves them). URL documents and `refresh` are gone (`4adfc8e4`, `c4448180`).
-- **E2 is deferred**: SPARQL endpoints and `rdf` sources wait for a real endpoint to point at. Until then SPARQL searches a Thing's TD only, and the end-to-end check below leaves the endpoint out.
+- **A SPARQL endpoint is a Thing's** (2026-10-18), as all data outside the page is. Its TD has an action whose form posts `application/sparql-query` and is answered with `application/sparql-results+json`; a SPARQL branch on that Thing asks the endpoint instead of searching its TD. The config stays `kind: "wot"`: there is no `sparql` kind. Each query is asked once, when a formula first needs it, since an endpoint reports no changes.
+- **The dev endpoint is Comunica** (`@comunica/query-sparql-rdfjs` with `HttpServiceSparqlEndpoint`, MIT, a dev dependency only): an independent implementation of the protocol, as node-wot is of WoT. It serves the integration test and Storybook's `Document/Data Sources` story, on SPARQL_PORT (8096).
+- **oxigraph stays the browser's engine** (2026-10-18). Comunica measured about 85 times more script (419 kB gzipped against 5 kB, though no wasm), four times slower to a first query and five to ten times slower on repeats; it is asynchronous only, and its JSON-LD parser misreads the TD 1.1 context's indexed properties. The projection stays read by data-selector's scanner: sparqljs is deprecated, and Traqula (`@traqula/parser-sparql-1-2`, 76 kB) would only reject a bad query before oxigraph loads.
+- **`rdf` sources stay deferred** (Turtle or JSON-LD islands): data outside the page is a Thing's, and no story needs one yet.
 
 **Done in `mmr`**
 
@@ -55,6 +58,8 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 | B4 | `87f0aa4b` a shared save keeps the values formulas wrote from a declared source (`keepsFormulaValue`); a plain save and the e-book already kept every field's value; `1587e7e1` steadies the servient test |
 | C2 | `84397e22` `Document/Data Sources`: the document reads a node-wot Thing that Storybook's middleware exposes on WOT_PORT (8095), with JSONPath, XPath and SPARQL; a technical demonstration only, as the owner asked, so no sample sheet |
 | F1–F3 | `5a536c59` `inferLanguage` in `@mmr/data-selector/language`; `68b53bd9` the editor's engine reads the page's sources (it had parsed selectors as CSS only, so `from(...)` and XPath branches showed as errors); `d3de3cd7` queries coloured in their language, `from(` and `from(name) $.` completed, a source branch's values on its chip, re-analysed as sources change (protocol 6); `650c3074` the document hands the editor its stores |
+| E2 | `0df4ba97` `data-store/endpoint`: a Thing's query action is its SPARQL endpoint; `Store.readyFor` takes the query; Comunica serves `test/wot-endpoint.test.ts` and the `Document/Data Sources` story `SparqlEndpoint` |
+| SPARQL selector | `0e58810a` comments before and in a query, `LIMIT 1` among its modifiers, digit-first variables, long strings |
 | Stories | `bd4f9cf4` `DataFormula/Data Sources`: a mock WoT Thing, served in memory to `consumeThing`, searched with JSONPath, XPath and SPARQL; `DataFormula/Page Parts`: CSS and XPath on `data-fx-source` parts. They stand in for B2's story |
 
 **Where the implementation differs from the steps below**
@@ -70,7 +75,7 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 - The security checks below are covered by `test/formula-sources.test.ts` (a refused URL, a response over the cap, no credentials) and data-selector's plan tests (an unknown source).
 
 **Left**
-- Nothing in this plan. E2 is deferred; the generated TD for the page is the next plan.
+- `rdf` sources, deferred. The generated TD for the page is the next plan.
 
 ## Where we start
 
@@ -328,7 +333,7 @@ Phases B to E depend only on A, so one can be dropped or reordered without the o
 ## Open decisions for the owner (all settled, 2026-10-18)
 
 1. **Syntax.** `from(name)` kept; the language is inferred from how the query starts, not from the source's kind; the alias decision above holds.
-2. **SPARQL over local graphs.** oxigraph's 4 MB wasm is acceptable: it loads lazily and never goes into books. Endpoints (E2) are deferred.
+2. **SPARQL over local graphs.** oxigraph's 4 MB wasm is acceptable: it loads lazily and never goes into books. Endpoints (E2) are a Thing's query action, with Comunica as the dev endpoint.
 3. **Saved sheets.** No snapshot: a saved sheet keeps its source declarations and the values its formulas last wrote from a source.
 4. **WoT security schemes.** `nosec` only, until there are real data stores to connect to.
 5. **Phase order.** Moot: every phase is done but the deferred E2.
