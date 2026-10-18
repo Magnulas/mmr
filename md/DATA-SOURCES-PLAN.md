@@ -52,6 +52,7 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 | Part XPath | `b6606c31` an XPath on a part runs over the part as its own document |
 | Part names | `04f8d760` a name several elements have is warned |
 | B4 | `87f0aa4b` a shared save keeps the values formulas wrote from a declared source (`keepsFormulaValue`); a plain save and the e-book already kept every field's value; `1587e7e1` steadies the servient test |
+| C2 | `84397e22` `Document/Data Sources`: the document reads a node-wot Thing that Storybook's middleware exposes on WOT_PORT (8095), with JSONPath, XPath and SPARQL; a technical demonstration only, as the owner asked, so no sample sheet |
 | Stories | `bd4f9cf4` `DataFormula/Data Sources`: a mock WoT Thing, served in memory to `consumeThing`, searched with JSONPath, XPath and SPARQL; `DataFormula/Page Parts`: CSS and XPath on `data-fx-source` parts. They stand in for B2's story |
 
 **Where the implementation differs from the steps below**
@@ -62,7 +63,6 @@ The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`.
 
 **Left**
 - **F.** The formula editor colours JSONPath, XPath and SPARQL as CSS, and has no preview of source values. Its mirror handles roots and XPath.
-- **C2.** No sample sheet reads a Thing yet.
 - **`lib/` not rebuilt.**
 
 ## Where we start
