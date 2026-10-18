@@ -13,7 +13,7 @@ digraph svg_editor {
     "SVE-N28" [label="SVE-N28 Circle tool (done)\nE1 V2 R1"];
     "SVE-N29" [label="SVE-N29 Element opacity (done)\nE1 V2 R1"];
     "SVE-N30" [label="SVE-N30 Stroke opacity (done)\nE1 V2 R1"];
-    "SVE-N2" [label="SVE-N2 Stroke width\nE1 V2 R1"];
+    "SVE-N2" [label="SVE-N2 Stroke width (done)\nE1 V2 R1"];
     "SVG-N3" [label="SVG-N3 Panel seam (done)\nE3 V3 R2"];
     "SVG-N4" [label="SVG-N4 Hide and lock (done)\nE2 V2 R2"];
     "SVG-N5" [label="SVG-N5 <mmr-svg-layers> tree, with rename (done)\nE3 V4 R1"];

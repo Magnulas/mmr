@@ -73,7 +73,7 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | 4d | SVE-N28 | Circle tool | 1 | 2 | 1 | – | done, `mmr` `eee518c` | – |
 | 4e | SVE-N29 | An element's own opacity | 1 | 2 | 1 | – | done, `mmr` `844a24b` | – |
 | 4f | SVE-N30 | Stroke opacity | 1 | 2 | 1 | – | done, `mmr` `ce805a2` | – |
-| 5 | SVE-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
+| 5 | SVE-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | done, `mmr` `9f6a4a0` | – |
 | 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | done, `mmr` `ff56600` | – |
 | 7 | SVE-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | done, `mmr` `70439c1` | value |
 | 8 | SVE-N9 | Inspector style section | 3 | 3 | 1 | SVE-N8, SVE-N2 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
@@ -227,7 +227,7 @@ The items carried with it:
 
 ### Phase 1: drawing and style
 
-- **SVE-N1. Text tool (S)** and **SVE-N2. Stroke width (S):** carried as written in WC-N7 and WC-N8. SVE-N1 is done (`mmr` `2a9537b`): a press puts a text where it went down, filled with the stroke colour, with its words' editor open. SVE-N2 is built too, though `8-NEW-FEATURES.md` still lists it.
+- **SVE-N1. Text tool (S)** and **SVE-N2. Stroke width (S):** carried as written in WC-N7 and WC-N8. SVE-N1 is done (`mmr` `2a9537b`): a press puts a text where it went down, filled with the stroke colour, with its words' editor open. SVE-N2 is built too, in the owner's `mmr` `9f6a4a0`, and left the item file with the bookkeeping of `b380844`.
 - **SVE-N25. Attribute groups (M), done (`mmr` `491eecc`).** Each selectable element uses groups of presentation attributes (fill, stroke, marker, font, text, compositing). A command or control of a group is disabled while no selected element uses it; with nothing selected the picked draw tool's shape decides, and every group applies with none picked. A "No …" toggle is pressed then too, which hides its controls. Writes skip the elements that don't use the group, and a new shape gets only its own groups.
 - **SVE-N26. The toolbar's Text group (M), done (`mmr` `d9dd3ba`).** Bold and Italic (no keys: Mod+B is Send backward), a family select, a size input and an anchor select, while the selection uses a font. This is the font half of SVE-N9, pulled forward on 2026-10-18.
 - **SVG-N4. Hide and lock (S).**
