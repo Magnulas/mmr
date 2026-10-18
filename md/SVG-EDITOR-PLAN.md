@@ -81,12 +81,12 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | 14 | SVE-N12 | `<mmr-svg-source>`: editable markup | 3 | 3 | 1 | SVG-N3, SVE-N11 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
 | 15 | SVE-N13 | Rulers | 3 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
 | 16 | SVE-N14 | Guides that moves snap to | 3 | 2 | 1 | SVE-N13 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
-| 17 | SVE-N15 | Path-data utility (`d` and `points`) | 2 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
-| 18 | SVE-N20 | Convert to path | 2 | 2 | 1 | SVE-N15 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
-| 19 | SVE-N16 | Polyline and polygon tools | 3 | 3 | 1 | SVE-N15 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
-| 20 | SVE-N17 | Freehand pencil | 3 | 3 | 1 | SVE-N15 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
-| 21 | SVE-N18 | Node editing | 5 | 4 | 1 | SVE-N15 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value; effort |
-| 22 | SVE-N19 | Pen tool (Bézier) | 4 | 3 | 1 | SVE-N18 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | effort |
+| 17 | SVE-N15 | Path-data utility (`d` and `points`) | 2 | 2 | 1 | WC-N9 | done, `mmr` `e0839ef` | – |
+| 18 | SVE-N20 | Convert to path | 2 | 2 | 1 | SVE-N15 | done, `mmr` `29bc23e` | – |
+| 19 | SVE-N16 | Polyline and polygon tools | 3 | 3 | 1 | SVE-N15 | done, `mmr` `a6abd49` | – |
+| 20 | SVE-N17 | Freehand pencil | 3 | 3 | 1 | SVE-N15 | done, `mmr` `3c904ca` | – |
+| 21 | SVE-N18 | Node editing | 5 | 4 | 1 | SVE-N15 | done, `mmr` `faa664e` | value; effort |
+| 22 | SVE-N19 | Pen tool (Bézier) | 4 | 3 | 1 | SVE-N18 | done, `mmr` `b6a1ceb` | effort |
 | 23 | SVE-N21 | Gradient editor | 4 | 3 | 1 | SVE-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | effort |
 | 24 | SVE-N22 | Symbols: make, detach, insert | 3 | 3 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
 | – | SVE-N23 | Standalone undo | 3 | 3 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | Deferred by the owner (2026-10-17) |
@@ -111,18 +111,18 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 
 | # | Element | Insert | Edit | Toolbar | Context menu | Item |
 |--:|---|---|---|---|---|---|
-| 1 | path | ✗ | as a whole only | – | – | SVE-N15, N17, N18, N19, N20 |
+| 1 | path | ✓ freehand, pen, from a shape | ✓ points | Draw ▸ Freehand, Pen | Draw ▸ …, Path ▸ Convert to path, Edit ▸ Edit points | – |
 | 2 | g | ✓ | ✓ | – | Arrange ▸ Group / Ungroup | – |
 | 3 | rect | ✓ | ✓; no corner radius | Draw | Draw | rx/ry not an item yet |
 | 4 | circle | ✗ (an ellipse is drawn) | as a whole | – | – | not an item yet |
 | 5 | linearGradient, stop | ✗ | ✗ | – | – | SVE-N21 (panel) |
 | 6 | text | ✓ | words ✓, font ✓ | Draw ▸ Text, Text group | Draw ▸ Text, Edit ▸ Edit text, Text ▸ Bold / Italic | – |
 | 7 | tspan | a line each | ✗ per span | – | – | – |
-| 8 | polygon | ✗ | ✗ points | – | – | SVE-N16, N18 |
+| 8 | polygon | ✓ | ✓ points | Draw ▸ Polygon | Draw ▸ Polygon, Edit ▸ Edit points | – |
 | 9 | use | ✗ | ✗ href | – | – | SVE-N22 |
 | 10 | clipPath | ✓ | ✓ | – | Mask ▸ … | – |
 | 11 | line, ellipse | ✓ | ✓ | Draw | Draw | – |
-| 12 | polyline | ✗ | ✗ points | – | – | SVE-N16, N18 |
+| 12 | polyline | ✓ | ✓ points | Draw ▸ Polyline | Draw ▸ Polyline, Edit ▸ Edit points | – |
 | 13 | title / desc | ✓ / ✗ | ✓ / ✗ | – | – (rename in the tree) | – |
 | 14 | image | a dropped or pasted file | ✗ href | – | Edit ▸ Paste | SVE-N11 |
 | 15 | radialGradient | ✗ | ✗ | – | – | SVE-N21 (panel) |
@@ -137,7 +137,7 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 
 | # | Attribute | Group | Today | Toolbar | Context menu | Item |
 |--:|---|---|---|---|---|---|
-| 1 | d | – | only through transforms | – | – | SVE-N18, SVE-N7 |
+| 1 | d | – | ✓ by its points' dots; not typed | – | Edit ▸ Edit points | SVE-N7 (typed) |
 | 2 | fill | fill | colour or none ✓; `url(#…)` ✗ | swatch, No fill | Paint ▸ No fill | SVE-N21 |
 | 3 | transform | – | handles and keys ✓; not typed | – | Transform ▸ … | SVE-N7, N8 |
 | 4 | stroke, stroke-width | stroke | ✓ | swatch, No stroke, width | Paint ▸ No stroke | – |
@@ -147,7 +147,7 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 | 8 | opacity | compositing | ✗ (the slider is fill-opacity) | – | – | not an item yet |
 | 9 | cx, cy, r, rx, ry | – | handles ✓; a rect's rx, ry ✗ | – | Align ▸ … | SVE-N8; rx/ry not an item yet |
 | 10 | style | – | ✗ | – | – | SVE-N7 |
-| 11 | points | – | ✗ | – | – | SVE-N18 |
+| 11 | points | – | ✓ by their dots | – | Edit ▸ Edit points | – |
 | 12 | fill-rule, clip-rule | fill / – | ✗ | – | – | SVE-N7 |
 | 13 | stroke-linecap, -linejoin, -miterlimit | stroke | ✗ | – | – | SVE-N9 (cap, join) |
 | 14 | font-family, font-size | font | ✓ | Text group | – | – |
@@ -288,6 +288,7 @@ The items carried with it:
 
 ### Phase 5: paths
 
+- **SVE-N15 to SVE-N20, done (2026-10-18).** Built as `tools/path-data.ts`, `freehand.ts`, `node-edit.ts`, `pen.ts`, `to-path.ts` and `poly.ts` of the editor; see the commits in the order table. The pen finds its first anchor by distance rather than a dot, and a freehand click draws nothing, keeping the tool.
 - **SVE-N15. `utility/path-data.ts` (S).**
   - Parses `d` into absolute M, L, C, Q, A and Z, writes it back, and parses `points`.
   - Extends the jsdom `getBBox` polyfill to ellipse, polyline, polygon and path.
