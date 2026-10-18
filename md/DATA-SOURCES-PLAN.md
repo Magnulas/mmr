@@ -9,6 +9,23 @@ The results load into the page through the formula's existing targets. The plan 
 
 It starts from the owner's draft *Implementation Plan: Exposing the DOM as an Interactive Web of Things Model*. The draft points the other way: it makes the page a Thing that external consumers query and operate. This plan does the consuming side first, since that is what the query languages are for. [What we take from the draft](#what-we-take-from-the-draft) says what carries over and what waits for a plan of its own.
 
+## Status (2026-10-18): on the `WoT` branch
+
+The owner asked for this work on a `WoT` branch, in the site repo and in `mmr`, starting with JSONPath and XPath. Done in `mmr`:
+
+| Step | Commit |
+|---|---|
+| A3 | `be5f07b0` data-selector: `from(source)` branches, each read in its source's language, and `!` and `?` after the alias |
+| B1 | `18470557` data-selector: the JSONPath language, on json-p3 in its strict RFC 9535 mode |
+| D1 | `af58fe8c` data-selector: the XPath 1.0 language |
+| G (data-selector) | `8376db07` Document the data-selector package |
+
+**Where the implementation differs from the steps below**
+- `parseSourcePlan(selector, languageOf)` takes each source's `Language` object (`jsonPath`, `xPath`), not a kind name. So `plan` imports no language, and a page loads only the ones its config needs.
+- `-> !` and `-> ?` alone keep the inferred name.
+
+**Next:** A1 and A2 (the store seam in data-formula), then B2 and D2 (JSON and XML stores). data-formula doesn't call `parseSourcePlan` yet, so pages can't use `from(...)` yet.
+
 ## Where we start
 
 The engine is already store-neutral:
