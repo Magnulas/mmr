@@ -93,7 +93,7 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | 22 | SVE-N19 | Pen tool (Bézier) | 4 | 3 | 1 | SVE-N18 | done, `mmr` `b6a1ceb` | effort |
 | 23 | SVE-N21 | Gradient editor | 4 | 3 | 1 | SVE-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | effort |
 | 24 | SVE-N22 | Symbols: make, detach, insert | 3 | 3 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
-| – | SVE-N23 | Standalone undo | 3 | 3 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | Deferred by the owner (2026-10-17) |
+| – | SVE-N23 | Standalone undo | 3 | 3 | 1 | SVE-N10 | done, `mmr` `01e9871` | taken up by the owner (2026-10-18) |
 
 Rulers and guides (15, 16) depend only on the split, so they can be built earlier. SVG-A1 was resolved by the split of 2026-10-18 rather than after node editing. SVE-N24 (a picked draw tool can't draw from the keyboard) came from the canvas's review and is in the editor's file too.
 
@@ -321,9 +321,7 @@ The items carried with it:
   - Detach replaces a `<use>` with copies made by `freshCopies`.
   - The menubar gets Insert ▸ Symbol.
   - This replaces the old carried WC-N14.
-- **SVE-N23. Standalone undo, deferred.**
-  - The shell builds a `DomHistory` with the ignore rules of `undoHistoryHook` and adds Edit ▸ Undo and Redo.
-  - Built when the owner takes it up.
+- **SVE-N23. Standalone undo, done (2026-10-18, `mmr` `01e9871`).** The editor window keeps the page's `DomHistory` over its canvas, on Mod+Z and Mod+Shift+Z and in its Edit menu; @mmr/document's `undoHistoryHook` isn't reused, as the document depends on the editor.
 
 ## Not planned
 

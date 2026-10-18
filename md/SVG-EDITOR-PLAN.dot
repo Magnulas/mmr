@@ -34,7 +34,7 @@ digraph svg_editor {
     "SVE-N20" [label="SVE-N20 Convert to path (done)\nE2 V2 R1"];
     "SVE-N21" [label="SVE-N21 Gradient editor\nE4 V3 R1"];
     "SVE-N22" [label="SVE-N22 Symbols\nE3 V3 R1"];
-    "SVE-N23" [label="SVE-N23 Standalone undo (deferred)\nE3 V3 R1", style="filled,dotted"];
+    "SVE-N23" [label="SVE-N23 Standalone undo (done)\nE3 V3 R1"];
 
     "WC-N9" -> {"SVG-B2" "SVG-B3" "SVE-N1" "SVE-N2" "SVG-N4" "SVE-N13" "SVE-N15"};
     "SVG-B2" -> "SVG-N3";
