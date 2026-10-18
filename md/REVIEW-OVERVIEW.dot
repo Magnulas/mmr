@@ -78,7 +78,6 @@ digraph ReviewOverview {
 
     subgraph cluster_formula_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "DF-A3" [label="DF-A3\nNamed exports instead of ./*\nmmr/packages/data-formula/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
       "DF-O3" [label="DF-O3\nRe-resolve only the scopes a change reaches (conditional)\nmmr/packages/data-formula/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
       "DF-O6" [label="DF-O6\nRebuild shared-definition fields only when a definition moved (conditional)\nmmr/packages/data-formula/7-OPTIMIZATION.md:12", fillcolor="#c9ecea"];
     }

@@ -10,7 +10,7 @@ export default defineConfig({
             {
                 /*As in the library's tests: the bundler build of the wasm needs a bundler, so tests load the
                 same crate built for Node (`npm run build:wasm:node -w @mmr/data-formula`)*/
-                find: /^.*\/wasm\/pkg\/formula_wasm$/,
+                find: /^#wasm\/pkg\/formula_wasm$/,
                 replacement: fileURLToPath(new URL('./mmr/packages/data-formula/wasm/pkg-node/formula_wasm.js', import.meta.url)),
             },
         ],
