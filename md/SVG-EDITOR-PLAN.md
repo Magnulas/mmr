@@ -75,12 +75,12 @@ The owner's later plan split `@mmr/svg-painter` in two, which replaces the packa
 | 4f | SVE-N30 | Stroke opacity | 1 | 2 | 1 | – | done, `mmr` `ce805a2` | – |
 | 5 | SVE-N2 | Stroke width (was WC-N8) | 1 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
 | 6 | SVG-N4 | Hide and lock with `visibility` and `pointer-events` | 2 | 2 | 2 | WC-N9 | done, `mmr` `ff56600` | – |
-| 7 | SVE-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
+| 7 | SVE-N8 | `<mmr-svg-inspector>`: geometry and canvas | 3 | 4 | 1 | SVG-N3 | done, `mmr` `70439c1` | value |
 | 8 | SVE-N9 | Inspector style section | 3 | 3 | 1 | SVE-N8, SVE-N2 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
-| 9 | SVE-N7 | `<mmr-svg-attributes>`: view, add and edit attributes | 3 | 4 | 1 | SVG-N3 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
+| 9 | SVE-N7 | `<mmr-svg-attributes>`: view, add and edit attributes | 3 | 4 | 1 | SVG-N3 | done, `mmr` `8534b8d` | value |
 | 10 | SVG-N5 | `<mmr-svg-layers>`: the drawing as a tree, with rename | 3 | 4 | 1 | SVG-N3, SVG-N4, SVG-B3 | done, `mmr` `6b95b73` | value |
 | 11 | SVE-N6 | Reorder and regroup in the tree | 3 | 3 | 1 | SVG-N5 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
-| 12 | SVE-N10 | `<mmr-svg-editor>` shell and menubar | 3 | 4 | 1 | SVG-N5, SVE-N7, SVE-N8 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
+| 12 | SVE-N10 | `<mmr-svg-editor>` shell and menubar | 3 | 4 | 1 | SVG-N5, SVE-N7, SVE-N8 | done, `mmr` `7acb958` | value |
 | 13 | SVE-N11 | Open, new, save and place image | 3 | 4 | 1 | SVE-N10 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | value |
 | 14 | SVE-N12 | `<mmr-svg-source>`: editable markup | 3 | 3 | 1 | SVG-N3, SVE-N11 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
 | 15 | SVE-N13 | Rulers | 3 | 2 | 1 | WC-N9 | `mmr/packages/svg-editor/8-NEW-FEATURES.md` | – |
@@ -99,7 +99,7 @@ Rulers and guides (15, 16) depend only on the split, so they can be built earlie
 
 ## Coverage and priority (2026-10-18)
 
-Which elements and attributes the editor can't insert or edit yet, ranked by how common they are in real-world SVG (icon sets, Inkscape, Illustrator and Figma exports, Wikimedia; an estimate, not a measurement). The ranking sets the order from here. ✓ is there; *panel* is the inspector or attributes panel of SVE-N7, SVE-N8 and SVE-N9. Every drawn element also has the menu's Edit, Arrange, Align, Transform, Mask and View ▸ Hide / Lock.
+Which elements and attributes the editor can't insert or edit yet, ranked by how common they are in real-world SVG (icon sets, Inkscape, Illustrator and Figma exports, Wikimedia; an estimate, not a measurement). The ranking sets the order from here. ✓ is there; *panel* is a panel of the editor's right column: the Inspector (SVE-N8) or the Attributes panel (SVE-N7), where any attribute the sanitizer keeps can be typed. Every drawn element also has the menu's Edit, Arrange, Align, Transform, Mask and View ▸ Hide / Lock.
 
 The toolbar holds the draw, paint and text groups' buttons, the paint's swatches, width, dash style and opacity, the font's family, size and anchor, and the canvas size. The context menu holds every labelled command, so the toolbar's buttons too, but not its inputs. A control of an attribute group is active while the selection uses it (SVE-N25):
 
@@ -133,7 +133,7 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 | 16 | symbol | ✗ | ✗ | – | – | SVE-N22 |
 | 17 | mask | ✓ | ✓ | – | Mask ▸ … | – |
 | 18 | marker | ✗ | ✗ | – | – | not an item yet |
-| 19 | a | ✗ | ✗ href | – | – | SVE-N7 (panel) |
+| 19 | a | ✗ | href ✓ | – | – (Attributes panel) | – |
 | 20 | style | the sanitizer drops it | – | – | – | not planned |
 | 21 | pattern, filter / fe* | ✗ | ✗ | – | – | not planned |
 | 22 | foreignObject | dragged or pasted in | its content is written outside | – | Edit ▸ Paste | not planned |
@@ -141,31 +141,31 @@ The toolbar holds the draw, paint and text groups' buttons, the paint's swatches
 
 | # | Attribute | Group | Today | Toolbar | Context menu | Item |
 |--:|---|---|---|---|---|---|
-| 1 | d | – | ✓ by its points' dots; not typed | – | Edit ▸ Edit points | SVE-N7 (typed) |
+| 1 | d | – | ✓ by its points' dots, and typed | – | Edit ▸ Edit points; Attributes panel | – |
 | 2 | fill | fill | colour or none ✓; `url(#…)` ✗ | swatch, No fill | Paint ▸ No fill | SVE-N21 |
-| 3 | transform | – | handles and keys ✓; not typed | – | Transform ▸ … | SVE-N7, N8 |
+| 3 | transform | – | ✓ handles, keys, typed; rotation typed | – | Transform ▸ …; Attributes panel, Inspector (rotation) | – |
 | 4 | stroke, stroke-width | stroke | ✓ | swatch, No stroke, width | Paint ▸ No stroke | – |
-| 5 | id, class | – | ✗ | – | – | SVE-N7 |
-| 6 | x, y, width, height | – | handles, keys, Align ✓; not typed | – | Align ▸ … | SVE-N8 |
+| 5 | id, class | – | ✓ (an id renamed with its references) | – | Attributes panel | – |
+| 6 | x, y, width, height | – | ✓ handles, keys, Align, typed | – | Align ▸ …; Inspector | – |
 | 7 | viewBox, the root's width and height | – | ✓ | size inputs | Canvas ▸ … | – |
 | 8 | opacity | compositing | ✓ | Opacity group | – | – |
-| 9 | cx, cy, r, rx, ry | – | handles ✓; a rect's rx, ry ✓ | Corners group (a rect's rx, ry) | Align ▸ … | SVE-N8 (typed) |
-| 10 | style | – | ✗ | – | – | SVE-N7 |
+| 9 | cx, cy, r, rx, ry | – | ✓ handles, typed; a rect's rx, ry ✓ | Corners group (a rect's rx, ry) | Align ▸ …; Attributes panel | – |
+| 10 | style | – | ✓ | – | Attributes panel | – |
 | 11 | points | – | ✓ by their dots | – | Edit ▸ Edit points | – |
-| 12 | fill-rule, clip-rule | fill / – | ✗ | – | – | SVE-N7 |
+| 12 | fill-rule, clip-rule | fill / – | ✓ typed | – | Attributes panel | – |
 | 13 | stroke-linecap, -linejoin, -miterlimit | stroke | ✗ | – | – | SVE-N9 (cap, join) |
 | 14 | font-family, font-size | font | ✓ | Text group | – | – |
 | 15 | offset, stop-color, stop-opacity, gradientUnits, gradientTransform | – | ✗ | – | – | SVE-N21 |
-| 16 | href | – | ✗ | – | – | SVE-N7, N22 |
+| 16 | href | – | ✓ typed, judged by the policy | – | Attributes panel | SVE-N22 (symbols) |
 | 17 | font-weight, font-style | font | ✓ | Text group: Bold, Italic | Text ▸ Bold / Italic | – |
 | 18 | text-anchor | text | ✓ | Text group | – | – |
 | 19 | stroke-opacity | stroke | ✓ | stroke's slider | – | – |
 | 20 | fill-opacity | fill | ✓ | slider | – | – |
 | 21 | stroke-dasharray / -dashoffset | stroke | presets ✓ / ✗ | style select | – | SVE-N9 |
 | 22 | clip-path, mask, mask-type | compositing / – | ✓ | – | Mask ▸ … | – |
-| 23 | preserveAspectRatio | – | ✗ | – | – | SVE-N7 |
+| 23 | preserveAspectRatio | – | ✓ typed | – | Attributes panel | – |
 | 24 | marker-start, -mid, -end | marker | ✗ | – | – | not an item yet |
-| 25 | dominant-baseline, letter-spacing, dx, dy | text / – | ✗ | – | – | SVE-N7 |
+| 25 | dominant-baseline, letter-spacing, dx, dy | text / – | ✓ typed | – | Attributes panel | – |
 | 26 | visibility, pointer-events | – | ✓ | – | View ▸ Hide / Lock | – |
 | 27 | aria-label, `<title>` | – | ✓ | – | – (rename in the tree) | – |
 
@@ -292,6 +292,7 @@ The items carried with it:
 
 ### Phase 5: paths
 
+- **SVE-N7, SVE-N8 and SVE-N10, done (2026-10-18).** The panels first, then the shell, as the owner chose: `mmr-svg-attributes` and `mmr-svg-inspector`, and a menubar over the tree, the canvas and a right column of the toolbar, the inspector and the attributes. The toolbar stays in that column rather than the inspector and attributes going beside it.
 - **SVE-N27 to SVE-N30, done (2026-10-18).** The toolbar's gaps the owner chose next: a Corners group while a rect is selected, a circle tool, an Opacity group for the selection's own opacity, and a stroke opacity slider in the stroke's controls.
 - **SVE-N15 to SVE-N20, done (2026-10-18).** Built as `tools/path-data.ts`, `freehand.ts`, `node-edit.ts`, `pen.ts`, `to-path.ts` and `poly.ts` of the editor; see the commits in the order table. The pen finds its first anchor by distance rather than a dot, and a freehand click draws nothing, keeping the tool.
 - **SVE-N15. `utility/path-data.ts` (S).**

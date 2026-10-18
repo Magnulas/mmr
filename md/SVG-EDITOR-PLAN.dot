@@ -18,10 +18,10 @@ digraph svg_editor {
     "SVG-N4" [label="SVG-N4 Hide and lock (done)\nE2 V2 R2"];
     "SVG-N5" [label="SVG-N5 <mmr-svg-layers> tree, with rename (done)\nE3 V4 R1"];
     "SVE-N6" [label="SVE-N6 Reorder in the tree\nE3 V3 R1"];
-    "SVE-N7" [label="SVE-N7 <mmr-svg-attributes>\nE3 V4 R1"];
-    "SVE-N8" [label="SVE-N8 <mmr-svg-inspector> geometry\nE3 V4 R1"];
+    "SVE-N7" [label="SVE-N7 <mmr-svg-attributes> (done)\nE3 V4 R1"];
+    "SVE-N8" [label="SVE-N8 <mmr-svg-inspector> geometry (done)\nE3 V4 R1"];
     "SVE-N9" [label="SVE-N9 Inspector style\nE3 V3 R1"];
-    "SVE-N10" [label="SVE-N10 <mmr-svg-editor> shell\nE3 V4 R1"];
+    "SVE-N10" [label="SVE-N10 <mmr-svg-editor> shell (done)\nE3 V4 R1"];
     "SVE-N11" [label="SVE-N11 Open, new, save, place image\nE3 V4 R1"];
     "SVE-N12" [label="SVE-N12 <mmr-svg-source>\nE3 V3 R1"];
     "SVE-N13" [label="SVE-N13 Rulers\nE3 V2 R1"];
