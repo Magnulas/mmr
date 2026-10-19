@@ -9,7 +9,7 @@
  * byte, which is why this works on the text rather than on a parsed document.
  */
 import { freshRooms, inStartTags, startTags } from '@mmr/document/features/sharing/fresh-rooms'
-import { escapeAttribute } from '@mmr/site/src/samples/html-escape'
+import { escapeAttribute } from '@mmr/common/markup'
 import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
 
 export interface Release {

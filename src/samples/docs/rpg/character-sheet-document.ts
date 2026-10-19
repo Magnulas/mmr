@@ -6,7 +6,7 @@
  * rather than the published ones.
  */
 import { CURRENT_SCHEMA } from '@mmr/document/migrations'
-import { escapeAttribute, escapeText, scriptJson } from '@mmr/site/src/samples/html-escape'
+import { escapeAttribute, escapeText, scriptJson } from '@mmr/common/markup'
 import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
 
 export interface CharacterSheetDocumentOptions {

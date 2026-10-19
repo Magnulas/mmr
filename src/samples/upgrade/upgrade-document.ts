@@ -3,7 +3,7 @@
  * in it, so the page needs no request to find it. Without a release there is nothing to upgrade to, and it says so.
  */
 import type { Release } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
-import { scriptJson } from '@mmr/site/src/samples/html-escape'
+import { scriptJson } from '@mmr/common/markup'
 import { upgradePagePolicy } from '@mmr/site/src/samples/content-security-policy'
 
 export function upgradeDocument(release: Release | null): string {
