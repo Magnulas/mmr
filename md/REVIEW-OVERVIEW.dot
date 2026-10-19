@@ -134,7 +134,6 @@ digraph ReviewOverview {
 
     subgraph cluster_document_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "DOC-B33" [label="DOC-B33\nA disconnected boot still rebases\nmmr/1-BUGS.md:13", fillcolor="#f4b6b6"];
       "DOC-S11" [label="DOC-S11\nNo contain: paint on the synced root (SP-S17)\nmmr/3-SECURITY-ISSUES.md:13", fillcolor="#f7c98b"];
       "DOC-S13" [label="DOC-S13\nOptions for sandboxing a shared document\nmmr/3-SECURITY-ISSUES.md:20", fillcolor="#f7c98b"];
       "DOC-S13" -> "DOC-S11";
