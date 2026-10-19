@@ -32,12 +32,10 @@ digraph new_features {
     }
     subgraph cluster_ED { label="ED"; style=dotted;
         "ED-N9" [label="ED-N9 Draft history\nE1 V1 R1", fillcolor="#e8d9f2"];
-        "ED-N2" [label="ED-N2 Pick a selector from the page\nE3 V3 R1", fillcolor="#e8d9f2"];
         "ED-N6" [label="ED-N6 What-if values\nE3 V3 R1", fillcolor="#e8d9f2"];
         "ED-N4" [label="ED-N4 Dependency view and find references\nE4 V4 R1", fillcolor="#e8d9f2"];
         "ED-N8" [label="ED-N8 A list of every formula\nE2 V2 R1", fillcolor="#e8d9f2"];
         "ED-N7" [label="ED-N7 Find and replace across formulas\nE3 V3 R1", fillcolor="#e8d9f2"];
-        "ED-N5" [label="ED-N5 Step evaluation\nE5 V4 R1", fillcolor="#e8d9f2"];
         "ED-N10" [label="ED-N10 Copy as attributes\nE1 V1 R1", fillcolor="#e8d9f2"];
     }
     subgraph cluster_UH { label="UH"; style=dotted;
@@ -103,8 +101,6 @@ digraph new_features {
     "REQ-SP-A10" -> "SP-N5";
     "SP-N5" -> "SP-N10";
     "REQ-DF-P5" -> "ED-N6";
-    "REQ-DF-P6" -> "ED-N5" [style=dashed];
-    "DF-N11" -> "ED-N5" [style=dashed];
     "DF-N11" -> "ED-N4" [style=dashed];
     "DF-N11" -> "REQ-DF-P6" [style=dashed];
     "ED-N4" -> "ED-N7";

@@ -46,7 +46,6 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 24 | **REQ-DF-P6** | *Required change:* `evaluateTrace` for sub-expression values | – | – | – | DF-N11 (soft) | done, `mmr` `dd57f3c` | – |
 | 25 | DOC-N4 | New sheet from this one | 3 | 3 | 1 | REQ-DOC-P9 | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 26 | DOC-N5 | Earlier versions (last N stored copies) | 3 | 3 | 1 | – | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
-| 29 | ED-N2 | Pick a selector from the page | 3 | 3 | 1 | – | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 30 | ED-N6 | What-if values | 3 | 3 | 1 | REQ-DF-P5 | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 31 | SP-N5 | Named versions in the saved file | 3 | 3 | 1 | REQ-SP-A10 | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
 | 32 | SP-N10 | "Who changed this" (`authorOf`) | 3 | 3 | 1 | SP-N5 | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
@@ -65,7 +64,6 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 47 | ED-N4 | Dependency view and find references | 4 | 4 | 1 | DF-N11 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | value; effort; Value: is it bloat? |
 | 48 | ED-N8 | A list of every formula | 2 | 2 | 1 | ED-N4 | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 49 | ED-N7 | Find and replace across formulas | 3 | 3 | 1 | ED-N4, UH-N3 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
-| 50 | ED-N5 | Step evaluation | 5 | 4 | 1 | REQ-DF-P6 (soft), DF-N11 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | value; effort; Value: is it bloat? |
 | 51 | WC-N2 | Drawing tools for the painter | 5 | 4 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | rect, ellipse and line done; the rest absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N1, SVG-N16, SVG-N17, SVG-N19 |
 | 52 | WC-N3 | Path and point editing | 5 | 4 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N15, SVG-N18 |
 | 53 | DF-N13 | New safe sinks (CSS custom properties, `<meter>` attributes) | 2 | 2 | 2 | – | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | – |
@@ -92,7 +90,7 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 75 | DOC-N3 | Fill mode and layout mode | 3 | 3 | 4 | REQ-WC-P8 | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | risk; Risk: owner decides if the default mode is acceptable |
 | 76 | DOC-N8 | Document-level accessibility: focus after Restore, keyboard move | 3 | 3 | 2 | REQ-WC-P9, DOC-N3 (soft) | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 77 | SP-N13 | Share a whole document in a sandboxed iframe | 5 | 4 | 5 | SP SEC5 decision, DOC A9 (existing review item) | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value; effort; risk; Owner decision; not a review item |
-| 78 | ED-N13 | Editing formulas in a shared sheet holds the editor's changes back from peers | 3 | 3 | 2 | – | `mmr/packages/data-formula-browser-editor/8-NEW-FEATURES.md` | Owner's design (2026-10-09, from SP-S16); TODO: plan holding back only what the edited formulas reach |
+| 78 | ED-N13 | Editing formulas in a shared sheet holds the editor's changes back from peers | 3 | 3 | 2 | ED-N4 (soft, for the rest) | `mmr/packages/formula-editor/8-NEW-FEATURES.md` | Owner's design (2026-10-09, from SP-S16); first version done, `mmr` `e0dd6794`; left: the mirror of the fields the edited formulas affect, and the TODO of holding back only what they reach |
 | 79 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter`; first step of [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md) | 4 | 3 | 3 | – | done, `mmr` `0b2696a` | risk; owner chose it (2026-10-17) |
 
 ## Notes per feature
@@ -109,7 +107,6 @@ Only features with something to add to the table row.
 - **WC-N14:** Needs the `freshCopy` item (B6) of this package's review.
 - **UH-N7:** Contradicts the package's live-node premise.
 - **SP-N1:** Must degrade to nothing on `file://`.
-- **ED-N5:** Has a fallback without engine support (evaluate selection).
 - **DF-N13:** Widens the write policy; finite numbers only.
 - **DF-N1:** New names can collide with existing aliases; the lazy forms need one registry design decision.
 - **DF-N9:** A second host callback and a `#children` dependency key.
