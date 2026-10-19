@@ -67,7 +67,6 @@ digraph ReviewOverview {
     subgraph cluster_undo_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
       "UH-R3" [label="UH-R3\nValue kinds share their shape (Conditional)\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
-      "UH-A2" [label="UH-A2\nHost the dom-change bridge (Conditional)\nmmr/packages/dom-undo-history/5-ARCHITECTURE-IMPROVEMENTS.md:3", fillcolor="#b9d3f2"];
       "UH-O3" [label="UH-O3\nAncestor walk per record (Conditional)\nmmr/packages/dom-undo-history/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
       "UH-O5" [label="UH-O5\nMemoize the invalidate predicate (Conditional)\nmmr/packages/dom-undo-history/7-OPTIMIZATION.md:12", fillcolor="#c9ecea"];
     }
@@ -109,7 +108,7 @@ digraph ReviewOverview {
     subgraph cluster_sharing_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
 
-      "SP-S26" [label="SP-S26\nA peer can write a tree of any size\nmmr/packages/shared-page/3-SECURITY-ISSUES.md:5", fillcolor="#f7c98b"];
+      "SP-B19" [label="SP-B19\nA room over a signaling server throws on connect\nmmr/packages/shared-page/1-BUGS.md:13", fillcolor="#f4b6b6"];
       "SP-O6" [label="SP-O6\nRoot conflict reports both trees as markup (decided)\nmmr/packages/shared-page/7-OPTIMIZATION.md:7", fillcolor="#c9ecea"];
     }
   }
