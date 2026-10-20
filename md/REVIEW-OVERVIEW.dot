@@ -61,9 +61,6 @@ digraph ReviewOverview {
   subgraph cluster_undo {
     label="dom-undo-history (mmr/packages/dom-undo-history/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
 
-    // Group 2: what an entry shows a host
-    "UH-P6" [label="UH-P6\nAn event when the entry list changes\nmmr/packages/dom-undo-history/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
-
     subgraph cluster_undo_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
       "UH-R3" [label="UH-R3\nValue kinds share their shape (Conditional)\nmmr/packages/dom-undo-history/2-CODE-REFACTOR.md:3", fillcolor="#d8e8c4"];
@@ -134,12 +131,9 @@ digraph ReviewOverview {
 
     subgraph cluster_document_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "DOC-S11" [label="DOC-S11\nNo contain: paint on the synced root (SP-S17)\nmmr/3-SECURITY-ISSUES.md:13", fillcolor="#f7c98b"];
-      "DOC-S13" [label="DOC-S13\nOptions for sandboxing a shared document\nmmr/3-SECURITY-ISSUES.md:20", fillcolor="#f7c98b"];
-      "DOC-S13" -> "DOC-S11";
+      "DOC-S13" [label="DOC-S13 (rest)\nOptions for sandboxing a shared document\nmmr/3-SECURITY-ISSUES.md:15", fillcolor="#f7c98b"];
       "DOC-A10" [label="DOC-A10\nScope shared rooms by schema (Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:6", fillcolor="#b9d3f2"];
       "DOC-A11" [label="DOC-A11\nMigration contract inside a synced root (Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:14", fillcolor="#b9d3f2"];
-      "DOC-P12" [label="DOC-P12\nPeer value changes vs undo entries (Decided: waits)\nmmr/6-PACKAGE-IMPROVEMENTS.md:3", fillcolor="#f2e6a7"];
       "DOC-O4" [label="DOC-O4\nEach autosave serializes the page twice\nmmr/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
       "DOC-T25" [label="DOC-T25 (rest)\nPaths no test reaches\nmmr/4-TEST-COVERAGE.md:73", fillcolor="#e3d4f0"];
     }

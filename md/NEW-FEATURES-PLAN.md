@@ -25,7 +25,7 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 4 | **REQ-WC-P7** | *Required change:* Theme tokens through `light-dark()` | – | – | – | – | done, `mmr` `dd86473` | – |
 | 5 | **REQ-WC-P8** | *Required change:* Hosts respond to `data-mmr-mode` | – | – | – | – | done, `mmr` `9f42859` | – |
 | 6 | **REQ-WC-P9** | *Required change:* Keyboard move up/move down commands on the hosts | – | – | – | – | done, `mmr` `f970ccd` | – |
-| 6a | **DOC-P12** | *Review item:* Ownership-aware undo while sharing, plan in `UNDO-OWNERSHIP-PLAN.md` | 3 | 3 | 2 | REQ-DOC-P10 (done) | `document` review, `mmr/6-PACKAGE-IMPROVEMENTS.md P12` | Owner: the plan's eight defaults |
+| 6a | **DOC-P12** | *Review item:* Ownership-aware undo while sharing, plan in `UNDO-OWNERSHIP-PLAN.md` | – | – | – | REQ-DOC-P10 (done) | done 2026-10-20, `mmr` (not committed yet) | Owner: the plan's eight defaults |
 | 7 | ED-N9 | Draft history | 1 | 1 | 1 | – | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 8 | SITE-N1 | `validate` warns about fields with no accessible name | 1 | 1 | 1 | site PACKAGE-IMPROVEMENTS P1 | `NEW-FEATURES.md` at `31bf56d^` | – |
 | 9 | SP-N8 | Invite links for served pages (`#room=`) | 1 | 1 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
@@ -123,7 +123,7 @@ Only features with something to add to the table row.
 ## Decisions that block more than one feature
 
 - **Retention (`gc: false`)** (REQ-SP-A10) decides SP-N2, SP-N5 and SP-N10 together: all three pay for it in memory or file size.
-- **Who owns undo while sharing** (SP-N3): if `Y.UndoManager` replaces the DOM history while sharing is on, the invalidation the sharing feature does today (REQ-DOC-P10, done 2026-10-07) is needed only for the unshared case.
+- **Who owns undo while sharing** (SP-N3): if `Y.UndoManager` replaces the DOM history while sharing is on, the invalidation the sharing feature does today (REQ-DOC-P10, done 2026-10-07) is needed only for the unshared case. SP-N3 is now partly built for text: the ownership plan (done 2026-10-20) undoes merged text through a `Y.UndoManager` scoped to the text types. A full `Y.UndoManager` would lose the hand-back the owner stacks give registers, since Yjs cannot hand a value back to its previous writer.
 - **The three packages the sources ask about** (data-formula's dice functions, WC-N7/WC-N8, UH-N6/UH-N7, SP-N11): none is built until the owner says whether it is a new package.
 - **Schema versioning** (DOC-N1, done 2026-10-08): DF-N3, DF-N7 and WC-N7 change what markup means, so each ships with a migration in `mmr/src/migrations.ts`.
 
