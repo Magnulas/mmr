@@ -10,7 +10,6 @@ digraph new_features {
         "DOC-N7" [label="DOC-N7 Feature toggles from the address (`?mmr-features=`)\nE1 V2 R1", fillcolor="#cfe8ff"];
         "DOC-N6" [label="DOC-N6 Theme from the declared config\nE2 V2 R1", fillcolor="#cfe8ff"];
         "DOC-N4" [label="DOC-N4 New sheet from this one\nE3 V3 R1", fillcolor="#cfe8ff"];
-        "DOC-N5" [label="DOC-N5 Earlier versions (last N stored copies)\nE3 V3 R1", fillcolor="#cfe8ff"];
         "DOC-N2" [label="DOC-N2 Print: hide UI layers, release formula suspension on `beforeprint`\nE2 V2 R1", fillcolor="#cfe8ff"];
         "DOC-N3" [label="DOC-N3 Fill mode and layout mode\nE3 V3 R4", fillcolor="#cfe8ff"];
         "DOC-N8" [label="DOC-N8 Document-level accessibility: focus after Restore, keyboard move\nE3 V3 R2", fillcolor="#cfe8ff"];
@@ -40,12 +39,7 @@ digraph new_features {
     }
     subgraph cluster_UH { label="UH"; style=dotted;
         "UH-N3" [label="UH-N3 `group(label, fn)` for async work\nE1 V1 R1", fillcolor="#fff2cc"];
-        "UH-N4" [label="UH-N4 Dev diagnostics hook\nE1 V1 R1", fillcolor="#fff2cc"];
-        "UH-N8" [label="UH-N8 `perform(action)`\nE1 V2 R1", fillcolor="#fff2cc"];
         "UH-N5" [label="UH-N5 Opt-in open-shadow-root observation\nE3 V2 R1", fillcolor="#fff2cc"];
-        "UH-N1" [label="UH-N1 Checkpoints\nE2 V3 R1", fillcolor="#fff2cc"];
-        "UH-N7" [label="UH-N7 Lossy persistence\nE5 V3 R1", fillcolor="#fff2cc"];
-        "UH-N6" [label="UH-N6 Branching history\nE5 V4 R2", fillcolor="#fff2cc"];
     }
     subgraph cluster_SP { label="SP"; style=dotted;
         "SP-N8" [label="SP-N8 Invite links for served pages (`#room=`)\nE1 V1 R1", fillcolor="#ffd9d9"];
@@ -115,7 +109,6 @@ digraph new_features {
     "WC-N11" -> "WC-N10" [style=dashed];
     "WC-N9" -> "WC-N10" [style=dashed];
     "WC-N4" -> "WC-N14" [style=dashed];
-    "UH-N1" -> "UH-N6" [style=dashed];
     "DOC-N3" -> "DOC-N8" [style=dashed];
     "WC-N8" -> "DOC-N2" [style=dashed];
     "SP B7 (existing review item)" -> "SP-N4" [style=dashed];

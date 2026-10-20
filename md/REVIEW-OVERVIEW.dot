@@ -124,11 +124,6 @@ digraph ReviewOverview {
   subgraph cluster_document {
     label="@mmr/document (mmr/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
 
-    // Group 7: the stored copies
-    "DOC-T23" [label="DOC-T23\nAn offer left unanswered across two visits\nmmr/4-TEST-COVERAGE.md:25", fillcolor="#e3d4f0"];
-    "DOC-B29" [label="DOC-B29\nUnanswered offer replaced next visit (resolved by DOC-N5)\nmmr/1-BUGS.md:5", fillcolor="#f4b6b6"];
-    "DOC-T23" -> "DOC-B29";
-
     subgraph cluster_document_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
       "DOC-S13" [label="DOC-S13 (rest)\nOptions for sandboxing a shared document\nmmr/3-SECURITY-ISSUES.md:15", fillcolor="#f7c98b"];

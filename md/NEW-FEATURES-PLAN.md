@@ -30,22 +30,18 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 8 | SITE-N1 | `validate` warns about fields with no accessible name | 1 | 1 | 1 | site PACKAGE-IMPROVEMENTS P1 | `NEW-FEATURES.md` at `31bf56d^` | – |
 | 9 | SP-N8 | Invite links for served pages (`#room=`) | 1 | 1 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
 | 10 | UH-N3 | `group(label, fn)` for async work | 1 | 1 | 1 | – | `mmr/packages/dom-undo-history/NEW-FEATURES.md` at `mmr` `7d3aa7f^` | – |
-| 11 | UH-N4 | Dev diagnostics hook | 1 | 1 | 1 | – | `mmr/packages/dom-undo-history/NEW-FEATURES.md` at `mmr` `7d3aa7f^` | – |
 | 12 | DF-N14 | String templates for text sinks | 1 | 2 | 1 | – | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | – |
 | 13 | DOC-N7 | Feature toggles from the address (`?mmr-features=`) | 1 | 2 | 1 | – | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 14 | SP-N7 | Shared application state (`session.state`) | 1 | 2 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
-| 15 | UH-N8 | `perform(action)` | 1 | 2 | 1 | – | `mmr/packages/dom-undo-history/NEW-FEATURES.md` at `mmr` `7d3aa7f^` | – |
 | 16 | DF-N2 | `let` with several bindings and function bindings | 2 | 2 | 1 | – | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | – |
 | 17 | DF-N8 | Unit conversion (`CONVERT`) | 2 | 2 | 1 | – | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | – |
 | 18 | DOC-N6 | Theme from the declared config | 2 | 2 | 1 | REQ-WC-P7 | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 19 | SP-N9 | Follow a peer | 2 | 2 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
 | 20 | UH-N5 | Opt-in open-shadow-root observation | 3 | 2 | 1 | – | `mmr/packages/dom-undo-history/NEW-FEATURES.md` at `mmr` `7d3aa7f^` | Owner: keep or drop? |
 | 21 | WC-N12 | Document outline of a grid | 3 | 2 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | – |
-| 22 | UH-N1 | Checkpoints | 2 | 3 | 1 | – | `mmr/packages/dom-undo-history/NEW-FEATURES.md` at `mmr` `7d3aa7f^` | – |
 | 23 | DF-N11 | Inspection API (`inspect`, `graph`) | 3 | 3 | 1 | – | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | – |
 | 24 | **REQ-DF-P6** | *Required change:* `evaluateTrace` for sub-expression values | – | – | – | DF-N11 (soft) | done, `mmr` `dd57f3c` | – |
 | 25 | DOC-N4 | New sheet from this one | 3 | 3 | 1 | REQ-DOC-P9 | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
-| 26 | DOC-N5 | Earlier versions (last N stored copies) | 3 | 3 | 1 | – | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 30 | ED-N6 | What-if values | 3 | 3 | 1 | REQ-DF-P5 | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 31 | SP-N5 | Named versions in the saved file | 3 | 3 | 1 | REQ-SP-A10 | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
 | 32 | SP-N10 | "Who changed this" (`authorOf`) | 3 | 3 | 1 | SP-N5 | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | – |
@@ -57,7 +53,6 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 40 | WC-N4 | Layer panel for the painter | 4 | 3 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N5, SVG-N6 |
 | 41 | WC-N14 | Symbol library for reused artwork | 3 | 3 | 1 | WC-N4 (soft) | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N22 |
 | 42 | SP-N11 | A relay for networks WebRTC cannot cross | 5 | 3 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | effort; Owner: new package? |
-| 43 | UH-N7 | Lossy persistence | 5 | 3 | 1 | – | `mmr/packages/dom-undo-history/NEW-FEATURES.md` at `mmr` `7d3aa7f^` | effort; Owner: new package, or drop? |
 | 44 | SP-N1 | Local persistence of unsaved edits | 3 | 4 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value |
 | 45 | SP-N12 | Merge two saved files offline | 3 | 4 | 1 | SP SEC3 (existing review item) | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value |
 | 46 | SP-N6 | Comments anchored to elements | 3 | 4 | 1 | – | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value; Value: is it bloat? |
@@ -80,7 +75,6 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 65 | DF-N3 | Named formulas (definitions block) | 5 | 4 | 2 | DF-N2 (soft) | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | value; effort; Value: is it bloat next to DF-N2 + DF-N1? |
 | 66 | ED-N10 | Copy as attributes | 1 | 1 | 1 | DF-N3 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 67 | SP-N2 | Conflict review: mine, theirs or neither | 5 | 4 | 2 | REQ-SP-A10 | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value; effort |
-| 68 | UH-N6 | Branching history | 5 | 4 | 2 | UH-N1 (soft) | `mmr/packages/dom-undo-history/NEW-FEATURES.md` at `mmr` `7d3aa7f^` | value; effort; Owner: new package? |
 | 69 | WC-N11 | Pointer-driven drag for touch and pen | 5 | 4 | 2 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | value; effort |
 | 70 | WC-N9 | Multi-selection across block, table and grid | 5 | 4 | 2 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | value; effort |
 | 71 | WC-N10 | Trash zone | 2 | 2 | 1 | WC-N11 (soft), WC-N9 (soft) | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | – |
@@ -90,7 +84,7 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 75 | DOC-N3 | Fill mode and layout mode | 3 | 3 | 4 | REQ-WC-P8 | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | risk; Risk: owner decides if the default mode is acceptable |
 | 76 | DOC-N8 | Document-level accessibility: focus after Restore, keyboard move | 3 | 3 | 2 | REQ-WC-P9, DOC-N3 (soft) | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 77 | SP-N13 | Share a whole document in a sandboxed iframe | 5 | 4 | 5 | SP SEC5 decision, DOC A9 (existing review item) | `mmr/packages/shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value; effort; risk; Owner decision; not a review item |
-| 78 | ED-N13 | Editing formulas in a shared sheet holds the editor's changes back from peers | 3 | 3 | 2 | ED-N4 (soft, for the rest) | `mmr/packages/formula-editor/8-NEW-FEATURES.md` | Owner's design (2026-10-09, from SP-S16); first version done, `mmr` `e0dd6794`; left: the mirror of the fields the edited formulas affect, and the TODO of holding back only what they reach |
+| 78 | ED-N13 | Editing formulas in a shared sheet holds the editor's changes back from peers | 3 | 3 | 2 | ED-N4 (soft, for the rest) | `mmr/packages/formula-editor/8-NEW-FEATURES.md` | Owner's design (2026-10-09, from SP-S16); first version done, `mmr` `e0dd6794`; left: the mirror of the fields the edited formulas affect (needs ED-N4); holding back only the edited formulas is planned in the item (2026-10-20, `mmr` `220c7b9f`), not built |
 | 79 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter`; first step of [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md) | 4 | 3 | 3 | – | done, `mmr` `0b2696a` | risk; owner chose it (2026-10-17) |
 
 ## Notes per feature
@@ -100,31 +94,29 @@ Only features with something to add to the table row.
 - **SITE-N1:** One warning-only check, about 15 lines.
 - **UH-N5:** The review itself asks whether to keep it listed.
 - **DF-N11:** Read-only; the editor is the consumer.
-- **DOC-N5:** Storage growth per document.
 - **ED-N6:** Needs engine support, otherwise not proposed.
 - **SP-N5:** Grows the blob.
 - **WC-N13:** The shared-page side that would use them is not a listed feature.
 - **WC-N14:** Needs the `freshCopy` item (B6) of this package's review.
-- **UH-N7:** Contradicts the package's live-node premise.
 - **SP-N1:** Must degrade to nothing on `file://`.
 - **DF-N13:** Widens the write policy; finite numbers only.
 - **DF-N1:** New names can collide with existing aliases; the lazy forms need one registry design decision.
 - **DF-N9:** A second host callback and a `#children` dependency key.
 - **DF-N3:** Compilation, dependency tracking and the editor all see the definitions; the largest design in the package.
 - **SP-N2:** Keeps the losing side until decided; memory cost.
-- **UH-N6:** Keeps detached live nodes, so it needs a size budget.
 - **DF-N7:** A date input would stop reading as text, which changes existing formulas.
 - **SP-N3:** Might replace the DOM history while sharing is on.
 - **SP-N4:** Signed updates; needs WebCrypto and a secure context.
 - **DOC-N3:** Changes who owns the pointer by default and starts the formula editor only in layout mode.
 - **SP-N13:** Changes how a sheet is opened and saved; touches shared-page, @mmr/document and the site.
+- **SP-N4, SP-N5 (rows 74, 31):** shared-page's review of 2026-10-10 reused both numbers for two package splits, built on 2026-10-20 at the owner's request: the handshake codes as `@mmr/sdp-code` (`mmr` `c69f6c77`), the sanitizer and the position keys as `@mmr/html-sanitize` and `@mmr/fractional-key` (`mmr` `65352656`). These rows are the older features of the same numbers and are unaffected.
 - **WC-N9 (row 79):** the current review's WC-N9, not the row 70 feature of the same number in the file at `45af403^`; WC-N7 and WC-N8 of the current review likewise differ from rows 64 and 38. The painter's further features are ranked in [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md).
 
 ## Decisions that block more than one feature
 
 - **Retention (`gc: false`)** (REQ-SP-A10) decides SP-N2, SP-N5 and SP-N10 together: all three pay for it in memory or file size.
 - **Who owns undo while sharing** (SP-N3): if `Y.UndoManager` replaces the DOM history while sharing is on, the invalidation the sharing feature does today (REQ-DOC-P10, done 2026-10-07) is needed only for the unshared case. SP-N3 is now partly built for text: the ownership plan (done 2026-10-20) undoes merged text through a `Y.UndoManager` scoped to the text types. A full `Y.UndoManager` would lose the hand-back the owner stacks give registers, since Yjs cannot hand a value back to its previous writer.
-- **The three packages the sources ask about** (data-formula's dice functions, WC-N7/WC-N8, UH-N6/UH-N7, SP-N11): none is built until the owner says whether it is a new package.
+- **The packages the sources ask about** (data-formula's dice functions, WC-N7/WC-N8, SP-N11): none is built until the owner says whether it is a new package. UH-N6 and UH-N7 were built as new packages on 2026-10-20, as the owner chose: `@mmr/undo-tree` and `@mmr/undo-persistence`.
 - **Schema versioning** (DOC-N1, done 2026-10-08): DF-N3, DF-N7 and WC-N7 change what markup means, so each ships with a migration in `mmr/src/migrations.ts`.
 
 ## Not placed
