@@ -8,7 +8,7 @@
  * `report-to`.
  */
 
-/*shared-page's PUBLIC_SIGNALING, written out so the upgrade page's bundle does not take in y-webrtc*/
+/*dom-shared-page's PUBLIC_SIGNALING, written out so the upgrade page's bundle does not take in y-webrtc*/
 export const SIGNALING = ["wss://y-webrtc-eu.fly.dev"] as const
 
 export interface SheetRoots {

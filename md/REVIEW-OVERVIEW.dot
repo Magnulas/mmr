@@ -93,19 +93,19 @@ digraph ReviewOverview {
   }
 
   subgraph cluster_sharing {
-    label="shared-page (mmr/packages/shared-page/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
+    label="dom-shared-page (mmr/packages/dom-shared-page/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
 
     // Group 5: the y-webrtc transport (decided)
-    "SP-A1" [label="SP-A1\nOwn WebRTC transport (decided)\nmmr/packages/shared-page/5-ARCHITECTURE-IMPROVEMENTS.md:7", fillcolor="#b9d3f2"];
-    "SP-B8" [label="SP-B8\ny-webrtc sends the full state unframed\nmmr/packages/shared-page/1-BUGS.md:7", fillcolor="#f4b6b6"];
-    "SP-T8" [label="SP-T8\nBrowser-only verification (manual)\nmmr/packages/shared-page/4-TEST-COVERAGE.md:17", fillcolor="#e3d4f0"];
+    "SP-A1" [label="SP-A1\nOwn WebRTC transport (decided)\nmmr/packages/dom-shared-page/5-ARCHITECTURE-IMPROVEMENTS.md:7", fillcolor="#b9d3f2"];
+    "SP-B8" [label="SP-B8\ny-webrtc sends the full state unframed\nmmr/packages/dom-shared-page/1-BUGS.md:7", fillcolor="#f4b6b6"];
+    "SP-T8" [label="SP-T8\nBrowser-only verification (manual)\nmmr/packages/dom-shared-page/4-TEST-COVERAGE.md:17", fillcolor="#e3d4f0"];
     "SP-A1" -> "SP-B8";
     "SP-B8" -> "SP-T8";
 
     subgraph cluster_sharing_independent {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
 
-      "SP-O6" [label="SP-O6\nRoot conflict reports both trees as markup (decided)\nmmr/packages/shared-page/7-OPTIMIZATION.md:7", fillcolor="#c9ecea"];
+      "SP-O6" [label="SP-O6\nRoot conflict reports both trees as markup (decided)\nmmr/packages/dom-shared-page/7-OPTIMIZATION.md:7", fillcolor="#c9ecea"];
     }
   }
 

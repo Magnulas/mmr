@@ -29,7 +29,7 @@ function sharedCopy(html: string, rooms: { id: string, room: string, password: s
     let copy = html
     for (const { id, room, password } of rooms) {
         copy = copy.replace(`id="${id}"`, `id="${id}" data-room="${room}" data-password="${password}"`)
-        copy = copy.replace('</head>', `<script type="application/x-shared-page-state" data-for="${id}" data-format-version="5" data-body-hash="abc">QUJD</script></head>`)
+        copy = copy.replace('</head>', `<script type="application/x-dom-shared-page-state" data-for="${id}" data-format-version="5" data-body-hash="abc">QUJD</script></head>`)
     }
     return copy
 }
@@ -71,7 +71,7 @@ describe('upgradeSheet', () => {
     })
 
     test('returns a copy already on the latest release unchanged', () => {
-        const current = sharedCopy(builtSheet(latest.release), [{ id: 'character-sheet', room: 'shared-page/kept', password: 'kept' }])
+        const current = sharedCopy(builtSheet(latest.release), [{ id: 'character-sheet', room: 'dom-shared-page/kept', password: 'kept' }])
         expect(upgradeSheet(current, latest)).toBe(current)
     })
 
@@ -85,8 +85,8 @@ describe('upgradeSheet', () => {
 
     test('gives every synced element a fresh room and password, and drops its saved state', () => {
         const shared = sharedCopy(savedPinned.replace('<input value="kept">', '<input value="kept"><div id="notes"></div>'), [
-            { id: 'character-sheet', room: 'shared-page/first', password: 'first-password' },
-            { id: 'notes', room: 'shared-page/second', password: 'second-password' },
+            { id: 'character-sheet', room: 'dom-shared-page/first', password: 'first-password' },
+            { id: 'notes', room: 'dom-shared-page/second', password: 'second-password' },
         ])
 
         const upgraded = upgradeSheet(shared, latest)
@@ -95,11 +95,11 @@ describe('upgradeSheet', () => {
         expect(rooms).toHaveLength(2)
         expect(new Set(rooms.flatMap(({ room, password }) => [room, password])).size).toBe(4)
         for (const { room, password } of rooms) {
-            expect(room).toMatch(/^shared-page\/[0-9a-f]{32}$/)
-            expect(['shared-page/first', 'shared-page/second']).not.toContain(room)
+            expect(room).toMatch(/^dom-shared-page\/[0-9a-f]{32}$/)
+            expect(['dom-shared-page/first', 'dom-shared-page/second']).not.toContain(room)
             expect(['first-password', 'second-password']).not.toContain(password)
         }
-        expect(upgraded).not.toContain('application/x-shared-page-state')
+        expect(upgraded).not.toContain('application/x-dom-shared-page-state')
     })
 
     test('refuses a sheet from before the loader, which carries its hooks inline', () => {
@@ -111,13 +111,13 @@ describe('upgradeSheet', () => {
     test('leaves text the player typed alone, however much it looks like markup', () => {
         const typed = ` data-room="typed-room" data-password="typed-password" src="${oldRelease}typed"`
         const shared = sharedCopy(savedPinned.replace('<input value="kept">', `<textarea>${typed}</textarea>`), [
-            { id: 'character-sheet', room: 'shared-page/first', password: 'first-password' },
+            { id: 'character-sheet', room: 'dom-shared-page/first', password: 'first-password' },
         ])
 
         const upgraded = upgradeSheet(shared, latest)
 
         expect(upgraded).toContain(`<textarea>${typed}</textarea>`)
-        expect(upgraded).not.toContain('shared-page/first')
+        expect(upgraded).not.toContain('dom-shared-page/first')
     })
 
     test('rewrites a tag whose attribute value holds a ">"', () => {

@@ -2,7 +2,7 @@
 
 import { describe, expect, test } from 'vitest'
 
-import { PUBLIC_SIGNALING } from '@mmr/shared-page/transport'
+import { PUBLIC_SIGNALING } from '@mmr/dom-shared-page/transport'
 import { SIGNALING, sheetPolicy, upgradePagePolicy } from '@mmr/site/src/samples/content-security-policy'
 
 const directives = (policy: string) => new Map(policy.split('; ').map(directive => {

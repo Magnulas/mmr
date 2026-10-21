@@ -219,13 +219,13 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await page.route(`${origin}samples/upgrade-test.html`, route => route.fulfill({ contentType: "text/html", body: upgradeDocument(upgradeRelease) }))
         await page.goto(`${origin}samples/upgrade-test.html`)
         const saved = (await fs.readFile(path.join(repoRoot, "samples/docs/rpg/Eon-V/character-sheet.html"), "utf8"))
-            .replace('id="character-sheet"', 'id="character-sheet" data-room="shared-page/old" data-password="old"')
+            .replace('id="character-sheet"', 'id="character-sheet" data-room="dom-shared-page/old" data-password="old"')
 
         const download = page.waitForEvent("download")
         await page.setInputFiles("#sheet", { name: "saved.html", mimeType: "text/html", buffer: Buffer.from(saved) })
         const upgraded = await fs.readFile(await (await download).path(), "utf8")
         expect(upgraded).toContain(`src="${upgradeRelease.release}lib/mmr.bundle.js"`)
-        expect(upgraded).not.toContain("shared-page/old")
+        expect(upgraded).not.toContain("dom-shared-page/old")
 
         await page.setInputFiles("#sheet", { name: "note.html", mimeType: "text/html", buffer: Buffer.from("<p>a page</p>") })
         await expect.poll(() => page.textContent("#status")).toContain("not a character sheet")

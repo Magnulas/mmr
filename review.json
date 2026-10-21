@@ -8,7 +8,7 @@
     "@mmr/data-transfer",
     "@mmr/formula-editor",
     "@mmr/dom-undo-history",
-    "@mmr/shared-page",
+    "@mmr/dom-shared-page",
     "@mmr/svg-canvas",
     "@mmr/web-components"
   ],
