@@ -56,9 +56,8 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 44 | SP-N1 | Local persistence of unsaved edits | 3 | 4 | 1 | – | `mmr/packages/dom-shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value |
 | 45 | SP-N12 | Merge two saved files offline | 3 | 4 | 1 | SP SEC3 (existing review item) | `mmr/packages/dom-shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value |
 | 46 | SP-N6 | Comments anchored to elements | 3 | 4 | 1 | – | `mmr/packages/dom-shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value; Value: is it bloat? |
-| 47 | ED-N4 | Dependency view and find references | 4 | 4 | 1 | DF-N11 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | value; effort; Value: is it bloat? |
-| 48 | ED-N8 | A list of every formula | 2 | 2 | 1 | ED-N4 | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
-| 49 | ED-N7 | Find and replace across formulas | 3 | 3 | 1 | ED-N4, UH-N3 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
+| 48 | ED-N8 | A list of every formula | 2 | 2 | 1 | – | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
+| 49 | ED-N7 | Find and replace across formulas | 3 | 3 | 1 | UH-N3 (soft) | `mmr/packages/data-formula-browser-editor/NEW-FEATURES.md` at `mmr` `80f1896^` | – |
 | 51 | WC-N2 | Drawing tools for the painter | 5 | 4 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | rect, ellipse and line done; the rest absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N1, SVG-N16, SVG-N17, SVG-N19 |
 | 52 | WC-N3 | Path and point editing | 5 | 4 | 1 | – | `mmr/packages/web-components/NEW-FEATURES.md` at `mmr` `45af403^` | absorbed by [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md): SVG-N15, SVG-N18 |
 | 53 | DF-N13 | New safe sinks (CSS custom properties, `<meter>` attributes) | 2 | 2 | 2 | – | `mmr/packages/data-formula/NEW-FEATURES.md` at `mmr` `c28141e^` | – |
@@ -84,7 +83,6 @@ Every `NEW-FEATURES.md` of the site, `@mmr/document` and the five packages, rank
 | 75 | DOC-N3 | Fill mode and layout mode | 3 | 3 | 4 | REQ-WC-P8 | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | risk; Risk: owner decides if the default mode is acceptable |
 | 76 | DOC-N8 | Document-level accessibility: focus after Restore, keyboard move | 3 | 3 | 2 | REQ-WC-P9, DOC-N3 (soft) | `mmr/NEW-FEATURES.md` at `mmr` `9e68cda^` | – |
 | 77 | SP-N13 | Share a whole document in a sandboxed iframe | 5 | 4 | 5 | SP SEC5 decision, DOC A9 (existing review item) | `mmr/packages/dom-shared-page/NEW-FEATURES.md` at `mmr` `8288fb7^` | value; effort; risk; Owner decision; not a review item |
-| 78 | ED-N13 | Editing formulas in a shared sheet holds the editor's changes back from peers | 3 | 3 | 2 | ED-N4 (soft, for the rest) | `mmr/packages/formula-editor/8-NEW-FEATURES.md` | Owner's design (2026-10-09, from SP-S16); first version done, `mmr` `e0dd6794`; left: the mirror of the fields the edited formulas affect (needs ED-N4); holding back only the edited formulas built on 2026-10-20 (`mmr` `5ede1747`): only the formula attributes the editor writes are held, the rest of the page keeps syncing |
 | 79 | WC-N9 | The painter becomes its own package, `@mmr/svg-painter`; first step of [SVG-EDITOR-PLAN.md](SVG-EDITOR-PLAN.md) | 4 | 3 | 3 | – | done, `mmr` `0b2696a` | risk; owner chose it (2026-10-17) |
 
 ## Notes per feature

@@ -203,7 +203,7 @@ The upgrade page's policy, a string: its own script and icon from where it is se
 ### `SIGNALING`
 
 The signalling servers a sheet may connect to: dom-shared-page's `PUBLIC_SIGNALING`, written out so the upgrade page's
-bundle does not take in y-webrtc. A test checks that the two agree.
+bundle does not take in the WebRTC transport. A test checks that the two agree.
 
 ## Build and checks
 
