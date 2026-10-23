@@ -69,16 +69,6 @@ digraph ReviewOverview {
     }
   }
 
-  subgraph cluster_formula {
-    label="data-formula (mmr/packages/data-formula/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
-
-    subgraph cluster_formula_independent {
-      label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-      "DF-O3" [label="DF-O3\nRe-resolve only the scopes a change reaches (conditional)\nmmr/packages/data-formula/7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
-      "DF-O6" [label="DF-O6\nRebuild shared-definition fields only when a definition moved (conditional)\nmmr/packages/data-formula/7-OPTIMIZATION.md:12", fillcolor="#c9ecea"];
-    }
-  }
-
   subgraph cluster_components {
     label="web-components (mmr/packages/web-components/REVIEW-OVERVIEW.dot)"; fontname="Helvetica"; fontsize=12; color="#333333";
 
