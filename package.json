@@ -20,6 +20,7 @@
     "mmr/packages/dom-spy",
     "mmr/packages/dom-undo-history",
     "mmr/packages/editor-window",
+    "mmr/packages/formula-dependencies",
     "mmr/packages/formula-editor",
     "mmr/packages/fractional-key",
     "mmr/packages/html-sanitize",

@@ -114,7 +114,7 @@ digraph ReviewOverview {
       label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
       "DOC-S13" [label="DOC-S13 (rest)\nOptions for sandboxing a shared document\nmmr/3-SECURITY-ISSUES.md:15", fillcolor="#f7c98b"];
       "DOC-A10" [label="DOC-A10\nScope shared rooms by schema (Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:8", fillcolor="#b9d3f2"];
-      "DOC-A11" [label="DOC-A11\nMigration contract inside a synced root (Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:16", fillcolor="#b9d3f2"];
+      "DOC-A11" [label="DOC-A11\nMigration contract inside a synced root, its test (rest, Conditional)\nmmr/5-ARCHITECTURE-IMPROVEMENTS.md:16", fillcolor="#b9d3f2"];
     }
 
       "DOC-A4" [label="DOC-A4\nOne tsconfig base\ndecided 2026-10-05\nkept from the previous overview", fillcolor="#ffffff", style="rounded,dashed"];
