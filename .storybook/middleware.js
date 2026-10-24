@@ -22,13 +22,12 @@ export async function resolve(specifier, context, nextResolve) {
 `)}`, import.meta.url)
 
 /*
-The editor window loads its own script, so it needs a URL to load it from.
+The editor windows load their own scripts, so each needs a URL to load it from.
 The published sheets point at the built lib/ bundle; storybook builds it here
 instead, on request, so the window runs the same source the story does rather
 than whatever was last written to lib/.
 */
-const editorWindow = entries.find(e => e.kind === 'window')
-const editorWindowEntry = path.join(__dirname, '..', mmrDir, editorWindow.entry)
+const editorWindows = entries.filter(e => e.kind === 'window')
 
 /*`import css from './editor.css?raw'` as vite reads it: the file's text*/
 const rawText = {
@@ -59,12 +58,12 @@ const expressMiddleWare = router => {
     });
 
     /*Written with the node response API rather than express's: the router storybook hands over is not an express one*/
-    router.get(`/lib/${editorWindow.name}.bundle.js`, async (req, res) => {
+    for (const editorWindow of editorWindows) router.get(`/lib/${editorWindow.name}.bundle.js`, async (req, res) => {
         let status = 200
         let body
         try {
             const built = await esbuild.build({
-                entryPoints: [editorWindowEntry],
+                entryPoints: [path.join(__dirname, '..', mmrDir, editorWindow.entry)],
                 bundle: true,
                 /*A classic script, as the published bundle is: the entry of kind 'window' in pack/mmr-paths.js*/
                 format: 'iife',

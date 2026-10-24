@@ -12,7 +12,7 @@ type StoryArgs = {
 const sheetDocument = storyInstance<DocumentHandle>()
 
 /*Storybook serves this from .storybook/middleware.js, built from source on request; the published sheets load the same entry from the site's lib/*/
-const editorWindowScript = '/lib/formula-editor-window.bundle.js'
+const windowScript = (name: string) => ({ windowScript: `/lib/${name}-window.bundle.js` })
 
 const meta = {
     title: 'mmr.github.io/rpg',
@@ -33,7 +33,9 @@ const meta = {
                 formulas: { root: context.canvasElement },
                 // The body rendered here was built at the current schema; the canvas's head declares none
                 schema: CURRENT_SCHEMA,
-                editor: { windowScript: editorWindowScript },
+                editor: windowScript('formula-editor'),
+                svgEditor: windowScript('svg-editor'),
+                textEditor: windowScript('text-editor'),
                 // Not the sheets' sharing Ctrl+S: the savers below write plain
                 // markup or an e-book, but of the sheet this server built, so
                 // the saved file loads this working tree's hooks.
