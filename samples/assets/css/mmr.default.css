@@ -59,6 +59,12 @@ mmr-resize-handle>mmr-svg-canvas:only-child {
     cursor: auto;
 }
 
+/*A rich-text field (@mmr/text-editor): Chromium types Enter into a plaintext-only field as a newline, which shows as a
+line break only where white space is kept*/
+[data-rich-text] {
+    white-space: pre-wrap;
+}
+
 /*The badge shows if the drop will move (the default) or copy (ctrl) the dragged item.
 The mmr-transient-drag-copy class is set on the document element while a drop would copy.*/
 mmr-dynamic-grid {

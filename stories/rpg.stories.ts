@@ -29,7 +29,7 @@ const meta = {
             // The published sheets boot in their <head>; the story renders
             // only the body, so boot here. The previous story's document is
             // disconnected first, or it keeps working on that canvas.
-            const booted = await sheetDocument(() => bootDocument({
+            const booted = await sheetDocument(context.id, () => bootDocument({
                 formulas: { root: context.canvasElement },
                 // The body rendered here was built at the current schema; the canvas's head declares none
                 schema: CURRENT_SCHEMA,

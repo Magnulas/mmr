@@ -28,6 +28,7 @@
     "mmr/packages/story-tools",
     "mmr/packages/svg-canvas",
     "mmr/packages/svg-editor",
+    "mmr/packages/text-editor",
     "mmr/packages/undo-persistence",
     "mmr/packages/undo-tree",
     "mmr/packages/web-components"

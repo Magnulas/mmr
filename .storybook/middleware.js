@@ -34,10 +34,11 @@ const editorWindowEntry = path.join(__dirname, '..', mmrDir, editorWindow.entry)
 const rawText = {
     name: 'raw-text',
     setup(build) {
-        build.onResolve({ filter: /\?raw$/ }, (args) => ({
-            path: path.resolve(args.resolveDir, args.path.slice(0, -'?raw'.length)),
-            namespace: 'raw-text',
-        }))
+        build.onResolve({ filter: /\?raw$/ }, async (args) => {
+            /*Through esbuild's own resolution, so a package specifier like @mmr/editor-window/editor-theme.css?raw is found as well as a relative path*/
+            const { path: resolved, errors } = await build.resolve(args.path.slice(0, -'?raw'.length), { kind: args.kind, resolveDir: args.resolveDir })
+            return errors.length ? { errors } : { path: resolved, namespace: 'raw-text' }
+        })
         build.onLoad({ filter: /.*/, namespace: 'raw-text' }, (args) => ({
             contents: fs.readFileSync(args.path, 'utf8'),
             loader: 'text',
