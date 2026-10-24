@@ -1,19 +1,50 @@
 @layer mmr-default {
-/*Resize: --mmr-handle-size (8px, 20px for a coarse pointer, set below) sizes every handle's edges and corners*/
+/*The rules of what the element packages share. The rules of the elements of one package are that package's css/default.css*/
+
+/*A dropped file still being read: a shimmering block the size the element will take*/
+[data-mmr-loading] {
+    min-width: 50px;
+    min-height: 50px;
+    background: linear-gradient(90deg, color-mix(in srgb, CanvasText 6%, transparent) 25%, color-mix(in srgb, CanvasText 12%, transparent) 50%, color-mix(in srgb, CanvasText 6%, transparent) 75%);
+    background-size: 200% 100%;
+    animation: mmr-shimmer 1.2s linear infinite;
+}
+
+@keyframes mmr-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+/*A file which could not be loaded, and a file the page can't show, offered to download*/
+[data-mmr-load-error] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 4px 8px;
+    --danger: var(--mmr-danger, light-dark(#c62828, #ef9a9a));
+    border: 1px solid var(--danger);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    color: var(--danger);
+    font: 13px system-ui, sans-serif;
+}
+
+[data-mmr-download] {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+    border-radius: 4px;
+    font: 13px system-ui, sans-serif;
+}
+
+/*The colour tokens (--mmr-accent, --mmr-accent-text, --mmr-drop-fill, --mmr-focus-ring, --mmr-shade, --mmr-danger) have
+their light-dark() defaults in the components (utility/theme.ts), so a page themes them all on :root, and picks the
+scheme with color-scheme. The drop badges and the blocked-drop stripes are images, and keep their colours.*/
+
+/*--mmr-handle-size (8px, 20px for a coarse pointer, set below) sizes every handle's edges and corners*/
 mmr-resize-handle {
     --handle-size: var(--mmr-handle-size, 8px)
-}
-
-mmr-embed {
-    resize: both;
-    overflow: hidden;
-}
-
-mmr-dynamic-grid>mmr-resize-handle {
-    padding-left: var(--mmr-handle-size);
-    padding-right: var(--mmr-handle-size);
-    padding-top: var(--mmr-handle-size);
-    padding-bottom: var(--mmr-handle-size);
 }
 
 mmr-resize-handle:hover::part(left),
@@ -50,19 +81,26 @@ mmr-resize-handle:has(mmr-resize-handle:last-child)::part(top) {
     display: none;
 }
 
-mmr-resize-handle>mmr-svg-canvas:only-child {
-    width: 100%;
+mmr-resize-handle, mmr-rotation-handle {
+    --mmr-handle-size: 8px;
+}
+
+@media (pointer: coarse) {
+    mmr-resize-handle {
+        --mmr-handle-size: 20px;
+    }
+}
+
+mmr-dynamic-grid>mmr-resize-handle {
+    padding-left: var(--mmr-handle-size);
+    padding-right: var(--mmr-handle-size);
+    padding-top: var(--mmr-handle-size);
+    padding-bottom: var(--mmr-handle-size);
 }
 
 /*Override the grab cursor a draggable item or cell passes down, only inside the containers that set it*/
 :is(mmr-block, mmr-table, mmr-dynamic-grid) :is(summary, [contenteditable]) {
     cursor: auto;
-}
-
-/*A rich-text field (@mmr/text-editor): Chromium types Enter into a plaintext-only field as a newline, which shows as a
-line break only where white space is kept*/
-[data-rich-text] {
-    white-space: pre-wrap;
 }
 
 /*The badge shows if the drop will move (the default) or copy (ctrl) the dragged item.
@@ -137,6 +175,20 @@ mmr-dynamic-grid::part(cell):state(locked) {
     }
 }
 
+/*Nothing of the editing chrome goes to paper*/
+@media print {
+    mmr-dynamic-grid::part(placeholder),
+    mmr-block::part(placeholder),
+    mmr-table::part(placeholder) {
+        display: none !important;
+    }
+}
+
+mmr-embed {
+    resize: both;
+    overflow: hidden;
+}
+
 /*What a drop onto an embed would do: the badge of the grid, and a chain for a link*/
 mmr-embed:state(dragover) {
     background-image: var(--mmr-drop-action-badge);
@@ -149,66 +201,30 @@ mmr-embed:state(dragover) {
     --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M10 14a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1M14 10a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1' fill='none' stroke='%232f57c9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
-/*A dropped file still being read: a shimmering block the size the element will take*/
-[data-mmr-loading] {
-    min-width: 50px;
-    min-height: 50px;
-    background: linear-gradient(90deg, color-mix(in srgb, CanvasText 6%, transparent) 25%, color-mix(in srgb, CanvasText 12%, transparent) 50%, color-mix(in srgb, CanvasText 6%, transparent) 75%);
-    background-size: 200% 100%;
-    animation: mmr-shimmer 1.2s linear infinite;
-}
-
-@keyframes mmr-shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
-}
-
-/*A file which could not be loaded, and a file the page can't show, offered to download*/
-[data-mmr-load-error] {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    padding: 4px 8px;
-    --danger: var(--mmr-danger, light-dark(#c62828, #ef9a9a));
-    border: 1px solid var(--danger);
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--danger) 8%, transparent);
-    color: var(--danger);
-    font: 13px system-ui, sans-serif;
-}
-
-[data-mmr-download] {
-    display: inline-block;
-    padding: 4px 8px;
-    border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
-    border-radius: 4px;
-    font: 13px system-ui, sans-serif;
-}
-
-/*The colour tokens (--mmr-accent, --mmr-accent-text, --mmr-drop-fill, --mmr-focus-ring, --mmr-shade, --mmr-danger) have
-their light-dark() defaults in the components (utility/theme.ts), so a page themes them all on :root, and picks the
-scheme with color-scheme. The drop badges and the blocked-drop stripes are images, and keep their colours.*/
-mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-canvas, mmr-resize-handle, mmr-rotation-handle, mmr-state-counter, mmr-context-menu {
-    --mmr-handle-size: 8px;
-}
-
-@media (pointer: coarse) {
-    mmr-block, mmr-table, mmr-dynamic-grid, mmr-embed, mmr-svg-canvas, mmr-resize-handle {
-        --mmr-handle-size: 20px;
+/*Nothing of the editing chrome goes to paper*/
+@media print {
+    mmr-embed::part(empty) {
+        display: none !important;
     }
+}
+
+/*A canvas that fills a resize handle*/
+mmr-resize-handle>mmr-svg-canvas:only-child {
+    width: 100%;
 }
 
 /*Nothing of the editing chrome goes to paper*/
 @media print {
-    mmr-dynamic-grid::part(placeholder),
-    mmr-block::part(placeholder),
-    mmr-table::part(placeholder),
     mmr-svg-canvas::part(overlay),
-    mmr-svg-canvas::part(status),
-    mmr-embed::part(empty) {
+    mmr-svg-canvas::part(status) {
         display: none !important;
     }
+}
+
+/*A rich-text field (@mmr/text-editor): Chromium types Enter into a plaintext-only field as a newline, which shows as a
+line break only where white space is kept*/
+[data-rich-text] {
+    white-space: pre-wrap;
 }
 
 }

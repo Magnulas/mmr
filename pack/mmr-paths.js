@@ -22,5 +22,12 @@ export const entries = [
     { name: 'upgrade', entry: path.resolve(import.meta.dirname, '../src/samples/upgrade/upgrade-page.ts'), kind: 'hook' },
 ]
 
-/**The stylesheet the web components need, copied beside rpg.css for the sheets to load*/
-export const defaultStyleSheet = 'packages/web-components-common/css/mmr.default.css'
+/**The stylesheets the web components need, one per package that owns elements or markup states, joined into one copy beside rpg.css for the sheets to load*/
+export const defaultStyleSheets = [
+    'packages/web-components-common/css/mmr.default.css',
+    'packages/web-components-handles/css/default.css',
+    'packages/web-components-layout/css/default.css',
+    'packages/web-components-input/css/default.css',
+    'packages/svg-canvas/css/default.css',
+    'packages/text-editor/css/default.css',
+]

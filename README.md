@@ -27,7 +27,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 - `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`'s while they are newer.
 - `npm run storybook` serves the stories in `stories/` at http://127.0.0.1:6006/.
 - `SITE_BASE=https://example.org/ npm run build-samples` builds the sheets for another host.
-- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit sha>/ npm run build-samples` declares that release as the sheets' pin. Pin the release tag's full 40-character commit hash, not the tag: a tag can be moved, and every copy pinned to it would then run whatever it points at; jsDelivr serves a hash unchanged. The tag stays the release's human name. A copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Without `SITE_PIN` the build pins to the latest git tag reachable from `HEAD`, by that tag's full commit hash on jsDelivr (the repository named by `SITE_BASE`'s `<owner>.github.io/<repo>`): tagging a release and running `npm run build` publishes sheets pinned to it. With no tag yet the sheets declare no pin and load from the site (`md/5-ARCHITECTURE-IMPROVEMENTS.md` SITE-A1). It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
+- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit sha>/ npm run build-samples` declares that release as the sheets' pin. Pin the release tag's full 40-character commit hash, not the tag: a tag can be moved, and every copy pinned to it would then run whatever it points at; jsDelivr serves a hash unchanged. The tag stays the release's human name. A copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Without `SITE_PIN` the build pins to the latest git tag reachable from `HEAD`, by that tag's full commit hash on jsDelivr (the repository named by `SITE_BASE`'s `<owner>.github.io/<repo>`): tagging a release and running `npm run build` publishes sheets pinned to it. With no tag yet the sheets declare no pin and load from the site; `RELEASE-PROCEDURE.md` describes how to release. It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
 
 ## Layout
 
@@ -73,7 +73,7 @@ Every path into the submodule is in `pack/mmr-paths.js`.
 | The e-book's script (`lib/mmr.book.js`) | the entry of kind `book` |
 | The loader every sheet runs (`lib/mmr.documents.js`) | the entry of kind `loader`, `src/mmr.document.ts` |
 | The code the scripts share, the formula engine and its wasm among it | hash-named chunks beside them; one script references the wasm, which `npm run validate` checks |
-| The components' stylesheet | `defaultStyleSheet`, copied to `samples/assets/css/mmr.default.css` |
+| The components' stylesheets | `defaultStyleSheets`, the `css/default.css` of each package that owns some, joined into `samples/assets/css/mmr.default.css` |
 | The elements the sheets use | `mmr-dynamic-grid`, `mmr-resize-handle`, `mmr-table`, `mmr-block`, `mmr-state-counter`, `mmr-embed`, `mmr-svg-canvas` |
 | The attributes the sheets use | `data-fx-sel-*` / `data-fx-expr-*` for `value`, `checked`, `hidden`, `max` and `text`; `data-fx-use` where a field shares one of them, see `html/000 formler.html` |
 

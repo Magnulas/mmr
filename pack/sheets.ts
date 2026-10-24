@@ -12,7 +12,7 @@ import { JSDOM } from 'jsdom'
 import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
-import { defaultStyleSheet, mmrDir } from './mmr-paths.js'
+import { defaultStyleSheets, mmrDir } from './mmr-paths.js'
 
 /*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with.*/
 globalThis.DOMParser = new JSDOM().window.DOMParser
@@ -103,13 +103,13 @@ export function buildUpgradePage(): string {
     return upgradeDocument(sitePin == null ? null : { siteBase, release: sitePin })
 }
 
-/**Where the site publishes its copy of the web components' stylesheet, beside rpg.css for the sheets to load*/
+/**Where the site publishes its copy of the web components' stylesheets, beside rpg.css for the sheets to load*/
 export const defaultStyleSheetPath = path.join(repoRoot, 'samples/assets/css/mmr.default.css')
 
-/**That copy, in the lowest of the sheets' cascade layers, see rpg.css: @mmr/web-components-common owns the stylesheet*/
+/**That copy, the packages' own stylesheets one after the other in the lowest of the sheets' cascade layers, see rpg.css*/
 export async function defaultStyleSheetCopy(): Promise<string> {
-    const defaults = await fs.readFile(path.join(repoRoot, mmrDir, defaultStyleSheet), 'utf8')
-    return `@layer mmr-default {\n${defaults}\n}\n`
+    const defaults = await Promise.all(defaultStyleSheets.map(sheet => fs.readFile(path.join(repoRoot, mmrDir, sheet), 'utf8')))
+    return `@layer mmr-default {\n${defaults.join('\n')}\n}\n`
 }
 
 /**What lib/ was built from, which build-lib.ts writes beside it and validate checks: the submodule's commit, and whether its tree was clean*/

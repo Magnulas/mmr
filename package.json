@@ -32,6 +32,7 @@
     "mmr/packages/undo-persistence",
     "mmr/packages/undo-tree",
     "mmr/packages/web-components-common",
+    "mmr/packages/web-components-handles",
     "mmr/packages/web-components-input",
     "mmr/packages/web-components-layout",
     "mmr/packages/web-components-menu"
