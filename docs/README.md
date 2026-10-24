@@ -10,9 +10,11 @@ Source files of the public interface:
 - [upgrade-sheet.ts](../src/samples/upgrade/upgrade-sheet.ts)
 - [upgrade-document.ts](../src/samples/upgrade/upgrade-document.ts)
 - [upgrade-page.ts](../src/samples/upgrade/upgrade-page.ts)
-- [html-escape.ts](../src/samples/html-escape.ts)
 - [content-security-policy.ts](../src/samples/content-security-policy.ts)
 - [pack/sheets.ts](../pack/sheets.ts), the build that ties them together
+
+The samples escape their text, attributes and JSON blocks with `escapeText`, `escapeAttribute` and `scriptJson` of
+`@mmr/common/markup` ([common's docs](../mmr/packages/common/docs/README.md)).
 
 ## Architecture
 
@@ -27,7 +29,7 @@ flowchart LR
     content --> doc["characterSheetDocument"]
     json --> doc
     css --> doc
-    esc["html-escape"] --> doc
+    esc["@mmr/common/markup"] --> doc
     doc --> sheet["character-sheet.html"]
     sheet -->|loads| lib["lib/*.bundle.js (from the mmr submodule)"]
     rel["SITE_PIN release"] --> updoc["upgradeDocument"]
@@ -142,32 +144,6 @@ const noRelease = upgradeDocument(null)
 No exports. Built into `lib/upgrade.bundle.js`: reads the embedded release, and upgrades a file chosen in
 `#sheet` or dropped on the page, downloading it under its own name and reporting in `#status`.
 
-## html-escape
-
-### `escapeText(value)`
-
-Escapes `&` and `<` for HTML text content.
-
-```ts
-escapeText('a < b & c') // 'a &lt; b &amp; c'
-```
-
-### `escapeAttribute(value)`
-
-`escapeText` plus `"`, for a double-quoted attribute.
-
-```ts
-`<meta content="${escapeAttribute('say "hi"')}">` // <meta content="say &quot;hi&quot;">
-```
-
-### `scriptJson(value)`
-
-`JSON.stringify` with `</` escaped, so the value can sit inside a `<script>` element.
-
-```ts
-scriptJson({ html: '</script>' }) // '{"html":"<\\/script>"}'
-```
-
 ## Content-Security-Policy
 
 The policy the sheets and the upgrade page declare in a `<meta>`, which saved copies keep. A `<meta>` policy cannot
@@ -184,7 +160,7 @@ A character sheet's policy, for the given `SheetRoots { libRoots, samplesRoots }
 | `script-src` | the lib roots, and `'wasm-unsafe-eval'` for the formula engine's wasm: no inline script, event handler, `javascript:` URL or `eval` |
 | `style-src` | the samples roots, and `'unsafe-inline'` for the runtime's `<style>` elements and the sheets' `style` attributes |
 | `font-src` | the samples roots |
-| `img-src`, `media-src` | the samples roots, any `https:` address, `data:` and `blob:` (as mmr-embed and the painter make them), and `file:` for a sheet opened from disk |
+| `img-src`, `media-src` | the samples roots, any `https:` address, `data:` and `blob:` (as mmr-embed and mmr-svg-canvas make them), and `file:` for a sheet opened from disk |
 | `object-src` | the same, without `blob:` |
 | `connect-src` | the lib and samples roots, any `https:` address and the signalling servers |
 | `base-uri`, `form-action` | nothing |
@@ -208,4 +184,4 @@ bundle does not take in the WebRTC transport. A test checks that the two agree.
 ## Build and checks
 
 The build (`npm run build`, `build-samples`, `validate`, `dev`) is in `pack/`; its usage is in the
-[README](../README.md). Formula syntax is in `mmr/packages/data-formula/LANGUAGE.md`.
+[README](../README.md). Formula syntax is in [LANGUAGE.md](../mmr/packages/data-formula/docs/LANGUAGE.md).

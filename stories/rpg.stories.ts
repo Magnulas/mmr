@@ -16,7 +16,6 @@ const editorWindowScript = '/lib/formula-editor-window.bundle.js'
 
 const meta = {
     title: 'mmr.github.io/rpg',
-    //tags: ['autodocs'],
     render: function (args, { loaded: { sheet } }) {
         const page = sheet as Document
         const styles = [...page.head.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')]

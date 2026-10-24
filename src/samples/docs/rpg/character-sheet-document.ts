@@ -47,7 +47,7 @@ export function characterSheetDocument({
     pin,
 }: CharacterSheetDocumentOptions): string {
     const cssLinks = styleSheets.map(url => `<link rel="stylesheet" href="${escapeAttribute(url)}">`).join('\n    ')
-    /*Sharing touches the sheet only, never the rest of the page (@mmr/document's ARCHITECTURE A9)*/
+    /*Sharing touches the sheet only, never the rest of the page*/
     const share = [{ root: `#${SHEET_ID}` }]
     /*A sheet built now holds the current markup, so a later release knows which migrations it needs*/
     const config = `\n    <script type="application/mmr+json">${scriptJson({ share, ...(pin == null ? {} : { pin }), schema: CURRENT_SCHEMA })}</script>`

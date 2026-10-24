@@ -1,0 +1,67 @@
+// Review resolution order
+// Read top to bottom: resolve an item before the items below it.
+// Solid edge A -> B: B depends on A. Dashed edge A -> B: resolving A makes B obsolete (resolve A first, then drop or re-check B).
+// Each label holds the item ID, its title and the review file and line.
+digraph ReviewOverview {
+  rankdir=TB; newrank=true; ranksep=0.5; nodesep=0.25;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10];
+  edge [color="#555555"];
+  legend [shape=plaintext, style="", 
+  label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+<tr>
+<td colspan="2">
+<b>Legend</b>
+</td>
+</tr>
+<tr>
+<td bgcolor="#f4b6b6">B</td>
+<td align="left">1-BUGS.md</td>
+</tr>
+<tr>
+<td bgcolor="#d8e8c4">R</td>
+<td align="left">2-CODE-REFACTOR.md</td>
+</tr>
+<tr>
+<td bgcolor="#f7c98b">S</td>
+<td align="left">3-SECURITY-ISSUES.md</td>
+</tr>
+<tr>
+<td bgcolor="#e3d4f0">T</td>
+<td align="left">4-TEST-COVERAGE.md</td>
+</tr>
+<tr>
+<td bgcolor="#b9d3f2">A</td>
+<td align="left">5-ARCHITECTURE-IMPROVEMENTS.md</td>
+</tr>
+<tr>
+<td bgcolor="#f2e6a7">P</td>
+<td align="left">6-PACKAGE-IMPROVEMENTS.md</td>
+</tr>
+<tr>
+<td bgcolor="#c9ecea">O</td>
+<td align="left">7-OPTIMIZATION.md</td>
+</tr>
+<tr>
+<td bgcolor="#e6e6e6">N</td>
+<td align="left">8-NEW-FEATURES.md</td>
+</tr>
+<tr>
+<td bgcolor="#f0c8dc">C</td>
+<td align="left">CONSOLIDATION.md</td>
+</tr>
+<tr>
+<td>solid →</td>
+<td align="left">depends on</td>
+</tr>
+<tr>
+<td>dashed →</td>
+<td align="left">made obsolete by</td>
+</tr>
+</table>>];
+
+  subgraph cluster_independent {
+    label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
+    "SITE-B25" [label="SITE-B25\n`storybook dev` builds only the first editor window from source\n1-BUGS.md:5", fillcolor="#f4b6b6"];
+  }
+}

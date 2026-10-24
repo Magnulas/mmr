@@ -87,7 +87,6 @@ export function checkTags(file: string, html: string): Finding[] {
 
 export const parseSheet = (sheet: string): Document => new JSDOM(sheet).window.document
 
-/**Whether the element carries any of the attributes a formula is made of*/
 const hasFormulaAttributes = (element: Element): boolean =>
     Array.from(element.attributes as NamedNodeMap).some(({ name }) => formulaAttributePrefixes.some(prefix => name.startsWith(prefix)))
 

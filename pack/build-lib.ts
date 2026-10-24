@@ -1,7 +1,7 @@
 /*
-Builds lib/, the scripts the published sheets load, with @mmr/document's own lib build (its ARCHITECTURE A2,
-mmr/build/lib.ts): every entry of the submodule's build/lib-entries.js, and the site's own in pack/mmr-paths.js, under
-its stable name, the code they share as hash-named chunks beside them.
+Builds lib/, the scripts the published sheets load, with @mmr/document's own lib build (mmr/build/lib.ts): every
+entry of the submodule's build/lib-entries.js, and the site's own in pack/mmr-paths.js, under its stable name, the
+code they share as hash-named chunks beside them.
 */
 import path from 'path'
 import fs from 'fs/promises'

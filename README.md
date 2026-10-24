@@ -22,11 +22,12 @@ npm test
 npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwright
 ```
 
-- `npm run build-samples` rebuilds only the sheets, and `npm run validate` only checks them: the fragments' tags, every formula through the engine itself (its selector, the ids it names, the names its expression reads), the assets the sheets reference, the CSS that matches nothing (a warning), and that every URL of a built sheet is under `SITE_BASE`.
+- `npm run build-samples` rebuilds only the sheets, and `npm run validate` only checks them: the fragments' tags, every formula through the engine itself (its selector, the ids it names, the names its expression reads), the assets the sheets reference, the CSS that matches nothing (a warning), that every URL of a built sheet is under `SITE_BASE`, that no source names the production origin, and that one script references the formula engine's wasm. Without `SITE_BASE` it also checks that the committed sheets, `samples/upgrade.html` and `mmr.default.css` are what their sources build today, and that `lib/` was built from the submodule's pinned commit on a clean tree (`lib/build.json`, written by `npm run build`).
 - `npm test` runs the tests of `src/` and of the checks and the build in `pack/`.
 - `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`'s while they are newer.
+- `npm run storybook` serves the stories in `stories/` at http://127.0.0.1:6006/.
 - `SITE_BASE=https://example.org/ npm run build-samples` builds the sheets for another host.
-- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit sha>/ npm run build-samples` declares that release as the sheets' pin. Pin the release tag's full 40-character commit hash, not the tag: a tag can be moved, and every copy pinned to it would then run whatever it points at; jsDelivr serves a hash unchanged. The tag stays the release's human name. A copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Without `SITE_PIN` the build pins to the latest git tag reachable from `HEAD`, by that tag's full commit hash on jsDelivr (the repository named by `SITE_BASE`'s `<owner>.github.io/<repo>`): tagging a release and running `npm run build` publishes sheets pinned to it. With no tag yet the sheets declare no pin and load from the site (`md/UNRESOLVED.md` SITE-A1). It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
+- `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit sha>/ npm run build-samples` declares that release as the sheets' pin. Pin the release tag's full 40-character commit hash, not the tag: a tag can be moved, and every copy pinned to it would then run whatever it points at; jsDelivr serves a hash unchanged. The tag stays the release's human name. A copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Without `SITE_PIN` the build pins to the latest git tag reachable from `HEAD`, by that tag's full commit hash on jsDelivr (the repository named by `SITE_BASE`'s `<owner>.github.io/<repo>`): tagging a release and running `npm run build` publishes sheets pinned to it. With no tag yet the sheets declare no pin and load from the site (`md/5-ARCHITECTURE-IMPROVEMENTS.md` SITE-A1). It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
 
 ## Layout
 
@@ -41,7 +42,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 | `samples/components/` | Demo pages of single components |
 | `samples/upgrade.html` | The upgrade page, built from `src/samples/upgrade/`: a saved sheet moved to the release `SITE_PIN` names, with fresh sharing rooms. Its script is `lib/upgrade.bundle.js` |
 | `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
-| `md/` | The site's open review items (`UNRESOLVED.md` and the numbered review files), the new-features plan and the owner's plans and questions |
+| `md/` | The site's open review items (the numbered review files), the new-features plan and the owner's plans and questions |
 | `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`) |
 
 ## Writing fragments
@@ -58,7 +59,7 @@ Fragments are plain HTML, written out in full even where that repeats markup, so
 - Leave the alias to the selector (`#PSY` binds `PSY`), and write `-> alias` only where it can't be inferred or two branches share it.
 - Inside a cell that can be copied, select with `closest(...)` rather than a global `#id`, which a copy would duplicate.
 
-The language itself is described in `mmr/packages/data-formula/LANGUAGE.md`.
+The language itself is described in [mmr/packages/data-formula/docs/LANGUAGE.md](mmr/packages/data-formula/docs/LANGUAGE.md).
 
 ## What the site takes from @mmr/document
 
@@ -68,7 +69,8 @@ Every path into the submodule is in `pack/mmr-paths.js`.
 |---|---|
 | lib/: the scripts the sheets load | the submodule's own lib build, `mmr/build/lib.ts`, which `pack/build-lib.ts` runs into `lib/` |
 | The bundles the loader fetches on demand (`lib/<name>.bundle.js`) | `entries` of kind `hook`, the submodule's `build/lib-entries.js` (re-exported by `pack/mmr-paths.js`) |
-| The formula editor window's script | the entry of kind `window` |
+| The editor windows' scripts (formula and SVG) | the entries of kind `window` |
+| The e-book's script (`lib/mmr.book.js`) | the entry of kind `book` |
 | The loader every sheet runs (`lib/mmr.documents.js`) | the entry of kind `loader`, `src/mmr.document.ts` |
 | The code the scripts share, the formula engine and its wasm among it | hash-named chunks beside them; one script references the wasm, which `npm run validate` checks |
 | The components' stylesheet | `defaultStyleSheet`, copied to `samples/assets/css/mmr.default.css` |
