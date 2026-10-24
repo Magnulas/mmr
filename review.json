@@ -10,7 +10,10 @@
     "@mmr/dom-undo-history",
     "@mmr/dom-shared-page",
     "@mmr/svg-canvas",
-    "@mmr/web-components"
+    "@mmr/web-components-common",
+    "@mmr/web-components-input",
+    "@mmr/web-components-layout",
+    "@mmr/web-components-menu"
   ],
   "notes": "`lib/` is build output: rebuild it once at the end with `npx tsx pack/build-lib.ts`. Sheets are tested in Playwright against `pack/dev.ts`. A sheet's layout is checked by screenshots of the served sheet."
 }

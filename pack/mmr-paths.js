@@ -23,4 +23,4 @@ export const entries = [
 ]
 
 /**The stylesheet the web components need, copied beside rpg.css for the sheets to load*/
-export const defaultStyleSheet = 'packages/web-components/css/mmr.default.css'
+export const defaultStyleSheet = 'packages/web-components-common/css/mmr.default.css'

@@ -106,7 +106,7 @@ export function buildUpgradePage(): string {
 /**Where the site publishes its copy of the web components' stylesheet, beside rpg.css for the sheets to load*/
 export const defaultStyleSheetPath = path.join(repoRoot, 'samples/assets/css/mmr.default.css')
 
-/**That copy, in the lowest of the sheets' cascade layers, see rpg.css: @mmr/web-components owns the stylesheet*/
+/**That copy, in the lowest of the sheets' cascade layers, see rpg.css: @mmr/web-components-common owns the stylesheet*/
 export async function defaultStyleSheetCopy(): Promise<string> {
     const defaults = await fs.readFile(path.join(repoRoot, mmrDir, defaultStyleSheet), 'utf8')
     return `@layer mmr-default {\n${defaults}\n}\n`

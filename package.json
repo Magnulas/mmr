@@ -31,7 +31,10 @@
     "mmr/packages/text-editor",
     "mmr/packages/undo-persistence",
     "mmr/packages/undo-tree",
-    "mmr/packages/web-components"
+    "mmr/packages/web-components-common",
+    "mmr/packages/web-components-input",
+    "mmr/packages/web-components-layout",
+    "mmr/packages/web-components-menu"
   ],
   "scripts": {
     "build": "npm run build:wasm -w @mmr/data-formula && tsx pack/build-lib.ts && npm run build-samples && npm run validate",
