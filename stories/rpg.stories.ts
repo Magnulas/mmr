@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/web-components';
 
 import { bootDocument, cloneWithState, CURRENT_SCHEMA, saveAsHook, saveBlob, serializeEpub, type DocumentHandle, type EpubExportOptions, type FileExtension, type SaveHandle } from '@mmr/document';
 import { storyInstance } from '@mmr/story-tools/story-instance';
+import { readDeclared } from '@mmr/document/config';
 
 type StoryArgs = {
     path: string
@@ -33,6 +34,7 @@ const meta = {
                 formulas: { root: context.canvasElement },
                 // The body rendered here was built at the current schema; the canvas's head declares none
                 schema: CURRENT_SCHEMA,
+                symbols: readDeclared(context.loaded.sheet as Document).symbols,
                 editor: windowScript('formula-editor'),
                 svgEditor: windowScript('svg-editor'),
                 textEditor: windowScript('text-editor'),
@@ -49,9 +51,12 @@ const meta = {
     ],
     loaders: [
         // Built by pack/sheets.ts, served from .storybook/middleware.js
-        async (context) => ({
-            sheet: new DOMParser().parseFromString(await (await fetch(`/sheet/${context.args.path}.html`)).text(), 'text/html'),
-        }),
+        async (context) => {
+            const response = await fetch(`/sheet/${context.args.path}.html`)
+            const body = await response.text()
+            if (!response.ok) throw new Error(`Failed to load ${response.url} (${response.status}): ${body}`)
+            return { sheet: new DOMParser().parseFromString(body, 'text/html') }
+        },
     ],
     args: {
         path: ''

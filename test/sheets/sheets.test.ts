@@ -184,6 +184,28 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await fs.rm(path.dirname(saved), { recursive: true })
     })
 
+    for (const game of ["Eon-III", "Eon-V"]) test(`${game} inserts its symbol shortcodes in the F2 editor and applies their SVG to the sheet`, async () => {
+        const { page, errors } = await open(game)
+        const field = page.locator("mmr-textarea").first()
+        await field.evaluate(field => {
+            for (let parent = field.parentElement; parent; parent = parent.parentElement)
+                if (parent instanceof HTMLDetailsElement) parent.open = true
+        })
+        const popup = page.waitForEvent("popup")
+        await field.press("F2")
+        const editor = await popup
+        const content = editor.locator(".ProseMirror")
+        await content.waitFor()
+        await content.pressSequentially(":astro:")
+        await expect.poll(() => content.locator('[data-mmr-symbol="astro"] > svg').count()).toBe(1)
+        await editor.getByRole("button", { name: "Apply", exact: true }).click()
+        await expect.poll(() => field.locator('[data-mmr-symbol="astro"] > svg').count()).toBe(1)
+        expect(await field.locator('[data-mmr-symbol="astro"]').getAttribute("data-mmr-symbol-library")).toBe("eon-aspects")
+        expect(errors).toEqual([])
+        await editor.close()
+        await page.close()
+    })
+
     test("Ctrl+S offers the e-book too, which is saved as a .epub", async () => {
         const { page, errors } = await open("Eon-V")
         const download = page.waitForEvent("download")

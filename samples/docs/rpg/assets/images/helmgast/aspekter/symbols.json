@@ -8,7 +8,7 @@
             "shortcodes": [
                 "astro"
             ],
-            "src": "assets/images/helmgast/aspekter/Astro.svg"
+            "src": "Astro.svg"
         },
         {
             "id": "ataxo",
@@ -16,7 +16,7 @@
             "shortcodes": [
                 "ataxo"
             ],
-            "src": "assets/images/helmgast/aspekter/Ataxo.svg"
+            "src": "Ataxo.svg"
         },
         {
             "id": "bio",
@@ -24,7 +24,7 @@
             "shortcodes": [
                 "bio"
             ],
-            "src": "assets/images/helmgast/aspekter/Bio.svg"
+            "src": "Bio.svg"
         },
         {
             "id": "daimo",
@@ -32,7 +32,7 @@
             "shortcodes": [
                 "daimo"
             ],
-            "src": "assets/images/helmgast/aspekter/Daimo.svg"
+            "src": "Daimo.svg"
         },
         {
             "id": "foto",
@@ -40,7 +40,7 @@
             "shortcodes": [
                 "foto"
             ],
-            "src": "assets/images/helmgast/aspekter/Foto.svg"
+            "src": "Foto.svg"
         },
         {
             "id": "geo",
@@ -48,7 +48,7 @@
             "shortcodes": [
                 "geo"
             ],
-            "src": "assets/images/helmgast/aspekter/Geo.svg"
+            "src": "Geo.svg"
         },
         {
             "id": "helio",
@@ -56,7 +56,7 @@
             "shortcodes": [
                 "helio"
             ],
-            "src": "assets/images/helmgast/aspekter/Helio.svg"
+            "src": "Helio.svg"
         },
         {
             "id": "hydro",
@@ -64,7 +64,7 @@
             "shortcodes": [
                 "hydro"
             ],
-            "src": "assets/images/helmgast/aspekter/Hydro.svg"
+            "src": "Hydro.svg"
         },
         {
             "id": "ikono",
@@ -72,7 +72,7 @@
             "shortcodes": [
                 "ikono"
             ],
-            "src": "assets/images/helmgast/aspekter/Ikono.svg"
+            "src": "Ikono.svg"
         },
         {
             "id": "kosmo",
@@ -80,7 +80,7 @@
             "shortcodes": [
                 "kosmo"
             ],
-            "src": "assets/images/helmgast/aspekter/Kosmo.svg"
+            "src": "Kosmo.svg"
         },
         {
             "id": "krono",
@@ -88,7 +88,7 @@
             "shortcodes": [
                 "krono"
             ],
-            "src": "assets/images/helmgast/aspekter/Krono.svg"
+            "src": "Krono.svg"
         },
         {
             "id": "kryo",
@@ -96,7 +96,7 @@
             "shortcodes": [
                 "kryo"
             ],
-            "src": "assets/images/helmgast/aspekter/Kryo.svg"
+            "src": "Kryo.svg"
         },
         {
             "id": "nekro",
@@ -104,7 +104,7 @@
             "shortcodes": [
                 "nekro"
             ],
-            "src": "assets/images/helmgast/aspekter/Nekro.svg"
+            "src": "Nekro.svg"
         },
         {
             "id": "nomo",
@@ -112,7 +112,7 @@
             "shortcodes": [
                 "nomo"
             ],
-            "src": "assets/images/helmgast/aspekter/Nomo.svg"
+            "src": "Nomo.svg"
         },
         {
             "id": "oneiro",
@@ -120,7 +120,7 @@
             "shortcodes": [
                 "oneiro"
             ],
-            "src": "assets/images/helmgast/aspekter/Oneiro.svg"
+            "src": "Oneiro.svg"
         },
         {
             "id": "pneumo",
@@ -128,7 +128,7 @@
             "shortcodes": [
                 "pneumo"
             ],
-            "src": "assets/images/helmgast/aspekter/Pneumo.svg"
+            "src": "Pneumo.svg"
         },
         {
             "id": "psyko",
@@ -136,7 +136,7 @@
             "shortcodes": [
                 "psyko"
             ],
-            "src": "assets/images/helmgast/aspekter/Psyko.svg"
+            "src": "Psyko.svg"
         },
         {
             "id": "pyro",
@@ -144,7 +144,7 @@
             "shortcodes": [
                 "pyro"
             ],
-            "src": "assets/images/helmgast/aspekter/Pyro.svg"
+            "src": "Pyro.svg"
         },
         {
             "id": "seleno",
@@ -152,7 +152,7 @@
             "shortcodes": [
                 "seleno"
             ],
-            "src": "assets/images/helmgast/aspekter/Seleno.svg"
+            "src": "Seleno.svg"
         },
         {
             "id": "semo",
@@ -160,7 +160,7 @@
             "shortcodes": [
                 "semo"
             ],
-            "src": "assets/images/helmgast/aspekter/Semo.svg"
+            "src": "Semo.svg"
         },
         {
             "id": "skoto",
@@ -168,7 +168,7 @@
             "shortcodes": [
                 "skoto"
             ],
-            "src": "assets/images/helmgast/aspekter/Skoto.svg"
+            "src": "Skoto.svg"
         },
         {
             "id": "teo",
@@ -176,7 +176,7 @@
             "shortcodes": [
                 "teo"
             ],
-            "src": "assets/images/helmgast/aspekter/Teo.svg"
+            "src": "Teo.svg"
         },
         {
             "id": "termo",
@@ -184,7 +184,7 @@
             "shortcodes": [
                 "termo"
             ],
-            "src": "assets/images/helmgast/aspekter/Termo.svg"
+            "src": "Termo.svg"
         },
         {
             "id": "topo",
@@ -192,7 +192,7 @@
             "shortcodes": [
                 "topo"
             ],
-            "src": "assets/images/helmgast/aspekter/Topo.svg"
+            "src": "Topo.svg"
         }
     ]
 }
