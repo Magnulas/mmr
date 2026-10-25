@@ -13,12 +13,20 @@
         <mmr-state-counter max="110" style="grid-area: 2 / 3 / span 11 / span 1;" columns="10">
             <template>
                 <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
                 </svg>
             </template>
-            <template>
+            <template label="Utmattning">
                 <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                    <line x1="1" y1="15" x2="15" y2="1" stroke="black" stroke-width="3"></line>
+                </svg>
+            </template>
+            <template label="Långtidsutmattning">
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" fill="black" stroke="black" stroke-width="1"></rect>
                 </svg>
             </template>
         </mmr-state-counter>

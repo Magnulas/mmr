@@ -16,6 +16,7 @@
     "mmr/packages/data-selector",
     "mmr/packages/data-store",
     "mmr/packages/data-transfer",
+    "mmr/packages/dom-highlight",
     "mmr/packages/dom-shared-page",
     "mmr/packages/dom-spy",
     "mmr/packages/dom-undo-history",
