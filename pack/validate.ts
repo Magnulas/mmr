@@ -74,6 +74,12 @@ async function run() {
             findings.push(error(`${sheet.dir}: ${(e as Error).message}`))
             continue
         }
+        const { symbolManifest } = JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8'))
+        if (symbolManifest != null) {
+            const manifest = path.resolve(dirPath, symbolManifest)
+            const { symbols } = JSON.parse(await fs.readFile(manifest, 'utf8'))
+            urlSources.push({ file: relative(manifest), base: path.dirname(manifest), urls: symbols.map((symbol: { src: string }) => symbol.src) })
+        }
         findings.push(...checkFormulas(sheet.dir, built), ...checkPinnable(sheet.dir, built, siteBase))
         const document = parseSheet(built)
         builtSheets.push(document)

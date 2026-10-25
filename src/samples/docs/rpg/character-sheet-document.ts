@@ -8,8 +8,10 @@
 import { CURRENT_SCHEMA } from '@mmr/document/migrations'
 import { escapeAttribute, escapeText, scriptJson } from '@mmr/common/markup'
 import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
+import type { SymbolLibrary } from '@mmr/text-editor/symbols'
 
 export interface CharacterSheetDocumentOptions {
+    symbols?: SymbolLibrary
     /** The language the sheet is written in, ex "sv". */
     lang: string
     /** Shown until the formula fills the title in from the character's name. */
@@ -45,12 +47,13 @@ export function characterSheetDocument({
     styleSheets,
     content,
     pin,
+    symbols,
 }: CharacterSheetDocumentOptions): string {
     const cssLinks = styleSheets.map(url => `<link rel="stylesheet" href="${escapeAttribute(url)}">`).join('\n    ')
     /*Sharing touches the sheet only, never the rest of the page*/
     const share = [{ root: `#${SHEET_ID}` }]
     /*A sheet built now holds the current markup, so a later release knows which migrations it needs*/
-    const config = `\n    <script type="application/mmr+json">${scriptJson({ share, ...(pin == null ? {} : { pin }), schema: CURRENT_SCHEMA })}</script>`
+    const config = `\n    <script type="application/mmr+json">${scriptJson({ share, ...(pin == null ? {} : { pin }), schema: CURRENT_SCHEMA, ...(symbols == null ? {} : { symbols }) })}</script>`
     /*The live page loads from the roots and a saved copy from the pin's, so the policy names both and a save leaves it as it is*/
     const pinned = (root: string) => pin == null || !root.startsWith(pin.from) ? [root] : [root, pin.to + root.slice(pin.from.length)]
     const csp = sheetPolicy({ libRoots: pinned(libRoot), samplesRoots: pinned(samplesRoot) })

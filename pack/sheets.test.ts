@@ -43,6 +43,23 @@ describe("fileNames", () => {
 })
 
 describe("buildSheet", () => {
+    test("embeds a document's library and renders static symbols without fetching at runtime", async () => {
+        const root = await tempFolder("sheets-")
+        const dir = await gameFolder(root, "Game", { "001 a.html": '<p><span data-mmr-symbol-library="test-symbols" data-mmr-symbol="spark" data-mmr-symbol-shortcode="spark">:spark:</span></p>' })
+        await writeFiles(dir, {
+            "sheet.json": JSON.stringify({ lang: "en", title: "Sheet", description: "", symbolManifest: "symbols.json" }),
+            "symbols.json": JSON.stringify({ version: 1, library: "test-symbols", symbols: [{ id: "spark", label: "Spark", shortcodes: ["spark"], src: "assets/spark.svg" }] }),
+            "assets/spark.svg": '<svg width="12" height="12"><path d="M0 0h12v12z"/></svg>',
+        })
+        const html = await buildSheet((await discoverSheets(root))[0]!, root)
+        expect(html).toContain('<svg')
+        expect(html).toContain('aria-label="Spark"')
+        const config = JSON.parse(/<script type="application\/mmr\+json">(.*?)<\/script>/s.exec(html)![1]!)
+        expect(config.symbols.library).toBe("test-symbols")
+        expect(config.symbols.symbols[0].svg).toContain('viewBox="0 0 12 12"')
+        expect(config).not.toHaveProperty("symbolManifest")
+    })
+
     test("makes the fragments' URLs absolute against the site's base and links the game's stylesheets", async () => {
         const root = await tempFolder("sheets-")
         await gameFolder(root, "Game", { "001 a.html": '<img src="assets/images/frame.webp">' }, ["game.css"])

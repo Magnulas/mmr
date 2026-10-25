@@ -1,5 +1,40 @@
 # mmr.github.io: public interface
 
+## Character-sheet symbol libraries
+
+A game's `sheet.json` may declare `"symbolManifest": "symbols.json"`. The manifest has `version: 1`, a stable
+`library` ID, and a `symbols` array. Each symbol has `id`, `label`, `shortcodes` (without colons), and `src`, the SVG
+path relative to the manifest. For example:
+
+```json
+{
+    "version": 1,
+    "library": "my-symbols",
+    "symbols": [{ "id": "spark", "label": "Spark", "shortcodes": ["spark"], "src": "assets/spark.svg" }]
+}
+```
+
+`pack/symbols.ts` reads source assets, removes authoring metadata, normalizes namespaces, and validates drawings
+using `@mmr/text-editor/symbols`. The builder embeds SVG strings in the document's `application/mmr+json` config;
+saved files need no manifest fetch. Static `span[data-mmr-symbol]` placeholders in fragments are rendered through
+the same symbol renderer. `characterSheetDocument` accepts the runtime library as its optional `symbols` option.
+
+Eon III explicitly references `../Eon-V/symbols.json`; both documents carry their own copy of all 24 aspects.
+Mutant Chronicles declares only `dark-symmetry-die`, typed as `:ds:`. Its WOFF2 continues to supply ordinary lettering.
+The extracted U+0101 glyph and the migration's embedded copy can be regenerated with:
+
+```sh
+uv run --with fonttools==4.67.0 --with brotli==1.2.1 python pack/extract-mutant-symbol.py
+```
+
+The extraction uses outline bounds as well as font ascent/descent to preserve the full die. Old Mutant Chronicles
+files migrate only explicitly labelled legacy `ā` icon spans when their stylesheet identifies the game; ordinary
+text and formula spans remain. Keep the game's and Helmgast's asset attribution with redistributed drawings.
+
+Shortcodes convert in the F2 ProseMirror window. Direct typing on the sheet remains plain text. See the
+[text-editor contract](../mmr/packages/text-editor/README.md#document-specific-symbols) for copy/paste, fallback,
+validation, and editing behavior.
+
 The site has no published package API. Its public interface is the small set of functions in `src/samples/` that
 `pack/` calls to build the character sheets and the upgrade page, plus the browser script of the upgrade page.
 

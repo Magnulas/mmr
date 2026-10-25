@@ -10,13 +10,13 @@ const __dirname = import.meta.dirname
 /*
 Whatever gives this process's plain `import()` the ability to load .ts files resolves them under
 node's default package.json conditions, so a bare `@mmr/*` specifier (like the sheet route's import
-of pack/sheets.ts, below) lands on its dist build rather than its TypeScript source. Only the dev
-server needs this: the browser side already resolves @mmr/* to source via this file's own esbuild
-and the vite config's `conditions`.
+of pack/sheets.ts, below) or an internal `#` import lands on its dist build rather than its TypeScript
+source. Only the dev server needs this: the browser side already resolves @mmr/* to source via this
+file's own esbuild and the vite config's `conditions`.
 */
 Module.register(`data:text/javascript,${encodeURIComponent(`
 export async function resolve(specifier, context, nextResolve) {
-    if (!specifier.startsWith('@mmr/')) return nextResolve(specifier, context)
+    if (!specifier.startsWith('@mmr/') && !specifier.startsWith('#')) return nextResolve(specifier, context)
     return nextResolve(specifier, { ...context, conditions: [...context.conditions, 'source'] })
 }
 `)}`, import.meta.url)

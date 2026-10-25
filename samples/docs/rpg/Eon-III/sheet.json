@@ -1,5 +1,6 @@
 {
     "lang": "sv",
     "title": "Eon III – rollformulär",
-    "description": "Rollformulär för Eon III som räknar ut härledda värden medan du fyller i det."
+    "description": "Rollformulär för Eon III som räknar ut härledda värden medan du fyller i det.",
+    "symbolManifest": "../Eon-V/symbols.json"
 }

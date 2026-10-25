@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "library": "mutant-chronicles-iii",
+    "symbols": [
+        {
+            "id": "dark-symmetry-die",
+            "label": "Dark Symmetry dice",
+            "shortcodes": [
+                "ds"
+            ],
+            "src": "assets/images/dark-symmetry-die.svg"
+        }
+    ]
+}

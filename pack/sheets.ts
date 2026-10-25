@@ -13,6 +13,7 @@ import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
 import { defaultStyleSheets, mmrDir } from './mmr-paths.js'
+import { buildSymbolLibrary, renderSheetSymbols } from '#pack/symbols'
 
 /*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with.*/
 globalThis.DOMParser = new JSDOM().window.DOMParser
@@ -80,6 +81,8 @@ export async function fileNames(dirPath: string, extension: string): Promise<str
 export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, samplesRoot = root): Promise<string> {
     const dirPath = path.join(samplesRoot, dir)
     const sheetUrl = `${siteBase}${samplesPath}${dir}/`
+    const { symbolManifest, ...metadata } = JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8'))
+    const symbols = symbolManifest == null ? undefined : await buildSymbolLibrary(path.resolve(dirPath, symbolManifest))
 
     const content = characterSheetContent(await Promise.all(htmlFileNames.map(async name => ({
         name,
@@ -87,11 +90,12 @@ export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, sa
     }))), { baseUrl: sheetUrl })
 
     return characterSheetDocument({
-        ...JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8')),
+        ...metadata,
+        symbols,
         libRoot: `${siteBase}lib/`,
         samplesRoot: `${siteBase}samples/`,
         styleSheets: cssFileNames.map(file => `${sheetUrl}assets/css/${file}`),
-        content,
+        content: symbols == null ? content : renderSheetSymbols(content, symbols),
         pin: sitePin == null ? undefined : { from: siteBase, to: sitePin },
     })
 }
