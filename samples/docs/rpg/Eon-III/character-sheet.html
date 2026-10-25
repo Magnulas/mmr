@@ -149,7 +149,7 @@
 </mmr-resize-handle>
 <details open="" draggable="true" slot="slot5">
     <summary id="rpg-label-28">Speciella fördelar &amp; nackdelar</summary>
-    <textarea aria-labelledby="rpg-label-28"></textarea>
+    <mmr-textarea aria-labelledby="rpg-label-28"><p><br></p></mmr-textarea>
 </details>
 <div draggable="true" slot="slot6">
     <div class="flex-row"><label id="rpg-label-29">Tur [11]</label><input type="number" value="11" aria-labelledby="rpg-label-29"></div>
@@ -825,12 +825,20 @@
         <mmr-state-counter max="110" style="grid-area: 2 / 3 / span 11 / span 1;" columns="10" aria-labelledby="rpg-label-92">
             <template>
                 <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
                 </svg>
             </template>
-            <template>
+            <template label="Utmattning">
                 <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
+                    </rect>
+                    <line x1="1" y1="15" x2="15" y2="1" stroke="black" stroke-width="3"></line>
+                </svg>
+            </template>
+            <template label="Långtidsutmattning">
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" fill="black" stroke="black" stroke-width="1"></rect>
                 </svg>
             </template>
         </mmr-state-counter>
@@ -1536,27 +1544,27 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td id="rpg-label-181"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><textarea aria-labelledby="rpg-label-180"></textarea></mmr-resize-handle></div></td>
+                        <td id="rpg-label-181"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><mmr-textarea aria-labelledby="rpg-label-180"><p><br></p></mmr-textarea></mmr-resize-handle></div></td>
                         <td><input aria-labelledby="rpg-label-181 rpg-label-182"></td>
                         <td><input type="number" aria-labelledby="rpg-label-181 rpg-label-183"></td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-184"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><textarea aria-labelledby="rpg-label-180"></textarea></mmr-resize-handle></div></td>
+                        <td id="rpg-label-184"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><mmr-textarea aria-labelledby="rpg-label-180"><p><br></p></mmr-textarea></mmr-resize-handle></div></td>
                         <td><input aria-labelledby="rpg-label-184 rpg-label-182"></td>
                         <td><input type="number" aria-labelledby="rpg-label-184 rpg-label-183"></td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-185"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><textarea aria-labelledby="rpg-label-180"></textarea></mmr-resize-handle></div></td>
+                        <td id="rpg-label-185"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><mmr-textarea aria-labelledby="rpg-label-180"><p><br></p></mmr-textarea></mmr-resize-handle></div></td>
                         <td><input aria-labelledby="rpg-label-185 rpg-label-182"></td>
                         <td><input type="number" aria-labelledby="rpg-label-185 rpg-label-183"></td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-186"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><textarea aria-labelledby="rpg-label-180"></textarea></mmr-resize-handle></div></td>
+                        <td id="rpg-label-186"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><mmr-textarea aria-labelledby="rpg-label-180"><p><br></p></mmr-textarea></mmr-resize-handle></div></td>
                         <td><input aria-labelledby="rpg-label-186 rpg-label-182"></td>
                         <td><input type="number" aria-labelledby="rpg-label-186 rpg-label-183"></td>
                     </tr>
                     <tr>
-                        <td id="rpg-label-187"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><textarea aria-labelledby="rpg-label-180"></textarea></mmr-resize-handle></div></td>
+                        <td id="rpg-label-187"><div><input type="checkbox" aria-labelledby="rpg-label-180"><mmr-resize-handle><mmr-textarea aria-labelledby="rpg-label-180"><p><br></p></mmr-textarea></mmr-resize-handle></div></td>
                         <td><input aria-labelledby="rpg-label-187 rpg-label-182"></td>
                         <td><input type="number" aria-labelledby="rpg-label-187 rpg-label-183"></td>
                     </tr>
@@ -1569,8 +1577,8 @@
     <details open="">
         <summary>Proviant</summary>
         <mmr-block>
-            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
-            <mmr-resize-handle draggable="true"><textarea></textarea></mmr-resize-handle>
+            <mmr-resize-handle draggable="true"><mmr-textarea><p><br></p></mmr-textarea></mmr-resize-handle>
+            <mmr-resize-handle draggable="true"><mmr-textarea><p><br></p></mmr-textarea></mmr-resize-handle>
         </mmr-block>
         <div class="flex-row">
             <label id="rpg-label-188" for="dagsransoner">Dagsransoner</label>
@@ -1647,7 +1655,7 @@
                 </div>
                 <label id="rpg-label-206">Speciella trick och egenskaper</label>
                 <mmr-block>
-                    <mmr-resize-handle><textarea aria-labelledby="rpg-label-206"></textarea></mmr-resize-handle>
+                    <mmr-resize-handle><mmr-textarea aria-labelledby="rpg-label-206"><p><br></p></mmr-textarea></mmr-resize-handle>
                 </mmr-block>
                 <mmr-table>
                     <table>
@@ -1660,7 +1668,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td id="rpg-label-199"><div><input type="checkbox" aria-labelledby="rpg-label-198"><mmr-resize-handle><textarea aria-labelledby="rpg-label-198"></textarea></mmr-resize-handle></div></td>
+                                <td id="rpg-label-199"><div><input type="checkbox" aria-labelledby="rpg-label-198"><mmr-resize-handle><mmr-textarea aria-labelledby="rpg-label-198"><p><br></p></mmr-textarea></mmr-resize-handle></div></td>
                                 <td><input aria-labelledby="rpg-label-199 rpg-label-200"></td>
                                 <td><input type="number" aria-labelledby="rpg-label-199 rpg-label-201"></td>
                             </tr>
@@ -1703,7 +1711,7 @@
                         <td><input aria-labelledby="rpg-label-208 rpg-label-209"></td>
                         <td><input aria-labelledby="rpg-label-208 rpg-label-210"></td>
                         <td><input type="number" aria-labelledby="rpg-label-208 rpg-label-211"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-208 rpg-label-212"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-208 rpg-label-212"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-213">
@@ -1715,7 +1723,7 @@
                         <td><input aria-labelledby="rpg-label-213 rpg-label-209"></td>
                         <td><input aria-labelledby="rpg-label-213 rpg-label-210"></td>
                         <td><input type="number" aria-labelledby="rpg-label-213 rpg-label-211"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-213 rpg-label-212"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-213 rpg-label-212"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-214">
@@ -1727,7 +1735,7 @@
                         <td><input aria-labelledby="rpg-label-214 rpg-label-209"></td>
                         <td><input aria-labelledby="rpg-label-214 rpg-label-210"></td>
                         <td><input type="number" aria-labelledby="rpg-label-214 rpg-label-211"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-214 rpg-label-212"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-214 rpg-label-212"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-215">
@@ -1739,7 +1747,7 @@
                         <td><input aria-labelledby="rpg-label-215 rpg-label-209"></td>
                         <td><input aria-labelledby="rpg-label-215 rpg-label-210"></td>
                         <td><input type="number" aria-labelledby="rpg-label-215 rpg-label-211"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-215 rpg-label-212"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-215 rpg-label-212"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-216">
@@ -1751,7 +1759,7 @@
                         <td><input aria-labelledby="rpg-label-216 rpg-label-209"></td>
                         <td><input aria-labelledby="rpg-label-216 rpg-label-210"></td>
                         <td><input type="number" aria-labelledby="rpg-label-216 rpg-label-211"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-216 rpg-label-212"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-216 rpg-label-212"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-217">
@@ -1763,7 +1771,7 @@
                         <td><input aria-labelledby="rpg-label-217 rpg-label-209"></td>
                         <td><input aria-labelledby="rpg-label-217 rpg-label-210"></td>
                         <td><input type="number" aria-labelledby="rpg-label-217 rpg-label-211"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-217 rpg-label-212"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-217 rpg-label-212"><p><br></p></mmr-textarea></td>
                     </tr>
                 </tbody>
             </table>
@@ -1793,7 +1801,7 @@
                         </td>
                         <td><input aria-labelledby="rpg-label-219 rpg-label-220"></td>
                         <td><input aria-labelledby="rpg-label-219 rpg-label-221"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-219 rpg-label-222"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-219 rpg-label-222"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-223">
@@ -1804,7 +1812,7 @@
                         </td>
                         <td><input aria-labelledby="rpg-label-223 rpg-label-220"></td>
                         <td><input aria-labelledby="rpg-label-223 rpg-label-221"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-223 rpg-label-222"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-223 rpg-label-222"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-224">
@@ -1815,7 +1823,7 @@
                         </td>
                         <td><input aria-labelledby="rpg-label-224 rpg-label-220"></td>
                         <td><input aria-labelledby="rpg-label-224 rpg-label-221"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-224 rpg-label-222"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-224 rpg-label-222"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-225">
@@ -1826,7 +1834,7 @@
                         </td>
                         <td><input aria-labelledby="rpg-label-225 rpg-label-220"></td>
                         <td><input aria-labelledby="rpg-label-225 rpg-label-221"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-225 rpg-label-222"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-225 rpg-label-222"><p><br></p></mmr-textarea></td>
                     </tr>
                     <tr>
                         <td id="rpg-label-226">
@@ -1837,7 +1845,7 @@
                         </td>
                         <td><input aria-labelledby="rpg-label-226 rpg-label-220"></td>
                         <td><input aria-labelledby="rpg-label-226 rpg-label-221"></td>
-                        <td><textarea style="--rows: 1" aria-labelledby="rpg-label-226 rpg-label-222"></textarea></td>
+                        <td><mmr-textarea style="--rows: 1" aria-labelledby="rpg-label-226 rpg-label-222"><p><br></p></mmr-textarea></td>
                     </tr>
                 </tbody>
             </table>
@@ -1846,15 +1854,15 @@
 </mmr-resize-handle>
 <details open="" draggable="true" slot="slot25">
     <summary id="rpg-label-227">Utseende</summary>
-    <textarea aria-labelledby="rpg-label-227"></textarea>
+    <mmr-textarea aria-labelledby="rpg-label-227"><p><br></p></mmr-textarea>
 </details>
 <details open="" draggable="true" slot="slot26">
     <summary id="rpg-label-228">Kläder</summary>
-    <textarea aria-labelledby="rpg-label-228"></textarea>
+    <mmr-textarea aria-labelledby="rpg-label-228"><p><br></p></mmr-textarea>
 </details>
 <details open="" draggable="true" slot="slot27">
     <summary id="rpg-label-229">Skador &amp; lyten</summary>
-    <textarea aria-labelledby="rpg-label-229"></textarea>
+    <mmr-textarea aria-labelledby="rpg-label-229"><p><br></p></mmr-textarea>
 </details>
 <details open="" draggable="true" slot="slot28">
     <summary>Familj &amp; släkt</summary>
@@ -1869,19 +1877,19 @@
         </div>
     </div>
     <label id="rpg-label-232">Övrig familj &amp; släkt</label>
-    <textarea style="--rows: 3" aria-labelledby="rpg-label-232"></textarea>
+    <mmr-textarea style="--rows: 3" aria-labelledby="rpg-label-232"><p><br></p></mmr-textarea>
 </details>
 <details open="" draggable="true" slot="slot29">
     <summary id="rpg-label-233">Bakgrund &amp; levnadsöde</summary>
-    <textarea aria-labelledby="rpg-label-233"></textarea>
+    <mmr-textarea aria-labelledby="rpg-label-233"><p><br></p></mmr-textarea>
 </details>
 <details open="" draggable="true" slot="slot30">
     <summary id="rpg-label-234">Personlighet &amp; beteende</summary>
-    <textarea aria-labelledby="rpg-label-234"></textarea>
+    <mmr-textarea aria-labelledby="rpg-label-234"><p><br></p></mmr-textarea>
 </details>
 <details open="" draggable="true" slot="slot31">
     <summary id="rpg-label-235">Laster &amp; egenheter</summary>
-    <textarea aria-labelledby="rpg-label-235"></textarea>
+    <mmr-textarea aria-labelledby="rpg-label-235"><p><br></p></mmr-textarea>
 </details>
 <mmr-resize-handle draggable="true" slot="slot32">
     <details open="">
@@ -1947,7 +1955,7 @@
 </mmr-resize-handle>
 <details open="" draggable="true" slot="slot34">
     <summary id="rpg-label-247">Övrigt</summary>
-    <textarea style="--rows: 3" aria-labelledby="rpg-label-247"></textarea>
+    <mmr-textarea style="--rows: 3" aria-labelledby="rpg-label-247"><p><br></p></mmr-textarea>
 </details>
     </mmr-dynamic-grid>
 </body>

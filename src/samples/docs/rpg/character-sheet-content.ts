@@ -89,7 +89,7 @@ function fragmentSlotName(index: number): string {
     return `slot${index + 1}`
 }
 
-const fieldSelector = "input:not([type=hidden]), select, textarea, mmr-state-counter"
+const fieldSelector = "input:not([type=hidden]), select, mmr-textarea, mmr-state-counter"
 
 /*
 A screen reader announces a field by its name, and the sheets write the name beside the field rather than

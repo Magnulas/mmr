@@ -111,13 +111,13 @@ describe("characterSheetContent's field names", () => {
         })
 
         test("names the only field of a section by its summary", () => {
-            const host = build("<details><summary>Outer</summary><details><summary>Inner</summary><textarea></textarea></details></details>")
-            expect(nameOf(host, host.querySelector("textarea")!)).toEqual([host.querySelector("details details > summary")])
+            const host = build("<details><summary>Outer</summary><details><summary>Inner</summary><mmr-textarea></mmr-textarea></details></details>")
+            expect(nameOf(host, host.querySelector("mmr-textarea")!)).toEqual([host.querySelector("details details > summary")])
         })
 
         test("leaves the fields of a section with several to the other rules", () => {
-            const host = build("<details><summary>Heading</summary><textarea></textarea><textarea></textarea></details>")
-            expect(Array.from(host.querySelectorAll("textarea"), field => nameOf(host, field))).toEqual([undefined, undefined])
+            const host = build("<details><summary>Heading</summary><mmr-textarea></mmr-textarea><mmr-textarea></mmr-textarea></details>")
+            expect(Array.from(host.querySelectorAll("mmr-textarea"), field => nameOf(host, field))).toEqual([undefined, undefined])
         })
     })
 
@@ -229,10 +229,10 @@ describe("nameFields in tables", () => {
     test("names a field in a cell spanning columns by its row alone", () => {
         const host = parse(characterSheetContent([{
             name: "001 a.html",
-            html: "<table><thead><tr><th>Column</th><th>Second</th><th>Third</th></tr></thead><tbody><tr><th scope='row'>Row</th><td colspan='2'><textarea></textarea></td></tr></tbody></table>",
+            html: "<table><thead><tr><th>Column</th><th>Second</th><th>Third</th></tr></thead><tbody><tr><th scope='row'>Row</th><td colspan='2'><mmr-textarea></mmr-textarea></td></tr></tbody></table>",
         }]))
 
-        expect(nameOf(host, host.querySelector("textarea")!)).toEqual(["Row"])
+        expect(nameOf(host, host.querySelector("mmr-textarea")!)).toEqual(["Row"])
     })
 
     test("names a field in the first cell by its column's heading alone", () => {

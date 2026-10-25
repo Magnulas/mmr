@@ -114,7 +114,7 @@
 
     /*Fields on the printed sheet are plain white rounded boxes without an outline*/
     input:not([type="radio"]):not([type="checkbox"]),
-    textarea {
+    mmr-textarea {
         background-color: var(--rpg-field-background);
         border: none;
         border-radius: var(--rpg-field-radius);
@@ -126,21 +126,24 @@
     }
 
     input:focus-visible,
-    textarea:focus-visible {
+    mmr-textarea:focus-visible {
         outline: 1px solid var(--rpg-ink);
         outline-offset: 1px;
     }
 
-    textarea,
+    mmr-textarea,
     input {
-        height: var(--rpg-field-height);
         margin: 0px;
         padding: 0px;
     }
 
     input:not([type]),
-    textarea {
+    mmr-textarea {
         padding: 0px 6px;
+    }
+
+    input {
+        height: var(--rpg-field-height);
     }
 
     label {
@@ -224,17 +227,15 @@
         box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.12);
     }
 
-    /*mmr.default.css zeroes the padding of a full-size textarea; keep the text off the rounded edge*/
-    mmr-resize-handle>textarea:only-child {
+    /*Keep text off the rounded edge of a field that fills its handle.*/
+    mmr-resize-handle>mmr-textarea:only-child {
         padding: 0px 6px;
-        /*The handle sets the field's size, which the ruled fields' sizing to their content (rpg.css) would undo*/
-        field-sizing: fixed;
     }
 
     /*The note sections of the printed sheet are written on ruled lines (rpg.css), each field as wide as its
     section; --rows is how many lines an empty one shows, as many as the boxes it replaced.*/
-    details > textarea,
-    td > textarea {
+    details > mmr-textarea,
+    td > mmr-textarea {
         width: 100%;
         height: auto;
     }

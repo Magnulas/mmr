@@ -56,7 +56,7 @@
     summary,
     th,
     td,
-    textarea,
+    mmr-textarea,
     input,
     p {
         font-family: GoudyDaval, "Goudy Old Style", Garamond, "Times New Roman", serif;
@@ -68,6 +68,10 @@
         font-style: italic;
         margin: 0px;
         font-size: 10pt;
+    }
+
+    mmr-textarea p {
+        font: inherit;
     }
 
     label,
@@ -91,19 +95,22 @@
     }
 
     /*Input*/
-    textarea,
+    mmr-textarea,
     input {
         background-color: transparent;
         border: none;
         border-bottom: 1px solid black;
-        height: var(--rpg-field-height);
         margin: 0px;
         padding: 0px;
     }
 
-    textarea {
+    mmr-textarea {
         display: block;
         width: 100%;
+    }
+
+    input {
+        height: var(--rpg-field-height);
     }
 
     /*Tables*/

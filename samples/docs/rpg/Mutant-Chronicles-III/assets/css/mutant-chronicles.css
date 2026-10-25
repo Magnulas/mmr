@@ -82,13 +82,13 @@
         clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
     }
 
-    div:has(>label+textarea){
+    div:has(>label+mmr-textarea){
         display: flex;
         align-items: stretch;
         gap: 0px;
     }
 
-    div:has(>label+textarea) > textarea {
+    div:has(>label+mmr-textarea) > mmr-textarea {
         flex-grow: 1
     }
 
@@ -374,7 +374,7 @@
 
     /*Entries are written on a rule rather than into a box. Where a table cell draws the box the rule is dropped.*/
     input,
-    textarea,
+    mmr-textarea,
     select {
         background-color: transparent;
         border: none;
@@ -386,18 +386,17 @@
     }
 
     /*Ruled by rpg.css, whose lines stand in for the bottom border*/
-    textarea {
+    mmr-textarea {
         border-bottom: none;
     }
 
-    /*field-sizing sizes the width to the content as well, so a field that is not stretched by
-    something else has to grow into its row*/
-    .flex-form textarea {
+    /*A writing field fills the remaining width of its row.*/
+    .flex-form mmr-textarea {
         flex-grow: 1;
     }
 
     /*The description sits in a bordered cell already; ruling it as well just reads as more borders*/
-    #belongings textarea {
+    #belongings mmr-textarea {
         background-image: none;
     }
 
@@ -415,13 +414,13 @@
     }
 
     input:focus,
-    textarea:focus,
+    mmr-textarea:focus,
     select:focus {
         background-color: rgba(255, 255, 255, 0.35);
     }
 
     input:focus-visible,
-    textarea:focus-visible,
+    mmr-textarea:focus-visible,
     select:focus-visible {
         outline: 1px solid var(--rpg-ink);
     }
@@ -440,7 +439,7 @@
         padding: 1px 3px 4px;
     }
 
-    td > textarea {
+    td > mmr-textarea {
         width: 100%;
     }
 

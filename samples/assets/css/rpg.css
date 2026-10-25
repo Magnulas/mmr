@@ -93,21 +93,16 @@ stays outside them, and so above them all*/
     }
 
     input,
-    textarea,
+    mmr-textarea,
     *[contenteditable] {
         min-width: 1ch;
     }
 
-    /*Ruled writing fields: a field carries a whole note section rather than a stack of one-line boxes, so the
-    writing lines are painted into it and follow the text. A game sets --rpg-field-line-height and
-    --rpg-field-line-color to rule its textareas, and --rpg-field-rows for how many lines an empty one shows (a
-    field's own --rows wins); a game without them keeps its textareas as they are.
-    Firefox cannot scroll a textarea background with its text (bugzilla 1007064: what scrolls is an anonymous
-    element inside the control), so the field grows with its content rather than scrolling. resize would set a
-    fixed height again, which is what brings the scrollbar back.*/
+    /*Ruled writing fields grow with their text. A game sets --rpg-field-line-height and
+    --rpg-field-line-color for the rules, and --rpg-field-rows for the empty height;
+    a field's own --rows wins.*/
     @container style(--rpg-field-line-height) {
-        textarea {
-            field-sizing: content;
+        mmr-textarea {
             line-height: var(--rpg-field-line-height);
             min-height: calc(var(--rpg-field-line-height) * var(--rows, var(--rpg-field-rows, 2)));
             resize: none;
@@ -125,8 +120,30 @@ stays outside them, and so above them all*/
         display: flex;
     }
 
-    /*A handle around one textarea is as high as the games' fields, where a game sets the height*/
-    mmr-resize-handle:has(>textarea:only-child) {
+    mmr-textarea > p {
+        margin: 0;
+    }
+
+    .flex-form > mmr-textarea {
+        display: block;
+    }
+
+    mmr-resize-handle > mmr-textarea:only-child {
+        box-sizing: border-box;
+        height: 100%;
+        width: 100%;
+        padding: 0;
+        overflow: auto;
+    }
+
+    mmr-resize-handle:has(>mmr-textarea:only-child)::part(top),
+    mmr-resize-handle:has(>mmr-textarea:only-child)::part(left),
+    mmr-resize-handle:has(>mmr-textarea:only-child)::part(right) {
+        display: none;
+    }
+
+    /*A handle around one mmr-textarea is as high as the games' fields, where a game sets the height*/
+    mmr-resize-handle:has(>mmr-textarea:only-child) {
         height: var(--rpg-field-height);
     }
 
@@ -313,7 +330,7 @@ stays outside them, and so above them all*/
 /*What wins over every game's sheet: the marks the content puts on a field, and the narrow-screen layout. Outside the
 layers, which an unlayered rule outranks*/
 /*A field a formula fills in, see markDerived in character-sheet-content.ts: muted, on a dotted rule*/
-:is(input, select, textarea).rpg-derived:not([type="radio"]):not([type="checkbox"]) {
+:is(input, select, mmr-textarea).rpg-derived:not([type="radio"]):not([type="checkbox"]) {
     background-color: color-mix(in srgb, currentColor 8%, transparent);
     border-bottom-style: dotted;
 }

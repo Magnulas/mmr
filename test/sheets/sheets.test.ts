@@ -135,6 +135,23 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         }
         await expect.poll(() => page.locator('[data-test="derived"]').inputValue()).toBe(derived.expected)
 
+        expect(await page.locator("textarea").count()).toBe(0)
+        const notes = page.locator("mmr-textarea").first()
+        await notes.evaluate(field => {
+            for (let parent = field.parentElement; parent; parent = parent.parentElement)
+                if (parent instanceof HTMLDetailsElement) parent.open = true
+        })
+        await notes.fill("First line\nSecond line")
+        expect(await notes.innerText()).toMatch(/^First line\n+Second line$/)
+        expect(await notes.evaluate(field => getComputedStyle(field).whiteSpace)).toBe("pre-wrap")
+        expect(await notes.getAttribute("aria-labelledby")).toBeTruthy()
+
+        const popup = page.waitForEvent("popup")
+        await notes.press("F2")
+        const editor = await popup
+        await editor.waitForSelector(".ProseMirror")
+        await editor.close()
+
         //Without a save picker, Ctrl+S asks for the format first
         const download = page.waitForEvent("download")
         await page.locator('[data-test="derived"]').press("Control+s")
@@ -154,6 +171,12 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await reopened.waitForFunction(() => (document as { mmr?: { statuses?: unknown } }).mmr?.statuses != null)
         const reopenedStatuses = await reopened.evaluate(() => (document as unknown as { mmr: { statuses: { name: string, ok: boolean }[] } }).mmr.statuses)
         expect(reopenedStatuses.filter(status => !status.ok)).toEqual([])
+        const reopenedNotes = reopened.locator("mmr-textarea").first()
+        await reopenedNotes.evaluate(field => {
+            for (let parent = field.parentElement; parent; parent = parent.parentElement)
+                if (parent instanceof HTMLDetailsElement) parent.open = true
+        })
+        expect(await reopenedNotes.innerText()).toMatch(/^First line\n+Second line$/)
         await expect.poll(() => reopened.locator('[data-test="derived"]').inputValue()).toBe(derived.expected)
         expect(violations).toEqual([])
         await reopened.close()
