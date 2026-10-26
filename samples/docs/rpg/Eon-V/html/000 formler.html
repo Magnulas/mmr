@@ -1,9 +1,9 @@
 <template id="ob-high"
     data-fx-sel-value="closest(.ob-dice)@dataset.points -> points"
-    data-fx-expr-value="let t = sum points in if t < 0 then 0 else floor(t / 4)"
+    data-fx-expr-value="With({t: Sum(points)}, If(t < 0, 0, Int(t / 4)))"
     data-fx-into-value="closest(.ob-dice)@dataset.points"
     data-fx-weight-value="4"></template>
 <template id="ob-low"
     data-fx-sel-value="closest(.ob-dice)@dataset.points -> points"
-    data-fx-expr-value="let t = sum points in if t < 0 then t else mod(t, 4)"
+    data-fx-expr-value="With({t: Sum(points)}, If(t < 0, t, Mod(t, 4)))"
     data-fx-into-value="closest(.ob-dice)@dataset.points"></template>

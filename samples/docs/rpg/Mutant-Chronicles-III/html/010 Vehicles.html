@@ -139,7 +139,7 @@
                                     </td>
                                     <td><input type="number"
                                             data-fx-sel-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage -> ranged"
-                                            data-fx-expr-value="if rng.value == 'C' || rng.value == 'M' || rng.value == 'L' then sum ranged.value else 0">+<input
+                                            data-fx-expr-value='If(rng.value = "C" || rng.value = "M" || rng.value = "L", Sum(ranged.value), 0)'>+<input
                                             type="number"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false">:ds:</span></td>
                                     <td><input style="width: 10ch"></td>
                                     <td><input type="number"></td>
@@ -155,7 +155,7 @@
                                     <td>
                                         <mmr-state-counter max="5"
                                             data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng"
-                                            data-fx-expr-hidden="not (rng.value == 'C' || rng.value == 'M' || rng.value == 'L')">
+                                            data-fx-expr-hidden='!(rng.value = "C" || rng.value = "M" || rng.value = "L")'>
                                             <template>
                                                 <svg width="24" height="24">
                                                     <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>

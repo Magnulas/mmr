@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <title data-fx-sel-text="#name" data-fx-expr-text="if name.value == '' then 'Eon III – rollformulär' else name.value">Eon III – rollformulär</title>
+    <title data-fx-sel-text="#name" data-fx-expr-text="If(name.value = &quot;&quot;, &quot;Eon III – rollformulär&quot;, name.value)">Eon III – rollformulär</title>
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; style-src https://magnulas.github.io/mmr/samples/ 'unsafe-inline'; font-src https://magnulas.github.io/mmr/samples/; img-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; media-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; object-src https://magnulas.github.io/mmr/samples/ https: data: file:; connect-src https://magnulas.github.io/mmr/lib/ https://magnulas.github.io/mmr/samples/ https: wss://y-webrtc-eu.fly.dev; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,8 +18,8 @@
 </head>
 <body spellcheck="false">
     <mmr-dynamic-grid id="character-sheet">
-        <template id="ob-high" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="let t = sum points in if t < 0 then 0 else floor(t / 4)" data-fx-into-value="closest(.ob-dice)@dataset.points" data-fx-weight-value="4"></template>
-<template id="ob-low" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="let t = sum points in if t < 0 then t else mod(t, 4)" data-fx-into-value="closest(.ob-dice)@dataset.points"></template>
+        <template id="ob-high" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="With({t: Sum(points)}, If(t < 0, 0, Int(t / 4)))" data-fx-into-value="closest(.ob-dice)@dataset.points" data-fx-weight-value="4"></template>
+<template id="ob-low" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="With({t: Sum(points)}, If(t < 0, t, Mod(t, 4)))" data-fx-into-value="closest(.ob-dice)@dataset.points"></template>
 <mmr-resize-handle draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot2">
     <details open="">
         <summary>Heraldisk sköld</summary>
@@ -158,7 +158,7 @@
 <div draggable="true" slot="slot6">
         <div>
             FÖR
-            <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL, #utmattning mmr-state-counter! -> utmattning" data-fx-expr-value="floor(sum [RÖR.value, TÅL.value, 10]/4) - floor(utmattning.value!!0 / (2 * utmattning.columns + 1))" class="rpg-derived" placeholder="—">
+            <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL, #utmattning mmr-state-counter! -> utmattning" data-fx-expr-value="Int(Sum([RÖR.value, TÅL.value, 10])/4) - Int(Index(utmattning.value, 1) / (2 * utmattning.columns + 1))" class="rpg-derived" placeholder="—">
         </div>
         <div>
             Språng
@@ -721,9 +721,9 @@
     </details>
 </mmr-resize-handle>
 <div draggable="true" slot="slot11"><label id="rpg-label-78" for="Stridsvana">Stridsvana</label><input id="Stridsvana" type="number" value="0" aria-labelledby="rpg-label-78"></div>
-<div draggable="true" slot="slot11">VINIT<input id="VINIT" type="number" data-fx-sel-value="#RÖR, #Stridsvana" data-fx-expr-value="floor((sum RÖR.value)/4 + (sum Stridsvana.value)/2)" class="rpg-derived" placeholder="—"></div>
-<div draggable="true" slot="slot11">Insikt<input type="number" data-fx-sel-value="#PSY, #SYN, #Stridsvana" data-fx-expr-value="floor(sum [PSY.value, SYN.value]/10 + (sum Stridsvana.value)/2)" class="rpg-derived" placeholder="—"></div>
-<div draggable="true" slot="slot11">Chockvärde<input type="number" data-fx-sel-value=":is(#STY, #TÅL, #VIL) -> values" data-fx-expr-value="floor( sum(values.value) / 3)" class="rpg-derived" placeholder="—"></div>
+<div draggable="true" slot="slot11">VINIT<input id="VINIT" type="number" data-fx-sel-value="#RÖR, #Stridsvana" data-fx-expr-value="Int(Sum(RÖR.value)/4 + Sum(Stridsvana.value)/2)" class="rpg-derived" placeholder="—"></div>
+<div draggable="true" slot="slot11">Insikt<input type="number" data-fx-sel-value="#PSY, #SYN, #Stridsvana" data-fx-expr-value="Int(Sum([PSY.value, SYN.value])/10 + Sum(Stridsvana.value)/2)" class="rpg-derived" placeholder="—"></div>
+<div draggable="true" slot="slot11">Chockvärde<input type="number" data-fx-sel-value=":is(#STY, #TÅL, #VIL) -> values" data-fx-expr-value="Int(Sum(values.value) / 3)" class="rpg-derived" placeholder="—"></div>
 <details open="" draggable="true" slot="slot12">
     <summary class="same-as-heading" id="rpg-label-85">Utmattning</summary>
     <div id="utmattning">
@@ -762,7 +762,7 @@
     <details open="">
         <summary style="display: flex; justify-content: space-between" id="rpg-label-84">
             Total belastning
-            <span class="unit" data-unit="kg"><input type="number" readonly="" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-84" class="rpg-derived" placeholder="—"></span>
+            <span class="unit" data-unit="kg"><input type="number" readonly="" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total" data-fx-expr-value="Sum(total.value)" aria-labelledby="rpg-label-84" class="rpg-derived" placeholder="—"></span>
         </summary>
         <div class="flex-form">
             <div>
@@ -773,7 +773,7 @@
                         <mn>0.5</mn>
                         <mo>=</mo>
                     </math>
-                    <span class="unit" data-unit="kg"><input type="number" id="klader_pansar" name="klader_pansar" data-fx-sel-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total" data-fx-expr-value="sum total.value * 0.5" aria-labelledby="rpg-label-79" class="rpg-derived" placeholder="—"></span>
+                    <span class="unit" data-unit="kg"><input type="number" id="klader_pansar" name="klader_pansar" data-fx-sel-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total" data-fx-expr-value="Sum(total.value) * 0.5" aria-labelledby="rpg-label-79" class="rpg-derived" placeholder="—"></span>
                 </div>
             </div>
             <div>
@@ -782,7 +782,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <span class="unit" data-unit="kg"><input type="number" id="vapen_skoldar" name="vapen_skoldar" data-fx-sel-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-80" class="rpg-derived" placeholder="—"></span>
+                    <span class="unit" data-unit="kg"><input type="number" id="vapen_skoldar" name="vapen_skoldar" data-fx-sel-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total" data-fx-expr-value="Sum(total.value)" aria-labelledby="rpg-label-80" class="rpg-derived" placeholder="—"></span>
                 </div>
             </div>
             <div>
@@ -791,7 +791,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <span class="unit" data-unit="kg"><input type="number" id="burna_foremal" name="burna_foremal" data-fx-sel-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-81" class="rpg-derived" placeholder="—"></span>
+                    <span class="unit" data-unit="kg"><input type="number" id="burna_foremal" name="burna_foremal" data-fx-sel-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total" data-fx-expr-value="Sum(total.value)" aria-labelledby="rpg-label-81" class="rpg-derived" placeholder="—"></span>
                 </div>
             </div>
             <div>
@@ -800,7 +800,7 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <span class="unit" data-unit="kg"><input type="number" id="utrustning_proviant" name="utrustning_proviant" data-fx-sel-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total, #proviant_vikt -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-82" class="rpg-derived" placeholder="—"></span>
+                    <span class="unit" data-unit="kg"><input type="number" id="utrustning_proviant" name="utrustning_proviant" data-fx-sel-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total, #proviant_vikt -> total" data-fx-expr-value="Sum(total.value)" aria-labelledby="rpg-label-82" class="rpg-derived" placeholder="—"></span>
                 </div>
             </div>
             <div>
@@ -809,7 +809,7 @@
                     <math>
                         <mo>=</mo>
                     </math>
-                    <span class="unit" data-unit="kg"><input type="number" id="total_belastning" name="total_belastning" data-fx-sel-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total" data-fx-expr-value="sum total.value" aria-labelledby="rpg-label-83" class="rpg-derived" placeholder="—"></span>
+                    <span class="unit" data-unit="kg"><input type="number" id="total_belastning" name="total_belastning" data-fx-sel-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total" data-fx-expr-value="Sum(total.value)" aria-labelledby="rpg-label-83" class="rpg-derived" placeholder="—"></span>
                 </div>
             </div>
         </div>
@@ -817,7 +817,7 @@
 
     <div draggable="true" style="display: flex; justify-content: space-between">
         Bärförmåga
-        <span class="unit" data-unit="kg"><input type="number" data-fx-sel-value="#STY, #TÅL" data-fx-expr-value="floor(sum [STY.value, TÅL.value]/2)" class="rpg-derived" placeholder="—"></span>
+        <span class="unit" data-unit="kg"><input type="number" data-fx-sel-value="#STY, #TÅL" data-fx-expr-value="Int(Sum([STY.value, TÅL.value])/2)" class="rpg-derived" placeholder="—"></span>
     </div>
 </div>
 <details open="" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot13">
@@ -1135,7 +1135,7 @@
         <div class="flex-form">
             <div>
                 <label id="rpg-label-125" for="PP">[PP]</label>
-                <input type="number" id="PP" data-fx-sel-value="#PER, #PSY" data-fx-expr-value="floor(sum [PER.value, PSY.value]/4)" aria-labelledby="rpg-label-125" class="rpg-derived" placeholder="—">
+                <input type="number" id="PP" data-fx-sel-value="#PER, #PSY" data-fx-expr-value="Int(Sum([PER.value, PSY.value])/4)" aria-labelledby="rpg-label-125" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mrow>
@@ -1149,7 +1149,7 @@
             </div>
             <div>
                 <label id="rpg-label-126" for="RP">[RP]</label>
-                <input type="number" id="RP" data-fx-sel-value="#RÖR, #PSY" data-fx-expr-value="floor(sum [RÖR.value, PSY.value]/4)" aria-labelledby="rpg-label-126" class="rpg-derived" placeholder="—">
+                <input type="number" id="RP" data-fx-sel-value="#RÖR, #PSY" data-fx-expr-value="Int(Sum([RÖR.value, PSY.value])/4)" aria-labelledby="rpg-label-126" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mrow>
@@ -1163,7 +1163,7 @@
             </div>
             <div>
                 <label id="rpg-label-127" for="PS">[PS]</label>
-                <input type="number" id="PS" data-fx-sel-value="#PSY, #SYN" data-fx-expr-value="floor(sum [PSY.value, SYN.value]/4)" aria-labelledby="rpg-label-127" class="rpg-derived" placeholder="—">
+                <input type="number" id="PS" data-fx-sel-value="#PSY, #SYN" data-fx-expr-value="Int(Sum([PSY.value, SYN.value])/4)" aria-labelledby="rpg-label-127" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mrow>
@@ -1186,7 +1186,7 @@
         <div class="flex-form">
             <div>
                 <label id="rpg-label-129" for="R">[R]</label>
-                <input type="number" id="R" data-fx-sel-value="#RÖR" data-fx-expr-value="floor(RÖR.value/2)" aria-labelledby="rpg-label-129" class="rpg-derived" placeholder="—">
+                <input type="number" id="R" data-fx-sel-value="#RÖR" data-fx-expr-value="Int(RÖR.value/2)" aria-labelledby="rpg-label-129" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mn>RÖR</mn>
@@ -1196,7 +1196,7 @@
             </div>
             <div>
                 <label id="rpg-label-130" for="P">[P]</label>
-                <input type="number" id="P" data-fx-sel-value="#PSY" data-fx-expr-value="floor(PSY.value/2)" aria-labelledby="rpg-label-130" class="rpg-derived" placeholder="—">
+                <input type="number" id="P" data-fx-sel-value="#PSY" data-fx-expr-value="Int(PSY.value/2)" aria-labelledby="rpg-label-130" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mn>PSY</mn>
@@ -1206,7 +1206,7 @@
             </div>
             <div>
                 <label id="rpg-label-131" for="T">[T]</label>
-                <input type="number" id="T" data-fx-sel-value="#TÅL" data-fx-expr-value="floor(TÅL.value/2)" aria-labelledby="rpg-label-131" class="rpg-derived" placeholder="—">
+                <input type="number" id="T" data-fx-sel-value="#TÅL" data-fx-expr-value="Int(TÅL.value/2)" aria-labelledby="rpg-label-131" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mn>TÅL</mn>
@@ -1216,7 +1216,7 @@
             </div>
             <div>
                 <label id="rpg-label-132" for="B">[B]</label>
-                <input type="number" id="B" data-fx-sel-value="#BIL" data-fx-expr-value="floor(BIL.value/2)" aria-labelledby="rpg-label-132" class="rpg-derived" placeholder="—">
+                <input type="number" id="B" data-fx-sel-value="#BIL" data-fx-expr-value="Int(BIL.value/2)" aria-labelledby="rpg-label-132" class="rpg-derived" placeholder="—">
                 <math>
                     <mfrac>
                         <mn>BIL</mn>
@@ -1506,7 +1506,7 @@
             </div>
             <div>
                 <label id="rpg-label-183" for="proviant_vikt">Total vikt</label>
-                <div><span class="unit" data-unit="kg"><input type="number" id="proviant_vikt" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=dagsransoner]! -> dagsransoner, closest(mmr-dynamic-grid > *) [name=ransonvikt]! -> ransonvikt" data-fx-expr-value="(sum dagsransoner.value) * (sum ransonvikt.value)" aria-labelledby="rpg-label-183" class="rpg-derived" placeholder="—"></span></div>
+                <div><span class="unit" data-unit="kg"><input type="number" id="proviant_vikt" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=dagsransoner]! -> dagsransoner, closest(mmr-dynamic-grid > *) [name=ransonvikt]! -> ransonvikt" data-fx-expr-value="Sum(dagsransoner.value) * Sum(ransonvikt.value)" aria-labelledby="rpg-label-183" class="rpg-derived" placeholder="—"></span></div>
             </div>
         </div>
     </details>
@@ -1586,7 +1586,7 @@
                             <tr>
                                 <td></td>
                                 <td></td>
-                                <td><span class="unit" data-unit="kg"><input type="number" readonly="" data-fx-sel-value="closest(table) tbody tr td:last-of-type input -> rows" data-fx-expr-value="sum rows.value" class="rpg-derived" placeholder="—"></span></td>
+                                <td><span class="unit" data-unit="kg"><input type="number" readonly="" data-fx-sel-value="closest(table) tbody tr td:last-of-type input -> rows" data-fx-expr-value="Sum(rows.value)" class="rpg-derived" placeholder="—"></span></td>
                             </tr>
                         </tfoot>
                     </table>

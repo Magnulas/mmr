@@ -38,12 +38,12 @@ describe("characterSheetDocument", () => {
 
     test("titles the sheet after the character, keeping the static title while there is no name", async () => {
         const { compileDataFormula } = await import("@mmr/data-formula")
-        const parsed = parse(characterSheetDocument({ ...options, title: "A sheet's \\ title", content: `<input id="name">` }))
+        const parsed = parse(characterSheetDocument({ ...options, title: 'A sheet\'s "quoted" \\ title', content: `<input id="name">` }))
         document.body.replaceChildren(...[...parsed.body.childNodes].map(node => document.importNode(node, true)))
         const title = parsed.querySelector("title")!
         const formula = compileDataFormula(title.getAttribute("data-fx-sel-text")!, title.getAttribute("data-fx-expr-text")!)
 
-        expect(formula.evaluate(document.body)).toBe("A sheet's \\ title")
+        expect(formula.evaluate(document.body)).toBe('A sheet\'s "quoted" \\ title')
         document.querySelector<HTMLInputElement>("#name")!.value = "a character"
         expect(formula.evaluate(document.body)).toBe("a character")
         formula.free()

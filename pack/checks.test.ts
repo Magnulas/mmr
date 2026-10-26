@@ -55,7 +55,7 @@ describe("checkFormulas", () => {
     })
 
     test("finds the ids inside :is(...), closest(...) and before an alias", () => {
-        const findings = checkFormulas("game", sheet('<input id="a"><input id="b"><input data-fx-sel-value=":is(#a, #b) -> both, closest(#c) input -> c, #a -> alias" data-fx-expr-value="sum both.value">'))
+        const findings = checkFormulas("game", sheet('<input id="a"><input id="b"><input data-fx-sel-value=":is(#a, #b) -> both, closest(#c) input -> c, #a -> alias" data-fx-expr-value="Sum(both.value)">'))
         expect(messages(findings).filter(m => m.includes("names #"))).toEqual(['game: data-fx-sel-value=":is(#a, #b) -> both, closest(#c) input -> c, #a -> alias" names #c, which no element of the sheet has'])
     })
 
@@ -71,7 +71,7 @@ describe("checkFormulas", () => {
     })
 
     test("lets a sound formula pass", () => {
-        const findings = checkFormulas("game", sheet('<input id="a"><tr><td><select></select></td><td><input data-fx-sel-value="#a, closest(tr) select! -> kind" data-fx-expr-value="if kind.value == \'x\' then a.value else 0"></td></tr>'))
+        const findings = checkFormulas("game", sheet('<input id="a"><tr><td><select></select></td><td><input data-fx-sel-value="#a, closest(tr) select! -> kind" data-fx-expr-value=\'If(kind.value = "x", a.value, 0)\'></td></tr>'))
         expect(findings).toEqual([])
     })
 

@@ -189,7 +189,7 @@
             <div>
                 <label>[PP]</label>
                 <input type="number" id="PP"
-                    data-fx-sel-value="#PER, #PSY" data-fx-expr-value="floor(sum [PER.value, PSY.value]/4)">
+                    data-fx-sel-value="#PER, #PSY" data-fx-expr-value="Int(Sum([PER.value, PSY.value])/4)">
                 <math>
                     <mfrac>
                         <mrow>
@@ -204,7 +204,7 @@
             <div>
                 <label>[RP]</label>
                 <input type="number" id="RP"
-                    data-fx-sel-value="#RÖR, #PSY" data-fx-expr-value="floor(sum [RÖR.value, PSY.value]/4)">
+                    data-fx-sel-value="#RÖR, #PSY" data-fx-expr-value="Int(Sum([RÖR.value, PSY.value])/4)">
                 <math>
                     <mfrac>
                         <mrow>
@@ -219,7 +219,7 @@
             <div>
                 <label>[PS]</label>
                 <input type="number" id="PS"
-                    data-fx-sel-value="#PSY, #SYN" data-fx-expr-value="floor(sum [PSY.value, SYN.value]/4)">
+                    data-fx-sel-value="#PSY, #SYN" data-fx-expr-value="Int(Sum([PSY.value, SYN.value])/4)">
                 <math>
                     <mfrac>
                         <mrow>
@@ -242,7 +242,7 @@
         <div class="flex-form">
             <div>
                 <label>[R]</label>
-                <input type="number" id="R" data-fx-sel-value="#RÖR" data-fx-expr-value="floor(RÖR.value/2)">
+                <input type="number" id="R" data-fx-sel-value="#RÖR" data-fx-expr-value="Int(RÖR.value/2)">
                 <math>
                     <mfrac>
                         <mn>RÖR</mn>
@@ -252,7 +252,7 @@
             </div>
             <div>
                 <label>[P]</label>
-                <input type="number" id="P" data-fx-sel-value="#PSY" data-fx-expr-value="floor(PSY.value/2)">
+                <input type="number" id="P" data-fx-sel-value="#PSY" data-fx-expr-value="Int(PSY.value/2)">
                 <math>
                     <mfrac>
                         <mn>PSY</mn>
@@ -262,7 +262,7 @@
             </div>
             <div>
                 <label>[T]</label>
-                <input type="number" id="T" data-fx-sel-value="#TÅL" data-fx-expr-value="floor(TÅL.value/2)">
+                <input type="number" id="T" data-fx-sel-value="#TÅL" data-fx-expr-value="Int(TÅL.value/2)">
                 <math>
                     <mfrac>
                         <mn>TÅL</mn>
@@ -272,7 +272,7 @@
             </div>
             <div>
                 <label>[B]</label>
-                <input type="number" id="B" data-fx-sel-value="#BIL" data-fx-expr-value="floor(BIL.value/2)">
+                <input type="number" id="B" data-fx-sel-value="#BIL" data-fx-expr-value="Int(BIL.value/2)">
                 <math>
                     <mfrac>
                         <mn>BIL</mn>

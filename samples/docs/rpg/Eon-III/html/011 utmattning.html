@@ -38,7 +38,7 @@
         <summary style="display: flex; justify-content: space-between">
             Total belastning
             <span class="unit" data-unit="kg"><input type="number" readonly data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total"
-                data-fx-expr-value="sum total.value" /></span>
+                data-fx-expr-value="Sum(total.value)" /></span>
         </summary>
         <div class="flex-form">
             <div>
@@ -51,7 +51,7 @@
                     </math>
                     <span class="unit" data-unit="kg"><input type="number" id="klader_pansar" name="klader_pansar"
                         data-fx-sel-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total"
-                        data-fx-expr-value="sum total.value * 0.5" /></span>
+                        data-fx-expr-value="Sum(total.value) * 0.5" /></span>
                 </div>
             </div>
             <div>
@@ -62,7 +62,7 @@
                     </math>
                     <span class="unit" data-unit="kg"><input type="number" id="vapen_skoldar" name="vapen_skoldar"
                         data-fx-sel-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total"
-                        data-fx-expr-value="sum total.value" /></span>
+                        data-fx-expr-value="Sum(total.value)" /></span>
                 </div>
             </div>
             <div>
@@ -73,7 +73,7 @@
                     </math>
                     <span class="unit" data-unit="kg"><input type="number" id="burna_foremal" name="burna_foremal"
                         data-fx-sel-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total"
-                        data-fx-expr-value="sum total.value" /></span>
+                        data-fx-expr-value="Sum(total.value)" /></span>
                 </div>
             </div>
             <div>
@@ -84,7 +84,7 @@
                     </math>
                     <span class="unit" data-unit="kg"><input type="number" id="utrustning_proviant" name="utrustning_proviant"
                         data-fx-sel-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total, #proviant_vikt -> total"
-                        data-fx-expr-value="sum total.value" /></span>
+                        data-fx-expr-value="Sum(total.value)" /></span>
                 </div>
             </div>
             <div>
@@ -95,7 +95,7 @@
                     </math>
                     <span class="unit" data-unit="kg"><input type="number" id="total_belastning" name="total_belastning"
                         data-fx-sel-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total"
-                        data-fx-expr-value="sum total.value" /></span>
+                        data-fx-expr-value="Sum(total.value)" /></span>
                 </div>
             </div>
         </div>
@@ -104,6 +104,6 @@
     <div draggable="true" style="display: flex; justify-content: space-between">
         Bärförmåga
         <span class="unit" data-unit="kg"><input type="number" data-fx-sel-value="#STY, #TÅL"
-                data-fx-expr-value="floor(sum [STY.value, TÅL.value]/2)" /></span>
+                data-fx-expr-value="Int(Sum([STY.value, TÅL.value])/2)" /></span>
     </div>
 </div>

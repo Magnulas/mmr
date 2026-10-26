@@ -7,7 +7,7 @@
         <div>
             FÖR
             <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL, #utmattning mmr-state-counter! -> utmattning"
-                data-fx-expr-value="floor(sum [RÖR.value, TÅL.value, 10]/4) - floor(utmattning.value!!0 / (2 * utmattning.columns + 1))" />
+                data-fx-expr-value="Int(Sum([RÖR.value, TÅL.value, 10])/4) - Int(Index(utmattning.value, 1) / (2 * utmattning.columns + 1))" />
         </div>
         <div>
             Språng

@@ -29,7 +29,7 @@
                 <label>Total vikt</label>
                 <div><span class="unit" data-unit="kg"><input type="number" id="proviant_vikt"
                         data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=dagsransoner]! -> dagsransoner, closest(mmr-dynamic-grid > *) [name=ransonvikt]! -> ransonvikt"
-                        data-fx-expr-value="(sum dagsransoner.value) * (sum ransonvikt.value)" /></span></div>
+                        data-fx-expr-value="Sum(dagsransoner.value) * Sum(ransonvikt.value)" /></span></div>
             </div>
         </div>
     </details>

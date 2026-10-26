@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <title data-fx-sel-text="#name" data-fx-expr-text="if name.value == '' then 'Eon V – rollformulär' else name.value">Eon V – rollformulär</title>
+    <title data-fx-sel-text="#name" data-fx-expr-text="If(name.value = &quot;&quot;, &quot;Eon V – rollformulär&quot;, name.value)">Eon V – rollformulär</title>
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; style-src https://magnulas.github.io/mmr/samples/ 'unsafe-inline'; font-src https://magnulas.github.io/mmr/samples/; img-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; media-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; object-src https://magnulas.github.io/mmr/samples/ https: data: file:; connect-src https://magnulas.github.io/mmr/lib/ https://magnulas.github.io/mmr/samples/ https: wss://y-webrtc-eu.fly.dev; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,8 +18,8 @@
 </head>
 <body spellcheck="false">
     <mmr-dynamic-grid id="character-sheet">
-        <template id="ob-high" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="let t = sum points in if t < 0 then 0 else floor(t / 4)" data-fx-into-value="closest(.ob-dice)@dataset.points" data-fx-weight-value="4"></template>
-<template id="ob-low" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="let t = sum points in if t < 0 then t else mod(t, 4)" data-fx-into-value="closest(.ob-dice)@dataset.points"></template>
+        <template id="ob-high" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="With({t: Sum(points)}, If(t < 0, 0, Int(t / 4)))" data-fx-into-value="closest(.ob-dice)@dataset.points" data-fx-weight-value="4"></template>
+<template id="ob-low" data-fx-sel-value="closest(.ob-dice)@dataset.points -> points" data-fx-expr-value="With({t: Sum(points)}, If(t < 0, t, Mod(t, 4)))" data-fx-into-value="closest(.ob-dice)@dataset.points"></template>
 <mmr-resize-handle class="character-sheet-header" slot="slot2">
     <mmr-svg-canvas label="Porträtt" snapx="20" snapy="20" snaprotate="10">
         <svg viewBox="0 0 312 406">
@@ -1337,7 +1337,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td><input type="number" id="total-belastning" data-fx-sel-value="closest(mmr-dynamic-grid > *) .rustning tbody td:first-of-type:has(input:checked) ~ td:nth-of-type(5) > input -> weights" data-fx-expr-value="sum weights.value" class="rpg-derived" placeholder="—">
+                        <td><input type="number" id="total-belastning" data-fx-sel-value="closest(mmr-dynamic-grid > *) .rustning tbody td:first-of-type:has(input:checked) ~ td:nth-of-type(5) > input -> weights" data-fx-expr-value="Sum(weights.value)" class="rpg-derived" placeholder="—">
                         </td>
                         <td></td>
                     </tr>
