@@ -5,7 +5,7 @@
             <div class="flex-form">
                 <div><label>Namn</label><input></div>
                 <div class="flex-row">
-                    <div><label>BF</label><input type="number"></div>
+                    <div><label>BF</label><span class="unit" data-unit="kg"><input type="number"></span></div>
                     <div><label>FÖR</label><input type="number"></div>
                     <div class="flex-row"><label>Kross</label>
                         <span class="ob-dice">
@@ -30,16 +30,21 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td><div><input type="checkbox"><mmr-resize-handle><mmr-textarea><p><br></p></mmr-textarea></mmr-resize-handle></div></td>
+                                <td>
+                                    <div>
+                                        <input type="checkbox">
+                                        <input/>
+                                    </div>
+                                </td>
                                 <td><input /></td>
-                                <td><input type="number"></td>
+                                <td><span class="unit" data-unit="kg"><input type="number"></span></td>
                             </tr>
                         </tbody>
                         <tfoot>
                             <tr>
                                 <td></td>
                                 <td></td>
-                                <td><input type="number" readonly data-fx-sel-value="closest(table) tbody tr td:last-of-type input -> rows" data-fx-expr-value="sum rows.value"/></td>
+                                <td><span class="unit" data-unit="kg"><input type="number" readonly data-fx-sel-value="closest(table) tbody tr td:last-of-type input -> rows" data-fx-expr-value="sum rows.value"/></span></td>
                             </tr>
                         </tfoot>
                     </table>

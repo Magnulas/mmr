@@ -23,13 +23,13 @@
         <div class="flex-form">
             <div>
                 <label>Vikt per dagsranson</label>
-                <div><input type="number" id="ransonvikt" name="ransonvikt" /> kg</div>
+                <div><span class="unit" data-unit="kg"><input type="number" id="ransonvikt" name="ransonvikt" /></span></div>
             </div>
             <div>
                 <label>Total vikt</label>
-                <div><input type="number" id="proviant_vikt"
+                <div><span class="unit" data-unit="kg"><input type="number" id="proviant_vikt"
                         data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=dagsransoner]! -> dagsransoner, closest(mmr-dynamic-grid > *) [name=ransonvikt]! -> ransonvikt"
-                        data-fx-expr-value="(sum dagsransoner.value) * (sum ransonvikt.value)" /> kg</div>
+                        data-fx-expr-value="(sum dagsransoner.value) * (sum ransonvikt.value)" /></span></div>
             </div>
         </div>
     </details>

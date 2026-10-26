@@ -1,5 +1,5 @@
 <details open draggable="true">
-    <summary>Utmattning</summary>
+    <summary class="same-as-heading">Utmattning</summary>
     <div id="utmattning">
         <div>Svårighet</div>
         <div>FÖR</div>
@@ -10,7 +10,7 @@
         <span style="grid-row-end: span 2;">+Ob3T6</span><span style="grid-row-end: span 2;">-3</span>
         <span style="grid-row-end: span 2;">+Ob4T6</span><span style="grid-row-end: span 2;">-4</span>
         <span>+Ob5T6</span><span>-5</span>
-        <mmr-state-counter max="110" style="grid-area: 2 / 3 / span 11 / span 1;" columns="10">
+        <mmr-state-counter max="110" style="grid-area: 2 / 3 / span 110 / span 1;" columns="10">
             <template>
                 <svg width="16" height="16">
                     <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1">
@@ -35,8 +35,11 @@
 
 <div draggable="true">
     <details open>
-        <summary>Total belastning<input type="number" readonly data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total"
-                data-fx-expr-value="sum total.value" /></summary>
+        <summary style="display: flex; justify-content: space-between">
+            Total belastning
+            <span class="unit" data-unit="kg"><input type="number" readonly data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=total_belastning]! -> total"
+                data-fx-expr-value="sum total.value" /></span>
+        </summary>
         <div class="flex-form">
             <div>
                 <label contenteditable>Kläder & Pansar</label>
@@ -46,9 +49,9 @@
                         <mn>0.5</mn>
                         <mo>=</mo>
                     </math>
-                    <input type="number" id="klader_pansar" name="klader_pansar"
-                        data-fx-sel-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
-                        data-fx-expr-value="sum total.value * 0.5" />
+                    <span class="unit" data-unit="kg"><input type="number" id="klader_pansar" name="klader_pansar"
+                        data-fx-sel-value=":is(#kroppsskydd) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total"
+                        data-fx-expr-value="sum total.value * 0.5" /></span>
                 </div>
             </div>
             <div>
@@ -57,9 +60,9 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="vapen_skoldar" name="vapen_skoldar"
-                        data-fx-sel-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
-                        data-fx-expr-value="sum total.value" />
+                    <span class="unit" data-unit="kg"><input type="number" id="vapen_skoldar" name="vapen_skoldar"
+                        data-fx-sel-value=":is(#narstridsvapen, #avstandsvapen, #skoldar) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total"
+                        data-fx-expr-value="sum total.value" /></span>
                 </div>
             </div>
             <div>
@@ -68,9 +71,9 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="burna_foremal" name="burna_foremal"
-                        data-fx-sel-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total"
-                        data-fx-expr-value="sum total.value" />
+                    <span class="unit" data-unit="kg"><input type="number" id="burna_foremal" name="burna_foremal"
+                        data-fx-sel-value=":is(#mynt) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total"
+                        data-fx-expr-value="sum total.value" /></span>
                 </div>
             </div>
             <div>
@@ -79,9 +82,9 @@
                     <math>
                         <mo>+</mo>
                     </math>
-                    <input type="number" id="utrustning_proviant" name="utrustning_proviant"
-                        data-fx-sel-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type > input -> total, #proviant_vikt -> total"
-                        data-fx-expr-value="sum total.value" />
+                    <span class="unit" data-unit="kg"><input type="number" id="utrustning_proviant" name="utrustning_proviant"
+                        data-fx-sel-value=":is(#utrustning) tr td:first-of-type:has(input:checked) ~ td:last-of-type input -> total, #proviant_vikt -> total"
+                        data-fx-expr-value="sum total.value" /></span>
                 </div>
             </div>
             <div>
@@ -90,30 +93,17 @@
                     <math>
                         <mo>=</mo>
                     </math>
-                    <input type="number" id="total_belastning" name="total_belastning"
+                    <span class="unit" data-unit="kg"><input type="number" id="total_belastning" name="total_belastning"
                         data-fx-sel-value="closest(mmr-dynamic-grid > *) :is([name=klader_pansar], [name=vapen_skoldar], [name=burna_foremal], [name=utrustning_proviant]) -> total"
-                        data-fx-expr-value="sum total.value" />
+                        data-fx-expr-value="sum total.value" /></span>
                 </div>
             </div>
         </div>
     </details>
 
-    <details draggable="true">
-        <summary style="display: flex; justify-content: space-between">
-            Bärförmåga (kg)
-            <input type="number" data-fx-sel-value="#STY, #TÅL"
-                    data-fx-expr-value="floor(sum [STY.value, TÅL.value]/2)" />
-        </summary>
-        <math>
-            <mo>=</mo>
-            <mfrac>
-                <mrow>
-                    <mn>STY</mn>
-                    <mo>+</mo>
-                    <mn>TÅL</mn>
-                </mrow>
-                <mn>2</mn>
-            </mfrac>
-        </math>
-    </details>
+    <div draggable="true" style="display: flex; justify-content: space-between">
+        Bärförmåga
+        <span class="unit" data-unit="kg"><input type="number" data-fx-sel-value="#STY, #TÅL"
+                data-fx-expr-value="floor(sum [STY.value, TÅL.value]/2)" /></span>
+    </div>
 </div>

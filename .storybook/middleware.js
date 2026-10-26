@@ -57,6 +57,13 @@ const expressMiddleWare = router => {
         next()
     });
 
+    /*A sheet is built against the host of the first request, so opened from another hostname (localhost for 127.0.0.1)
+    its fonts are cross-origin, and a browser refuses those without this header*/
+    router.use('/samples', (req, res, next) => {
+        res.setHeader('Access-Control-Allow-Origin', '*')
+        next()
+    });
+
     /*Written with the node response API rather than express's: the router storybook hands over is not an express one*/
     for (const editorWindow of editorWindows) router.get(`/lib/${editorWindow.name}.bundle.js`, async (req, res) => {
         let status = 200

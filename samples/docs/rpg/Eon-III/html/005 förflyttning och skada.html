@@ -4,56 +4,19 @@
 </div>
 
 <div draggable="true">
-    <details>
-        <summary>
-            FÖR
-            <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL"
-                data-fx-expr-value="floor(sum [RÖR.value, TÅL.value, 10]/4)" />
-        </summary>
         <div>
-            <math>
-                <mo>=</mo>
-                <mfrac>
-                    <mrow>
-                        <mn>RÖR</mn>
-                        <mo>+</mo>
-                        <mn>TÅL</mn>
-                        <mo>+</mo>
-                        <mn>10</mn>
-                    </mrow>
-                    <mn>4</mn>
-                </mfrac>
-            </math>
+            FÖR
+            <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL, #utmattning mmr-state-counter! -> utmattning"
+                data-fx-expr-value="floor(sum [RÖR.value, TÅL.value, 10]/4) - floor(utmattning.value!!0 / (2 * utmattning.columns + 1))" />
         </div>
-    </details>
-    <details>
-        <summary>
+        <div>
             Språng
             <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*2" />
-        </summary>
-        <div>
-            <math>
-                <mo>=</mo>
-                <mn>FÖR</mn>
-                <mo>x</mo>
-                <mn>2</mn>
-            </math>
         </div>
-    </details>
-    <details>
-        <summary>
+        <div>
             Spurt
             <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*3" />
-        </summary>
-        <div>
-            <math>
-                <mo>=</mo>
-                <mn>FÖR</mn>
-                <mo>x</mo>
-                <mn>3</mn>
-            </math>
         </div>
-    </details>
 </div>
 
 <details open draggable="true" id="grundskada">

@@ -1,56 +1,7 @@
-<div draggable="true"><label>Stridsvana [0]</label><input id="Stridsvana" type="number" value="0" /></div>
+<div draggable="true"><label>Stridsvana</label><input id="Stridsvana" type="number" value="0" /></div>
 
-<details open draggable="true">
-    <summary>VINIT<input id="VINIT" type="number" data-fx-sel-value="#RÖR, #Stridsvana" data-fx-expr-value="floor((sum RÖR.value)/4 + (sum Stridsvana.value)/2)"/></summary>
-    <math>
-        <mo>=</mo>
-        <mfrac>
-            <mrow>
-                <mfrac>
-                    <mn>RÖR</mn>
-                    <mn>2</mn>
-                </mfrac>
-                <mo>+</mo>
-                <mn>Stridsvana</mn>
-            </mrow>
-            <mn>2</mn>
-        </mfrac>
-    </math>
-</details>
+<div draggable="true">VINIT<input id="VINIT" type="number" data-fx-sel-value="#RÖR, #Stridsvana" data-fx-expr-value="floor((sum RÖR.value)/4 + (sum Stridsvana.value)/2)"/></div>
 
-<details open draggable="true">
-    <summary>Insikt<input type="number" data-fx-sel-value="#PSY, #SYN, #Stridsvana" data-fx-expr-value="floor(sum [PSY.value, SYN.value]/10 + (sum Stridsvana.value)/2)"/></summary>
-    <math>
-        <mo>=</mo>
-        <mfrac>
-            <mrow>
-                <mn>PSY</mn>
-                <mo>+</mo>
-                <mn>SYN</mn>
-            </mrow>
-            <mn>10</mn>
-        </mfrac>
-        <mo>+</mo>
-        <mfrac>
-            <mn>Stridsvana</mn>
-            <mn>2</mn>
-        </mfrac>
-    </math>
-</details>
+<div draggable="true">Insikt<input type="number" data-fx-sel-value="#PSY, #SYN, #Stridsvana" data-fx-expr-value="floor(sum [PSY.value, SYN.value]/10 + (sum Stridsvana.value)/2)"/></div>
 
-<details open draggable="true">
-    <summary>Chockvärde<input type="number" data-fx-sel-value=":is(#STY, #TÅL, #VIL) -> values" data-fx-expr-value="floor( sum(values.value) / 3)"/></summary>
-    <math>
-        <mo>=</mo>
-        <mfrac>
-            <mrow>
-                <mn>STY</mn>
-                <mo>+</mo>
-                <mn>TÅL</mn>
-                <mo>+</mo>
-                <mn>VIL</mn>
-            </mrow>
-            <mn>3</mn>
-        </mfrac>
-    </math>
-</details>
+<div draggable="true">Chockvärde<input type="number" data-fx-sel-value=":is(#STY, #TÅL, #VIL) -> values" data-fx-expr-value="floor( sum(values.value) / 3)"/></div>

@@ -136,9 +136,10 @@ stays outside them, and so above them all*/
         overflow: auto;
     }
 
+    /*A field resizes from its bottom edge, and from its right edge too where the handle sets the right attribute*/
     mmr-resize-handle:has(>mmr-textarea:only-child)::part(top),
     mmr-resize-handle:has(>mmr-textarea:only-child)::part(left),
-    mmr-resize-handle:has(>mmr-textarea:only-child)::part(right) {
+    mmr-resize-handle:not([right]):has(>mmr-textarea:only-child)::part(right) {
         display: none;
     }
 
@@ -337,6 +338,34 @@ layers, which an unlayered rule outranks*/
 
 input.rpg-derived:is([type="radio"], [type="checkbox"]) {
     cursor: default;
+}
+
+/*A field's unit, from data-unit, sits inside the field's right edge, so it can't wrap onto a line of its own*/
+.unit {
+    display: inline-grid;
+    align-items: center;
+}
+
+.unit > input,
+.unit::after {
+    grid-area: 1 / 1;
+}
+
+.unit::after {
+    content: attr(data-unit);
+    justify-self: end;
+    padding-right: 4px;
+    pointer-events: none;
+}
+
+.unit > input {
+    --unit-room: calc(2ch + 8px);
+    padding-right: var(--unit-room);
+    text-align: right;
+}
+
+.unit > input[type="number"] {
+    width: calc(var(--rpg-number-width, 4ch) + var(--unit-room));
 }
 
 /*Narrow screens. Below 600px the sheets expect mmr-dynamic-grid to fall to a single column of cells;

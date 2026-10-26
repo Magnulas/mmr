@@ -163,7 +163,12 @@
 
     #utmattning {
         grid-template-columns: auto auto auto;
-        grid-template-rows: repeat(12, 1fr);
+    }
+
+    /*The boxes' rows are the grid's, so the modifiers beside them span rows of boxes whatever columns the counter has.
+    It spans enough rows for one column, and rows left without boxes or modifiers collapse*/
+    #utmattning > mmr-state-counter {
+        grid-template-rows: subgrid;
     }
 
     .ob-dice {
@@ -214,6 +219,39 @@
         align-items: center;
     }
 
+    /*While open, the section's own heading repeats the summary text, so the summary lies invisibly over that
+    heading and clicking the heading toggles the section. The summary keeps its text, which names the toggle,
+    and its focus ring outlines the heading; once collapsed it is shown in place of the hidden heading*/
+    summary.same-as-heading::before {
+        content: "▸";
+        margin-right: 0.25em;
+    }
+
+    details:has(> summary.same-as-heading) {
+        position: relative;
+        anchor-scope: --section-heading;
+    }
+
+    details:has(> summary.same-as-heading) :is(thead > tr:first-child > th:first-child, h3) {
+        anchor-name: --section-heading;
+    }
+
+    details[open] > summary.same-as-heading {
+        position: absolute;
+        position-anchor: --section-heading;
+        top: anchor(top);
+        left: anchor(left);
+        width: anchor-size(width);
+        height: anchor-size(height);
+        padding: 0;
+        color: transparent;
+        z-index: 1;
+    }
+
+    details[open] > summary.same-as-heading::before {
+        content: none;
+    }
+
     mmr-block > mmr-resize-handle {
         width: 100%;
     }
@@ -239,4 +277,14 @@
         width: 100%;
         height: auto;
     }
+
+    /*A handle that only widens its field leaves the height to the text*/
+    mmr-resize-handle[right]:not([bottom]) {
+        height: auto;
+    }
+}
+
+/*Unlayered so it also wins over the narrow-screen `body td { text-wrap: wrap }`, which would stack the input under its [attribute] text*/
+#fardigheter td:nth-of-type(2) {
+    white-space: nowrap;
 }
