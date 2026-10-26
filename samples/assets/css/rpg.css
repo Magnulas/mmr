@@ -336,7 +336,6 @@ layers, which an unlayered rule outranks*/
 }
 
 input.rpg-derived:is([type="radio"], [type="checkbox"]) {
-    pointer-events: none;
     cursor: default;
 }
 
