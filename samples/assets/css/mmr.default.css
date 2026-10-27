@@ -15,6 +15,23 @@
     to { background-position: -200% 0; }
 }
 
+/*
+What a drop would do, drawn by the drop targets of the element packages (a grid's placeholder, an embed): move by
+default, copy while the document element has mmr-transient-drag-copy (Ctrl), link while it has
+mmr-transient-drag-link (Shift), see drag-action-class.ts
+*/
+:root {
+    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cg fill='none' stroke='%2337474f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3Cpath d='M9.5 7.5L12 5l2.5 2.5M9.5 16.5L12 19l2.5-2.5M7.5 9.5L5 12l2.5 2.5M16.5 9.5L19 12l-2.5 2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root.mmr-transient-drag-copy {
+    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M12 6v12M6 12h12' fill='none' stroke='%232e8b45' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+:root.mmr-transient-drag-link {
+    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M10 14a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1M14 10a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1' fill='none' stroke='%232f57c9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
 /*A file which could not be loaded, and a file the page can't show, offered to download*/
 [data-mmr-load-error] {
     display: inline-flex;
@@ -42,9 +59,18 @@
 their light-dark() defaults in the components (utility/theme.ts), so a page themes them all on :root, and picks the
 scheme with color-scheme. The drop badges and the blocked-drop stripes are images, and keep their colours.*/
 
-/*--mmr-handle-size (8px, 20px for a coarse pointer, set below) sizes every handle's edges and corners*/
-mmr-resize-handle {
-    --handle-size: var(--mmr-handle-size, 8px)
+/*
+--mmr-handle-size (8px, 20px for a coarse pointer) sizes every handle's edges and corners, as the handles' own styles
+do without this sheet; set on the root, so a page's value on any element around a handle wins
+*/
+:root {
+    --mmr-handle-size: 8px;
+}
+
+@media (pointer: coarse) {
+    :root {
+        --mmr-handle-size: 20px;
+    }
 }
 
 mmr-resize-handle:hover::part(left),
@@ -81,16 +107,6 @@ mmr-resize-handle:has(mmr-resize-handle:last-child)::part(top) {
     display: none;
 }
 
-mmr-resize-handle, mmr-rotation-handle {
-    --mmr-handle-size: 8px;
-}
-
-@media (pointer: coarse) {
-    mmr-resize-handle {
-        --mmr-handle-size: 20px;
-    }
-}
-
 mmr-dynamic-grid>mmr-resize-handle {
     padding-left: var(--mmr-handle-size);
     padding-right: var(--mmr-handle-size);
@@ -101,16 +117,6 @@ mmr-dynamic-grid>mmr-resize-handle {
 /*Override the grab cursor a draggable item or cell passes down, only inside the containers that set it*/
 :is(mmr-block, mmr-table, mmr-dynamic-grid) :is(summary, [contenteditable]) {
     cursor: auto;
-}
-
-/*The badge shows if the drop will move (the default) or copy (ctrl) the dragged item.
-The mmr-transient-drag-copy class is set on the document element while a drop would copy.*/
-mmr-dynamic-grid {
-    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cg fill='none' stroke='%2337474f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3Cpath d='M9.5 7.5L12 5l2.5 2.5M9.5 16.5L12 19l2.5-2.5M7.5 9.5L5 12l2.5 2.5M16.5 9.5L19 12l-2.5 2.5'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-:root.mmr-transient-drag-copy mmr-dynamic-grid {
-    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M12 6v12M6 12h12' fill='none' stroke='%232e8b45' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /*Style the dragged grid cell - drop blocked, the hovered item is the one being dragged*/
@@ -216,16 +222,12 @@ mmr-embed {
     overflow: hidden;
 }
 
-/*What a drop onto an embed would do: the badge of the grid, and a chain for a link*/
+/*What a drop onto an embed would do, the badge @mmr/web-components-common's sheet sets for the drag's action*/
 mmr-embed:state(dragover) {
     background-image: var(--mmr-drop-action-badge);
     background-repeat: no-repeat;
     background-position: right 6px top 6px;
     background-size: 30px;
-}
-
-:root.mmr-transient-drag-link mmr-embed:state(dragover) {
-    --mmr-drop-action-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffffff' stroke='%2378909c' stroke-width='1.5'/%3E%3Cpath d='M10 14a3.5 3.5 0 0 0 5 0l2-2a3.5 3.5 0 0 0-5-5l-1 1M14 10a3.5 3.5 0 0 0-5 0l-2 2a3.5 3.5 0 0 0 5 5l1-1' fill='none' stroke='%232f57c9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 /*Nothing of the editing chrome goes to paper*/
