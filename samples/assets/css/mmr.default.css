@@ -102,8 +102,8 @@ mmr-resize-handle {
     flex-direction: column;
 }
 
-mmr-resize-handle:has(mmr-resize-handle:last-child)::part(bottom),
-mmr-resize-handle:has(mmr-resize-handle:last-child)::part(top) {
+mmr-resize-handle:has(> mmr-resize-handle:last-child)::part(bottom),
+mmr-resize-handle:has(> mmr-resize-handle:last-child)::part(top) {
     display: none;
 }
 
