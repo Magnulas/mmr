@@ -63,20 +63,21 @@
     <summary>
         <h2>Mental</h2>
     </summary>
+    <template id="mental-states">
+        <template>
+            <svg width="16" height="16">
+                <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
+            </svg>
+        </template>
+        <template>
+            <svg width="16" height="16">
+                <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
+            </svg>
+        </template>
+    </template>
     <div>
         <h3>Mental Wounds</h3>
-        <mmr-state-counter id="mental-wounds" name="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml">
-            <template>
-                <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                </svg>
-            </template>
-            <template>
-                <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                </svg>
-            </template>
-        </mmr-state-counter>
+        <mmr-state-counter id="mental-wounds" name="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml" states="mental-states"></mmr-state-counter>
     </div>
     <div>
         <h3>Corruption</h3>
@@ -88,18 +89,7 @@
                 </div>
             </div>
             <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml"
-                data-fx-sel-max="closest(mmr-dynamic-grid > *) [name=mental-wounds]! -> wounds" data-fx-expr-max="wounds.max">
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                    </svg>
-                </template>
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                    </svg>
-                </template>
-            </mmr-state-counter>
+                data-fx-sel-max="closest(mmr-dynamic-grid > *) [name=mental-wounds]! -> wounds" data-fx-expr-max="wounds.max" states="mental-states"></mmr-state-counter>
         </div>
     </div>
 </details>
@@ -109,37 +99,27 @@
     <summary>
         <h2>Wounds</h2>
     </summary>
+    <template id="wounds-states">
+        <template>
+            <svg width="16" height="16">
+                <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
+            </svg>
+        </template>
+        <template>
+            <svg width="16" height="16">
+                <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
+            </svg>
+        </template>
+    </template>
     <div id="hit-location">
         <div>
             <div>
                 <h3>Critical Wounds</h3>
-                <mmr-state-counter max="6" columns="6" xmlns="http://www.w3.org/1999/xhtml">
-                    <template>
-                        <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                        </svg>
-                    </template>
-                    <template>
-                        <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                        </svg>
-                    </template>
-                </mmr-state-counter>
+                <mmr-state-counter max="6" columns="6" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states"></mmr-state-counter>
             </div>
             <div>
                 <h3>Serious Wounds</h3>
-                <mmr-state-counter max="10" columns="10" xmlns="http://www.w3.org/1999/xhtml">
-                    <template>
-                        <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                        </svg>
-                    </template>
-                    <template>
-                        <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                        </svg>
-                    </template>
-                </mmr-state-counter>
+                <mmr-state-counter max="10" columns="10" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states"></mmr-state-counter>
             </div>
         </div>
         <mmr-svg-canvas label="Hit locations" snapx="20" snapy="20" snaprotate="10">
@@ -162,18 +142,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">1-2</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -194,18 +163,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">9-14</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -226,18 +184,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">3-5</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -258,18 +205,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">6-8</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -290,18 +226,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">15-17</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -322,18 +247,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">18-20</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">

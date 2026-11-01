@@ -313,46 +313,25 @@
         <summary>
             <h2 contenteditable="">Avtrubbning</h2>
         </summary>
+        <template id="avtrubbning-states">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </template>
         <div style="display: grid; grid-template-columns: auto repeat(5, 1fr);text-align: center">
             <label contenteditable="" id="rpg-label-33">Utsatthet</label>
-            <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5" aria-labelledby="rpg-label-33">
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                    </svg>
-                </template>
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                    </svg>
-                </template>
-            </mmr-state-counter>
+            <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5" states="avtrubbning-states" aria-labelledby="rpg-label-33"></mmr-state-counter>
             <label contenteditable="" id="rpg-label-34">Våld</label>
-            <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5" aria-labelledby="rpg-label-34">
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                    </svg>
-                </template>
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                    </svg>
-                </template>
-            </mmr-state-counter>
+            <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5" states="avtrubbning-states" aria-labelledby="rpg-label-34"></mmr-state-counter>
             <label contenteditable="" id="rpg-label-35">Övernaturligt</label>
-            <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5" aria-labelledby="rpg-label-35">
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                    </svg>
-                </template>
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                    </svg>
-                </template>
-            </mmr-state-counter>
+            <mmr-state-counter max="5" style="grid-column: 2 / span 5" columns="5" states="avtrubbning-states" aria-labelledby="rpg-label-35"></mmr-state-counter>
             <span></span>
             <span>+5</span>
             <span>+10</span>
@@ -1733,24 +1712,25 @@
         <summary>
             <h2 contenteditable="">Sår</h2>
         </summary>
+        <template id="sar-states">
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
+                </svg>
+            </template>
+        </template>
         <div>
             <table>
                 <tbody><tr>
                     <td contenteditable="" id="rpg-label-135">Huvud</td>
                     <td>
                         <div>
-                            <mmr-state-counter max="3" aria-labelledby="rpg-label-135">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="3" states="sar-states" aria-labelledby="rpg-label-135"></mmr-state-counter>
                         </div>
                     </td>
                     <td contenteditable="">Chockslag</td>
@@ -1759,18 +1739,7 @@
                     <td contenteditable="" id="rpg-label-136">Torso</td>
                     <td>
                         <div>
-                            <mmr-state-counter max="3" aria-labelledby="rpg-label-136">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="3" states="sar-states" aria-labelledby="rpg-label-136"></mmr-state-counter>
                         </div>
                     </td>
                     <td contenteditable="">Dödsslag</td>
@@ -1779,18 +1748,7 @@
                     <td contenteditable="" id="rpg-label-137">V. arm</td>
                     <td>
                         <div>
-                            <mmr-state-counter max="3" aria-labelledby="rpg-label-137">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="3" states="sar-states" aria-labelledby="rpg-label-137"></mmr-state-counter>
                         </div>
                     </td>
                     <td contenteditable="">Stridsfärdighet</td>
@@ -1799,18 +1757,7 @@
                     <td contenteditable="" id="rpg-label-138">H. arm</td>
                     <td>
                         <div>
-                            <mmr-state-counter max="3" aria-labelledby="rpg-label-138">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="3" states="sar-states" aria-labelledby="rpg-label-138"></mmr-state-counter>
                         </div>
                     </td>
                     <td contenteditable="">Stridsfärdighet</td>
@@ -1819,18 +1766,7 @@
                     <td contenteditable="" id="rpg-label-139">V. ben</td>
                     <td>
                         <div>
-                            <mmr-state-counter max="3" aria-labelledby="rpg-label-139">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="3" states="sar-states" aria-labelledby="rpg-label-139"></mmr-state-counter>
                         </div>
                     </td>
                     <td contenteditable="">Förflyttning</td>
@@ -1839,18 +1775,7 @@
                     <td contenteditable="" id="rpg-label-140">H. ben</td>
                     <td>
                         <div>
-                            <mmr-state-counter max="3" aria-labelledby="rpg-label-140">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <rect x="1" y="1" width="14" height="14" stroke="black" stroke-width="1"></rect>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="3" states="sar-states" aria-labelledby="rpg-label-140"></mmr-state-counter>
                         </div>
                     </td>
                     <td contenteditable="">Förflyttning</td>

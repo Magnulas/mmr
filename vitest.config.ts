@@ -1,19 +1,12 @@
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import { defaultClientConditions, defaultServerConditions } from 'vite'
+import { formulaWasmAlias } from '@mmr/data-formula/vitest-alias'
 
 export default defineConfig({
     resolve: {
         /*Resolve the @mmr/* modules to their TypeScript source rather than their built dist*/
         conditions: ['source', ...defaultClientConditions],
-        alias: [
-            {
-                /*As in the library's tests: the bundler build of the wasm needs a bundler, so tests load the
-                same crate built for Node (`npm run build:wasm:node -w @mmr/data-formula`)*/
-                find: /^#wasm\/pkg\/formula_wasm$/,
-                replacement: fileURLToPath(new URL('./mmr/packages/data-formula/wasm/pkg-node/formula_wasm.js', import.meta.url)),
-            },
-        ],
+        alias: [formulaWasmAlias],
     },
     /*The pack/ tests run in the node environment, which resolves with these conditions instead*/
     ssr: {

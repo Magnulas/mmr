@@ -236,20 +236,21 @@
     <summary>
         <h2 id="rpg-label-22">Mental</h2>
     </summary>
+    <template id="mental-states">
+        <template>
+            <svg width="16" height="16">
+                <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
+            </svg>
+        </template>
+        <template>
+            <svg width="16" height="16">
+                <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
+            </svg>
+        </template>
+    </template>
     <div>
         <h3>Mental Wounds</h3>
-        <mmr-state-counter id="mental-wounds" name="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-22">
-            <template>
-                <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                </svg>
-            </template>
-            <template>
-                <svg width="16" height="16">
-                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                </svg>
-            </template>
-        </mmr-state-counter>
+        <mmr-state-counter id="mental-wounds" name="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml" states="mental-states" aria-labelledby="rpg-label-22"></mmr-state-counter>
     </div>
     <div>
         <h3>Corruption</h3>
@@ -260,18 +261,7 @@
                     <input type="number" aria-labelledby="rpg-label-20">
                 </div>
             </div>
-            <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-fx-sel-max="closest(mmr-dynamic-grid > *) [name=mental-wounds]! -> wounds" data-fx-expr-max="wounds.max" aria-labelledby="rpg-label-22">
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                    </svg>
-                </template>
-                <template>
-                    <svg width="16" height="16">
-                        <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                    </svg>
-                </template>
-            </mmr-state-counter>
+            <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-fx-sel-max="closest(mmr-dynamic-grid > *) [name=mental-wounds]! -> wounds" data-fx-expr-max="wounds.max" states="mental-states" aria-labelledby="rpg-label-22"></mmr-state-counter>
         </div>
     </div>
 </details>
@@ -279,37 +269,27 @@
     <summary>
         <h2 id="rpg-label-23">Wounds</h2>
     </summary>
+    <template id="wounds-states">
+        <template>
+            <svg width="16" height="16">
+                <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
+            </svg>
+        </template>
+        <template>
+            <svg width="16" height="16">
+                <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
+            </svg>
+        </template>
+    </template>
     <div id="hit-location">
         <div>
             <div>
                 <h3>Critical Wounds</h3>
-                <mmr-state-counter max="6" columns="6" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
-                    <template>
-                        <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                        </svg>
-                    </template>
-                    <template>
-                        <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                        </svg>
-                    </template>
-                </mmr-state-counter>
+                <mmr-state-counter max="6" columns="6" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states" aria-labelledby="rpg-label-23"></mmr-state-counter>
             </div>
             <div>
                 <h3>Serious Wounds</h3>
-                <mmr-state-counter max="10" columns="10" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
-                    <template>
-                        <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                        </svg>
-                    </template>
-                    <template>
-                        <svg width="16" height="16">
-                            <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                        </svg>
-                    </template>
-                </mmr-state-counter>
+                <mmr-state-counter max="10" columns="10" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states" aria-labelledby="rpg-label-23"></mmr-state-counter>
             </div>
         </div>
         <mmr-svg-canvas label="Hit locations" snapx="20" snapy="20" snaprotate="10">
@@ -331,18 +311,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">1-2</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states" aria-labelledby="rpg-label-23"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -362,18 +331,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">9-14</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states" aria-labelledby="rpg-label-23"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -393,18 +351,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">3-5</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states" aria-labelledby="rpg-label-23"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -424,18 +371,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">6-8</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states" aria-labelledby="rpg-label-23"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -455,18 +391,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">15-17</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states" aria-labelledby="rpg-label-23"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -486,18 +411,7 @@
                         <text x="175" y="21" text-align="end" text-anchor="end">18-20</text>
                     </g>
                     <foreignObject x="70" y="50" width="105" height="60">
-                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" aria-labelledby="rpg-label-23">
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" stroke="#644423" fill="transparent" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                            <template>
-                                <svg width="16" height="16">
-                                    <rect x="1" y="1" width="14" height="14" fill="#644423" stroke="#644423" stroke-width="1"></rect>
-                                </svg>
-                            </template>
-                        </mmr-state-counter>
+                        <mmr-state-counter max="10" columns="5" xmlns="http://www.w3.org/1999/xhtml" states="wounds-states" aria-labelledby="rpg-label-23"></mmr-state-counter>
                     </foreignObject>
                     <foreignObject x="15" y="55" width="40" height="40">
                         <input type="number" xmlns="http://www.w3.org/1999/xhtml">
@@ -1085,6 +999,19 @@
     <summary>
         <h2 contenteditable="">Weapons</h2>
     </summary>
+    <template id="weapons-states">
+        <template>
+            <svg width="24" height="24">
+                <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
+            </svg>
+        </template>
+        <template>
+            <svg width="24" height="24">
+                <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
+                <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
+            </svg>
+        </template>
+    </template>
     <mmr-block id="weapons">
         <div draggable="true">
             <div>
@@ -1127,19 +1054,7 @@
                         </td>
                         <td><input type="number" aria-labelledby="rpg-label-137 rpg-label-142"></td>
                         <td>
-                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" aria-labelledby="rpg-label-137 rpg-label-143">
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
-                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-137 rpg-label-143"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>
@@ -1190,19 +1105,7 @@
                         </td>
                         <td><input type="number" aria-labelledby="rpg-label-145 rpg-label-150"></td>
                         <td>
-                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" aria-labelledby="rpg-label-145 rpg-label-151">
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
-                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-145 rpg-label-151"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>
@@ -1253,19 +1156,7 @@
                         </td>
                         <td><input type="number" aria-labelledby="rpg-label-153 rpg-label-158"></td>
                         <td>
-                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" aria-labelledby="rpg-label-153 rpg-label-159">
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
-                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-153 rpg-label-159"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>

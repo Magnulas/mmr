@@ -9,7 +9,7 @@ import { Tokenizer, TokenizerMode, type Token } from 'parse5'
 //@ts-ignore
 import { JSDOM } from 'jsdom'
 import { checkFormula } from '@mmr/data-formula'
-import { expressionPrefix, formulaAttribute, formulaAttributePrefixes, formulaDefinition, formulaTargets, offsetPrefix, referenceProblem, selectorPrefix, useAttribute } from '@mmr/data-formula/attributes'
+import { expressionPrefix, formulaAttribute, formulaDefinition, formulaTargets, isFormulaAttribute, offsetPrefix, referenceProblem, selectorPrefix, useAttribute } from '@mmr/data-formula/attributes'
 import { libFileOf } from '@mmr/document/build/lib-entries.js'
 
 import { entries } from './mmr-paths.js'
@@ -88,7 +88,7 @@ export function checkTags(file: string, html: string): Finding[] {
 export const parseSheet = (sheet: string): Document => new JSDOM(sheet).window.document
 
 const hasFormulaAttributes = (element: Element): boolean =>
-    Array.from(element.attributes as NamedNodeMap).some(({ name }) => formulaAttributePrefixes.some(prefix => name.startsWith(prefix)))
+    element.getAttributeNames().some(isFormulaAttribute)
 
 /**
  * Every formula's selector and expression come in pairs, every #id a selector names is in the sheet, no id is in it

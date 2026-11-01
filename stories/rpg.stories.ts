@@ -69,9 +69,8 @@ function bindSaveCharacterSheet({ keymap, notifier }: DocumentHandle, canvasElem
         page.getElementById("character-sheet")!.innerHTML = cloneWithState(canvasElement.querySelector("#character-sheet")!).innerHTML
         return page
     }
-    const saver = (extension: FileExtension, serialize: (page: Document, options?: EpubExportOptions) => Promise<Blob>): SaveHandle => ({
+    const saver = (extension: FileExtension, serialize: (page: Document, options?: EpubExportOptions) => Promise<Blob>): Pick<SaveHandle, "save"> => ({
         save: async (target, options) => saveBlob(await serialize(characterSheet(), options), `${path}-character-sheet.${extension}`, target),
-        disconnect() {},
     })
     const html = saver("html", async page => new Blob([`<!DOCTYPE html>\n${page.documentElement.outerHTML}`], { type: "text/html" }))
     // The page is built for saving and never shown: the colours and the components' rendering are read from the canvas

@@ -1,6 +1,18 @@
 <mmr-resize-handle draggable="true">
     <details open>
         <summary class="same-as-heading">Avståndsvapen</summary>
+        <template id="avstandsvapen-states">
+            <template>
+                <svg width="16" height="16">
+                    <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
+                </svg>
+            </template>
+        </template>
         <mmr-table>
             <table id="avstandsvapen">
                 <thead>
@@ -52,18 +64,7 @@
                             </span>
                         </td>
                         <td>
-                            <mmr-state-counter max="5">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" states="avstandsvapen-states"></mmr-state-counter>
                         </td>
                         <td>
                             <span class="unit" data-unit="kg"><input type="number" /></span>
@@ -104,18 +105,7 @@
                             </span>
                         </td>
                         <td>
-                            <mmr-state-counter max="5">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" states="avstandsvapen-states"></mmr-state-counter>
                         </td>
                         <td>
                             <span class="unit" data-unit="kg"><input type="number" /></span>
@@ -156,18 +146,7 @@
                             </span>
                         </td>
                         <td>
-                            <mmr-state-counter max="5">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" states="avstandsvapen-states"></mmr-state-counter>
                         </td>
                         <td>
                             <span class="unit" data-unit="kg"><input type="number" /></span>

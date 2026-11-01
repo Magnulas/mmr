@@ -3,7 +3,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { PUBLIC_SIGNALING } from '@mmr/dom-shared-page/transport'
-import { SIGNALING, sheetPolicy, upgradePagePolicy } from '@mmr/site/src/samples/content-security-policy'
+import { sheetPolicy, upgradePagePolicy } from '@mmr/site/src/samples/content-security-policy'
 
 const directives = (policy: string) => new Map(policy.split('; ').map(directive => {
     const [name, ...sources] = directive.split(' ')
@@ -30,8 +30,7 @@ describe('sheetPolicy', () => {
     })
 
     test('connects to the signalling servers sharing uses by default', () => {
-        expect(SIGNALING).toEqual(PUBLIC_SIGNALING)
-        expect(directives(sheetPolicy(roots)).get('connect-src')).toEqual(expect.arrayContaining([...SIGNALING]))
+        expect(directives(sheetPolicy(roots)).get('connect-src')).toEqual(expect.arrayContaining([...PUBLIC_SIGNALING]))
     })
 })
 

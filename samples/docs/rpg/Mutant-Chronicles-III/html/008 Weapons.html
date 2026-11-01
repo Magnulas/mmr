@@ -2,6 +2,19 @@
     <summary>
         <h2 contenteditable>Weapons</h2>
     </summary>
+    <template id="weapons-states">
+        <template>
+            <svg width="24" height="24">
+                <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
+            </svg>
+        </template>
+        <template>
+            <svg width="24" height="24">
+                <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
+                <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
+            </svg>
+        </template>
+    </template>
     <mmr-block id="weapons">
         <div draggable="true">
             <div>
@@ -49,19 +62,7 @@
                         <td>
                             <mmr-state-counter max="5"
                                 data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng"
-                                data-fx-expr-hidden='!(rng.value = "C" || rng.value = "M" || rng.value = "L")'>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
-                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                                data-fx-expr-hidden='!(rng.value = "C" || rng.value = "M" || rng.value = "L")' states="weapons-states"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>
@@ -117,19 +118,7 @@
                         <td>
                             <mmr-state-counter max="5"
                                 data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng"
-                                data-fx-expr-hidden='!(rng.value = "C" || rng.value = "M" || rng.value = "L")'>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
-                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                                data-fx-expr-hidden='!(rng.value = "C" || rng.value = "M" || rng.value = "L")' states="weapons-states"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>
@@ -185,19 +174,7 @@
                         <td>
                             <mmr-state-counter max="5"
                                 data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng"
-                                data-fx-expr-hidden='!(rng.value = "C" || rng.value = "M" || rng.value = "L")'>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="24" height="24">
-                                        <circle cx="12" cy="12" r="11" fill="transparent" stroke="#644423" stroke-width="1"></circle>
-                                        <line x1="19" y1="19" x2="5" y2="5" stroke="#644423" stroke-width="2"></line>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                                data-fx-expr-hidden='!(rng.value = "C" || rng.value = "M" || rng.value = "L")' states="weapons-states"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>

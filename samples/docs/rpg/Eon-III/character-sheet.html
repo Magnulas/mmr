@@ -345,6 +345,18 @@
 <mmr-resize-handle draggable="true" slot="slot8">
     <details open="">
         <summary class="same-as-heading">Avståndsvapen</summary>
+        <template id="avstandsvapen-states">
+            <template>
+                <svg width="16" height="16">
+                    <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
+                </svg>
+            </template>
+            <template>
+                <svg width="16" height="16">
+                    <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
+                </svg>
+            </template>
+        </template>
         <mmr-table>
             <table id="avstandsvapen">
                 <thead>
@@ -396,18 +408,7 @@
                             </span>
                         </td>
                         <td>
-                            <mmr-state-counter max="5" aria-labelledby="rpg-label-47 rpg-label-54">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" states="avstandsvapen-states" aria-labelledby="rpg-label-47 rpg-label-54"></mmr-state-counter>
                         </td>
                         <td>
                             <span class="unit" data-unit="kg"><input type="number" aria-labelledby="rpg-label-47 rpg-label-55"></span>
@@ -448,18 +449,7 @@
                             </span>
                         </td>
                         <td>
-                            <mmr-state-counter max="5" aria-labelledby="rpg-label-56 rpg-label-54">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" states="avstandsvapen-states" aria-labelledby="rpg-label-56 rpg-label-54"></mmr-state-counter>
                         </td>
                         <td>
                             <span class="unit" data-unit="kg"><input type="number" aria-labelledby="rpg-label-56 rpg-label-55"></span>
@@ -500,18 +490,7 @@
                             </span>
                         </td>
                         <td>
-                            <mmr-state-counter max="5" aria-labelledby="rpg-label-57 rpg-label-54">
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" fill="transparent" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                                <template>
-                                    <svg width="16" height="16">
-                                        <circle cx="8" cy="8" r="6" stroke="black" stroke-width="1"></circle>
-                                    </svg>
-                                </template>
-                            </mmr-state-counter>
+                            <mmr-state-counter max="5" states="avstandsvapen-states" aria-labelledby="rpg-label-57 rpg-label-54"></mmr-state-counter>
                         </td>
                         <td>
                             <span class="unit" data-unit="kg"><input type="number" aria-labelledby="rpg-label-57 rpg-label-55"></span>

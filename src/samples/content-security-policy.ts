@@ -8,8 +8,7 @@
  * `report-to`.
  */
 
-/*dom-shared-page's PUBLIC_SIGNALING, written out so the upgrade page's bundle does not take in the WebRTC transport*/
-export const SIGNALING = ["wss://y-webrtc-eu.fly.dev"] as const
+import { PUBLIC_SIGNALING } from '@mmr/dom-shared-page/constants'
 
 export interface SheetRoots {
     /** Where the scripts, the chunks and the wasm are loaded from. Each ends in "/". */
@@ -36,7 +35,7 @@ export function sheetPolicy({ libRoots, samplesRoots }: SheetRoots): string {
         'img-src': media,
         'media-src': media,
         'object-src': [...samplesRoots, 'https:', 'data:', 'file:'],
-        'connect-src': [...libRoots, ...samplesRoots, 'https:', ...SIGNALING],
+        'connect-src': [...libRoots, ...samplesRoots, 'https:', ...PUBLIC_SIGNALING],
         'base-uri': ["'none'"],
         'form-action': ["'none'"],
     })
