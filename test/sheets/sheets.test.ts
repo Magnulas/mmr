@@ -335,8 +335,9 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         const { page } = await open("Eon-III")
         const item = page.locator("mmr-dynamic-grid > *").filter({ has: page.locator('input[name="FÖR"]') })
 
-        await item.hover()
-        await page.locator('mmr-draggable-control-panel [part~="copy"]').click()
+        await item.focus()
+        await page.keyboard.press("Shift+F10")
+        await page.getByRole("menuitem", { name: /duplicate/i }).click()
         const copies = page.locator("mmr-dynamic-grid > *").filter({ has: page.locator('input[name="FÖR"]') })
         await expect.poll(() => copies.count()).toBe(2)
 

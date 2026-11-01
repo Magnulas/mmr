@@ -20,7 +20,7 @@ export function upgradeDocument(release: Release | null): string {
     <meta http-equiv="Content-Security-Policy" content="${upgradePagePolicy}">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Moves a saved character sheet to the latest release of the site.">
-    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="docs/rpg/assets/images/favicon.svg" type="image/svg+xml">
     <script type="application/json" id="release">${scriptJson(release)}</script>
     <script src="../lib/upgrade.bundle.js" type="module"></script>
 </head>

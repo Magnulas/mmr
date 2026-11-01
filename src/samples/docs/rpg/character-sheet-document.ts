@@ -66,7 +66,7 @@ export function characterSheetDocument({
     <meta http-equiv="Content-Security-Policy" content="${escapeAttribute(csp)}">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="${escapeAttribute(description)}">
-    <link rel="icon" href="${escapeAttribute(samplesRoot)}assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="${escapeAttribute(samplesRoot)}docs/rpg/assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/mmr.default.css">
     <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/fonts.css">
     <link rel="stylesheet" href="${escapeAttribute(samplesRoot)}assets/css/rpg.css">
