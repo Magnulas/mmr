@@ -4,17 +4,17 @@
 </div>
 
 <div draggable="true">
-        <div>
-            FÖR
+        <div class="flex-row">
+            <label>FÖR</label>
             <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL, #utmattning mmr-state-counter! -> utmattning"
                 data-fx-expr-value="Int(Sum([RÖR.value, TÅL.value, 10])/4) - Int(Index(utmattning.value, 1) / (2 * utmattning.columns + 1))" />
         </div>
-        <div>
-            Språng
+        <div class="flex-row">
+            <label>Språng</label>
             <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*2" />
         </div>
-        <div>
-            Spurt
+        <div class="flex-row">
+            <label>Spurt</label>            
             <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*3" />
         </div>
 </div>
@@ -24,27 +24,27 @@
     <div>
         <div style="text-align: center;">
             <label>Hugg</label>
-            <span class="ob-dice" id="grundskada-hugg">
+            <div class="ob-dice" id="grundskada-hugg">
                 <input type="number" data-fx-use="ob-high" />
                 <span>T6+</span>
                 <input type="number" data-fx-use="ob-low" />
-            </span>
+            </div>
         </div>
         <div style="text-align: center;">
             <label>Kross</label>
-            <span class="ob-dice" id="grundskada-kross">
+            <div class="ob-dice" id="grundskada-kross">
                 <input type="number" data-fx-use="ob-high" />
                 <span>T6+</span>
                 <input type="number" data-fx-use="ob-low" />
-            </span>
+            </div>
         </div>
         <div style="text-align: center;">
             <label>Stick</label>
-            <span class="ob-dice" id="grundskada-stick">
+            <div class="ob-dice" id="grundskada-stick">
                 <input type="number" data-fx-use="ob-high" />
                 <span>T6+</span>
                 <input type="number" data-fx-use="ob-low" />
-            </span>
+            </div>
         </div>
     </div>
 </details>

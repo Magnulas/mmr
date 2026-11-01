@@ -1,0 +1,22 @@
+/*Shared by Eon III and Eon V (layer game-theme, see rpg.css)*/
+@layer game-theme {
+    /*The dice and modifier fields either side of the "T6" read as one value*/
+    .ob-dice > input:first-of-type {
+        text-align: right
+    }
+
+    .ob-dice > input:last-of-type {
+        text-align: left
+    }
+
+    .ob-dice {
+        width: min-content;
+    }
+
+    .ob-dice {
+        text-wrap: nowrap;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+}

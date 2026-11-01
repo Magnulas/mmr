@@ -1,51 +1,51 @@
-<mmr-resize-handle draggable="true">
-    <details open style="width: min(800px, 100%)">
-        <summary class="same-as-heading">Mynt</summary>
-        <mmr-table>
-            <table id="mynt">
-                <thead>
-                    <tr>
-                        <th scope="col">Mynt</th>
-                        <th scope="col">Värde/st</th>
-                        <th scope="col">Antal</th>
-                        <th scope="col">Vikt/st</th>
-                        <th scope="col">Plats</th>
-                        <th scope="col">Vikt</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><div><input type="checkbox"><input /></div></td>
-                        <td><span class="unit" data-unit="d"><input type="number" /></span></td>
-                        <td><input type="number" /></td>
-                        <td><span class="unit" data-unit="g"><input type="number" /></span></td>
-                        <td><input /></td>
-                        <td><span class="unit" data-unit="kg"><input type="number" readonly
-                            data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
-                            data-fx-expr-value="antal.value * viktPerStyck.value / 1000"/></span></td>
-                    </tr>
-                    <tr>
-                        <td><div><input type="checkbox"><input /></div></td>
-                        <td><span class="unit" data-unit="d"><input type="number" /></span></td>
-                        <td><input type="number" /></td>
-                        <td><span class="unit" data-unit="g"><input type="number" /></span></td>
-                        <td><input /></td>
-                        <td><span class="unit" data-unit="kg"><input type="number" readonly
-                            data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
-                            data-fx-expr-value="antal.value * viktPerStyck.value / 1000"/></span></td>
-                    </tr>
-                    <tr>
-                        <td><div><input type="checkbox"><input /></div></td>
-                        <td><span class="unit" data-unit="d"><input type="number" /></span></td>
-                        <td><input type="number" /></td>
-                        <td><span class="unit" data-unit="g"><input type="number" /></span></td>
-                        <td><input /></td>
-                        <td><span class="unit" data-unit="kg"><input type="number" readonly
-                            data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
-                            data-fx-expr-value="antal.value * viktPerStyck.value / 1000"/></span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </mmr-table>
-    </details>
-</mmr-resize-handle>
+<details draggable="true" open>
+    <summary class="same-as-heading">Mynt</summary>
+    <mmr-table>
+        <table id="mynt">
+            <thead>
+                <tr>
+                    <th scope="col">Mynt</th>
+                    <th scope="col">Värde/st</th>
+                    <th scope="col">Antal</th>
+                    <th scope="col">Vikt/st</th>
+                    <th scope="col">
+                        <mmr-resize-handle right>Plats</mmr-resize-handle>
+                    </th>
+                    <th scope="col">Vikt</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><div><input type="checkbox"><input /></div></td>
+                    <td><span class="unit" data-unit="d"><input type="number" /></span></td>
+                    <td><input type="number" /></td>
+                    <td><span class="unit" data-unit="g"><input type="number" /></span></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><span class="unit" data-unit="kg"><input type="number" readonly
+                        data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
+                        data-fx-expr-value="antal.value * viktPerStyck.value / 1000"/></span></td>
+                </tr>
+                <tr>
+                    <td><div><input type="checkbox"><input /></div></td>
+                    <td><span class="unit" data-unit="d"><input type="number" /></span></td>
+                    <td><input type="number" /></td>
+                    <td><span class="unit" data-unit="g"><input type="number" /></span></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><span class="unit" data-unit="kg"><input type="number" readonly
+                        data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
+                        data-fx-expr-value="antal.value * viktPerStyck.value / 1000"/></span></td>
+                </tr>
+                <tr>
+                    <td><div><input type="checkbox"><input /></div></td>
+                    <td><span class="unit" data-unit="d"><input type="number" /></span></td>
+                    <td><input type="number" /></td>
+                    <td><span class="unit" data-unit="g"><input type="number" /></span></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><span class="unit" data-unit="kg"><input type="number" readonly
+                        data-fx-sel-value="closest(tr) td:nth-of-type(3) input! -> antal, closest(tr) td:nth-of-type(4) input! -> viktPerStyck"
+                        data-fx-expr-value="antal.value * viktPerStyck.value / 1000"/></span></td>
+                </tr>
+            </tbody>
+        </table>
+    </mmr-table>
+</details>

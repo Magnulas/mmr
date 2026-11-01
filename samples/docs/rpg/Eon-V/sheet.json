@@ -2,5 +2,6 @@
     "lang": "sv",
     "title": "Eon V – rollformulär",
     "description": "Rollformulär för Eon V som räknar ut härledda värden medan du fyller i det.",
-    "symbolManifest": "../assets/images/helmgast/aspekter/symbols.json"
+    "symbolManifest": "../assets/images/helmgast/aspekter/symbols.json",
+    "styleSheets": ["../assets/css/eon.css"]
 }

@@ -1,26 +1,24 @@
-<mmr-resize-handle draggable="true">
-    <details open class="section">
+<details draggable="true" open class="section">
+    <summary>
+        <h2 contenteditable>Stridsvärden</h2>
+    </summary>
+    <div>
+        <label contenteditable>Grundrustning</label>
+        <div><input type="number" /></div>
+    </div>
+    <div>
+        <label contenteditable>Grundskada</label>
+        <div><span class="ob-dice" id="grundskada">
+            <input type="number" data-fx-use="ob-high" />
+            T6+
+            <input type="number" data-fx-use="ob-low" />
+        </span></div>
+    </div>
+    <details>
         <summary>
-            <h2 contenteditable>Stridsvärden</h2>
+            <span contenteditable>Läkningstakt</span>
+            <input type="number" />
         </summary>
-        <div>
-            <label contenteditable>Grundrustning</label>
-            <div><input type="number" /></div>
-        </div>
-        <div>
-            <label contenteditable>Grundskada</label>
-            <div><span class="ob-dice" id="grundskada">
-                <input type="number" data-fx-use="ob-high" />
-                T6+
-                <input type="number" data-fx-use="ob-low" />
-            </span></div>
-        </div>
-        <details>
-            <summary>
-                <span contenteditable>Läkningstakt</span>
-                <input type="number" />
-            </summary>
-            <p contenteditable>Läkningstakt påverkar läkning av benbrott, smärta och sår</p>
-        </details>
+        <p contenteditable>Läkningstakt påverkar läkning av benbrott, smärta och sår</p>
     </details>
-</mmr-resize-handle>
+</details>

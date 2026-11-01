@@ -19,7 +19,7 @@
                 </div>
                 <div>
                     <label>Maintenance</label>
-                    <input type="number">
+                    <input type="number" class="maintenance">
                 </div>
                 <div>
                     <label>Reliability</label>
@@ -44,11 +44,11 @@
                 <div style="display: flex;">
                     <div>
                         <label>Crew</label>
-                        <mmr-textarea><p><br></p></mmr-textarea>
+                        <mmr-textarea></mmr-textarea>
                     </div>
                     <div>
                         <label>Carrying capacity</label>
-                        <mmr-textarea><p><br></p></mmr-textarea>
+                        <mmr-textarea></mmr-textarea>
                     </div>
                 </div>
             </div>
@@ -63,7 +63,7 @@
                     <tbody>
                         <tr>
                             <td><input></td>
-                            <td><mmr-textarea><p><br></p></mmr-textarea></td>
+                            <td><mmr-textarea></mmr-textarea></td>
                         </tr>
                     </tbody>
                 </table>
@@ -82,30 +82,30 @@
                     <tr>
                         <th scope="row">Hull</th>
                         <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
+                        <td><mmr-state-counter max="5" states="wounds-states"></mmr-state-counter></td>
+                        <td><mmr-state-counter max="4" states="wounds-states"></mmr-state-counter></td>
+                        <td><mmr-state-counter max="3" states="wounds-states"></mmr-state-counter></td>
                     </tr>
                     <tr>
                         <th scope="row">Motive system</th>
                         <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
+                        <td><mmr-state-counter max="5" states="wounds-states"></mmr-state-counter></td>
+                        <td><mmr-state-counter max="4" states="wounds-states"></mmr-state-counter></td>
+                        <td><mmr-state-counter max="3" states="wounds-states"></mmr-state-counter></td>
                     </tr>
                     <tr>
                         <th scope="row">Weapon</th>
                         <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
-                        <td><input type="number"></td>
+                        <td><mmr-state-counter max="5" states="wounds-states"></mmr-state-counter></td>
+                        <td><mmr-state-counter max="4" states="wounds-states"></mmr-state-counter></td>
+                        <td><mmr-state-counter max="3" states="wounds-states"></mmr-state-counter></td>
                     </tr>
 
                 </tbody>
             </table>
             <div>
                 <label>Notes</label>
-                <mmr-textarea><p><br></p></mmr-textarea>
+                <mmr-textarea></mmr-textarea>
             </div>
             <div>
                 <mmr-block id="vehicle-weapons">
@@ -174,7 +174,7 @@
                         </table>
                         <div>
                             <label>Qualities</label>
-                            <mmr-textarea><p><br></p></mmr-textarea>
+                            <mmr-textarea></mmr-textarea>
                         </div>
                     </div>
                 </mmr-block>

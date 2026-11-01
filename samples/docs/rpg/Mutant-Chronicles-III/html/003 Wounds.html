@@ -50,11 +50,11 @@
     </summary>
     <div class="flex-form">
         <h3>Critical injury</h3>
-        <mmr-textarea><p><br></p></mmr-textarea>
+        <mmr-textarea></mmr-textarea>
         <h3>Status effects</h3>
-        <mmr-textarea><p><br></p></mmr-textarea>
+        <mmr-textarea></mmr-textarea>
         <h3>Madness</h3>
-        <mmr-textarea><p><br></p></mmr-textarea>
+        <mmr-textarea></mmr-textarea>
     </div>
 </details>
 
@@ -80,17 +80,17 @@
         <mmr-state-counter id="mental-wounds" name="mental-wounds" max="20" xmlns="http://www.w3.org/1999/xhtml" states="mental-states"></mmr-state-counter>
     </div>
     <div>
-        <h3>Corruption</h3>
-        <div>
+        <div class="flex-row">
+            <h3>Corruption</h3>
             <div class="flex-form">
                 <div>
                     <label>Soak</label>
                     <input type="number">
                 </div>
             </div>
-            <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml"
-                data-fx-sel-max="closest(mmr-dynamic-grid > *) [name=mental-wounds]! -> wounds" data-fx-expr-max="wounds.max" states="mental-states"></mmr-state-counter>
         </div>
+        <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml"
+                data-fx-sel-max="closest(mmr-dynamic-grid > *) [name=mental-wounds]! -> wounds" data-fx-expr-max="wounds.max" states="mental-states"></mmr-state-counter>
     </div>
 </details>
 

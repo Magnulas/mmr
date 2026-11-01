@@ -35,15 +35,6 @@
         margin: auto;
     }
 
-    td:has(.ob-dice)+td:last-child>input:only-child {
-        width: 2ch;
-    }
-
-    .ob-dice {
-        text-wrap: nowrap;
-        font-family: GoudyDaval, "Goudy Old Style", Garamond, "Times New Roman", serif;
-        font-size: 12pt;
-    }
 
     h2 {
         font-weight: normal;
@@ -52,6 +43,7 @@
 
     /*Font apperance*/
     label,
+    .ob-dice,
     .flex-grid span,
     summary,
     th,
@@ -72,12 +64,17 @@
 
     mmr-textarea p {
         font: inherit;
+        margin: 0;
     }
 
     label,
     .flex-grid span,
     th {
         font-weight: bold;
+    }
+
+    th {
+        text-align: center;
     }
 
     label {
@@ -100,17 +97,16 @@
         background-color: transparent;
         border: none;
         border-bottom: 1px solid black;
-        margin: 0px;
-        padding: 0px;
-    }
-
-    mmr-textarea {
-        display: block;
-        width: 100%;
     }
 
     input {
         height: var(--rpg-field-height);
+    }
+
+    /*A field's handle grows with the text, and a drag on its bottom edge still sets the height*/
+    mmr-resize-handle:has(>mmr-textarea:only-child) {
+        height: auto;
+        min-height: var(--rpg-field-height);
     }
 
     /*Tables*/
@@ -137,12 +133,6 @@
     /*Font layout*/
     table {
         width: 100%;
-        text-align: center;
-    }
-
-    td {
-        text-wrap: nowrap;
-        vertical-align: top;
     }
 
     /*Image layout. img is what a picture dropped into an mmr-embed becomes*/
@@ -241,7 +231,4 @@
         text-align: center
     }
 
-    td:first-of-type:has(+ td >.ob-dice){
-        text-align: left;
-    }
 }

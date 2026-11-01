@@ -5,9 +5,14 @@
             <div class="flex-form">
                 <div><label>Namn</label><input></div>
                 <div class="flex-row">
-                    <div><label>BF</label><span class="unit" data-unit="kg"><input type="number"></span></div>
-                    <div><label>FÖR</label><input type="number"></div>
-                    <div class="flex-row"><label>Kross</label>
+                    <div class="flex-row">
+                        <label>BF</label><span class="unit" data-unit="kg"><input type="number"></span>
+                    </div>
+                    <div class="flex-row">
+                        <label>FÖR</label><input type="number">
+                    </div>
+                    <div class="flex-row">
+                        <label>Kross</label>
                         <span class="ob-dice">
                             <input type="number" />
                             <span>T6+</span>
@@ -16,15 +21,17 @@
                     </div>
                 </div>
                 <label>Speciella trick och egenskaper</label>
-                <mmr-block>
-                    <mmr-resize-handle><mmr-textarea><p><br></p></mmr-textarea></mmr-resize-handle>
-                </mmr-block>
+                <mmr-textarea></mmr-textarea>
                 <mmr-table>
                     <table>
                         <thead>
                             <tr>
                                 <th scope="col">Utrustning</th>
-                                <th scope="col">Plats</th>
+                                <th scope="col">
+                                    <mmr-resize-handle right>
+                                        Plats
+                                    </mmr-resize-handle>
+                                </th>
                                 <th scope="col">Vikt</th>
                             </tr>
                         </thead>
@@ -36,7 +43,7 @@
                                         <input/>
                                     </div>
                                 </td>
-                                <td><input /></td>
+                                <td><mmr-textarea></mmr-textarea></td>
                                 <td><span class="unit" data-unit="kg"><input type="number"></span></td>
                             </tr>
                         </tbody>

@@ -1,56 +1,54 @@
-<mmr-resize-handle draggable="true">
-    <details open class="section">
-        <summary>
-            <h2 contenteditable>Belastning</h2>
-        </summary>
-        <div>
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col"></th>
-                        <th scope="col" contenteditable>Summa</th>
-                        <th scope="col" contenteditable>Avdrag</th>
-                        <th scope="col" contenteditable>Grundutm.</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="total.value < 9"></td>
-                        <td>0-8</td>
-                        <td>-</td>
-                        <td>0</td>
-                    </tr>
-                    <tr>
-                        <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="9 <= total.value && total.value < 17"></td>
-                        <td>9-16</td>
-                        <td>-</td>
-                        <td>1</td>
-                    </tr>
-                    <tr>
-                        <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="17 <= total.value && total.value < 25"></td>
-                        <td>17-24</td>
-                        <td>-1T6</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="25 <= total.value && total.value < 33"></td>
-                        <td>25-32</td>
-                        <td>-2T6</td>
-                        <td>4</td>
-                    </tr>
-                    <tr>
-                        <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="total.value >= 33"></td>
-                        <td>33-40</td>
-                        <td>-2T6</td>
-                        <td>6</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <details class="rules">
-            <summary>Regler</summary>
-            <p contenteditable>Avdrag gäller:</p>
-            <p contenteditable>Förflyttning, Reaktion & Rörelsefärdigheter</p>
-        </details>
+<details draggable="true"open class="section">
+    <summary>
+        <h2 contenteditable>Belastning</h2>
+    </summary>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col"></th>
+                    <th scope="col" contenteditable>Summa</th>
+                    <th scope="col" contenteditable>Avdrag</th>
+                    <th scope="col" contenteditable>Grundutm.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="total.value < 9"></td>
+                    <td>0-8</td>
+                    <td>-</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="9 <= total.value && total.value < 17"></td>
+                    <td>9-16</td>
+                    <td>-</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="17 <= total.value && total.value < 25"></td>
+                    <td>17-24</td>
+                    <td>-1T6</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="25 <= total.value && total.value < 33"></td>
+                    <td>25-32</td>
+                    <td>-2T6</td>
+                    <td>4</td>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="belastning" data-fx-sel-checked="#total-belastning -> total" data-fx-expr-checked="total.value >= 33"></td>
+                    <td>33-40</td>
+                    <td>-2T6</td>
+                    <td>6</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <details class="rules">
+        <summary>Regler</summary>
+        <p contenteditable>Avdrag gäller:</p>
+        <p contenteditable>Förflyttning, Reaktion & Rörelsefärdigheter</p>
     </details>
-</mmr-resize-handle>
+</details>

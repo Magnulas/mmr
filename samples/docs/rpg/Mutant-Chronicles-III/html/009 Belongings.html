@@ -14,96 +14,105 @@
                     <th scope="col">Cost</th>
                     <th scope="col">Maint.</th>
                     <th scope="col">Description</th>
+                    <th scope="col">Location</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><input></td>
+                    <td><input type="checkbox" checked><input></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
-                    <td><mmr-textarea><p><br></p></mmr-textarea></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><input/></td>
                 </tr>
                 <tr>
-                    <td><input></td>
+                    <td><input type="checkbox" checked><input></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
-                    <td><mmr-textarea><p><br></p></mmr-textarea></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><input/></td>
                 </tr>
                 <tr>
-                    <td><input></td>
+                    <td><input type="checkbox" checked><input></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
-                    <td><mmr-textarea><p><br></p></mmr-textarea></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><input/></td>
                 </tr>
                 <tr>
-                    <td><input></td>
+                    <td><input type="checkbox" checked><input></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
-                    <td><mmr-textarea><p><br></p></mmr-textarea></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><input/></td>
                 </tr>
                 <tr>
-                    <td><input></td>
+                    <td><input type="checkbox" checked><input></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
-                    <td><mmr-textarea><p><br></p></mmr-textarea></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><input/></td>
                 </tr>
                 <tr>
-                    <td><input></td>
+                    <td><input type="checkbox" checked><input></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
-                    <td><mmr-textarea><p><br></p></mmr-textarea></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><input/></td>
                 </tr>
                 <tr>
-                    <td><input></td>
+                    <td><input type="checkbox" checked><input></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
                     <td><input type="number"></td>
-                    <td><mmr-textarea><p><br></p></mmr-textarea></td>
+                    <td><mmr-textarea></mmr-textarea></td>
+                    <td><input/></td>
                 </tr>
             </tbody>
             <tbody>
                 <tr>
                     <td>Sum</td>
-                    <td><input type="number" readonly
-                            data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:nth-of-type(2) > input -> loads"
+                    <td><input type="number" readonly id="load"
+                            data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:first-of-type:has(input:checked) ~ td:nth-of-type(2) > input -> loads"
                             data-fx-expr-value="Sum(loads.value)"></td>
                     <!--The weapons carry an encumbrance but no load, so they weigh in here and nowhere else-->
                     <td><input type="number" readonly
-                            data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:nth-of-type(3) > input -> enc, #weapons td:nth-of-type(4) > input -> enc"
-                            data-fx-expr-value="Sum(enc.value)"></td>
+                            data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:first-of-type:has(input:checked) ~ td:nth-of-type(3) > input -> enc, #weapons td:first-of-type:has(input:checked) ~ td:nth-of-type(4) > input -> enc, #load"
+                            data-fx-expr-value="Max(0,Sum(enc.value) - load.value)"></td>
                     <td></td>
                     <td></td>
                     <td></td>
                     <td><input type="number" readonly
-                            data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:nth-of-type(7) > input -> maint"
-                            data-fx-expr-value="Sum(maint.value)"></td>
+                            data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:nth-of-type(7) > input -> maint, #vehicles .maintenance -> maint, #earnings -> earnings"
+                            data-fx-expr-value="Sum(maint, Max([0, Sum(Value) - Sum(earnings)]))"></td>
+                    <td></td>
                     <td></td>
                 </tr>
             </tbody>

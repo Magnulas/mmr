@@ -7,8 +7,12 @@ stays outside them, and so above them all*/
 @layer rpg-base {
     /*The control panel's tokens, see the ::part rules in rpg-components*/
     :root {
+        --rpg-number-width: 4ch;
         --rpg-control-size: 24px;
         --rpg-control-icon-size: 16px;
+        --rpg-field-line-height: 24px;
+        --rpg-field-line-color: rgba(85, 85, 85, 0.35);
+        --rpg-field-rows: 2;
         --rpg-icon-unlocked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.5-2'/%3E%3C/svg%3E");
         --rpg-icon-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
         --rpg-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2'/%3E%3Cpath d='M5 15V6a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E");
@@ -21,6 +25,30 @@ stays outside them, and so above them all*/
 
 /*What every game's sheet is made of*/
 @layer rpg-components {
+    
+    label,
+    td,
+    summary {
+        white-space: nowrap;
+    }
+
+    table {
+        width: -webkit-fill-available;
+        width: -moz-available;
+    }
+
+    td {
+        text-wrap: nowrap;
+        vertical-align: top;
+    }
+
+    mmr-textarea,
+    input {
+        margin: 0px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
     .flex-form {
         display: flex;
         flex-direction: column;
@@ -67,23 +95,45 @@ stays outside them, and so above them all*/
         -webkit-appearance: none;
         margin: 0;
     }
+    
+    td > *:only-child {
+        min-width: 100%
+    }
+    :is(input:not([type]), input[type="number"], input[type="text"]):only-child{
+        width: -webkit-fill-available;
+        width: -moz-available;
+    }
 
     input[type=number]:not(:hover) {
         -moz-appearance: textfield;
     }
 
     input[type="number"] {
-        width: var(--rpg-number-width, 4ch);
         text-align: center;
     }
 
-    /*The dice and modifier fields either side of the "T6" read as one value*/
-    .ob-dice > input:first-of-type {
-        text-align: right
+    /*A field's unit, from data-unit, sits inside the field's right edge, so it can't wrap onto a line of its own*/
+    .unit {
+        display: inline-grid;
+        align-items: center;
     }
 
-    .ob-dice > input:last-of-type {
-        text-align: left
+    .unit > input,
+    .unit::after {
+        grid-area: 1 / 1;
+    }
+
+    .unit::after {
+        content: attr(data-unit);
+        justify-self: end;
+        padding-right: 4px;
+        pointer-events: none;
+    }
+
+    .unit > input {
+        --unit-room: calc(2ch + 8px);
+        padding-right: var(--unit-room);
+        text-align: right;
     }
 
     td>div {
@@ -92,27 +142,20 @@ stays outside them, and so above them all*/
         gap: 4px;
     }
 
-    input,
-    mmr-textarea,
-    *[contenteditable] {
-        min-width: 1ch;
-    }
 
     /*Ruled writing fields grow with their text. A game sets --rpg-field-line-height and
     --rpg-field-line-color for the rules, and --rpg-field-rows for the empty height;
     a field's own --rows wins.*/
-    @container style(--rpg-field-line-height) {
-        mmr-textarea {
-            line-height: var(--rpg-field-line-height);
-            min-height: calc(var(--rpg-field-line-height) * var(--rows, var(--rpg-field-rows, 2)));
-            resize: none;
-            background-image: repeating-linear-gradient(to bottom,
-                    transparent 0px,
-                    transparent calc(var(--rpg-field-line-height) - 1px),
-                    var(--rpg-field-line-color) calc(var(--rpg-field-line-height) - 1px),
-                    var(--rpg-field-line-color) var(--rpg-field-line-height));
-            background-attachment: local;
-        }
+    mmr-textarea {
+        line-height: var(--rpg-field-line-height);
+        min-height: calc(var(--rpg-field-line-height) * var(--rows, var(--rpg-field-rows)));
+        resize: none;
+        background-image: repeating-linear-gradient(to bottom,
+                transparent 0px,
+                transparent calc(var(--rpg-field-line-height) - 1px),
+                var(--rpg-field-line-color) calc(var(--rpg-field-line-height) - 1px),
+                var(--rpg-field-line-color) var(--rpg-field-line-height));
+        background-attachment: local;
     }
 
     /*A section's summary lays its heading and controls out in a row; the chevron rules below assume it*/
@@ -120,8 +163,9 @@ stays outside them, and so above them all*/
         display: flex;
     }
 
-    mmr-textarea > p {
-        margin: 0;
+    td mmr-textarea  {
+        width: min-content;
+        --rows: 1;
     }
 
     .flex-form > mmr-textarea {
@@ -161,16 +205,23 @@ stays outside them, and so above them all*/
         display: flex;
         align-items: center;
         flex-wrap: nowrap;
+        justify-content: space-between;
     }
+    
 
     td:has(input[type="number"]) {
         text-align: center;
     }
 
-    td>input:not([type]):only-child {
-        width: 100%;
+    *[contenteditable],
+    input:not([type]),
+    input[type="text"],
+    input[type="number"] {
+        min-width: 4ch;
+        field-sizing: content;
     }
 
+    .unit,
     input:not([type]) {
         flex-grow: 1;
         flex-shrink: 1;
@@ -328,6 +379,10 @@ stays outside them, and so above them all*/
     }
 }
 
+input {
+    vertical-align: bottom;
+}
+
 /*What wins over every game's sheet: the marks the content puts on a field, and the narrow-screen layout. Outside the
 layers, which an unlayered rule outranks*/
 /*A field a formula fills in, see markDerived in character-sheet-content.ts: muted, on a dotted rule*/
@@ -340,33 +395,7 @@ input.rpg-derived:is([type="radio"], [type="checkbox"]) {
     cursor: default;
 }
 
-/*A field's unit, from data-unit, sits inside the field's right edge, so it can't wrap onto a line of its own*/
-.unit {
-    display: inline-grid;
-    align-items: center;
-}
 
-.unit > input,
-.unit::after {
-    grid-area: 1 / 1;
-}
-
-.unit::after {
-    content: attr(data-unit);
-    justify-self: end;
-    padding-right: 4px;
-    pointer-events: none;
-}
-
-.unit > input {
-    --unit-room: calc(2ch + 8px);
-    padding-right: var(--unit-room);
-    text-align: right;
-}
-
-.unit > input[type="number"] {
-    width: calc(var(--rpg-number-width, 4ch) + var(--unit-room));
-}
 
 /*Narrow screens. Below 600px the sheets expect mmr-dynamic-grid to fall to a single column of cells;
 inside a cell, a label goes above its field, text in a table wraps, and a table wider than the

@@ -11,7 +11,7 @@
         --rpg-field-radius: 8px;
         --rpg-field-line-height: 24px;
         --rpg-field-line-color: rgba(85, 85, 85, 0.35);
-        --rpg-field-rows: 4;
+        --rpg-field-rows: 2;
         --rpg-field-height: 24px;
 
         /*The control panel's buttons are small versions of the sheet's panels: white over the stone, a grey outline and a soft shadow*/
@@ -131,17 +131,6 @@
         outline-offset: 1px;
     }
 
-    mmr-textarea,
-    input {
-        margin: 0px;
-        padding: 0px;
-    }
-
-    input:not([type]),
-    mmr-textarea {
-        padding: 0px 6px;
-    }
-
     input {
         height: var(--rpg-field-height);
     }
@@ -169,12 +158,6 @@
     It spans enough rows for one column, and rows left without boxes or modifiers collapse*/
     #utmattning > mmr-state-counter {
         grid-template-rows: subgrid;
-    }
-
-    .ob-dice {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
     }
 
     #narstridsvapen td:nth-child(3) {
@@ -208,6 +191,7 @@
     /*Column headings on the printed sheet are set in the same weight as the rest of the text*/
     th {
         font-weight: normal;
+        white-space: nowrap;
     }
 
     summary {

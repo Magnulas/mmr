@@ -1,4 +1,4 @@
-<mmr-svg-canvas class="character-sheet-header" resize-mode="scale" label="Portrait" snapx="20" snapy="20" snaprotate="10">
+<mmr-svg-canvas draggable="true" class="character-sheet-header" resize-mode="scale" label="Portrait" snapx="20" snapy="20" snaprotate="10">
     <svg viewBox="0 0 312 404" width="312" height="404">
         <defs>
             <mask id="2cc169cb-67ed-460f-84cd-bf285bf8011c">
@@ -20,7 +20,7 @@
     </svg>
 </mmr-svg-canvas>
 
-<details open>
+<details open class="section" draggable="true">
     <summary>
         <h2>Character</h2>
     </summary>
@@ -47,7 +47,7 @@
         </div>
         <div>
             <label>Career</label>
-            <mmr-textarea><p><br></p></mmr-textarea>
+            <mmr-textarea></mmr-textarea>
         </div>
         <div>
             <label>Social status</label>
@@ -61,7 +61,7 @@
         </div>
         <div>
             <label>Earnings</label>
-            <input type="number">
+            <input type="number" id="earnings">
         </div>
         <div>
             <label>Experience</label>
@@ -73,15 +73,15 @@
         </div>
         <div>
             <label>Traits</label>
-            <mmr-textarea><p><br></p></mmr-textarea>
+            <mmr-textarea></mmr-textarea>
         </div>
         <div>
             <label>Events</label>
-            <mmr-textarea><p><br></p></mmr-textarea>
+            <mmr-textarea></mmr-textarea>
         </div>
         <div>
             <label>Relationships</label>
-            <mmr-textarea><p><br></p></mmr-textarea>
+            <mmr-textarea></mmr-textarea>
         </div>
     </div>
 </details>
@@ -130,7 +130,7 @@
     </div>
 </details>
 
-<div class="damage-bonus">
+<div draggable="true" class="damage-bonus">
     <div>
         <h3 class="primary-background">Ranged<span>Damage bonus</span></h3>
         <div>

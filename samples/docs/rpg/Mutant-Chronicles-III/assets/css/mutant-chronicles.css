@@ -115,7 +115,7 @@
 
     /*Numbers are written from the start of the field, as the other entries are. The fields are too narrow
     to share with the spin buttons rpg.css shows on hover, so they stay hidden here.*/
-    input[type="number"] {
+    /*input[type="number"] {
         text-align: revert;
         -moz-appearance: textfield;
     }
@@ -124,7 +124,7 @@
     input[type="number"]::-webkit-inner-spin-button {
         -webkit-appearance: none;
         margin: 0;
-    }
+    }*/
 
     select::-ms-expand {
         display: none;
@@ -405,6 +405,8 @@
         appearance: none;
         width: 13px;
         height: 13px;
+        min-height: unset;
+        min-width: unset;
         margin: 2px;
         border: 1px solid var(--rpg-line-color);
     }

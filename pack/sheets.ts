@@ -83,7 +83,7 @@ export async function fileNames(dirPath: string, extension: string): Promise<str
 export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, samplesRoot = root): Promise<string> {
     const dirPath = path.join(samplesRoot, dir)
     const sheetUrl = `${siteBase}${samplesPath}${dir}/`
-    const { symbolManifest, ...metadata } = JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8'))
+    const { symbolManifest, styleSheets = [], ...metadata } = JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8'))
     const symbols = symbolManifest == null ? undefined : await buildSymbolLibrary(path.resolve(dirPath, symbolManifest))
 
     const content = characterSheetContent(await Promise.all(htmlFileNames.map(async name => ({
@@ -96,7 +96,10 @@ export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, sa
         symbols,
         libRoot: `${siteBase}lib/`,
         samplesRoot: `${siteBase}samples/`,
-        styleSheets: cssFileNames.map(file => `${sheetUrl}assets/css/${file}`),
+        styleSheets: [
+            ...styleSheets.map((href: string) => new URL(href, sheetUrl).href),
+            ...cssFileNames.map(file => `${sheetUrl}assets/css/${file}`),
+        ],
         content: symbols == null ? content : renderSheetSymbols(content, symbols),
         pin: sitePin == null ? undefined : { from: siteBase, to: sitePin },
     })
