@@ -121,9 +121,10 @@ function nameFields(root: DocumentFragment, nextLabelId: () => string) {
         const headings = headingsOf(body)
         if (headings.length === 0) continue
         for (const row of Array.from(body.querySelectorAll(":scope > tr"))) {
-            const cells = Array.from(row.children)
-            //A cell spanning columns has no one column heading to be named after
-            const columnOf = (cell: Element, index: number) => headings[index] == null || (cell as HTMLTableCellElement).colSpan > 1 ? [] : [headings[index]]
+            const cells = Array.from(row.children) as HTMLTableCellElement[]
+            //A cell spanning columns has no one column heading to be named after, and moves the cells after it on by its span
+            const starts = cells.map((_, index) => cells.slice(0, index).reduce((column, cell) => column + cell.colSpan, 0))
+            const columnOf = (cell: HTMLTableCellElement, index: number) => headings[starts[index]] == null || cell.colSpan > 1 ? [] : [headings[starts[index]]]
             cells.forEach((cell, index) => name([...(index > 0 ? [cells[0]] : []), ...columnOf(cell, index)], unnamed(cell.querySelectorAll(fieldSelector))))
         }
     }

@@ -4,6 +4,7 @@
  * silence, so each one is shown to catch its mistake and to let the valid form pass.
  */
 import { describe, expect, test } from "vitest"
+import fs from "fs/promises"
 import path from "path"
 import { tempFolder } from "./temp-files"
 import { checkAssets, checkFormulas, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, noProductionOrigin, parseSheet } from "./checks"
@@ -18,6 +19,8 @@ describe("checkTags", () => {
         ["an element never closed", "<div><p>a", "<div> is never closed"],
         ["a self-closed non-void element outside svg", "<div><span/>a</div>", "<span/> is not a void element"],
         ["a cell outside a row", "<table><thead><th>a</th></thead></table>", "<th> is in <thead> rather than in a <tr>"],
+        ["a self-closed non-void element after a self-closed svg", "<div><svg/><span/></div>", "<span/> is not a void element"],
+        ["a self-closed non-void element after a self-closed math", "<div><math/><span/></div>", "<span/> is not a void element"],
     ])("reports %s", (_, html, expected) => {
         expect(messages(checkTags("f.html", html)).join("\n")).toContain(expected)
     })
@@ -73,6 +76,17 @@ describe("checkFormulas", () => {
     test("lets a sound formula pass", () => {
         const findings = checkFormulas("game", sheet('<input id="a"><tr><td><select></select></td><td><input data-fx-sel-value="#a, closest(tr) select! -> kind" data-fx-expr-value=\'If(kind.value = "x", a.value, 0)\'></td></tr>'))
         expect(findings).toEqual([])
+    })
+
+    test("lets each expression the README's formula style prescribes pass", async () => {
+        const readme = await fs.readFile(path.join(import.meta.dirname, "../README.md"), "utf8")
+        const style = /### Formula style\n([\s\S]*?)\n#/.exec(readme)![1]
+        const expressions = Array.from(style.matchAll(/`([^`]*\.value[^`]*)`/g), match => match[1])
+        expect(expressions.length).toBeGreaterThan(1)
+        for (const expression of expressions) {
+            const formula = `<input id="a"><input id="b"><select id="rng"></select><input data-fx-sel-value="#a, #b, #rng" data-fx-expr-value="${expression.replaceAll('"', "&quot;")}">`
+            expect(checkFormulas("game", sheet(formula)).filter(f => f.level === "error"), expression).toEqual([])
+        }
     })
 
     test("checks a field's formula where the definition it names supplies it", () => {

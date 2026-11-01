@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import type { Meta, StoryObj } from '@storybook/web-components';
 
-import { bootDocument, cloneWithState, CURRENT_SCHEMA, saveAsHook, saveBlob, serializeEpub, type DocumentHandle, type EpubExportOptions, type FileExtension, type SaveHandle } from '@mmr/document';
+import { bootDocument, cloneWithState, CURRENT_SCHEMA, saveAsHook, saveBlob, serializeDocument, serializeEpub, type DocumentHandle, type EpubExportOptions, type FileExtension, type SaveHandle } from '@mmr/document';
 import { storyInstance } from '@mmr/story-tools/story-instance';
 import { readDeclared } from '@mmr/document/config';
 
@@ -72,7 +72,7 @@ function bindSaveCharacterSheet({ keymap, notifier }: DocumentHandle, canvasElem
     const saver = (extension: FileExtension, serialize: (page: Document, options?: EpubExportOptions) => Promise<Blob>): Pick<SaveHandle, "save"> => ({
         save: async (target, options) => saveBlob(await serialize(characterSheet(), options), `${path}-character-sheet.${extension}`, target),
     })
-    const html = saver("html", async page => new Blob([`<!DOCTYPE html>\n${page.documentElement.outerHTML}`], { type: "text/html" }))
+    const html = saver("html", async page => new Blob([serializeDocument(page)], { type: "text/html" }))
     // The page is built for saving and never shown: the colours and the components' rendering are read from the canvas
     const epub = saver("epub", (page, options) => serializeEpub(page, { ...options, live: { document: canvasElement.ownerDocument, root: "#character-sheet" } }))
     saveAsHook({ keymap, notifier, htmlLabel: "Web page", html: () => html, epub: () => epub })

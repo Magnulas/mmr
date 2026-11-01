@@ -22,8 +22,9 @@ const repoRoot = path.join(import.meta.dirname, "../..")
 const upgradeRelease = { siteBase: "https://magnulas.github.io/mmr/", release: "https://cdn.example/gh/owner/repo@v2.0.0/" }
 
 beforeAll(async () => {
-    //As npm run dev starts it: the sheets import @mmr/document's source, which has no dist until a build
-    server = spawn("npx", ["tsx", "--conditions=source", "pack/dev.ts"], { env: { ...process.env, PORT: String(port) }, stdio: ["ignore", "ignore", "pipe"] })
+    //As npm run dev starts it: the sheets import @mmr/document's source, which has no dist until a build. Node itself, so that
+    //killing it stops the server; lib/ alone, the bundles the site publishes
+    server = spawn(process.execPath, ["--import", "tsx", "--conditions=source", "pack/dev.ts"], { env: { ...process.env, PORT: String(port), SITE_DEV_LIB: "0" }, stdio: ["ignore", "ignore", "pipe"] })
     let stderr = ""
     server.stderr?.on("data", chunk => stderr += chunk)
     for (let tries = 0; tries < 120; tries++) {
@@ -33,8 +34,23 @@ beforeAll(async () => {
     throw new Error(`pack/dev.ts did not start${stderr === "" ? "" : `:\n${stderr}`}`)
 })
 
-afterAll(() => {
-    server?.kill()
+afterAll(async () => {
+    if (server == null) return
+    const exited = new Promise(resolve => server.once("exit", resolve))
+    server.kill()
+    await exited
+    //expect.poll is for tests only
+    let open = true
+    for (let tries = 0; open && tries < 20; tries++) {
+        open = await fetch(origin).then(() => true, () => false)
+        if (open) await new Promise(resolve => setTimeout(resolve, 250))
+    }
+    expect(open, `pack/dev.ts still answers at ${origin}`).toBe(false)
+})
+
+test("the server serves lib/'s bundles, not those a development build left in .cache/", async () => {
+    const served = Buffer.from(await (await fetch(`${origin}lib/mmr.bundle.js`)).arrayBuffer())
+    expect(served.equals(await fs.readFile(path.join(repoRoot, "lib/mmr.bundle.js")))).toBe(true)
 })
 
 /**
@@ -335,9 +351,12 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         const { page } = await open("Eon-III")
         const item = page.locator("mmr-dynamic-grid > *").filter({ has: page.locator('input[name="FÖR"]') })
 
+        expect(await item.count()).toBe(1)
         await item.focus()
         await page.keyboard.press("Shift+F10")
-        await page.getByRole("menuitem", { name: /duplicate/i }).click()
+        const duplicate = page.getByRole("menuitem", { name: /duplicate/i })
+        await expect.poll(() => duplicate.count(), { timeout: 5000 }).toBe(1)
+        await duplicate.click()
         const copies = page.locator("mmr-dynamic-grid > *").filter({ has: page.locator('input[name="FÖR"]') })
         await expect.poll(() => copies.count()).toBe(2)
 

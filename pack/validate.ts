@@ -80,6 +80,7 @@ async function run() {
             const { symbols } = JSON.parse(await fs.readFile(manifest, 'utf8'))
             urlSources.push({ file: relative(manifest), base: path.dirname(manifest), urls: symbols.map((symbol: { src: string }) => symbol.src) })
         }
+        urlSources.push({ file: sheet.dir, base: dirPath, urls: markupUrls(built) })
         findings.push(...checkFormulas(sheet.dir, built), ...checkPinnable(sheet.dir, built, siteBase))
         const document = parseSheet(built)
         builtSheets.push(document)
@@ -87,7 +88,9 @@ async function run() {
         findings.push(...await stale(path.join(dirPath, 'character-sheet.html'), built))
     }
     for (const { file, text } of sharedCss) findings.push(...checkStylesheet(relative(file), text, builtSheets))
-    findings.push(...await stale(upgradePagePath, buildUpgradePage()))
+    const upgradePage = buildUpgradePage()
+    urlSources.push({ file: relative(upgradePagePath), base: path.dirname(upgradePagePath), urls: markupUrls(upgradePage) })
+    findings.push(...await stale(upgradePagePath, upgradePage))
     findings.push(...await stale(defaultStyleSheetPath, await defaultStyleSheetCopy()))
     findings.push(...await staleLib())
     findings.push(...await checkAssets(urlSources, assetDirs, { siteBase, repoRoot }))

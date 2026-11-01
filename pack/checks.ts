@@ -49,6 +49,8 @@ export function checkTags(file: string, html: string): Finding[] {
             }
             if (token.selfClosing) {
                 if (foreignDepth === 0) report(line, `<${token.tagName}/> is not a void element, so the / is ignored and it stays open`)
+                //A self-closed <svg/> or <math/> has no end tag to leave foreign content by
+                if (token.tagName === 'svg' || token.tagName === 'math') foreignDepth--
                 return
             }
             open.push({ tagName: token.tagName, line })

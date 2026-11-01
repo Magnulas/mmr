@@ -27,8 +27,8 @@ Review of 2026-10-31. Since the last review (2026-10-24, 06d6bc2) the Eon sheets
 - **Obsoleted by:** none
 
 ### SITE-R25. The built sheet's href/src walk is written twice, in the build and in the pin check — Low
-- **Where:** src/samples/docs/rpg/character-sheet-content.ts:56-63, pack/checks.ts:247-252
-- **What:** characterSheetContent makes the fragments' URLs absolute by walking `[href], [src]` × `['href', 'src']` and skipping fragment links that start with '#' (character-sheet-content.ts:57-62). checkPinnable checks the same set of attributes with an identical nested loop and the same '#' exclusion (checks.ts:247-252). Which URLs the pin rewrites is meant to be one rule, but it is written twice, so a change to it (for example adding `poster` or `srcset`) has to be made in both places for the check to keep matching the build.
+- **Where:** src/samples/docs/rpg/character-sheet-content.ts:56-63, pack/checks.ts:249-254
+- **What:** characterSheetContent makes the fragments' URLs absolute by walking `[href], [src]` × `['href', 'src']` and skipping fragment links that start with '#' (character-sheet-content.ts:57-62). checkPinnable checks the same set of attributes with an identical nested loop and the same '#' exclusion (checks.ts:249-254). Which URLs the pin rewrites is meant to be one rule, but it is written twice, so a change to it (for example adding `poster` or `srcset`) has to be made in both places for the check to keep matching the build.
 - **Fix:** In character-sheet-content.ts, export `function* pinnableUrls(root: ParentNode): Generator<{ element: Element, name: string, url: string }>`, which yields every non-fragment href/src. The baseUrl rewrite becomes `for (const { element, name, url } of pinnableUrls(content)) element.setAttribute(name, new URL(url, baseUrl).href)`. checkPinnable imports the generator and keeps only its `startsWith(siteBase)` test; pack/ already imports from src/ through `@mmr/site/src/...`.
 - **Size:** S
 - **Depends on:** none
@@ -36,8 +36,8 @@ Review of 2026-10-31. Since the last review (2026-10-24, 06d6bc2) the Eon sheets
 
 ### SITE-R26. dev.ts and sheets.ts work out the repository root again rather than using the exported repoRoot — Low
 - **Where:** pack/dev.ts:18, pack/sheets.ts:24, pack/sheets.ts:103
-- **What:** pack/sheets.ts exports `repoRoot` (line 24). Still, `upgradePagePath` in the same file is built from `import.meta.dirname, '../samples/upgrade.html'` (line 103), and dev.ts recomputes `const repoRoot = path.join(import.meta.dirname, '..')` (line 18), although it already imports `buildSheet, discoverSheets, samplesPath` from './sheets' (line 16). That makes three ways of locating the same folder.
-- **Fix:** In pack/sheets.ts:103, use `path.join(repoRoot, 'samples/upgrade.html')`. In dev.ts, add `repoRoot` to the dynamic import on line 16 and delete line 18. The resolved paths do not change.
+- **What:** pack/sheets.ts exports `repoRoot` (line 24). Still, `upgradePagePath` in the same file is built from `import.meta.dirname, '../samples/upgrade.html'` (line 103), and dev.ts recomputes the root as `path.join(import.meta.dirname, '..')` for createDevServer (line 18), although pack/sheets is already loaded through its dynamic import of './dev-server' (line 15). That makes three ways of locating the same folder.
+- **Fix:** In pack/sheets.ts:103, use `path.join(repoRoot, 'samples/upgrade.html')`. In dev.ts, take `repoRoot` from a dynamic import of './sheets' beside line 15 and pass it on line 18. The resolved paths do not change.
 - **Size:** S
 - **Depends on:** none
 - **Obsoleted by:** none

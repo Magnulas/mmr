@@ -235,6 +235,15 @@ describe("nameFields in tables", () => {
         expect(nameOf(host, host.querySelector("mmr-textarea")!)).toEqual(["Row"])
     })
 
+    test("names a field after a cell spanning columns by the heading of its own column", () => {
+        const host = parse(characterSheetContent([{
+            name: "001 a.html",
+            html: "<table><thead><tr><th>Column</th><th>Second</th><th>Third</th><th>Fourth</th></tr></thead><tbody><tr><th scope='row'>Row</th><td colspan='2'><mmr-textarea></mmr-textarea></td><td><input type='number'></td></tr></tbody></table>",
+        }]))
+
+        expect(nameOf(host, host.querySelector("input")!)).toEqual(["Row", "Fourth"])
+    })
+
     test("names a field in the first cell by its column's heading alone", () => {
         const host = parse(characterSheetContent([{
             name: "001 a.html",

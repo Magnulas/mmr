@@ -38,15 +38,19 @@ export function upgradeSheet(html: string, { siteBase, release }: Release): stri
 }
 
 const PIN = /("pin":\{"from":"[^"]*","to":")[^"]*"/
+const CONFIG = /(<script type="application\/mmr\+json">)([^<]*)/
 
 /**
  * The copy's declared pin moved to `release`, or one declared where the copy has none: a sheet saved from the site
- * before its first release declares none, and without one the upgraded copy has no ownUrls and no room scope
+ * before its first release declares none, and without one the upgraded copy has no ownUrls and no room scope. Only the
+ * config script's text is searched, so pin-like text a player typed neither stands in for the pin nor is rewritten.
  */
 function withPin(html: string, siteBase: string, release: string): string {
-    if (PIN.test(html)) return html.replace(PIN, `$1${release}"`)
-    const pin = `"pin":${JSON.stringify({ from: siteBase, to: release })}`
-    return html.replace(/(application\/mmr\+json">\{)(\s*\})?/, (_, open: string, close?: string) => `${open}${pin}${close ?? ","}`)
+    return html.replace(CONFIG, (_, open: string, config: string) => {
+        if (PIN.test(config)) return open + config.replace(PIN, `$1${release}"`)
+        const pin = `"pin":${JSON.stringify({ from: siteBase, to: release })}`
+        return open + config.replace(/^\{(\s*\})?/, (_, close?: string) => `{${pin}${close ?? ","}`)
+    })
 }
 
 const isPolicy = (tag: string) => tag.startsWith('<meta') && tag.includes(' http-equiv="Content-Security-Policy"')

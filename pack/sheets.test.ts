@@ -6,7 +6,8 @@
 import { describe, expect, test } from "vitest"
 import fs from "fs/promises"
 import path from "path"
-import { buildSheet, discoverSheets, fileNames, jsDelivrRelease, siteBase } from "./sheets"
+import { buildSheet, buildUpgradePage, discoverSheets, fileNames, jsDelivrRelease, repoRoot, root, siteBase, upgradePagePath } from "./sheets"
+import { checkAssets, markupUrls } from "./checks"
 import { tempFolder, writeFiles } from "./temp-files"
 
 async function gameFolder(root: string, name: string, fragments: Record<string, string>, css: string[] = []) {
@@ -69,6 +70,20 @@ describe("buildSheet", () => {
         expect(html).toContain(`src="${siteBase}samples/docs/rpg/Game/assets/images/frame.webp"`)
         expect(html).toContain(`href="${siteBase}samples/docs/rpg/Game/assets/css/game.css"`)
         expect(html).toContain('<html lang="sv">')
+    })
+
+    test("links only files that exist from each built sheet's shell", async () => {
+        for (const sheet of await discoverSheets()) {
+            const html = await buildSheet(sheet)
+            expect(await checkAssets([{ file: sheet.dir, base: path.join(root, sheet.dir), urls: markupUrls(html) }], [], { siteBase, repoRoot })).toEqual([])
+        }
+    }, 30_000)
+})
+
+describe("buildUpgradePage", () => {
+    test("links only files that exist", async () => {
+        const source = { file: "samples/upgrade.html", base: path.dirname(upgradePagePath), urls: markupUrls(buildUpgradePage()) }
+        expect(await checkAssets([source], [], { siteBase, repoRoot })).toEqual([])
     })
 })
 

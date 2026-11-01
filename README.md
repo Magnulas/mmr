@@ -24,7 +24,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 
 - `npm run build-samples` rebuilds only the sheets, and `npm run validate` only checks them: the fragments' tags, every formula through the engine itself (its selector, the ids it names, the names its expression reads), the assets the sheets reference, the CSS that matches nothing (a warning), that every URL of a built sheet is under `SITE_BASE`, that no source names the production origin, and that one script references the formula engine's wasm. Without `SITE_BASE` it also checks that the committed sheets, `samples/upgrade.html` and `mmr.default.css` are what their sources build today, and that `lib/` was built from the submodule's pinned commit on a clean tree (`lib/build.json`, written by `npm run build`).
 - `npm test` runs the tests of `src/` and of the checks and the build in `pack/`.
-- `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`'s while they are newer.
+- `npm run build-dev` writes unminified bundles to `.cache/lib-dev/`, which `npm run dev` serves in place of `lib/`'s while they are newer. `SITE_DEV_LIB=0` serves `lib/` alone, which `npm run test:sheets` does.
 - `npm run storybook` serves the stories in `stories/` at http://127.0.0.1:6006/.
 - `SITE_BASE=https://example.org/ npm run build-samples` builds the sheets for another host.
 - `SITE_PIN=https://cdn.jsdelivr.net/gh/<owner>/<repo>@<commit sha>/ npm run build-samples` declares that release as the sheets' pin. Pin the release tag's full 40-character commit hash, not the tag: a tag can be moved, and every copy pinned to it would then run whatever it points at; jsDelivr serves a hash unchanged. The tag stays the release's human name. A copy saved from the site has its URLs rewritten to it, so it keeps the runtime and assets it was saved with. Without `SITE_PIN` the build pins to the latest git tag reachable from `HEAD`, by that tag's full commit hash on jsDelivr (the repository named by `SITE_BASE`'s `<owner>.github.io/<repo>`): tagging a release and running `npm run build` publishes sheets pinned to it. With no tag yet the sheets declare no pin and load from the site; `RELEASE-PROCEDURE.md` describes how to release. It is also the release `samples/upgrade.html` moves saved sheets to; without it the page says there is none.
@@ -43,7 +43,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 | `samples/upgrade.html` | The upgrade page, built from `src/samples/upgrade/`: a saved sheet moved to the release `SITE_PIN` names, with fresh sharing rooms. Its script is `lib/upgrade.bundle.js` |
 | `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
 | `md/` | The site's open review items (the numbered review files), the new-features plan and the owner's plans and questions |
-| `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`) |
+| `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`, its request handling in `dev-server.ts`) |
 
 ## Writing fragments
 
@@ -54,8 +54,8 @@ The sheets and the upgrade page declare a Content-Security-Policy (`src/samples/
 Fragments are plain HTML, written out in full even where that repeats markup, so they can be read and edited as they are. Don't add attributes, classes or elements whose only purpose is to make the markup more compact (includes, repeats, templating). Markup that a feature can't work without, such as the `data-formula-*` attributes, is the exception.
 
 ### Formula style
-- Read a field as `name.value`, not as the bare alias. A `<select>` too: `select! -> rng` and `rng.value == 'C'`, not `select!@value`.
-- Use `sum [a.value, b.value]` where a blank should count as 0. In `+`, `*` and the like, a blank field makes the result blank.
+- Read a field as `name.value`, not as the bare alias. A `<select>` too: `select! -> rng` and `rng.value = "C"`, not `select!@value`.
+- Use `Sum([a.value, b.value])` where a blank should count as 0. In `+`, `*` and the like, a blank field makes the result blank.
 - Leave the alias to the selector (`#PSY` binds `PSY`), and write `-> alias` only where it can't be inferred or two branches share it.
 - Inside a cell that can be copied, select with `closest(...)` rather than a global `#id`, which a copy would duplicate.
 

@@ -60,55 +60,6 @@ digraph ReviewOverview {
 </tr>
 </table>>];
 
-  // Group 1: 2 connected items
-  "SITE-B26" [label="SITE-B26\nEvery sheet and the upgrade page link a favicon that no longer exists, and the 404 aborts the e-book save\n1-BUGS.md:5", fillcolor="#f4b6b6"];
-  "SITE-T10" [label="SITE-T10\nNeither validate nor any test resolves the URLs the sheet shell and the upgrade page link themselves, so the missing favicon passes\n4-TEST-COVERAGE.md:15", fillcolor="#e3d4f0"];
-  "SITE-T10" -> "SITE-B26";
-
-  // Group 2: 2 connected items
-  "SITE-B27" [label="SITE-B27\nThe copied-item sheet test clicks mmr-draggable-control-panel, which the library has removed\n1-BUGS.md:13", fillcolor="#f4b6b6"];
-  "SITE-T11" [label="SITE-T11\nThe copied-item sheet test drives a control the grid no longer renders, so it times out instead of checking the copy\n4-TEST-COVERAGE.md:23", fillcolor="#e3d4f0"];
-  "SITE-T11" -> "SITE-B27";
-
-  // Group 3: 2 connected items
-  "SITE-B28" [label="SITE-B28\nThe sheets suite kills only npx, which leaves pack/dev.ts running on its port after the run\n1-BUGS.md:21", fillcolor="#f4b6b6"];
-  "SITE-T12" [label="SITE-T12\nThe sheets suite never checks that its dev server is gone after teardown\n4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
-  "SITE-T12" -> "SITE-B28";
-
-  // Group 4: 2 connected items
-  "SITE-B29" [label="SITE-B29\ntest:sheets checks whichever bundles .cache/lib-dev last left behind, not lib/\n1-BUGS.md:29", fillcolor="#f4b6b6"];
-  "SITE-T13" [label="SITE-T13\nWhich lib/ the dev server serves, and so what test:sheets checks, is untested\n4-TEST-COVERAGE.md:39", fillcolor="#e3d4f0"];
-  "SITE-T13" -> "SITE-B29";
-
-  // Group 5: 2 connected items
-  "SITE-B30" [label="SITE-B30\nnameFields names the fields after a column-spanning cell by the wrong column heading\n1-BUGS.md:37", fillcolor="#f4b6b6"];
-  "SITE-T15" [label="SITE-T15\nThe colspan naming test puts the spanning cell last, so the shift of the cells after it is not exercised\n4-TEST-COVERAGE.md:55", fillcolor="#e3d4f0"];
-  "SITE-T15" -> "SITE-B30";
-
-  // Group 6: 2 connected items
-  "SITE-B31" [label="SITE-B31\ncheckTags stops reporting for the rest of a fragment after a self-closing <svg/> or <math/>\n1-BUGS.md:45", fillcolor="#f4b6b6"];
-  "SITE-T16" [label="SITE-T16\ncheckTags is not tested with a self-closing <svg/> or <math/> followed by more markup\n4-TEST-COVERAGE.md:63", fillcolor="#e3d4f0"];
-  "SITE-T16" -> "SITE-B31";
-
-  // Group 7: 4 connected items
-  "SITE-B32" [label="SITE-B32\nA request with a malformed percent-escape terminates pack/dev.ts\n1-BUGS.md:53", fillcolor="#f4b6b6"];
-  "SITE-S1" [label="SITE-S1\nThe dev server serves the working tree to any Host header, so a DNS-rebinding page can read it despite the CORS restriction\n3-SECURITY-ISSUES.md:5", fillcolor="#f7c98b"];
-  "SITE-S2" [label="SITE-S2\nThe dev server's dot-file guard checks the URL's '/' segments, not the resolved path, so on Windows a backslash reaches .git and .cache\n3-SECURITY-ISSUES.md:13", fillcolor="#f7c98b"];
-  "SITE-T14" [label="SITE-T14\nThe dev server's request handling has no tests: malformed escapes, the Host header and the dot-file guard\n4-TEST-COVERAGE.md:47", fillcolor="#e3d4f0"];
-  "SITE-T14" -> "SITE-B32";
-  "SITE-T14" -> "SITE-S1";
-  "SITE-T14" -> "SITE-S2";
-
-  // Group 8: 2 connected items
-  "SITE-B33" [label="SITE-B33\nThe README's formula style prescribes syntax that the Power Fx engine and validate reject\n1-BUGS.md:61", fillcolor="#f4b6b6"];
-  "SITE-T17" [label="SITE-T17\nNothing checks the README's formula-style examples against the engine\n4-TEST-COVERAGE.md:71", fillcolor="#e3d4f0"];
-  "SITE-T17" -> "SITE-B33";
-
-  // Group 9: 2 connected items
-  "SITE-S3" [label="SITE-S3\nupgradeSheet looks for the declared pin anywhere in the saved file, so text a player typed can stand in for it and the upgraded copy gets no pin\n3-SECURITY-ISSUES.md:21", fillcolor="#f7c98b"];
-  "SITE-T18" [label="SITE-T18\nNo upgrade test puts pin-like text in the player's content of an unpinned copy\n4-TEST-COVERAGE.md:79", fillcolor="#e3d4f0"];
-  "SITE-T18" -> "SITE-S3";
-
   subgraph cluster_independent {
     label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
     "SITE-R22" [label="SITE-R22\nvalidate.ts parses sheet.json and the symbol manifest a second time, apart from buildSheet and buildSymbolLibrary\n2-CODE-REFACTOR.md:5", fillcolor="#d8e8c4"];
@@ -116,16 +67,15 @@ digraph ReviewOverview {
     "SITE-R24" [label="SITE-R24\nvalidate.ts registers a stylesheet's production-origin check and URL source by hand in two loops\n2-CODE-REFACTOR.md:21", fillcolor="#d8e8c4"];
     "SITE-R25" [label="SITE-R25\nThe built sheet's href/src walk is written twice, in the build and in the pin check\n2-CODE-REFACTOR.md:29", fillcolor="#d8e8c4"];
     "SITE-R26" [label="SITE-R26\ndev.ts and sheets.ts work out the repository root again rather than using the exported repoRoot\n2-CODE-REFACTOR.md:37", fillcolor="#d8e8c4"];
-    "SITE-T19" [label="SITE-T19\ncheckWasmReferences is untested for no referencing script and for the e-book's exempted script\n4-TEST-COVERAGE.md:87", fillcolor="#e3d4f0"];
-    "SITE-T20" [label="SITE-T20\nbuildSymbolLibrary's SVG cleanup and its error paths have no direct test\n4-TEST-COVERAGE.md:95", fillcolor="#e3d4f0"];
-    "SITE-T21" [label="SITE-T21\nmarkupUrls and cssUrls are untested, and markupUrls skips single-quoted and unquoted URLs\n4-TEST-COVERAGE.md:103", fillcolor="#e3d4f0"];
-    "SITE-T22" [label="SITE-T22\nThe upgrade page script's already-latest and unreadable-file branches are untested\n4-TEST-COVERAGE.md:111", fillcolor="#e3d4f0"];
+    "SITE-T19" [label="SITE-T19\ncheckWasmReferences is untested for no referencing script and for the e-book's exempted script\n4-TEST-COVERAGE.md:15", fillcolor="#e3d4f0"];
+    "SITE-T20" [label="SITE-T20\nbuildSymbolLibrary's SVG cleanup and its error paths have no direct test\n4-TEST-COVERAGE.md:23", fillcolor="#e3d4f0"];
+    "SITE-T21" [label="SITE-T21\nmarkupUrls and cssUrls are untested, and markupUrls skips single-quoted and unquoted URLs\n4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
+    "SITE-T22" [label="SITE-T22\nThe upgrade page script's already-latest and unreadable-file branches are untested\n4-TEST-COVERAGE.md:39", fillcolor="#e3d4f0"];
     "SITE-A3" [label="SITE-A3\npack/sheets.ts fixes the site base and pin from process.env and git when it is first imported, so every server and test has to set an environment variable before a dynamic import\n5-ARCHITECTURE-IMPROVEMENTS.md:5", fillcolor="#b9d3f2"];
     "SITE-A4" [label="SITE-A4\nThe site imports @mmr/text-editor, @mmr/story-tools and @mmr/web-components-handles, but declares them neither in review.json nor in package.json\n5-ARCHITECTURE-IMPROVEMENTS.md:13", fillcolor="#b9d3f2"];
     "SITE-A5" [label="SITE-A5\nThe root workspace list repeats the submodule's packages one by one, where the submodule itself globs packages/*\n5-ARCHITECTURE-IMPROVEMENTS.md:21", fillcolor="#b9d3f2"];
     "SITE-A6" [label="SITE-A6\npack/dev.ts and the storybook middleware each build their own route that serves sheets, with their own CORS rules\n5-ARCHITECTURE-IMPROVEMENTS.md:29", fillcolor="#b9d3f2"];
     "SITE-A7" [label="SITE-A7\nThe README's layout names an md/ folder that does not exist, and says every path into the submodule is in pack/mmr-paths.js, which several config files contradict\n5-ARCHITECTURE-IMPROVEMENTS.md:37", fillcolor="#b9d3f2"];
-    "SITE-P12" [label="SITE-P12\nThe rpg story writes its web-page save by hand instead of through serializeDocument\n6-PACKAGE-IMPROVEMENTS.md:5", fillcolor="#f2e6a7"];
     "SITE-O3" [label="SITE-O3\nThe Eon sheets inline a 775 KB symbol library of traced-bitmap SVGs, 87% of each sheet and 94% of its gzip transfer\n7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
     "SITE-O4" [label="SITE-O4\nThe sheet head puts the 775 KB config script before the two module scripts, so their download waits for the config bytes\n7-OPTIMIZATION.md:13", fillcolor="#c9ecea"];
     "SITE-O5" [label="SITE-O5\nThe formula wasm (746 KB) is requested only after three sequential module round trips; the sheet declares no preload\n7-OPTIMIZATION.md:21", fillcolor="#c9ecea"];

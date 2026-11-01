@@ -70,6 +70,16 @@ describe('upgradeSheet', () => {
         expect(() => JSON.parse(declared)).not.toThrow()
     })
 
+    test('pins an unpinned copy whose player text looks like a pin, and leaves that text alone', () => {
+        const typed = '"pin":{"from":"x","to":"y"}'
+        const unpinned = builtSheet(siteBase, null).replace('<input value="kept">', `<textarea>${typed}</textarea>`)
+
+        const upgraded = new DOMParser().parseFromString(upgradeSheet(unpinned, latest), 'text/html')
+
+        expect(JSON.parse(upgraded.querySelector('script[type="application/mmr+json"]')!.textContent!).pin).toEqual({ from: siteBase, to: latest.release })
+        expect(upgraded.querySelector('textarea')!.textContent).toBe(typed)
+    })
+
     test('returns a copy already on the latest release unchanged', () => {
         const current = sharedCopy(builtSheet(latest.release), [{ id: 'character-sheet', room: 'dom-shared-page/kept', password: 'kept' }])
         expect(upgradeSheet(current, latest)).toBe(current)
