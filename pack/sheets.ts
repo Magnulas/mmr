@@ -15,8 +15,10 @@ import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
 import { defaultStyleSheets, mmrDir } from './mmr-paths.js'
 import { buildSymbolLibrary, renderSheetSymbols } from '#pack/symbols'
 
-/*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with.*/
-globalThis.DOMParser = new JSDOM().window.DOMParser
+/*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with, and the NodeFilter the symbols walk them with.*/
+const { window } = new JSDOM()
+globalThis.DOMParser = window.DOMParser
+globalThis.NodeFilter = window.NodeFilter
 
 /*Where the site is published. A sheet is saved and opened anywhere, so it carries absolute URLs back to it.*/
 export const siteBase = process.env.SITE_BASE ?? "https://magnulas.github.io/mmr/"

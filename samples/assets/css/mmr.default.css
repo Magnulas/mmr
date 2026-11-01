@@ -80,10 +80,6 @@ mmr-resize-handle:hover::part(bottom) {
     background: var(--mmr-shade, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)))
 }
 
-mmr-resize-handle>*:only-child {
-    flex-grow: 1;
-}
-
 mmr-resize-handle>textarea:only-child {
     resize: none;
     height: 100%;
@@ -95,11 +91,6 @@ mmr-resize-handle:has(>textarea:only-child)::part(top),
 mmr-resize-handle:has(>textarea:only-child)::part(left),
 mmr-resize-handle:has(>textarea:only-child)::part(right) {
     display: none;
-}
-
-mmr-resize-handle {
-    display: flex;
-    flex-direction: column;
 }
 
 mmr-resize-handle:has(> mmr-resize-handle:last-child)::part(bottom),

@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { validateSymbolLibrary, canonicalizeSymbols, type SymbolLibrary } from '@mmr/text-editor/symbols'
+import { validateSymbolLibrary, canonicalizeSymbols, type ValidSymbolLibrary } from '@mmr/text-editor/symbols'
 
 /** Remove authoring metadata while leaving drawing validation to the shared runtime validator. */
 function drawingSvg(markup: string): string {
@@ -21,7 +21,7 @@ function drawingSvg(markup: string): string {
     return root.outerHTML
 }
 
-export async function buildSymbolLibrary(file: string): Promise<SymbolLibrary> {
+export async function buildSymbolLibrary(file: string): Promise<ValidSymbolLibrary> {
     const { symbols, ...manifest } = JSON.parse(await fs.readFile(file, 'utf8'))
     if (!Array.isArray(symbols)) throw new Error(`Invalid symbol manifest: ${file}`)
     return validateSymbolLibrary({ ...manifest, symbols: await Promise.all(symbols.map(async symbol => {
@@ -31,7 +31,7 @@ export async function buildSymbolLibrary(file: string): Promise<SymbolLibrary> {
     })) })
 }
 
-export function renderSheetSymbols(markup: string, library?: SymbolLibrary): string {
+export function renderSheetSymbols(markup: string, library?: ValidSymbolLibrary): string {
     const doc = new DOMParser().parseFromString('', 'text/html')
     const template = doc.createElement('template')
     template.innerHTML = markup

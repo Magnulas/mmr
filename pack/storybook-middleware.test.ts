@@ -9,7 +9,6 @@ import { execFile } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
 import { entries } from "./mmr-paths.js"
-// @ts-expect-error JavaScript, loaded by storybook as is
 import expressMiddleWare from "../.storybook/middleware.js"
 
 test("serves a bundle route for every editor window entry", () => {
