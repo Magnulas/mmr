@@ -247,6 +247,7 @@ line break only where white space is kept*/
     white-space: pre-wrap;
 }
 
+/*A symbol's drawing (@mmr/text-symbols) sits in the line as a letter does*/
 [data-mmr-symbol] > svg {
     height: 1em;
     width: auto;

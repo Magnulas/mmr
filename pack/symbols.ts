@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { validateSymbolLibrary, canonicalizeSymbols, type ValidSymbolLibrary } from '@mmr/text-editor/symbols'
+import { validateSymbolLibrary, canonicalizeSymbols, type ValidSymbolLibrary } from '@mmr/text-symbols'
 
 /** Remove authoring metadata while leaving drawing validation to the shared runtime validator. */
 function drawingSvg(markup: string): string {

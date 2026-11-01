@@ -30,4 +30,5 @@ export const defaultStyleSheets = [
     'packages/web-components-input/css/default.css',
     'packages/svg-canvas/css/default.css',
     'packages/text-editor/css/default.css',
+    'packages/text-symbols/css/default.css',
 ]

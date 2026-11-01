@@ -8,7 +8,7 @@
 import { CURRENT_SCHEMA } from '@mmr/document/migrations'
 import { escapeAttribute, escapeText, scriptJson } from '@mmr/common/markup'
 import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
-import type { SymbolLibrary } from '@mmr/text-editor/symbols'
+import type { SymbolLibrary } from '@mmr/text-symbols'
 
 export interface CharacterSheetDocumentOptions {
     symbols?: SymbolLibrary
