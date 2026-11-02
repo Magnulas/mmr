@@ -6,7 +6,7 @@ import http from 'http'
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildSheet, discoverSheets, samplesPath, type SiteConfig } from './sheets'
+import { buildOpenPage, buildSheet, discoverSheets, samplesPath, type SiteConfig } from './sheets'
 
 const contentTypes: Record<string, string> = {
     '.html': 'text/html; charset=utf-8',
@@ -65,6 +65,8 @@ export function createDevServer({ repoRoot, devBundles, config }: { repoRoot: st
     async function respond(urlPath: string): Promise<Result> {
         const sheet = await sheetResponse(urlPath, config)
         if (sheet != null) return sheet
+        //Its policy names the site it is built for, so the committed copy would refuse this server's script
+        if (urlPath === '/samples/open.html') return { status: 200, type: contentTypes['.html'], body: buildOpenPage(config) }
 
         let file = path.join(repoRoot, urlPath)
         if (forbidden(repoRoot, file)) return refused

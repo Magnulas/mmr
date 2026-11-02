@@ -5,7 +5,7 @@ an error; warnings are only listed.
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildSheet, buildUpgradePage, defaultStyleSheetCopy, defaultStyleSheetPath, discoverSheets, fileNames, libBuildPath, readSheetConfig, repoRoot, root, siteConfig, submoduleState, upgradePagePath } from './sheets'
+import { buildOpenPage, buildSheet, buildUpgradePage, defaultStyleSheetCopy, defaultStyleSheetPath, discoverSheets, fileNames, libBuildPath, openPagePath, readSheetConfig, repoRoot, root, siteConfig, submoduleState, upgradePagePath } from './sheets'
 import { readSymbolManifest } from './symbols'
 import { checkAssets, checkFormulas, error, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet, type Finding, type UrlSource } from './checks'
 
@@ -94,6 +94,9 @@ async function run() {
     const upgradePage = buildUpgradePage(config)
     urlSources.push({ file: relative(upgradePagePath), base: path.dirname(upgradePagePath), urls: markupUrls(upgradePage) })
     findings.push(...await stale(upgradePagePath, upgradePage))
+    const openPage = buildOpenPage(config)
+    urlSources.push({ file: relative(openPagePath), base: path.dirname(openPagePath), urls: markupUrls(openPage) })
+    findings.push(...await stale(openPagePath, openPage))
     findings.push(...await stale(defaultStyleSheetPath, await defaultStyleSheetCopy()))
     findings.push(...await staleLib())
     findings.push(...await checkAssets(urlSources, assetDirs, { siteBase, repoRoot }))

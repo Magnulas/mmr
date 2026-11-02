@@ -42,6 +42,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 | `samples/assets/fonts/` | The fonts `fonts.css` declares, each with its licence |
 | `samples/components/` | Demo pages of single components |
 | `samples/upgrade.html` | The upgrade page, built from `src/samples/upgrade/`: a saved sheet moved to the release `SITE_PIN` names, with fresh sharing rooms. Its script is `lib/upgrade.bundle.js` |
+| `samples/open.html` | The open page, built from `src/samples/open/`: a saved sheet of the site or of one of its releases runs in a frame sandboxed without `allow-same-origin`, its storage not kept. Its script is `lib/open.bundle.js`; `npm run dev` builds it against its own origin |
 | `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
 | `<N>-*.md`, `CONSOLIDATION.md` and their `*-OVERVIEW.dot` | The open review items: the site's, one numbered file per kind, and those between the packages of the site and the submodule, each with the order to resolve them in. `QUESTIONS-FOR-OWNER.md` holds the owner's open questions |
 | `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`, its request handling in `dev-server.ts`) |

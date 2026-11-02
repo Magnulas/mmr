@@ -25,9 +25,11 @@ const policy = (directives: Record<string, readonly string[]>) =>
  * attributes. Pictures, media and embeds come from any https address, `data:` and `blob:` as mmr-embed and
  * mmr-svg-canvas make them, and `file:` for a sheet opened from disk; the connections are those, the wasm and signalling.
  */
-export function sheetPolicy({ libRoots, samplesRoots }: SheetRoots): string {
+export const sheetPolicy = (roots: SheetRoots): string => policy(sheetDirectives(roots))
+
+function sheetDirectives({ libRoots, samplesRoots }: SheetRoots): Record<string, readonly string[]> {
     const media = [...samplesRoots, 'https:', 'data:', 'blob:', 'file:']
-    return policy({
+    return {
         'default-src': ["'none'"],
         'script-src': [...libRoots, "'wasm-unsafe-eval'"],
         'style-src': [...samplesRoots, "'unsafe-inline'"],
@@ -38,8 +40,15 @@ export function sheetPolicy({ libRoots, samplesRoots }: SheetRoots): string {
         'connect-src': [...libRoots, ...samplesRoots, 'https:', ...PUBLIC_SIGNALING],
         'base-uri': ["'none'"],
         'form-action': ["'none'"],
-    })
+    }
 }
+
+/**
+ * The open page's policy: a sheet's, for roots that cover every release a sheet may be saved on, and `blob:` frames.
+ * The `blob:` document of a sheet opened there inherits this policy beside its own, so a file that drops or widens
+ * its own `<meta>` still runs within it.
+ */
+export const openPagePolicy = (roots: SheetRoots): string => policy({ ...sheetDirectives(roots), 'frame-src': ['blob:'] })
 
 /**The upgrade page's policy: its own script and icon, from where it is served*/
 export const upgradePagePolicy = policy({

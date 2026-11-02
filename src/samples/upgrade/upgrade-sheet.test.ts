@@ -3,7 +3,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
-import { upgradeSheet } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
+import { NotASheetError, sheetSource, upgradeSheet } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
 
 const siteBase = 'https://site.example/'
 const releaseOf = (tag: string) => `https://cdn.example/gh/owner/repo@${tag}/`
@@ -152,5 +152,29 @@ describe('upgradeSheet', () => {
 
     test('adds no room to a sheet that was never shared', () => {
         expect(upgradeSheet(savedPinned, latest)).not.toContain('data-room')
+    })
+})
+
+describe('sheetSource', () => {
+    test("names the base a sheet of the site or of one of its releases loads from", () => {
+        expect(sheetSource(builtSheet(siteBase, null), latest)).toBe(siteBase)
+        expect(sheetSource(savedPinned, latest)).toBe(oldRelease)
+    })
+
+    test('without a release, takes sheets of the site alone', () => {
+        expect(sheetSource(builtSheet(siteBase, null), { siteBase })).toBe(siteBase)
+        expect(() => sheetSource(savedPinned, { siteBase, release: null })).toThrow(NotASheetError)
+    })
+
+    test('refuses a page that is no sheet of this site', () => {
+        const foreign = builtSheet('https://elsewhere.example/', null)
+        expect(() => sheetSource(foreign, latest)).toThrow(NotASheetError)
+        expect(() => sheetSource('<!DOCTYPE html><title>Page</title><script>alert(1)</script>', latest)).toThrow(NotASheetError)
+    })
+
+    test('refuses a sheet from before the loader', () => {
+        const legacy = savedPinned.replace(/(<script\b[^>]*mmr\.documents\.js"[^>]*?)\s+type="module"/, '$1')
+        expect(legacy).not.toBe(savedPinned)
+        expect(() => sheetSource(legacy, latest)).toThrow(/too old/)
     })
 })

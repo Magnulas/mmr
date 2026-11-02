@@ -3,7 +3,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { PUBLIC_SIGNALING } from '@mmr/dom-shared-page/transport'
-import { sheetPolicy, upgradePagePolicy } from '@mmr/site/src/samples/content-security-policy'
+import { openPagePolicy, sheetPolicy, upgradePagePolicy } from '@mmr/site/src/samples/content-security-policy'
 
 const directives = (policy: string) => new Map(policy.split('; ').map(directive => {
     const [name, ...sources] = directive.split(' ')
@@ -40,5 +40,16 @@ describe('upgradePagePolicy', () => {
 
         expect(policy.get('default-src')).toEqual(["'none'"])
         expect(policy.get('script-src')).toEqual(["'self'"])
+    })
+})
+
+describe('openPagePolicy', () => {
+    test("is a sheet's policy that frames blob: documents too", () => {
+        const policy = directives(openPagePolicy(roots))
+        const sheet = directives(sheetPolicy(roots))
+
+        expect(policy.get('frame-src')).toEqual(['blob:'])
+        policy.delete('frame-src')
+        expect(policy).toEqual(sheet)
     })
 })

@@ -23,16 +23,25 @@ export interface Release {
 
 export class NotASheetError extends Error {}
 
-export function upgradeSheet(html: string, { siteBase, release }: Release): string {
+/**
+ * The base a saved sheet of this site loads its scripts from: `siteBase`, or a release of the same repository as
+ * `release`. Throws `NotASheetError` for any other file, and for a sheet saved before the module loader.
+ */
+export function sheetSource(html: string, { siteBase, release }: { readonly siteBase: string, readonly release?: string | null }): string {
     const from = COMPONENTS.exec(html)?.[1]
-    if (from === release) return html
     //A release's base differs from the latest one's only in its tag
-    const releases = release.slice(0, release.lastIndexOf('@') + 1)
+    const releases = release?.slice(0, release.lastIndexOf('@') + 1) ?? ''
     if (from == null || (from !== siteBase && !(releases !== '' && from.startsWith(releases))))
-        throw new NotASheetError("This file is not a character sheet saved from this site, so there is nothing to upgrade.")
+        throw new NotASheetError("This file is not a character sheet saved from this site.")
     //Every sheet since the loader came loads it as a module; an older one carries its hooks inline, which no release runs
     const loader = startTags(html).find(tag => tag.startsWith('<script') && tag.includes(` src="${from}lib/${loaderFile}"`))
-    if (loader == null || !/\stype="module"/.test(loader)) throw new NotASheetError("This sheet was saved with a version too old to upgrade.")
+    if (loader == null || !/\stype="module"/.test(loader)) throw new NotASheetError("This sheet was saved with a version too old to upgrade or open.")
+    return from
+}
+
+export function upgradeSheet(html: string, { siteBase, release }: Release): string {
+    const from = sheetSource(html, { siteBase, release })
+    if (from === release) return html
 
     const url = new RegExp(`(\\s(?:href|src)=")${escapeRegExp(from)}`, 'g')
     const moved = withPin(inStartTags(html, tag => isPolicy(tag) ? tag.replaceAll(from, release) : tag.replace(url, `$1${release}`)), siteBase, release)

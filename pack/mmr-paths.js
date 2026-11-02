@@ -19,11 +19,12 @@ export const mmrDir = 'mmr'
 
 /**
  * The scripts built into lib/, by name: the library's own list, as paths within mmr/ (see mmr/build/lib-entries.js),
- * and the site's upgrade page, by its absolute path
+ * and the site's upgrade and open pages, by their absolute paths
  */
 export const entries = [
     ...libEntries,
     { name: 'upgrade', entry: path.resolve(import.meta.dirname, '../src/samples/upgrade/upgrade-page.ts'), kind: 'hook' },
+    { name: 'open', entry: path.resolve(import.meta.dirname, '../src/samples/open/open-page.ts'), kind: 'hook' },
 ]
 
 /**The stylesheets the web components need, one per package that owns elements or markup states, joined into one copy beside rpg.css for the sheets to load*/

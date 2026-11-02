@@ -12,6 +12,7 @@ import { JSDOM } from 'jsdom'
 import { characterSheetDocument, type CharacterSheetDocumentOptions } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
+import { openDocument } from '@mmr/site/src/samples/open/open-document'
 import { defaultStyleSheets, mmrDir } from './mmr-paths.js'
 import { buildSymbolLibrary, renderSheetSymbols } from '#pack/symbols'
 
@@ -149,6 +150,13 @@ export const upgradePagePath = path.join(repoRoot, 'samples/upgrade.html')
 /**samples/upgrade.html, which moves saved sheets to the release sitePin names*/
 export function buildUpgradePage({ siteBase, sitePin }: SiteConfig): string {
     return upgradeDocument(sitePin == null ? null : { siteBase, release: sitePin })
+}
+
+export const openPagePath = path.join(repoRoot, 'samples/open.html')
+
+/**samples/open.html, which opens a saved sheet of `siteBase` or of a release of sitePin's repository in a sandboxed frame*/
+export function buildOpenPage({ siteBase, sitePin }: SiteConfig): string {
+    return openDocument({ siteBase, release: sitePin ?? null })
 }
 
 /**Where the site publishes its copy of the web components' stylesheets, beside rpg.css for the sheets to load*/

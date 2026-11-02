@@ -1,7 +1,7 @@
 # mmr.github.io: public interface
 
 The site has no published package API. Its public interface is the small set of functions in `src/samples/` that
-`pack/` calls to build the character sheets and the upgrade page, plus the browser script of the upgrade page.
+`pack/` calls to build the character sheets, the upgrade page and the open page, plus the browser scripts of those two pages.
 
 Source files of the public interface:
 
@@ -10,6 +10,8 @@ Source files of the public interface:
 - [upgrade-sheet.ts](../src/samples/upgrade/upgrade-sheet.ts)
 - [upgrade-document.ts](../src/samples/upgrade/upgrade-document.ts)
 - [upgrade-page.ts](../src/samples/upgrade/upgrade-page.ts)
+- [open-document.ts](../src/samples/open/open-document.ts)
+- [open-page.ts](../src/samples/open/open-page.ts)
 - [content-security-policy.ts](../src/samples/content-security-policy.ts)
 - [pack/symbols.ts](../pack/symbols.ts), the symbol libraries the sheets embed
 - [pack/sheets.ts](../pack/sheets.ts), the build that ties them together
@@ -180,9 +182,22 @@ try {
 
 Type: `Release { siteBase, release }`.
 
+### `sheetSource(html, site)`
+
+The base a saved sheet of this site loads its scripts from: `site.siteBase`, or a release of the same repository as
+`site.release` (optional, may be null). Throws `NotASheetError` for any other file and for a sheet saved before the
+module loader. `upgradeSheet` and the open page check files with it.
+
+```ts
+import { sheetSource } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
+
+sheetSource(savedHtml, { siteBase: 'https://magnulas.github.io/mmr/', release: null })
+// 'https://magnulas.github.io/mmr/'
+```
+
 ### `NotASheetError`
 
-The error `upgradeSheet` throws for a file it cannot upgrade; its message is shown to the player.
+The error `upgradeSheet` and `sheetSource` throw for a file it cannot upgrade; its message is shown to the player.
 
 ```ts
 new NotASheetError('This file is not a character sheet saved from this site.')
@@ -204,6 +219,43 @@ const noRelease = upgradeDocument(null)
 
 No exports. Built into `lib/upgrade.bundle.js`: reads the embedded release, and upgrades a file chosen in
 `#sheet` or dropped on the page, downloading it under its own name and reporting in `#status`.
+
+## Open
+
+`samples/open.html` opens a sheet saved from the site in a frame of its own. The file is untrusted, so it never runs
+with the site's origin, whose storage every repository of the account shares (dom-shared-page's
+[SECURE-SANDBOX.md](../mmr/packages/dom-shared-page/SECURE-SANDBOX.md)):
+
+- The page frames the file from a `blob:` URL with `sandbox="allow-scripts allow-popups allow-modals allow-downloads"`
+  and `allow="clipboard-read; clipboard-write"`. Without `allow-same-origin` the frame's origin is opaque, though a
+  `blob:` URL has the page's. `allow-top-navigation`, `allow-popups-to-escape-sandbox` and `allow-forms` are left off.
+- The file's markup goes into that frame alone, never into the page's DOM. The page shows no link to the `blob:` URL,
+  which would run unsandboxed at the top level, and it revokes the URL when another file replaces it.
+- A `blob:` document inherits the policy of the page that made it, beside its own `<meta>`. `openPagePolicy` is
+  therefore the outer bound of every opened file: a file that drops or widens its own policy still runs no inline
+  script and loads scripts only from the site's and its releases' roots.
+- No `hostFrameStorage`: the sheet keeps nothing in the browser and says so, and Ctrl+S saves it as a file.
+- Only files `sheetSource` takes are framed. This is a check for the player's sake, not the boundary.
+- Clipboard reading is granted so paste through `navigator.clipboard` works. The browser still asks for a gesture or
+  permission.
+
+### `openDocument(site)`
+
+Returns the html of `samples/open.html`, with `site` (`OpenSite { siteBase, release }`, `release` null before the
+first) embedded as JSON for the page script. Its policy is `openPagePolicy` with the site's `lib/` and `samples/`,
+and the release owner's jsDelivr folder (`https://cdn.jsdelivr.net/gh/<owner>/`): a source cannot match
+`<repo>@<any tag>/`, so that folder covers every release, and the owner's other repositories too.
+
+```ts
+import { openDocument } from '@mmr/site/src/samples/open/open-document'
+
+const page = openDocument({ siteBase, release: sitePin ?? null })
+```
+
+### `open-page.ts`
+
+No exports. Built into `lib/open.bundle.js`: a file chosen in `#sheet` or dropped on the page is checked with
+`sheetSource` and framed in `#frame`, replacing the one before. `#status` reports it or the reason it was refused.
 
 ## Content-Security-Policy
 
@@ -232,6 +284,11 @@ import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
 sheetPolicy({ libRoots: ['https://magnulas.github.io/mmr/lib/'], samplesRoots: ['https://magnulas.github.io/mmr/samples/'] })
 // "default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; ..."
 ```
+
+### `openPagePolicy(roots)`
+
+The open page's policy: `sheetPolicy(roots)` and `frame-src blob:`. The `blob:` frame inherits it, so its roots must
+cover every sheet the page opens.
 
 ### `upgradePagePolicy`
 
