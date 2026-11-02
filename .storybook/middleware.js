@@ -11,7 +11,7 @@ Whatever gives this process's plain `import()` the ability to load .ts files res
 node's default package.json conditions, so a bare `@mmr/*` specifier (like the sheet route's import
 of pack/dev-server.ts, below) or an internal `#` import lands on its dist build rather than its TypeScript
 source. Only the dev server needs this: the browser side already resolves @mmr/* to source via
-serveWindow's esbuild and the vite config's `conditions`.
+serveWindow's vite build and the vite config's `conditions`.
 */
 Module.register(`data:text/javascript,${encodeURIComponent(`
 export async function resolve(specifier, context, nextResolve) {
