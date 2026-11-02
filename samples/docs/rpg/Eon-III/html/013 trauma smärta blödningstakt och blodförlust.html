@@ -1,6 +1,6 @@
 <details open draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;">
     <summary class="same-as-heading">Trauma</summary>
-    <div id="trauma">
+    <div id="trauma" class="trauma">
         <div>
             <div>Dödsslag</div>
             <div>Chockslag</div>
@@ -33,7 +33,7 @@
 
 <details open draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;">
     <summary class="same-as-heading">Smärta</summary>
-    <div id="smarta">
+    <div id="smarta" class="smarta">
         <div>
             <div>Svårighet</div>
             <div>Chockslag</div>
@@ -67,9 +67,10 @@
 
 <details open draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;">
     <summary class="same-as-heading">Blödningstakt→</summary>
-    <div id="blodningstakt">
+    <div id="blodningstakt" class="blodningstakt">
         <h3 style="grid-column-end: span 2;">Blödningstakt→</h3>
-        <mmr-state-counter max="100" style="grid-area: 2 / 1 / span 100 / span 1;" columns="10">
+        <span style="grid-column-end: span 2;visibility: hidden">0</span>
+        <mmr-state-counter max="100" style="grid-area: 3 / 1 / span 100 / span 1;" columns="10">
             <template>
                 <svg width="16" height="16">
                     <rect x="1" y="1" width="14" height="14" stroke="black" fill="transparent" stroke-width="1"></rect>
@@ -96,7 +97,7 @@
 
 <details open draggable="true" style="grid-area: 2 / 2 / span 1 / span 1;">
     <summary class="same-as-heading">Blodförlust</summary>
-    <div id="blodforlust">
+    <div id="blodforlust" class="blodforlust">
         <div>
             <div>Dödsslag</div>
             <div>Chockslag</div>

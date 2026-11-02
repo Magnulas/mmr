@@ -104,12 +104,12 @@
     }
 
     /*Costs run to more digits than the ratings the 2ch fields are sized for*/
-    #belongings td:is(:nth-of-type(6), :nth-of-type(7)) > input {
+    .belongings td:is(:nth-of-type(6), :nth-of-type(7)) > input {
         --rpg-number-width: 6ch;
     }
 
     /*A vehicle's cost and maintenance, the second and third fields of its first row*/
-    #vehicles > div > div:nth-of-type(2) > div:is(:nth-of-type(2), :nth-of-type(3)) > input[type="number"] {
+    .vehicles > div > div:nth-of-type(2) > div:is(:nth-of-type(2), :nth-of-type(3)) > input[type="number"] {
         --rpg-number-width: 6ch;
     }
 
@@ -143,44 +143,44 @@
         color: var(--rpg-ink);
     }
 
-    #attributes thead {
+    .attributes thead {
         font-size: 10px;
         text-align: left;
     }
 
-    #attributes table {
+    .attributes table {
         width: 100%;
     }
 
-    #attributes table th:first-child {
+    .attributes table th:first-child {
         width: 100%;
     }
 
     /*The skill list is ruled off between its columns instead of boxing every cell*/
-    #attributes th,
-    #attributes td {
+    .attributes th,
+    .attributes td {
         border: none;
     }
 
-    #attributes thead,
-    #attributes thead th {
+    .attributes thead,
+    .attributes thead th {
         background: none;
         color: var(--rpg-ink);
         font-size: 9px;
         padding-bottom: 0px;
     }
 
-    #attributes th:nth-child(n+3),
-    #attributes td:nth-child(n+3) {
+    .attributes th:nth-child(n+3),
+    .attributes td:nth-child(n+3) {
         border-left: 1px solid var(--rpg-line-color);
     }
 
-    #dread>* {
+    .dread>* {
         padding: 4px;
     }
 
     /*The dread track's captions are lettered like the labels, without the tab*/
-    #dread span {
+    .dread span {
         font-size: 11px;
         letter-spacing: 0.12em;
         white-space: nowrap;
@@ -319,29 +319,29 @@
         text-align: left;
     }
 
-    #hit-location {
+    .hit-location {
         display: flex;
         flex-direction: column
     }
 
-    #hit-location>div {
+    .hit-location>div {
         display: flex;
         justify-content: space-between;
     }
 
-    #hit-location>div>div {
+    .hit-location>div>div {
         border: 1px solid var(--rpg-ink);
         padding: 10px;
     }
 
     /*The canvas sizes its svg to its host (resize-mode "extend"), and a host sized by that svg would grow
     without end; the diagram's canvas gets the svg's own size instead*/
-    #hit-location mmr-svg-canvas {
+    .hit-location mmr-svg-canvas {
         width: 400px;
         height: 550px;
     }
 
-    #hit-location svg {
+    .hit-location svg {
         overflow: visible;
     }
 
@@ -358,11 +358,11 @@
         fill: var(--secondary-color);
     }
 
-    #hit-location svg text {
+    .hit-location svg text {
         text-transform: uppercase;
     }
 
-    #hit-location svg foreignObject input {
+    .hit-location svg foreignObject input {
         background: transparent;
         text-align: center;
         font-size: 20px;
@@ -396,7 +396,7 @@
     }
 
     /*The description sits in a bordered cell already; ruling it as well just reads as more borders*/
-    #belongings mmr-textarea {
+    .belongings mmr-textarea {
         background-image: none;
     }
 

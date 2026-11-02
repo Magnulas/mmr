@@ -38,14 +38,16 @@ const meta = {
                 editor: windowScript('formula-editor'),
                 svgEditor: windowScript('svg-editor'),
                 textEditor: windowScript('text-editor'),
-                // Not the sheets' sharing Ctrl+S: the savers below write plain
-                // markup or an e-book, but of the sheet this server built, so
-                // the saved file loads this working tree's hooks.
-                share: false,
+                // Shared from the sheet's menu as the published sheets are. The
+                // boot leaves Ctrl+S (`saveKey: false`) to the savers below,
+                // which write markup or an e-book of the sheet this server built,
+                // so the saved file loads this working tree's hooks; a shared
+                // story invites by its key rather than by a saved file.
+                share: [{ root: '#character-sheet' }],
                 download: false,
                 epub: false,
                 persistence: false,
-            }))
+            }, { saveKey: false }))
             bindSaveCharacterSheet(booted, context.canvasElement, context.args.path, context.loaded.sheet)
         }
     ],

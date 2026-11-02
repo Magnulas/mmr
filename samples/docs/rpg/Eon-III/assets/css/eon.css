@@ -78,33 +78,33 @@
         background-color: var(--rpg-panel-background);
     }
 
-    #rollperson {
+    .rollperson {
         display: grid;
         grid-template-columns: auto auto;
         column-gap: 4px;
         row-gap: 4px;
     }
 
-    #rollperson>div {
+    .rollperson>div {
         display: flex;
         gap: 4px;
     }
 
-    #rollperson input {
+    .rollperson input {
         flex-grow: 1;
         flex-shrink: 1;
     }
 
-    #attribut {
+    .attribut {
         text-align: center;
     }
 
-    #grundchanser {
+    .grundchanser {
         display: flex;
     }
 
-    #fardigheter th:nth-of-type(2),
-    #fardigheter td:nth-of-type(2){
+    .fardigheter th:nth-of-type(2),
+    .fardigheter td:nth-of-type(2){
         text-align: right;
     }
 
@@ -136,31 +136,31 @@
         text-wrap: nowrap;
     }
 
-    #utmattning,
-    #trauma,
-    #smarta,
-    #blodningstakt,
-    #blodforlust {
+    .utmattning,
+    .trauma,
+    .smarta,
+    .blodningstakt,
+    .blodforlust {
         display: grid;
         grid-template-columns: auto auto;
         text-align: center
     }
 
-    #utmattning {
+    .utmattning {
         grid-template-columns: auto auto auto;
     }
 
     /*The boxes' rows are the grid's, so the modifiers beside them span rows of boxes whatever columns the counter has.
     It spans enough rows for one column, and rows left without boxes or modifiers collapse*/
-    #utmattning > mmr-state-counter {
+    .utmattning > mmr-state-counter {
         grid-template-rows: subgrid;
     }
 
-    #narstridsvapen td:nth-child(3) {
+    .narstridsvapen td:nth-child(3) {
         text-align: center;
     }
 
-    #narstridsvapen td:nth-child(3) > input{
+    .narstridsvapen td:nth-child(3) > input{
         width: 5ch;
         text-align: center;
     }
@@ -265,6 +265,6 @@
 }
 
 /*Unlayered so it also wins over the narrow-screen `body td { text-wrap: wrap }`, which would stack the input under its [attribute] text*/
-#fardigheter td:nth-of-type(2) {
+.fardigheter td:nth-of-type(2) {
     white-space: nowrap;
 }

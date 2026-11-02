@@ -89,7 +89,7 @@
         font-weight: normal;
     }
 
-    #rustning td label {
+    .rustning td label {
         width: auto;
         min-width: 9ch;
         white-space: nowrap;
@@ -215,19 +215,19 @@
         content: '▽';
     }
 
-    #name {
+    .name {
         width: 100%;
         flex-grow: initial
     }
 
-    div:has(> #name) {
+    div:has(> .name) {
         width: 100%;
         height: 100%;
         display: flex;
         flex-direction: column
     }
 
-    div:has(> #name)>* {
+    div:has(> .name)>* {
         margin: 0px;
         font-size: 14pt;
         text-align: center
