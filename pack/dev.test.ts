@@ -15,7 +15,7 @@ let server: Server | undefined
 afterEach(() => new Promise<void>(resolve => server == null ? resolve() : server.close(() => resolve())))
 
 async function serve(repoRoot: string, devBundles: boolean): Promise<string> {
-    server = createDevServer({ repoRoot, devBundles })
+    server = createDevServer({ repoRoot, devBundles, config: { siteBase: "http://localhost/" } })
     await new Promise<void>(resolve => server!.listen(0, "127.0.0.1", resolve))
     return `http://127.0.0.1:${(server.address() as AddressInfo).port}/`
 }

@@ -1,4 +1,4 @@
-<mmr-svg-canvas draggable="true" class="character-sheet-header" resize-mode="scale" label="Portrait" snapx="20" snapy="20" snaprotate="10">
+<mmr-svg-canvas draggable="true" class="character-sheet-header" resize-mode="scale" label="Portrait" snapx="20" snapy="20" snaprotate="10" style="grid-area: 1 / 1 / span 1 / span 1;">
     <svg viewBox="0 0 312 404" width="312" height="404">
         <defs>
             <mask id="2cc169cb-67ed-460f-84cd-bf285bf8011c">
@@ -20,7 +20,7 @@
     </svg>
 </mmr-svg-canvas>
 
-<details open class="section" draggable="true">
+<details open class="section" draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;">
     <summary>
         <h2>Character</h2>
     </summary>
@@ -31,19 +31,19 @@
         </div>
         <div>
             <label>Heritage</label>
-            <input>
+            <input/>
         </div>
         <div>
             <label>Faction</label>
-            <input>
+            <input/>
         </div>
         <div>
             <label>Age</label>
-            <input>
+            <input/>
         </div>
         <div>
             <label>Education</label>
-            <input>
+            <input/>
         </div>
         <div>
             <label>Career</label>
@@ -51,7 +51,7 @@
         </div>
         <div>
             <label>Social status</label>
-            <input>
+            <input/>
         </div>
         <div>
             <label>Influence</label>
@@ -73,20 +73,20 @@
         </div>
         <div>
             <label>Traits</label>
-            <mmr-textarea></mmr-textarea>
+            <mmr-resize-handle bottom>
+                <mmr-textarea></mmr-textarea>
+            </mmr-resize-handle>
         </div>
         <div>
             <label>Events</label>
-            <mmr-textarea></mmr-textarea>
-        </div>
-        <div>
-            <label>Relationships</label>
-            <mmr-textarea></mmr-textarea>
+            <mmr-resize-handle bottom>
+                <mmr-textarea></mmr-textarea>
+            </mmr-resize-handle>
         </div>
     </div>
 </details>
 
-<details open class="section" draggable="true">
+<details open class="section" draggable="true" style="grid-area: 1 / 3 / span 1 / span 1;">
     <summary>
         <h2 contenteditable>Chronicle<br/>Points</h2>
     </summary>
@@ -130,17 +130,16 @@
     </div>
 </details>
 
-<div draggable="true" class="damage-bonus">
+
+<div draggable="true" class="damage-bonus" style="grid-area: 2 / 3 / span 1 / span 1;">
+    <h3 class="primary-background">Ranged<span>Damage bonus</span></h3>
     <div>
-        <h3 class="primary-background">Ranged<span>Damage bonus</span></h3>
-        <div>
-            <input type="number" id="ranged-damage"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false">:ds:</span>
-        </div>
+        <input type="number" id="ranged-damage"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false">:ds:</span>
     </div>
+</div>
+<div draggable="true" class="damage-bonus" style="grid-area: 3 / 3 / span 1 / span 1;">
+    <h3 class="primary-background">Melee<span>Damage bonus</span></h3>
     <div>
-        <h3 class="primary-background">Melee<span>Damage bonus</span></h3>
-        <div>
-            <input type="number" id="melee-damage"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false">:ds:</span>
-        </div>
+        <input type="number" id="melee-damage"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false">:ds:</span>
     </div>
 </div>

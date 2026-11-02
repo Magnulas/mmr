@@ -8,7 +8,7 @@
  *
  * Called by mmr.github.io's `pack/sheets.ts`, which the storybook builds its sheets through too.
  */
-import { expressionPrefix, useAttribute } from '@mmr/data-formula/attributes'
+import { formulaProperties } from '@mmr/data-formula/attributes'
 
 export interface CharacterSheetFragmentFile {
     /**The file's name within `html/`, ex "003 attribut.html"*/
@@ -39,29 +39,24 @@ export function characterSheetContent(files: readonly CharacterSheetFragmentFile
     let labelCount = 0
     const nextLabelId = () => `rpg-label-${++labelCount}`
 
-    //Parsed in full before anything is marked: the shared formula definition a field points at is in another fragment than the field
-    const fragments = files.map(file => {
+    const fileRoots = files.map(file => {
         const template = doc.createElement("template")
         template.innerHTML = file.html
         if (template.content.children.length === 0) throw new Error(`${file.name} holds no elements`)
-        return template.content
+        //Named file by file, so a label never names a field of the next file
+        nameFields(template.content, nextLabelId)
+        return Array.from(template.content.children)
     })
-    const definitions = sharedDefinitions(fragments)
+    //Joined before marking: the shared formula definition a field points at is in another file than the field, and is found by id
+    const sheet = doc.createDocumentFragment()
+    sheet.append(...fileRoots.flat())
+    markDerived(sheet)
 
-    return fragments.map((content, index) => {
-        const roots = Array.from(content.children)
-        nameFields(content, nextLabelId)
-        markDerived(content, definitions)
+    if (baseUrl != null) {
+        for (const { element, name, url } of pinnableUrls(sheet)) element.setAttribute(name, new URL(url, baseUrl).href)
+    }
 
-        if (baseUrl != null) {
-            for (const element of content.querySelectorAll("[href], [src]")) {
-                for (const name of ["href", "src"]) {
-                    const url = element.getAttribute(name)
-                    if (url != null && !url.startsWith("#")) element.setAttribute(name, new URL(url, baseUrl).href)
-                }
-            }
-        }
-
+    return fileRoots.map((roots, index) => {
         const slotName = fragmentSlotName(index)
         return roots.map(root => {
             //A shared formula definition is inert markup the fields point at, not an item of the grid, so it gets no slot and no cell
@@ -71,13 +66,14 @@ export function characterSheetContent(files: readonly CharacterSheetFragmentFile
     }).join("\n")
 }
 
-/**The targets each shared formula definition computes, by its id: a field pointing at one is derived too, see markDerived*/
-function sharedDefinitions(fragments: readonly DocumentFragment[]): Map<string, Set<string>> {
-    const targetsOf = (definition: Element) => Array.from(definition.attributes, ({ name }) => name)
-        .filter(name => name.startsWith(expressionPrefix))
-        .map(name => name.slice(expressionPrefix.length))
-    return new Map(fragments.flatMap(content =>
-        Array.from(content.querySelectorAll("template[id]"), definition => [definition.id, new Set(targetsOf(definition))] as const)))
+/**Every href and src under `root` but fragment links: the URLs `baseUrl` makes absolute, and a saved copy's pin rewrites*/
+export function* pinnableUrls(root: ParentNode): Generator<{ element: Element, name: string, url: string }> {
+    for (const element of root.querySelectorAll("[href], [src]")) {
+        for (const name of ["href", "src"]) {
+            const url = element.getAttribute(name)
+            if (url != null && !url.startsWith("#")) yield { element, name, url }
+        }
+    }
 }
 
 /**
@@ -161,14 +157,12 @@ A number stays editable: the formula keeps the player's edit as an offset to wha
 checkbox would have the player's click undone, so it is taken out of reach of the pointer and the keyboard.
 An empty one shows a dash, so it reads as "not worked out yet" rather than as a field to fill in.
 */
-function markDerived(root: DocumentFragment, definitions: ReadonlyMap<string, ReadonlySet<string>>) {
-    //A field's expression is its own, or that of the shared definition its data-fx-use points at
-    const computes = (field: Element, target: string) =>
-        field.hasAttribute(expressionPrefix + target) || (definitions.get(field.getAttribute(useAttribute) ?? "")?.has(target) ?? false)
-
+function markDerived(root: DocumentFragment) {
     for (const field of Array.from(root.querySelectorAll("input"))) {
-        const computesChecked = computes(field, "checked")
-        if (!computesChecked && !computes(field, "value")) continue
+        //As the formula monitor runs them, the shared definition's attributes included
+        const targets = formulaProperties(field)
+        const computesChecked = targets.includes("checked")
+        if (!computesChecked && !targets.includes("value")) continue
         field.classList.add("rpg-derived")
         if (computesChecked) {
             field.setAttribute("aria-readonly", "true")

@@ -1,50 +1,59 @@
-<div draggable="true">
-    <div class="flex-row"><label>Tur [11]</label><input type="number" value="11" /></div>
+<details open draggable="true">
+    <summary>Attribut</summary>
+    <div class="flex-row"><label>Tur</label><input type="number" value="11" /></div>
     <div class="flex-row"><label>Qadosh</label><input type="number" /></div>
-</div>
+    <div class="flex-row"><label>Stridsvana</label><input id="Stridsvana" type="number" value="0" /></div>
+</details>
 
-<div draggable="true">
-        <div class="flex-row">
-            <label>FÖR</label>
-            <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL, #utmattning mmr-state-counter! -> utmattning"
-                data-fx-expr-value="Int(Sum([RÖR.value, TÅL.value, 10])/4) - Int(Index(utmattning.value, 1) / (2 * utmattning.columns + 1))" />
-        </div>
-        <div class="flex-row">
-            <label>Språng</label>
-            <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*2" />
-        </div>
-        <div class="flex-row">
-            <label>Spurt</label>            
-            <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*3" />
-        </div>
-</div>
+<details open draggable="true">
+    <summary>Förflyttning</summary>
+    <div class="flex-row">
+        <label>FÖR</label>
+        <input type="number" id="FÖR" name="FÖR" data-fx-sel-value="#RÖR, #TÅL, #utmattning mmr-state-counter! -> utmattning"
+            data-fx-expr-value="Int(Sum([RÖR.value, TÅL.value, 10])/4) - Int(Index(utmattning.value, 1) / (2 * utmattning.columns + 1))" />
+    </div>
+    <div class="flex-row">
+        <label>Språng</label>
+        <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*2" />
+    </div>
+    <div class="flex-row">
+        <label>Spurt</label>            
+        <input type="number" data-fx-sel-value="closest(mmr-dynamic-grid > *) [name=FÖR]! -> FÖR" data-fx-expr-value="FÖR.value*3" />
+    </div>
+</details>
+
+
+<details open draggable="true">
+    <summary>Stridsvärden</summary>
+    <div class="flex-row"><label>VINIT</label><input id="VINIT" type="number" data-fx-sel-value="#RÖR, #Stridsvana" data-fx-expr-value="Int(Sum(RÖR.value)/4 + Sum(Stridsvana.value)/2)"/></div>
+    <div class="flex-row"><label>Insikt</label><input type="number" data-fx-sel-value="#PSY, #SYN, #Stridsvana" data-fx-expr-value="Int(Sum([PSY.value, SYN.value])/10 + Sum(Stridsvana.value)/2)"/></div>
+    <div class="flex-row"><label>Chockvärde</label><input type="number" data-fx-sel-value=":is(#STY, #TÅL, #VIL) -> values" data-fx-expr-value="Int(Sum(values.value) / 3)"/></div>
+</details>
 
 <details open draggable="true" id="grundskada">
     <summary>Grundskada</summary>
-    <div>
-        <div style="text-align: center;">
-            <label>Hugg</label>
-            <div class="ob-dice" id="grundskada-hugg">
-                <input type="number" data-fx-use="ob-high" />
-                <span>T6+</span>
-                <input type="number" data-fx-use="ob-low" />
-            </div>
-        </div>
-        <div style="text-align: center;">
-            <label>Kross</label>
-            <div class="ob-dice" id="grundskada-kross">
-                <input type="number" data-fx-use="ob-high" />
-                <span>T6+</span>
-                <input type="number" data-fx-use="ob-low" />
-            </div>
-        </div>
-        <div style="text-align: center;">
-            <label>Stick</label>
-            <div class="ob-dice" id="grundskada-stick">
-                <input type="number" data-fx-use="ob-high" />
-                <span>T6+</span>
-                <input type="number" data-fx-use="ob-low" />
-            </div>
+    <div class="flex-row" style="text-align: center;">
+        <label>Hugg</label>
+        <div class="ob-dice" id="grundskada-hugg">
+            <input type="number" data-fx-use="ob-high" />
+            <span>T6+</span>
+            <input type="number" data-fx-use="ob-low" />
         </div>
     </div>
-</details>
+    <div class="flex-row" style="text-align: center;">
+        <label>Kross</label>
+        <div class="ob-dice" id="grundskada-kross">
+            <input type="number" data-fx-use="ob-high" />
+            <span>T6+</span>
+            <input type="number" data-fx-use="ob-low" />
+        </div>
+    </div>
+    <div class="flex-row" style="text-align: center;">
+        <label>Stick</label>
+        <div class="ob-dice" id="grundskada-stick">
+            <input type="number" data-fx-use="ob-high" />
+            <span>T6+</span>
+            <input type="number" data-fx-use="ob-low" />
+        </div>
+    </div>
+</des>

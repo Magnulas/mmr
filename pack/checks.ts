@@ -10,9 +10,9 @@ import { Tokenizer, TokenizerMode, type Token } from 'parse5'
 import { JSDOM } from 'jsdom'
 import { checkFormula } from '@mmr/data-formula'
 import { expressionPrefix, formulaAttribute, formulaDefinition, formulaTargets, isFormulaAttribute, offsetPrefix, referenceProblem, selectorPrefix, useAttribute } from '@mmr/data-formula/attributes'
-import { libFileOf } from '@mmr/document/build/lib-entries.js'
+import { pinnableUrls } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 
-import { entries } from './mmr-paths.js'
+import { entries, libFileOf } from './mmr-paths.js'
 
 export interface Finding {
     level: 'error' | 'warning'
@@ -245,14 +245,9 @@ function selectorsOf(css: string): string[] {
 
 /**Every href and src of a built sheet is under `siteBase` or a fragment link, so a saved copy's pin rewrites them all*/
 export function checkPinnable(dir: string, sheet: string, siteBase: string): Finding[] {
-    const findings: Finding[] = []
-    for (const element of parseSheet(sheet).querySelectorAll('[href], [src]')) {
-        for (const name of ['href', 'src']) {
-            const url = element.getAttribute(name)
-            if (url != null && !url.startsWith(siteBase) && !url.startsWith('#')) findings.push(error(`${dir}: <${element.localName} ${name}="${url}"> is not under ${siteBase}, so a saved copy's pin would miss it`))
-        }
-    }
-    return findings
+    return Array.from(pinnableUrls(parseSheet(sheet)))
+        .filter(({ url }) => !url.startsWith(siteBase))
+        .map(({ element, name, url }) => error(`${dir}: <${element.localName} ${name}="${url}"> is not under ${siteBase}, so a saved copy's pin would miss it`))
 }
 
 /**
@@ -269,4 +264,5 @@ export async function checkWasmReferences(libDir: string): Promise<Finding[]> {
 }
 
 export const cssUrls = (css: string) => Array.from(css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g), m => m[1])
-export const markupUrls = (html: string) => Array.from(html.matchAll(/\s(?:href|src)="([^"]*)"/g), m => m[1])
+/**Each href and src value, double-quoted, single-quoted or unquoted*/
+export const markupUrls = (html: string) => Array.from(html.matchAll(/\s(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g), m => m[1] ?? m[2] ?? m[3])

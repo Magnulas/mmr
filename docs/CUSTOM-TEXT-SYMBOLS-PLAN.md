@@ -6,7 +6,7 @@ Implemented with the document registry, session-local schemas, and migration des
 
 ## Existing integration points
 
-- [Text schema](../mmr/packages/text-editor/src/schema.ts): currently a shared schema with a `computed` inline atom, HTML parsing, and HTML serialization. Reuse that atom pattern while keeping computed parts separate.
+- [Text schema](../mmr/packages/text-editor/src/editor/schema.ts): currently a shared schema with a `computed` inline atom, HTML parsing, and HTML serialization. Reuse that atom pattern while keeping computed parts separate.
 - [Editor](../mmr/packages/text-editor/src/editor/editor.ts): builds ProseMirror with `exampleSetup`, history, and a computed-part NodeView.
 - [Host session](../mmr/packages/text-editor/src/host/session.ts), [protocol](../mmr/packages/text-editor/src/protocol.ts), and [window boot](../mmr/packages/text-editor/src/editor/boot.ts): the page sends `{ markup, label }`, and committed HTML passes through `sanitizeTree(..., strictPolicy)` before one `domChange` writes it into the field.
 - [Document configuration](../mmr/src/config.ts): reads and validates the head's `application/mmr+json` block. The [sheet builder](../src/samples/docs/rpg/character-sheet-document.ts) emits this block from build inputs supplied by [pack/sheets.ts](../pack/sheets.ts).
@@ -124,11 +124,11 @@ Set explicit library, SVG-size, and element-count limits after inventorying the 
 
 ## 5. Configure Eon III and V
 
-Build the library from the 24 SVGs in [Eon V's aspect directory](../samples/docs/rpg/Eon-V/assets/images/helmgast/aspekter). Explicitly record IDs and aliases in JSON, such as `astro` → `Astro.svg`, rather than deriving permanent IDs from filenames at runtime.
+Build the library from the 24 SVGs in [the shared aspect directory](../samples/docs/rpg/assets/images/helmgast/aspekter). Explicitly record IDs and aliases in JSON, such as `astro` → `Astro.svg`, rather than deriving permanent IDs from filenames at runtime.
 
 Eon V includes that library. Eon III explicitly opts into the same library; its authoring declaration may reference the Eon V source manifest, but the builder embeds an independent copy into each generated document. Mutant Chronicles opts into only its own library. An absent declaration means no shortcode substitutions.
 
-Extend `pack/sheets.ts` and the character-sheet builder options to consume an optional symbol manifest alongside `sheet.json`; build and Storybook must use the same path. Regenerate character-sheet HTML through the builder, not hand edits. Preserve the existing [Helmgast attribution](../samples/docs/rpg/Eon-V/assets/images/helmgast/LICENSE.md) when embedding or redistributing artwork.
+Extend `pack/sheets.ts` and the character-sheet builder options to consume an optional symbol manifest alongside `sheet.json`; build and Storybook must use the same path. Regenerate character-sheet HTML through the builder, not hand edits. Preserve the existing [Helmgast attribution](../samples/docs/rpg/assets/images/helmgast/LICENSE.md) when embedding or redistributing artwork.
 
 ## 6. Extract the Mutant Chronicles Dark Symmetry die
 

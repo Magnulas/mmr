@@ -1,0 +1,25 @@
+# CONSOLIDATION — mmr.github.io
+
+Consolidation review of 2026-11-02 (site bcea728, mmr submodule 9b7e2303). Compared: @mmr/common, @mmr/formula-dependencies, @mmr/fractional-key, @mmr/story-tools, @mmr/data-selector, @mmr/dom-highlight, @mmr/editor-window, @mmr/html-sanitize, @mmr/sdp-code, @mmr/dom-undo-history, @mmr/undo-tree, @mmr/data-transfer, @mmr/web-components-common, @mmr/web-components-handles, @mmr/data-store, @mmr/dom-spy, @mmr/text-symbols, @mmr/undo-persistence, @mmr/web-components-menu, @mmr/data-formula, @mmr/svg-canvas, @mmr/web-components-layout, @mmr/web-components-input, @mmr/dom-shared-page, @mmr/text-editor, @mmr/formula-editor, @mmr/svg-editor, the submodule's root package @mmr/document and the site @mmr/site. The file now lives in the site repository's root, since the comparison includes the site; paths are relative to it, so the submodule's packages are under `mmr/`.
+
+Since the last consolidation review: that one (2026-10-20) was kept as `mmr/CONSOLIDATION.md` in the submodule, where `git log -- CONSOLIDATION.md` shows its items REPO-C4 to REPO-C32 carried out or removed one by one, and the file deleted with its last item in 880e45cf ("Review update"). No recorded item was open, so none was carried over or removed here. Numbering continues after REPO-C32, which the submodule's history holds.
+
+Out of scope: duplication inside one package, which belongs to that package's own review files. Items are ordered by severity, the highest first. Every proposed move keeps the dependency graph acyclic; @mmr/common depends on no other package.
+
+### REPO-C62. The e-book export re-spells the loader's file name that build/lib-entries.js now exports (rest) — Low
+- **Packages:** @mmr/document (mmr/src/features/persistence/epub-pack.ts → mmr/build/lib-entries.js)
+- **Where:** mmr/src/features/persistence/epub-pack.ts:67-68, mmr/build/lib-entries.js:34-36, mmr/tsconfig.build.json:13-15
+- **What:** The site's sheet shell and upgrade now take the config script type (CONFIG_SCRIPT_TYPE), the components' and loader's file names (`componentsFile`, `loaderFile` of mmr/build/lib-entries.js) and the Power Fx string literal (`formatValue`) from the packages that own them. The e-book export's `LOADER_SCRIPT = "mmr.documents.js"` (epub-pack.ts:68) is still a copy of `loaderFile`. It was left because src/ cannot simply import build/lib-entries.js: without `allowJs` the type check reports TS7016 (no declaration file, implicitly any) for the JavaScript module, and the dist build's rootDir is ./src.
+- **Fix:** Give mmr/build/lib-entries.js types the umbrella's type check and dist build accept (a `lib-entries.d.ts` beside it declaring `libEntries`, `libFileOf`, `componentsFile` and `loaderFile`, or JSDoc with `allowJs` for that file), then import `loaderFile` in epub-pack.ts and delete LOADER_SCRIPT, using it at line 207. Check that the dist build still emits under ./dist and that dist/features/persistence/epub-pack.js resolves the import; `npm run typecheck`, `npm run build` and the epub-pack tests pass. Edges: none added or removed (inside @mmr/document). Lines removed: about 2.
+- **Size:** S
+- **Depends on:** none
+- **Obsoleted by:** none
+
+### REPO-C63. characterSheetContent rewrites the fragments' href and src with its own loop instead of @mmr/common/serialize's rewriteUrls — Low
+- **Packages:** @mmr/site → @mmr/common (./serialize, rewriteUrls)
+- **Where:** src/samples/docs/rpg/character-sheet-content.ts:56-62, mmr/packages/common/src/serialize.ts:8-18
+- **What:** character-sheet-content.ts:56-62 walks `content.querySelectorAll("[href], [src]")`, reads each of `href` and `src`, and sets each resolved against baseUrl unless it starts with '#'. @mmr/common/serialize exports `rewriteUrls(root, rewrite)` (serialize.ts:11-18), which does the same walk over `[root, ...root.querySelectorAll("[href], [src]")]` and which @mmr/document uses to apply a saved copy's pin. The concern is the same ("which attributes of a page are its URLs"), but the site's sheets are built with one answer and saved with the other: if common's answer changes (adding SVG `xlink:href`, or `poster`), the build's absolutizing goes out of step with what a save rewrites, and the site's checkPinnable then reports URLs the build never made absolute.
+- **Fix:** In characterSheetContent, import `rewriteUrls` from '@mmr/common/serialize' and replace lines 56-62 with `if (baseUrl != null) for (const root of fileRoots.flat()) rewriteUrls(root, url => url.startsWith("#") ? url : new URL(url, baseUrl).href)`. rewriteUrls takes an Element and includes it, and the fragment's root elements are exactly fileRoots.flat(), so the set of rewritten attributes is unchanged. serialize.ts imports only ./namespaces.js, so pack/sheets.ts can load it under jsdom as now. The baseUrl tests in character-sheet-content.test.ts keep passing as they are. Edges: none added or removed; the site already depends on @mmr/common. Lines removed: about 5.
+- **Size:** S
+- **Depends on:** none
+- **Obsoleted by:** none

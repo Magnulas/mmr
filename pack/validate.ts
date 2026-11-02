@@ -5,20 +5,25 @@ an error; warnings are only listed.
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildSheet, buildUpgradePage, defaultStyleSheetCopy, defaultStyleSheetPath, discoverSheets, fileNames, libBuildPath, repoRoot, root, siteBase, submoduleState, upgradePagePath } from './sheets'
+import { buildSheet, buildUpgradePage, defaultStyleSheetCopy, defaultStyleSheetPath, discoverSheets, fileNames, libBuildPath, readSheetConfig, repoRoot, root, siteConfig, submoduleState, upgradePagePath } from './sheets'
+import { readSymbolManifest } from './symbols'
 import { checkAssets, checkFormulas, error, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet, type Finding, type UrlSource } from './checks'
 
 const relative = (file: string) => path.relative(repoRoot, file)
+const config = siteConfig()
+const { siteBase } = config
+/*A build for another host (SITE_BASE) is not the published site, which serves what is committed*/
+const published = process.env.SITE_BASE == null
 
 /*The published site serves the committed file, so it has to be what its sources build today*/
 const stale = async (file: string, built: string): Promise<Finding[]> =>
-    process.env.SITE_BASE == null && await fs.readFile(file, 'utf8').catch(() => null) !== built
+    published && await fs.readFile(file, 'utf8').catch(() => null) !== built
         ? [error(`${relative(file)} is not what its sources build, run npm run build-samples`)]
         : []
 
 /*lib/ is committed build output of the submodule, so it has to come from the commit the site pins, built from a clean tree*/
 async function staleLib(): Promise<Finding[]> {
-    if (process.env.SITE_BASE != null) return []
+    if (!published) return []
     const recorded = JSON.parse(await fs.readFile(libBuildPath, 'utf8').catch(() => 'null')) as { commit?: string, clean?: boolean } | null
     const pinned = submoduleState().commit
     if (recorded?.commit !== pinned) return [error(`lib/ was not built from the submodule's ${pinned.slice(0, 7)}, run npm run build`)]
@@ -38,12 +43,14 @@ async function run() {
     const urlSources: UrlSource[] = []
     const sharedCss: { file: string, text: string }[] = []
     const sharedCssDir = path.join(repoRoot, 'samples/assets/css')
-    for (const { file, text } of await readSources(sharedCssDir, '.css')) {
-        if (path.basename(file) !== 'mmr.default.css') {
-            findings.push(...noProductionOrigin(relative(file), text))
-            sharedCss.push({ file, text })
-        }
+    const stylesheet = (file: string, text: string, { checkOrigin = true } = {}) => {
+        if (checkOrigin) findings.push(...noProductionOrigin(relative(file), text))
         urlSources.push({ file: relative(file), base: path.dirname(file), urls: cssUrls(text) })
+    }
+    for (const { file, text } of await readSources(sharedCssDir, '.css')) {
+        const generated = path.basename(file) === 'mmr.default.css'
+        stylesheet(file, text, { checkOrigin: !generated })
+        if (!generated) sharedCss.push({ file, text })
     }
 
     const assetDirs = [path.join(repoRoot, 'samples/assets/fonts')]
@@ -56,10 +63,7 @@ async function run() {
             urlSources.push({ file: relative(file), base: dirPath, urls: markupUrls(text) })
         }
         const gameCss = await readSources(path.join(dirPath, 'assets/css'), '.css')
-        for (const { file, text } of gameCss) {
-            findings.push(...noProductionOrigin(relative(file), text))
-            urlSources.push({ file: relative(file), base: path.dirname(file), urls: cssUrls(text) })
-        }
+        for (const { file, text } of gameCss) stylesheet(file, text)
         /*Saved characters are legacy pages with absolute URLs; they are read only for what they reference*/
         const charactersDir = path.join(dirPath, 'characters')
         for (const { file, text } of await readSources(charactersDir, '.html')) {
@@ -69,16 +73,15 @@ async function run() {
 
         let built: string
         try {
-            built = await buildSheet(sheet)
+            built = await buildSheet(sheet, config)
         } catch (e) {
             findings.push(error(`${sheet.dir}: ${(e as Error).message}`))
             continue
         }
-        const { symbolManifest } = JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8'))
+        const { symbolManifest } = await readSheetConfig(dirPath)
         if (symbolManifest != null) {
-            const manifest = path.resolve(dirPath, symbolManifest)
-            const { symbols } = JSON.parse(await fs.readFile(manifest, 'utf8'))
-            urlSources.push({ file: relative(manifest), base: path.dirname(manifest), urls: symbols.map((symbol: { src: string }) => symbol.src) })
+            const { symbols } = await readSymbolManifest(symbolManifest)
+            urlSources.push({ file: relative(symbolManifest), base: path.dirname(symbolManifest), urls: symbols.map(symbol => symbol.src as string) })
         }
         urlSources.push({ file: sheet.dir, base: dirPath, urls: markupUrls(built) })
         findings.push(...checkFormulas(sheet.dir, built), ...checkPinnable(sheet.dir, built, siteBase))
@@ -88,7 +91,7 @@ async function run() {
         findings.push(...await stale(path.join(dirPath, 'character-sheet.html'), built))
     }
     for (const { file, text } of sharedCss) findings.push(...checkStylesheet(relative(file), text, builtSheets))
-    const upgradePage = buildUpgradePage()
+    const upgradePage = buildUpgradePage(config)
     urlSources.push({ file: relative(upgradePagePath), base: path.dirname(upgradePagePath), urls: markupUrls(upgradePage) })
     findings.push(...await stale(upgradePagePath, upgradePage))
     findings.push(...await stale(defaultStyleSheetPath, await defaultStyleSheetCopy()))

@@ -1,12 +1,12 @@
 /*
-The server of pack/dev.ts, which sets SITE_BASE to its own origin before importing this module, since pack/sheets.ts
-reads it when it is first imported.
+The server of pack/dev.ts, and the sheet route and shared headers the storybook middleware mounts too, so a sheet is
+served the same way by both.
 */
 import http from 'http'
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildSheet, discoverSheets, samplesPath } from './sheets'
+import { buildSheet, discoverSheets, samplesPath, type SiteConfig } from './sheets'
 
 const contentTypes: Record<string, string> = {
     '.html': 'text/html; charset=utf-8',
@@ -28,17 +28,43 @@ type Result = { status: number, type: string, body: string | Buffer }
 
 const refused: Result = { status: 403, type: 'text/plain', body: 'Forbidden' }
 
+/**A game's character-sheet.html built from its fragments against `config`, or undefined for any other path*/
+export async function sheetResponse(urlPath: string, config: SiteConfig): Promise<Result | undefined> {
+    const sheetDir = urlPath.match(new RegExp(`^/${samplesPath}([^/]+)/character-sheet\\.html$`))?.[1]
+    const sheet = sheetDir == null ? undefined : (await discoverSheets()).find(s => s.dir === sheetDir)
+    if (sheet == null) return undefined
+    try {
+        return { status: 200, type: contentTypes['.html'], body: await buildSheet(sheet, config) }
+    } catch (e) {
+        console.error(e)
+        //A fragment that does not build is shown in the page rather than only in the terminal
+        return { status: 500, type: 'text/plain; charset=utf-8', body: String(e) }
+    }
+}
+
 /**
- * Serves `repoRoot`, building a sheet from its fragments on each request. With `devBundles`, lib/ is served from
- * .cache/lib-dev where `npm run build-dev` has written a bundle newer than lib/'s.
+ * As GitHub Pages does for what a sheet saved and opened from disk loads from here, and no more: any page the
+ * developer visits meanwhile could otherwise read the whole working tree
  */
-export function createDevServer({ repoRoot, devBundles }: { repoRoot: string, devBundles: boolean }): http.Server {
+export function sharedHeaders(pathname: string | null): Record<string, string> {
+    return pathname != null && (pathname.startsWith('/lib/') || pathname.startsWith('/samples/')) ? { 'Access-Control-Allow-Origin': '*' } : {}
+}
+
+export function send(res: http.ServerResponse, { status, type, body }: Result) {
+    res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' })
+    res.end(body)
+}
+
+/**
+ * Serves `repoRoot`, building a sheet from its fragments against `config` on each request. With `devBundles`, lib/ is
+ * served from .cache/lib-dev where `npm run build-dev` has written a bundle newer than lib/'s.
+ */
+export function createDevServer({ repoRoot, devBundles, config }: { repoRoot: string, devBundles: boolean, config: SiteConfig }): http.Server {
     const devLib = path.join(repoRoot, '.cache/lib-dev')
 
     async function respond(urlPath: string): Promise<Result> {
-        const sheetDir = urlPath.match(new RegExp(`^/${samplesPath}([^/]+)/character-sheet\\.html$`))?.[1]
-        const sheet = sheetDir == null ? undefined : (await discoverSheets()).find(s => s.dir === sheetDir)
-        if (sheet != null) return { status: 200, type: contentTypes['.html'], body: await buildSheet(sheet) }
+        const sheet = await sheetResponse(urlPath, config)
+        if (sheet != null) return sheet
 
         let file = path.join(repoRoot, urlPath)
         if (forbidden(repoRoot, file)) return refused
@@ -63,15 +89,11 @@ export function createDevServer({ repoRoot, devBundles }: { repoRoot: string, de
                 result = { status: 400, type: 'text/plain', body: 'Bad request' }
             } else {
                 console.error(e)
-                //A fragment that does not build is shown in the page rather than only in the terminal
                 result = { status: 500, type: 'text/plain; charset=utf-8', body: String(e) }
             }
         }
-        //As GitHub Pages does for what a sheet saved and opened from disk loads from here, and no more: any page the
-        //developer visits meanwhile could otherwise read the whole working tree, as it could without the Host check
-        const shared = pathname != null && (pathname.startsWith('/lib/') || pathname.startsWith('/samples/'))
-        res.writeHead(result.status, { 'Content-Type': result.type, 'Cache-Control': 'no-store', ...(shared ? { 'Access-Control-Allow-Origin': '*' } : {}) })
-        res.end(result.body)
+        for (const [name, value] of Object.entries(sharedHeaders(pathname))) res.setHeader(name, value)
+        send(res, result)
     })
 }
 

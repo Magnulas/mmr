@@ -35,6 +35,10 @@
         margin: auto;
     }
 
+    td:has(.ob-dice)+td:last-child>input:only-child {
+        width: 3ch;
+        min-width: 3ch;
+    }
 
     h2 {
         font-weight: normal;
@@ -190,8 +194,6 @@
 
     mmr-resize-handle > details > summary {
         gap: 4px;
-        padding-block: 12px;
-        padding-inline: 12px;
     }
 
     details.rules>summary {

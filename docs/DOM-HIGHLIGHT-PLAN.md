@@ -18,7 +18,7 @@ Dom-spy's focused-element outlines are stylesheet rules, not added rectangle nod
 
 SVG and grid overlays are inside component shadow trees. SVG overlays move with the drawing and can contain interactive controls. Grid placeholders describe a proposed insertion, which may have no corresponding target element. Neither is equivalent to placing a fixed rectangle over `getBoundingClientRect()`.
 
-Several small pieces are already shared: [`placeBox`](../mmr/packages/web-components-common/src/utility/elements.ts), [`FrameQueue`](../mmr/packages/web-components-common/src/utility/frame.ts), and [`coalesced`/`nextFrame`](../mmr/packages/common/src/events.ts). A new package should reuse the applicable scheduling utilities and add cancellation ownership, rather than introduce another general event-helper library. Moving the four assignments in `placeBox` alone would not justify a package.
+Several small pieces are already shared: [`placeBox`](../mmr/packages/web-components-common/src/utility/elements.ts) and [`coalesced`/`nextFrame`](../mmr/packages/common/src/events.ts). A new package should reuse the applicable scheduling utilities and add cancellation ownership, rather than introduce another general event-helper library. Moving the four assignments in `placeBox` alone would not justify a package.
 
 **Recommendation and boundary**
 

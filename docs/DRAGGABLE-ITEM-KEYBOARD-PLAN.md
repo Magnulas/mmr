@@ -1,15 +1,15 @@
 # Deprecate the draggable-item control panel
 
-Status: implemented for first-party hosts. Legacy panel exports remain deprecated for explicit consumers until a future breaking release. Automated unit and browser checks cover the replacement; physical-device and screen-reader review remains a release check.
+Status: implemented for first-party hosts. The legacy panel exports were removed in the submodule's 59d9d189. Automated unit and browser checks cover the replacement; physical-device and screen-reader review remains a release check.
 
 Replace the hover panel with focusable draggable items, keyboard commands, and an on-demand context menu for each item. The menu shows current state and shortcuts and lets users toggle state or run actions. Reuse the current item navigation, command descriptors, lock state, drag/drop rules, undo boundaries, and context-menu component.
 
 ## Starting behavior and gaps
 
-- [Item keyboard handling](../mmr/packages/web-components-menu/src/components/control-panel/item-keys.ts) already provides roving `tabindex`, arrow/Home/End navigation, movement, keyboard pickup/drop, and action dispatch. Blocks and tables use it; their default actions include Delete/Backspace and Mod+Enter, but copy has no shortcut and locking belongs to the panel.
+- [Item keyboard handling](../mmr/packages/web-components-menu/src/item-layer/item-keys.ts) already provides roving `tabindex`, arrow/Home/End navigation, movement, keyboard pickup/drop, and action dispatch. Blocks and tables use it; their default actions include Delete/Backspace and Mod+Enter, but copy has no shortcut and locking belongs to the panel.
 - [Grid keyboard handling](../mmr/packages/web-components-layout/src/components/dynamic-grid/grid.ts) already focuses cells, supports Enter into their content, and binds Mod+D and Delete/Backspace for the focused cell. Items inside cells need equivalent direct command handling; the cell wrapper and its contents are different targets.
 - [Grid item actions](../mmr/packages/web-components-layout/src/components/dynamic-grid/cell-actions.ts) also offer pinning. A single-item cell delegates its item's lock to the cell; an item among several has its own lock. Preserve that distinction.
-- [The panel](../mmr/packages/web-components-menu/src/components/draggable-control-panel.ts) supplies the lock/drag handle, highlights, buttons, placement, and hover lifecycle. [Item-panel helpers](../mmr/packages/web-components-menu/src/components/control-panel/item-panel.ts) add focus access, Ctrl+., ContextMenu, and touch long press.
+- The panel (`draggable-control-panel.ts`, removed in the submodule's 59d9d189) supplies the lock/drag handle, highlights, buttons, placement, and hover lifecycle. Item-panel helpers (`control-panel/item-panel.ts`, removed with it) add focus access, Ctrl+., ContextMenu, and touch long press.
 - [The existing context menu](../mmr/packages/web-components-menu/src/components/context-menu/context-menu.ts) already supports shortcut hints, checked toggle entries, disabled actions, pointer placement, keyboard navigation, and focus restoration. Build the replacement on this component.
 - [State counters](../mmr/packages/web-components-input/src/components/state-counter.ts) use the same panel for per-state increment/decrement. Removing the shared component immediately would remove those controls too.
 

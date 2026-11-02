@@ -52,7 +52,7 @@ const meta = {
     loaders: [
         // Built by pack/sheets.ts, served from .storybook/middleware.js
         async (context) => {
-            const response = await fetch(`/sheet/${context.args.path}.html`)
+            const response = await fetch(`/samples/docs/rpg/${context.args.path}/character-sheet.html`)
             const body = await response.text()
             if (!response.ok) throw new Error(`Failed to load ${response.url} (${response.status}): ${body}`)
             return { sheet: new DOMParser().parseFromString(body, 'text/html') }

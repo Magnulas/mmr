@@ -197,6 +197,23 @@ describe("characterSheetContent's derived fields", () => {
         expect(field.placeholder).toBe("—")
     })
 
+    test.each([
+        ["an expression without a selector", '<input type="number" data-fx-expr-value="1">'],
+        ["an empty expression", '<input type="number" data-fx-sel-value="#a" data-fx-expr-value="">'],
+    ])("leaves a field with %s alone, as no formula runs for it", (_, html) => {
+        expect(build(html).classList.contains("rpg-derived")).toBe(false)
+    })
+
+    test("marks a field only once its own selector completes a shared definition's expression", () => {
+        const host = document.createElement("div")
+        host.innerHTML = characterSheetContent([
+            { name: "000 formler.html", html: '<template id="shared" data-fx-expr-value="a.value"></template>' },
+            { name: "001 a.html", html: '<div><input id="incomplete" data-fx-use="shared"><input id="complete" data-fx-use="shared" data-fx-sel-value="#a"></div>' },
+        ])
+        expect(host.querySelector("#incomplete")!.classList.contains("rpg-derived")).toBe(false)
+        expect(host.querySelector("#complete")!.classList.contains("rpg-derived")).toBe(true)
+    })
+
     test("gives a shared definition no slot, so the grid makes it no cell of its own", () => {
         const content = characterSheetContent([
             { name: "000 formler.html", html: '<template id="shared" data-fx-expr-value="1"></template>' },

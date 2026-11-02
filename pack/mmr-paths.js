@@ -1,14 +1,18 @@
 /*
 Every path into the mmr submodule (@mmr/document) the site builds from, so that a change to the
-library's layout is a change to this file alone. The README's "What the site takes from
-@mmr/document" says what each one is for.
+library's layout is a change to this file, pack/build-lib.ts and tsconfig.json alone; the sheet shell and the upgrade under src/,
+browser code that cannot import node's path, take build/lib-entries.js's file names directly. The README's
+"What the site takes from @mmr/document" says what each one is for.
 
 JavaScript rather than TypeScript, so the storybook middleware, which node loads as is, can import it too.
 */
 
 import path from 'path'
 
-import { libEntries } from '@mmr/document/build/lib-entries.js'
+import { libEntries, libFileOf } from '@mmr/document/build/lib-entries.js'
+
+/**The file in lib/ an entry is built to*/
+export { libFileOf }
 
 /**The submodule's folder, relative to the repo root*/
 export const mmrDir = 'mmr'

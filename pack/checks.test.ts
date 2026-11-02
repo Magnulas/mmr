@@ -7,7 +7,8 @@ import { describe, expect, test } from "vitest"
 import fs from "fs/promises"
 import path from "path"
 import { tempFolder } from "./temp-files"
-import { checkAssets, checkFormulas, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, noProductionOrigin, parseSheet } from "./checks"
+import { checkAssets, checkFormulas, checkPinnable, checkStylesheet, checkTags, checkWasmReferences, cssUrls, markupUrls, noProductionOrigin, parseSheet } from "./checks"
+import { entries, libFileOf } from "./mmr-paths.js"
 
 const messages = (findings: { message: string }[]) => findings.map(f => f.message)
 
@@ -218,5 +219,32 @@ describe("checkWasmReferences", () => {
     test("reports two scripts referencing the wasm, each of which would instantiate an engine", async () => {
         const dir = await tempFolder("lib-", { "engine.bundle.js": 'import "./formula_wasm_bg-abc.wasm"', "other.bundle.js": 'import "./formula_wasm_bg-abc.wasm"' })
         expect(messages(await checkWasmReferences(dir))).toEqual(["the formula engine's wasm is referenced by lib/engine.bundle.js and lib/other.bundle.js in lib/, rather than by the one chunk its entries share"])
+    })
+
+    test("reports a lib/ where no script references the wasm, as a build that dropped the engine", async () => {
+        const dir = await tempFolder("lib-", { "plain.bundle.js": "export {}" })
+        expect(messages(await checkWasmReferences(dir))).toEqual(["the formula engine's wasm is referenced by no script in lib/, rather than by the one chunk its entries share"])
+    })
+
+    test("leaves out the e-book's script, which carries its own engine", async () => {
+        const book = entries.find(entry => entry.kind === "book")!
+        const dir = await tempFolder("lib-", { "engine-abc.js": 'import "./formula_wasm_bg-abc.wasm"', [libFileOf(book)]: 'fetch("formula_wasm_bg-abc.wasm")' })
+        expect(messages(await checkWasmReferences(dir))).toEqual([])
+    })
+})
+
+describe("markupUrls", () => {
+    test("reads href and src values double-quoted, single-quoted and unquoted", () => {
+        expect(markupUrls(`<img src='a.png'><img src=b.png><a href="c.html"><img alt="x" src = "d.png">`)).toEqual(["a.png", "b.png", "c.html", "d.png"])
+    })
+
+    test("skips attributes that only end in href or src", () => {
+        expect(markupUrls('<img data-src="a.png"><use xlink:href="#b">')).toEqual([])
+    })
+})
+
+describe("cssUrls", () => {
+    test("reads url() unquoted, quoted and padded with spaces", () => {
+        expect(cssUrls(`a { background: url(a.png) } b { src: url('b.woff2') } c { mask: url( "c.svg" ) }`)).toEqual(["a.png", "b.woff2", "c.svg"])
     })
 })

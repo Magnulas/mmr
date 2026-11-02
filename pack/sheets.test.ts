@@ -6,9 +6,12 @@
 import { describe, expect, test } from "vitest"
 import fs from "fs/promises"
 import path from "path"
-import { buildSheet, buildUpgradePage, discoverSheets, fileNames, jsDelivrRelease, repoRoot, root, siteBase, upgradePagePath } from "./sheets"
+import { buildSheet, buildUpgradePage, discoverSheets, fileNames, jsDelivrRelease, libPreloads, repoRoot, root, siteConfig, upgradePagePath } from "./sheets"
 import { checkAssets, markupUrls } from "./checks"
 import { tempFolder, writeFiles } from "./temp-files"
+
+const site = siteConfig()
+const { siteBase } = site
 
 async function gameFolder(root: string, name: string, fragments: Record<string, string>, css: string[] = []) {
     const dir = path.join(root, name)
@@ -52,7 +55,7 @@ describe("buildSheet", () => {
             "symbols.json": JSON.stringify({ version: 1, library: "test-symbols", symbols: [{ id: "spark", label: "Spark", shortcodes: ["spark"], src: "assets/spark.svg" }] }),
             "assets/spark.svg": '<svg width="12" height="12"><path d="M0 0h12v12z"/></svg>',
         })
-        const html = await buildSheet((await discoverSheets(root))[0]!, root)
+        const html = await buildSheet((await discoverSheets(root))[0]!, site, root)
         expect(html).toContain('<svg')
         expect(html).toContain('aria-label="Spark"')
         const config = JSON.parse(/<script type="application\/mmr\+json">(.*?)<\/script>/s.exec(html)![1]!)
@@ -66,15 +69,45 @@ describe("buildSheet", () => {
         await gameFolder(root, "Game", { "001 a.html": '<img src="assets/images/frame.webp">' }, ["game.css"])
         const [sheet] = await discoverSheets(root)
 
-        const html = await buildSheet(sheet, root)
+        const html = await buildSheet(sheet, site, root)
         expect(html).toContain(`src="${siteBase}samples/docs/rpg/Game/assets/images/frame.webp"`)
         expect(html).toContain(`href="${siteBase}samples/docs/rpg/Game/assets/css/game.css"`)
         expect(html).toContain('<html lang="sv">')
     })
 
+    test("builds against the site and pin it is given, rather than the process's", async () => {
+        const root = await tempFolder("sheets-")
+        await gameFolder(root, "Game", { "001 a.html": "<p></p>" })
+        const given = { siteBase: "https://example.org/site/", sitePin: "https://cdn.jsdelivr.net/gh/o/r@0123456789012345678901234567890123456789/" }
+
+        const html = await buildSheet((await discoverSheets(root))[0]!, given, root)
+        expect(html).toContain('src="https://example.org/site/lib/mmr.documents.js"')
+        expect(html).toContain(`"pin":${JSON.stringify({ from: given.siteBase, to: given.sitePin })}`)
+    })
+
+    test("keeps the symbol library the Eon sheets embed within its budget", async () => {
+        const eon = (await discoverSheets()).find(sheet => sheet.dir === "Eon-III")!
+        const config = /<script type="application\/mmr\+json">(.*?)<\/script>/s.exec(await buildSheet(eon, site))![1]!
+        expect(config.length).toBeLessThan(400_000)
+    }, 30_000)
+
+    test("preloads the formula engine's wasm and the chunk that fetches it, from lib/", async () => {
+        const lib = path.join(repoRoot, "lib")
+        const wasm = (await fs.readdir(lib)).find(file => file.startsWith("formula_wasm_bg") && file.endsWith(".wasm"))!
+        const preloads = await libPreloads()
+        const fetching = await Promise.all(preloads.filter(file => file.endsWith(".js")).map(async file => (await fs.readFile(path.join(lib, file), "utf8")).includes(wasm) ? file : []))
+        const [chunk] = fetching.flat()
+
+        expect(preloads).toContain(wasm)
+        expect(chunk).toBeDefined()
+        const html = await buildSheet((await discoverSheets())[0]!, site)
+        expect(html).toContain(`<link rel="preload" href="${siteBase}lib/${wasm}" as="fetch" type="application/wasm" crossorigin>`)
+        expect(html).toContain(`<link rel="modulepreload" href="${siteBase}lib/${chunk}">`)
+    }, 30_000)
+
     test("links only files that exist from each built sheet's shell", async () => {
         for (const sheet of await discoverSheets()) {
-            const html = await buildSheet(sheet)
+            const html = await buildSheet(sheet, site)
             expect(await checkAssets([{ file: sheet.dir, base: path.join(root, sheet.dir), urls: markupUrls(html) }], [], { siteBase, repoRoot })).toEqual([])
         }
     }, 30_000)
@@ -82,7 +115,7 @@ describe("buildSheet", () => {
 
 describe("buildUpgradePage", () => {
     test("links only files that exist", async () => {
-        const source = { file: "samples/upgrade.html", base: path.dirname(upgradePagePath), urls: markupUrls(buildUpgradePage()) }
+        const source = { file: "samples/upgrade.html", base: path.dirname(upgradePagePath), urls: markupUrls(buildUpgradePage(site)) }
         expect(await checkAssets([source], [], { siteBase, repoRoot })).toEqual([])
     })
 })

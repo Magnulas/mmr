@@ -1,7 +1,0 @@
-<div draggable="true" class="flex-row"><label>Stridsvana</label><input id="Stridsvana" type="number" value="0" /></div>
-
-<div draggable="true" class="flex-row"><label>VINIT</label><input id="VINIT" type="number" data-fx-sel-value="#RÖR, #Stridsvana" data-fx-expr-value="Int(Sum(RÖR.value)/4 + Sum(Stridsvana.value)/2)"/></div>
-
-<div draggable="true" class="flex-row"><label>Insikt</label><input type="number" data-fx-sel-value="#PSY, #SYN, #Stridsvana" data-fx-expr-value="Int(Sum([PSY.value, SYN.value])/10 + Sum(Stridsvana.value)/2)"/></div>
-
-<div draggable="true" class="flex-row"><label>Chockvärde</label><input type="number" data-fx-sel-value=":is(#STY, #TÅL, #VIL) -> values" data-fx-expr-value="Int(Sum(values.value) / 3)"/></div>

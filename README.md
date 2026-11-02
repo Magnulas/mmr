@@ -34,7 +34,8 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 | Path | What it is |
 |---|---|
 | `samples/docs/rpg/<game>/html/*.html` | The fragments a sheet is built from, one grid cell per file, in file name order |
-| `samples/docs/rpg/<game>/sheet.json` | The sheet's `lang`, static `title` and `description` |
+| `samples/docs/rpg/<game>/sheet.json` | The sheet's `lang`, static `title` and `description`, and optionally its `symbolManifest` (see [the symbol libraries](docs/README.md#character-sheet-symbol-libraries)) |
+| `samples/docs/rpg/assets/` | Images shared between games, such as the Eon aspects' drawings and their `symbols.json` |
 | `samples/docs/rpg/<game>/assets/` | The game's stylesheets, images and fonts |
 | `samples/docs/rpg/<game>/character-sheet.html` | The built sheet, committed because GitHub Pages serves the repo as it is |
 | `samples/assets/css/` | `rpg.css`, `fonts.css` and `print.css`, shared by every sheet, and the copy of `mmr.default.css`. `rpg.css` declares the cascade layers, `mmr-default, rpg-base, rpg-components, game-theme, game-sheet`, so a game overrides the shared rules by layer rather than specificity or `!important` |
@@ -42,7 +43,7 @@ npm run test:sheets  # the built sheets in Chromium and Firefox, through Playwri
 | `samples/components/` | Demo pages of single components |
 | `samples/upgrade.html` | The upgrade page, built from `src/samples/upgrade/`: a saved sheet moved to the release `SITE_PIN` names, with fresh sharing rooms. Its script is `lib/upgrade.bundle.js` |
 | `lib/` | The bundles built from the submodule, committed for the same reason as the sheets |
-| `md/` | The site's open review items (the numbered review files), the new-features plan and the owner's plans and questions |
+| `<N>-*.md`, `CONSOLIDATION.md` and their `*-OVERVIEW.dot` | The open review items: the site's, one numbered file per kind, and those between the packages of the site and the submodule, each with the order to resolve them in. `QUESTIONS-FOR-OWNER.md` holds the owner's open questions |
 | `pack/` | The build (`build-lib.ts`, `build.ts`, `sheets.ts`), the checks (`validate.ts`, each one in `checks.ts`) and the dev server (`dev.ts`, its request handling in `dev-server.ts`) |
 
 ## Writing fragments
@@ -63,7 +64,7 @@ The language itself is described in [mmr/packages/data-formula/docs/LANGUAGE.md]
 
 ## What the site takes from @mmr/document
 
-Every path into the submodule is in `pack/mmr-paths.js`.
+Every path the build reads from the submodule is in `pack/mmr-paths.js`, except three: `pack/build-lib.ts` imports the submodule's lib build, `tsconfig.json` extends `mmr/tsconfig.base.json` and includes the web components' `globals.d.ts`, and the sheet shell and the upgrade under `src/`, browser code that cannot import node's `path`, take `componentsFile` and `loaderFile` from `build/lib-entries.js` directly.
 
 | The site needs | Taken from |
 |---|---|
@@ -71,7 +72,8 @@ Every path into the submodule is in `pack/mmr-paths.js`.
 | The bundles the loader fetches on demand (`lib/<name>.bundle.js`) | `entries` of kind `hook`, the submodule's `build/lib-entries.js` (re-exported by `pack/mmr-paths.js`) |
 | The editor windows' scripts (formula and SVG) | the entries of kind `window` |
 | The e-book's script (`lib/mmr.book.js`) | the entry of kind `book` |
-| The loader every sheet runs (`lib/mmr.documents.js`) | the entry of kind `loader`, `src/mmr.document.ts` |
+| The loader every sheet runs (`lib/mmr.documents.js`) | the entry of kind `loader`, `src/mmr.document.ts`; its file name and the components' (`lib/mmr.bundle.js`) are `loaderFile` and `componentsFile` |
+| The type of the sheet's config script (`application/mmr+json`) | `CONFIG_SCRIPT_TYPE` of `@mmr/document/config` |
 | The code the scripts share, the formula engine and its wasm among it | hash-named chunks beside them; one script references the wasm, which `npm run validate` checks |
 | The components' stylesheets | `defaultStyleSheets`, the `css/default.css` of each package that owns some, joined into `samples/assets/css/mmr.default.css` |
 | The elements the sheets use | `mmr-dynamic-grid`, `mmr-resize-handle`, `mmr-table`, `mmr-block`, `mmr-state-counter`, `mmr-embed`, `mmr-svg-canvas` |

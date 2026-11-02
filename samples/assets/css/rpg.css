@@ -12,7 +12,7 @@ stays outside them, and so above them all*/
         --rpg-control-icon-size: 16px;
         --rpg-field-line-height: 24px;
         --rpg-field-line-color: rgba(85, 85, 85, 0.35);
-        --rpg-field-rows: 2;
+        --rpg-field-rows: 1;
         --rpg-icon-unlocked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.5-2'/%3E%3C/svg%3E");
         --rpg-icon-locked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
         --rpg-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2'/%3E%3Cpath d='M5 15V6a2 2 0 0 1 2-2h8'/%3E%3C/svg%3E");
@@ -40,6 +40,10 @@ stays outside them, and so above them all*/
     td {
         text-wrap: nowrap;
         vertical-align: top;
+    }
+
+    .flex-form * {
+        align-self: start;
     }
 
     mmr-textarea,

@@ -63,6 +63,22 @@ describe("characterSheetDocument", () => {
         expect(scripts).toEqual(["https://example.org/site/lib/mmr.bundle.js", "https://example.org/site/lib/mmr.documents.js"])
     })
 
+    test("puts the module scripts before the config, so their download does not wait for its bytes", () => {
+        const order = Array.from(parse(characterSheetDocument(options)).head.querySelectorAll("script"), script => script.getAttribute("src") ?? script.type)
+        expect(order).toEqual(["https://example.org/site/lib/mmr.bundle.js", "https://example.org/site/lib/mmr.documents.js", "application/mmr+json"])
+    })
+
+    test("preloads the lib root's chunks as modules and its wasm as the engine fetches it, before the config", () => {
+        const head = parse(characterSheetDocument({ ...options, preloads: ["trigger-abc.js", "formula_wasm_bg-abc.wasm"] })).head
+        const links = Array.from(head.querySelectorAll<HTMLLinkElement>('link[rel="modulepreload"], link[rel="preload"]'), link => [link.rel, link.getAttribute("href"), link.getAttribute("as"), link.getAttribute("crossorigin")])
+
+        expect(links).toEqual([
+            ["modulepreload", "https://example.org/site/lib/trigger-abc.js", null, null],
+            ["preload", "https://example.org/site/lib/formula_wasm_bg-abc.wasm", "fetch", ""],
+        ])
+        expect(head.querySelector('link[rel="preload"] ~ script[type="application/mmr+json"]')).not.toBeNull()
+    })
+
     test("declares the sheet as the one shared element, the schema it is built at, and the pin when given one", () => {
         const pin = { from: "https://example.org/site/", to: "https://cdn.example/site@v1.0.0/" }
         const configOf = (html: string) => JSON.parse(parse(html).head.querySelector('script[type="application/mmr+json"]')!.textContent!)

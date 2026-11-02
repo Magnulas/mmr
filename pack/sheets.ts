@@ -9,19 +9,17 @@ import { execFileSync } from 'child_process'
 //@ts-ignore
 import { JSDOM } from 'jsdom'
 
-import { characterSheetDocument } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
+import { characterSheetDocument, type CharacterSheetDocumentOptions } from '@mmr/site/src/samples/docs/rpg/character-sheet-document'
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
 import { defaultStyleSheets, mmrDir } from './mmr-paths.js'
 import { buildSymbolLibrary, renderSheetSymbols } from '#pack/symbols'
 
-/*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with, and the NodeFilter the symbols walk them with.*/
+/*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with, and the NodeFilter the symbols walk them with: the module's only side effect*/
 const { window } = new JSDOM()
 globalThis.DOMParser = window.DOMParser
 globalThis.NodeFilter = window.NodeFilter
 
-/*Where the site is published. A sheet is saved and opened anywhere, so it carries absolute URLs back to it.*/
-export const siteBase = process.env.SITE_BASE ?? "https://magnulas.github.io/mmr/"
 export const samplesPath = 'samples/docs/rpg/'
 export const repoRoot = path.join(import.meta.dirname, '..')
 
@@ -36,21 +34,35 @@ export function jsDelivrRelease(siteBase: string, commit: string): string | null
     return owner == null ? null : `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${commit}/`
 }
 
+function git(dir: string, args: string[], { quiet = false } = {}): string {
+    return execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', ...(quiet ? { stdio: ['ignore', 'pipe', 'ignore'] } : {}) }).trim()
+}
+
 /**
  * The release the latest tag reachable from HEAD names, pinned by its full commit hash rather than the tag, which
  * can be moved (see the README); null before the first release is tagged
  */
-function taggedRelease(): string | null {
-    const git = (...args: string[]) => execFileSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+function taggedRelease(siteBase: string): string | null {
     try {
-        return jsDelivrRelease(siteBase, git('rev-list', '-n', '1', git('describe', '--tags', '--abbrev=0')))
+        return jsDelivrRelease(siteBase, git(repoRoot, ['rev-list', '-n', '1', git(repoRoot, ['describe', '--tags', '--abbrev=0'], { quiet: true })], { quiet: true }))
     } catch {
         return null
     }
 }
 
-/*A release to pin saved copies to, see characterSheetDocument's pin: the base URL every siteBase URL of a saved copy is rewritten to. SITE_PIN names one by hand*/
-export const sitePin = process.env.SITE_PIN ?? taggedRelease() ?? undefined
+export interface SiteConfig {
+    /**Where the site is published. A sheet is saved and opened anywhere, so it carries absolute URLs back to it*/
+    readonly siteBase: string
+    /**A release to pin saved copies to, see characterSheetDocument's pin: the base URL every siteBase URL of a saved copy is rewritten to*/
+    readonly sitePin?: string
+}
+
+/**The published site, or the one `SITE_BASE` names; pinned to `SITE_PIN`, else to the latest tagged release*/
+export function siteConfig(env: NodeJS.ProcessEnv = process.env): SiteConfig {
+    const siteBase = env.SITE_BASE ?? "https://magnulas.github.io/mmr/"
+    return { siteBase, sitePin: env.SITE_PIN ?? taggedRelease(siteBase) ?? undefined }
+}
+
 export const root = path.join(repoRoot, samplesPath)
 
 export interface Sheet {
@@ -79,12 +91,38 @@ export async function fileNames(dirPath: string, extension: string): Promise<str
     return entries.filter(e => e.isFile() && e.name.endsWith(extension)).map(e => e.name).sort()
 }
 
+/**A game's sheet.json, its symbol manifest's path resolved against the game's folder*/
+export async function readSheetConfig(dirPath: string): Promise<{ metadata: Pick<CharacterSheetDocumentOptions, 'lang' | 'title' | 'description'> & { styleSheets?: string[] }, symbolManifest?: string }> {
+    const { symbolManifest, ...metadata } = JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8'))
+    return { metadata, symbolManifest: symbolManifest == null ? undefined : path.resolve(dirPath, symbolManifest) }
+}
+
+export const libDir = path.join(repoRoot, 'lib')
+
+/**
+ * The files in `dir` the sheet's two scripts load only after others: every chunk they import statically, however
+ * deep, and the wasm a chunk of those fetches, see characterSheetDocument's preloads
+ */
+export async function libPreloads(dir = libDir): Promise<string[]> {
+    const chunks = new Set<string>()
+    const wasm = new Set<string>()
+    const visit = async (file: string) => {
+        const code = await fs.readFile(path.join(dir, file), 'utf8')
+        for (const found of code.match(/[\w-]+\.wasm/g) ?? []) wasm.add(found)
+        const imported = Array.from(code.matchAll(/\b(?:from|import)\s*["'`]\.\/([^"'`]+\.js)["'`]/g), ([, chunk]) => chunk!).filter(chunk => !chunks.has(chunk))
+        imported.forEach(chunk => chunks.add(chunk))
+        await Promise.all(imported.map(visit))
+    }
+    await Promise.all(['mmr.bundle.js', 'mmr.documents.js'].map(visit))
+    return [...[...chunks].sort(), ...wasm]
+}
+
 /**The character-sheet.html of a game*/
-export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, samplesRoot = root): Promise<string> {
+export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, { siteBase, sitePin }: SiteConfig, samplesRoot = root): Promise<string> {
     const dirPath = path.join(samplesRoot, dir)
     const sheetUrl = `${siteBase}${samplesPath}${dir}/`
-    const { symbolManifest, styleSheets = [], ...metadata } = JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8'))
-    const symbols = symbolManifest == null ? undefined : await buildSymbolLibrary(path.resolve(dirPath, symbolManifest))
+    const { metadata: { styleSheets = [], ...metadata }, symbolManifest } = await readSheetConfig(dirPath)
+    const symbols = symbolManifest == null ? undefined : await buildSymbolLibrary(symbolManifest)
 
     const content = characterSheetContent(await Promise.all(htmlFileNames.map(async name => ({
         name,
@@ -102,13 +140,14 @@ export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, sa
         ],
         content: symbols == null ? content : renderSheetSymbols(content, symbols),
         pin: sitePin == null ? undefined : { from: siteBase, to: sitePin },
+        preloads: await libPreloads(),
     })
 }
 
-export const upgradePagePath = path.join(import.meta.dirname, '../samples/upgrade.html')
+export const upgradePagePath = path.join(repoRoot, 'samples/upgrade.html')
 
 /**samples/upgrade.html, which moves saved sheets to the release sitePin names*/
-export function buildUpgradePage(): string {
+export function buildUpgradePage({ siteBase, sitePin }: SiteConfig): string {
     return upgradeDocument(sitePin == null ? null : { siteBase, release: sitePin })
 }
 
@@ -125,6 +164,6 @@ export async function defaultStyleSheetCopy(): Promise<string> {
 export const libBuildPath = path.join(repoRoot, 'lib/build.json')
 
 export function submoduleState(): { readonly commit: string, readonly clean: boolean } {
-    const git = (...args: string[]) => execFileSync('git', ['-C', path.join(repoRoot, mmrDir), ...args], { encoding: 'utf8' }).trim()
-    return { commit: git('rev-parse', 'HEAD'), clean: git('status', '--porcelain') === '' }
+    const mmr = path.join(repoRoot, mmrDir)
+    return { commit: git(mmr, ['rev-parse', 'HEAD']), clean: git(mmr, ['status', '--porcelain']) === '' }
 }

@@ -293,6 +293,31 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await page.close()
     })
 
+    test("the upgrade page downloads nothing for a sheet already on its release, and says so of a file it cannot read", async () => {
+        const page = await browser.newPage({ acceptDownloads: true })
+        await page.route(`${origin}samples/upgrade-test.html`, route => route.fulfill({ contentType: "text/html", body: upgradeDocument(upgradeRelease) }))
+        await page.goto(`${origin}samples/upgrade-test.html`)
+        const downloads: unknown[] = []
+        page.on("download", download => downloads.push(download))
+        const latest = (await fs.readFile(path.join(repoRoot, "samples/docs/rpg/Eon-V/character-sheet.html"), "utf8"))
+            .replaceAll(upgradeRelease.siteBase, upgradeRelease.release)
+
+        await page.setInputFiles("#sheet", { name: "latest.html", mimeType: "text/html", buffer: Buffer.from(latest) })
+        await expect.poll(() => page.textContent("#status")).toBe("latest.html is already on the latest release.")
+
+        //A file the browser fails to read, as one deleted or locked after it was chosen
+        await page.evaluate(() => {
+            const file = new File([""], "unreadable.html", { type: "text/html" })
+            Blob.prototype.text = () => Promise.reject(new DOMException("The file could not be read.", "NotReadableError"))
+            const transfer = new DataTransfer()
+            transfer.items.add(file)
+            document.dispatchEvent(new DragEvent("drop", { dataTransfer: transfer, cancelable: true }))
+        })
+        await expect.poll(() => page.textContent("#status")).toBe("unreadable.html could not be read.")
+        expect(downloads).toEqual([])
+        await page.close()
+    })
+
     test("Eon III dice fields add the Grundskada and carry flat points over into dice", async () => {
         const { page } = await open("Eon-III")
         await page.evaluate(() => document.querySelectorAll("details").forEach(details => (details as HTMLDetailsElement).open = true))

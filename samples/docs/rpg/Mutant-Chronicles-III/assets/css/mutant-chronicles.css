@@ -446,15 +446,9 @@
     }
 
     /*The damage bonuses are printed as a pair of plaques: the bonus named on a banner, its dice in the panel below*/
+    
     .damage-bonus {
         display: flex;
-        gap: 4px;
-        padding: 4px;
-    }
-
-    .damage-bonus>div {
-        flex: 1;
-        background-color: var(--panel-color);
     }
 
     .damage-bonus h3 {
@@ -470,7 +464,7 @@
         letter-spacing: 0.12em;
     }
 
-    .damage-bonus>div>div {
+    .damage-bonus div {
         display: flex;
         align-items: center;
         justify-content: center;

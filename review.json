@@ -10,7 +10,11 @@
     "@mmr/dom-undo-history",
     "@mmr/dom-shared-page",
     "@mmr/svg-canvas",
+    "@mmr/story-tools",
+    "@mmr/text-editor",
+    "@mmr/text-symbols",
     "@mmr/web-components-common",
+    "@mmr/web-components-handles",
     "@mmr/web-components-input",
     "@mmr/web-components-layout",
     "@mmr/web-components-menu"

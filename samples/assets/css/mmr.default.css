@@ -98,10 +98,20 @@ mmr-resize-handle:has(> mmr-resize-handle:last-child)::part(top) {
     display: none;
 }
 
-mmr-dynamic-grid>mmr-resize-handle {
+/*Room for the handles a cell's resize handle shows, on their sides only: every side when it names no edge*/
+mmr-dynamic-grid>mmr-resize-handle:is([left], :not([left], [right], [top], [bottom])) {
     padding-left: var(--mmr-handle-size);
+}
+
+mmr-dynamic-grid>mmr-resize-handle:is([right], :not([left], [right], [top], [bottom])) {
     padding-right: var(--mmr-handle-size);
+}
+
+mmr-dynamic-grid>mmr-resize-handle:is([top], :not([left], [right], [top], [bottom])) {
     padding-top: var(--mmr-handle-size);
+}
+
+mmr-dynamic-grid>mmr-resize-handle:is([bottom], :not([left], [right], [top], [bottom])) {
     padding-bottom: var(--mmr-handle-size);
 }
 

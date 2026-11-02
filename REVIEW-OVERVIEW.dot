@@ -62,24 +62,7 @@ digraph ReviewOverview {
 
   subgraph cluster_independent {
     label="Independent items (any order)"; style="dashed"; color="#999999"; fontname="Helvetica";
-    "SITE-R22" [label="SITE-R22\nvalidate.ts parses sheet.json and the symbol manifest a second time, apart from buildSheet and buildSymbolLibrary\n2-CODE-REFACTOR.md:5", fillcolor="#d8e8c4"];
-    "SITE-R23" [label="SITE-R23\nTwo near-identical git command helpers in pack/sheets.ts\n2-CODE-REFACTOR.md:13", fillcolor="#d8e8c4"];
-    "SITE-R24" [label="SITE-R24\nvalidate.ts registers a stylesheet's production-origin check and URL source by hand in two loops\n2-CODE-REFACTOR.md:21", fillcolor="#d8e8c4"];
-    "SITE-R25" [label="SITE-R25\nThe built sheet's href/src walk is written twice, in the build and in the pin check\n2-CODE-REFACTOR.md:29", fillcolor="#d8e8c4"];
-    "SITE-R26" [label="SITE-R26\ndev.ts and sheets.ts work out the repository root again rather than using the exported repoRoot\n2-CODE-REFACTOR.md:37", fillcolor="#d8e8c4"];
-    "SITE-T19" [label="SITE-T19\ncheckWasmReferences is untested for no referencing script and for the e-book's exempted script\n4-TEST-COVERAGE.md:15", fillcolor="#e3d4f0"];
-    "SITE-T20" [label="SITE-T20\nbuildSymbolLibrary's SVG cleanup and its error paths have no direct test\n4-TEST-COVERAGE.md:23", fillcolor="#e3d4f0"];
-    "SITE-T21" [label="SITE-T21\nmarkupUrls and cssUrls are untested, and markupUrls skips single-quoted and unquoted URLs\n4-TEST-COVERAGE.md:31", fillcolor="#e3d4f0"];
-    "SITE-T22" [label="SITE-T22\nThe upgrade page script's already-latest and unreadable-file branches are untested\n4-TEST-COVERAGE.md:39", fillcolor="#e3d4f0"];
-    "SITE-A3" [label="SITE-A3\npack/sheets.ts fixes the site base and pin from process.env and git when it is first imported, so every server and test has to set an environment variable before a dynamic import\n5-ARCHITECTURE-IMPROVEMENTS.md:5", fillcolor="#b9d3f2"];
-    "SITE-A4" [label="SITE-A4\nThe site imports @mmr/text-editor, @mmr/story-tools and @mmr/web-components-handles, but declares them neither in review.json nor in package.json\n5-ARCHITECTURE-IMPROVEMENTS.md:13", fillcolor="#b9d3f2"];
-    "SITE-A5" [label="SITE-A5\nThe root workspace list repeats the submodule's packages one by one, where the submodule itself globs packages/*\n5-ARCHITECTURE-IMPROVEMENTS.md:21", fillcolor="#b9d3f2"];
-    "SITE-A6" [label="SITE-A6\npack/dev.ts and the storybook middleware each build their own route that serves sheets, with their own CORS rules\n5-ARCHITECTURE-IMPROVEMENTS.md:29", fillcolor="#b9d3f2"];
-    "SITE-A7" [label="SITE-A7\nThe README's layout names an md/ folder that does not exist, and says every path into the submodule is in pack/mmr-paths.js, which several config files contradict\n5-ARCHITECTURE-IMPROVEMENTS.md:37", fillcolor="#b9d3f2"];
-    "SITE-O3" [label="SITE-O3\nThe Eon sheets inline a 775 KB symbol library of traced-bitmap SVGs, 87% of each sheet and 94% of its gzip transfer\n7-OPTIMIZATION.md:5", fillcolor="#c9ecea"];
-    "SITE-O4" [label="SITE-O4\nThe sheet head puts the 775 KB config script before the two module scripts, so their download waits for the config bytes\n7-OPTIMIZATION.md:13", fillcolor="#c9ecea"];
-    "SITE-O5" [label="SITE-O5\nThe formula wasm (746 KB) is requested only after three sequential module round trips; the sheet declares no preload\n7-OPTIMIZATION.md:21", fillcolor="#c9ecea"];
-    "SITE-O6" [label="SITE-O6\nEon V's frame.webp (418 KB) and Mutant Chronicles' body.webp (202 KB) are encoded at high quality with lossless-weight alpha\n7-OPTIMIZATION.md:29", fillcolor="#c9ecea"];
-    "SITE-N1" [label="SITE-N1\nmarkDerived decides which fields a formula computes from the expression attribute alone, with its own lookup of shared definitions\n8-NEW-FEATURES.md:5", fillcolor="#e6e6e6"];
+    "SITE-A8" [label="SITE-A8\nThe sheets' shared stylesheet bundles text-symbols' rule, which the inline style on every drawing makes inert\n5-ARCHITECTURE-IMPROVEMENTS.md:5", fillcolor="#b9d3f2"];
+    "SITE-A9" [label="SITE-A9\nThe CSP test reads PUBLIC_SIGNALING from the WebRTC transport entry, while the module it tests reads it from /constants\n5-ARCHITECTURE-IMPROVEMENTS.md:13", fillcolor="#b9d3f2"];
   }
 }

@@ -6,14 +6,12 @@ so it loads this working copy's stylesheets and bundles. lib/ is served from .ca
 `npm run build-dev` has written a bundle newer than lib/'s, so running that alongside serves the library's source;
 SITE_DEV_LIB=0 serves lib/ alone, as the sheets suite does.
 */
-import path from 'path'
+import { createDevServer } from './dev-server'
+import { repoRoot, siteConfig } from './sheets'
 
 const port = Number(process.env.PORT ?? 8080)
 const origin = `http://localhost:${port}/`
-//Read by pack/sheets.ts when it is first imported
-process.env.SITE_BASE = origin
-const { createDevServer } = await import('./dev-server')
 
 const devBundles = process.env.SITE_DEV_LIB !== '0'
-createDevServer({ repoRoot: path.join(import.meta.dirname, '..'), devBundles })
+createDevServer({ repoRoot, devBundles, config: siteConfig({ ...process.env, SITE_BASE: origin }) })
     .listen(port, '127.0.0.1', () => console.log(`Serving the site at ${origin}${devBundles ? ', lib/ from .cache/lib-dev where a bundle there is newer' : ''}`))

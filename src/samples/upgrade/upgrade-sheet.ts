@@ -9,7 +9,9 @@
  * byte, which is why this works on the text rather than on a parsed document.
  */
 import { freshRooms, inStartTags, startTags } from '@mmr/document/features/sharing/fresh-rooms'
-import { escapeAttribute } from '@mmr/common/markup'
+import { escapeAttribute, escapeRegExp } from '@mmr/common/markup'
+import { CONFIG_SCRIPT_TYPE } from '@mmr/document/config'
+import { componentsFile, loaderFile } from '@mmr/document/build/lib-entries.js'
 import { sheetPolicy } from '@mmr/site/src/samples/content-security-policy'
 
 export interface Release {
@@ -22,23 +24,24 @@ export interface Release {
 export class NotASheetError extends Error {}
 
 export function upgradeSheet(html: string, { siteBase, release }: Release): string {
-    const from = /<script\b[^>]*\ssrc="([^"]*)lib\/mmr\.bundle\.js"/.exec(html)?.[1]
+    const from = COMPONENTS.exec(html)?.[1]
     if (from === release) return html
     //A release's base differs from the latest one's only in its tag
     const releases = release.slice(0, release.lastIndexOf('@') + 1)
     if (from == null || (from !== siteBase && !(releases !== '' && from.startsWith(releases))))
         throw new NotASheetError("This file is not a character sheet saved from this site, so there is nothing to upgrade.")
     //Every sheet since the loader came loads it as a module; an older one carries its hooks inline, which no release runs
-    const loader = startTags(html).find(tag => tag.startsWith('<script') && tag.includes(` src="${from}lib/mmr.documents.js"`))
+    const loader = startTags(html).find(tag => tag.startsWith('<script') && tag.includes(` src="${from}lib/${loaderFile}"`))
     if (loader == null || !/\stype="module"/.test(loader)) throw new NotASheetError("This sheet was saved with a version too old to upgrade.")
 
-    const url = new RegExp(`(\\s(?:href|src)=")${escape(from)}`, 'g')
+    const url = new RegExp(`(\\s(?:href|src)=")${escapeRegExp(from)}`, 'g')
     const moved = withPin(inStartTags(html, tag => isPolicy(tag) ? tag.replaceAll(from, release) : tag.replace(url, `$1${release}`)), siteBase, release)
     return freshRooms(startTags(html).some(isPolicy) ? moved : moved.replace('<meta charset="utf-8">', meta => `${meta}\n    ${policyMeta(release)}`))
 }
 
+const COMPONENTS = new RegExp(`<script\\b[^>]*\\ssrc="([^"]*)lib/${escapeRegExp(componentsFile)}"`)
 const PIN = /("pin":\{"from":"[^"]*","to":")[^"]*"/
-const CONFIG = /(<script type="application\/mmr\+json">)([^<]*)/
+const CONFIG = new RegExp(`(<script type="${escapeRegExp(CONFIG_SCRIPT_TYPE)}">)([^<]*)`)
 
 /**
  * The copy's declared pin moved to `release`, or one declared where the copy has none: a sheet saved from the site
@@ -57,7 +60,3 @@ const isPolicy = (tag: string) => tag.startsWith('<meta') && tag.includes(' http
 
 const policyMeta = (release: string) =>
     `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(sheetPolicy({ libRoots: [`${release}lib/`], samplesRoots: [`${release}samples/`] }))}">`
-
-function escape(text: string): string {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-}

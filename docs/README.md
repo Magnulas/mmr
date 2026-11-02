@@ -1,40 +1,5 @@
 # mmr.github.io: public interface
 
-## Character-sheet symbol libraries
-
-A game's `sheet.json` may declare `"symbolManifest": "symbols.json"`. The manifest has `version: 1`, a stable
-`library` ID, and a `symbols` array. Each symbol has `id`, `label`, `shortcodes` (without colons), and `src`, the SVG
-path relative to the manifest. For example:
-
-```json
-{
-    "version": 1,
-    "library": "my-symbols",
-    "symbols": [{ "id": "spark", "label": "Spark", "shortcodes": ["spark"], "src": "assets/spark.svg" }]
-}
-```
-
-`pack/symbols.ts` reads source assets, removes authoring metadata, normalizes namespaces, and validates drawings
-using `@mmr/text-editor/symbols`. The builder embeds SVG strings in the document's `application/mmr+json` config;
-saved files need no manifest fetch. Static `span[data-mmr-symbol]` placeholders in fragments are rendered through
-the same symbol renderer. `characterSheetDocument` accepts the runtime library as its optional `symbols` option.
-
-Eon III explicitly references `../Eon-V/symbols.json`; both documents carry their own copy of all 24 aspects.
-Mutant Chronicles declares only `dark-symmetry-die`, typed as `:ds:`. Its WOFF2 continues to supply ordinary lettering.
-The extracted U+0101 glyph and the migration's embedded copy can be regenerated with:
-
-```sh
-uv run --with fonttools==4.67.0 --with brotli==1.2.1 python pack/extract-mutant-symbol.py
-```
-
-The extraction uses outline bounds as well as font ascent/descent to preserve the full die. Old Mutant Chronicles
-files migrate only explicitly labelled legacy `ā` icon spans when their stylesheet identifies the game; ordinary
-text and formula spans remain. Keep the game's and Helmgast's asset attribution with redistributed drawings.
-
-Shortcodes convert in the F2 ProseMirror window. Direct typing on the sheet remains plain text. See the
-[text-editor contract](../mmr/packages/text-editor/README.md#document-specific-symbols) for copy/paste, fallback,
-validation, and editing behavior.
-
 The site has no published package API. Its public interface is the small set of functions in `src/samples/` that
 `pack/` calls to build the character sheets and the upgrade page, plus the browser script of the upgrade page.
 
@@ -46,10 +11,12 @@ Source files of the public interface:
 - [upgrade-document.ts](../src/samples/upgrade/upgrade-document.ts)
 - [upgrade-page.ts](../src/samples/upgrade/upgrade-page.ts)
 - [content-security-policy.ts](../src/samples/content-security-policy.ts)
+- [pack/symbols.ts](../pack/symbols.ts), the symbol libraries the sheets embed
 - [pack/sheets.ts](../pack/sheets.ts), the build that ties them together
 
 The samples escape their text, attributes and JSON blocks with `escapeText`, `escapeAttribute` and `scriptJson` of
-`@mmr/common/markup` ([common's docs](../mmr/packages/common/docs/README.md)).
+`@mmr/common/markup` ([common's docs](../mmr/packages/common/docs/README.md)). The sheet's title formula quotes the title with
+`formatValue` of `@mmr/data-formula/formula-sink`.
 
 ## Architecture
 
@@ -64,6 +31,8 @@ flowchart LR
     content --> doc["characterSheetDocument"]
     json --> doc
     css --> doc
+    json -->|symbolManifest| syms["buildSymbolLibrary"]
+    syms --> doc
     esc["@mmr/common/markup"] --> doc
     doc --> sheet["character-sheet.html"]
     sheet -->|loads| lib["lib/*.bundle.js (from the mmr submodule)"]
@@ -86,8 +55,9 @@ flowchart LR
 
 Turns a game's fragment files into the markup for the inside of `<mmr-dynamic-grid id="character-sheet">`. Each file
 is one grid cell: every root element gets the slot name `slot<N>` of the file's position. Fields are given accessible
-names (`aria-labelledby`) from the labels and headings beside them, fields a formula fills in get the `rpg-derived`
-class, and with `baseUrl` relative `href`/`src` are made absolute. Throws if a file holds no elements.
+names (`aria-labelledby`) from the labels and headings beside them, fields a formula fills in (a selector and a
+non-empty expression, their own or a shared `<template>`'s in any of the files) get the `rpg-derived` class, and with
+`baseUrl` relative `href`/`src` are made absolute. Throws if a file holds no elements.
 
 ```ts
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
@@ -104,11 +74,18 @@ const content = characterSheetContent(
 
 Types: `CharacterSheetFragmentFile { name, html }`, `CharacterSheetContentOptions { baseUrl? }`.
 
+### `pinnableUrls(root)`
+
+Yields `{ element, name, url }` for every `href` and `src` under `root` but fragment links (`#...`): the URLs
+`baseUrl` makes absolute, and the ones `npm run validate` checks are under the site's base so a saved copy's pin
+rewrites them all.
+
 ### `characterSheetDocument(options)`
 
 Returns the whole html document of a sheet: head with the title (filled from the character's name by a formula),
-description, stylesheets, the `application/mmr+json` config, the sheet's Content-Security-Policy (`sheetPolicy`) and
-the `mmr.bundle.js` and `mmr.documents.js` module scripts. The config declares that sharing touches only the sheet's
+description, stylesheets, the sheet's Content-Security-Policy (`sheetPolicy`), the `mmr.bundle.js` and
+`mmr.documents.js` module scripts, the preloads and, last, the `application/mmr+json` config, so the browser finds the
+scripts before a large symbol library has arrived. The config declares that sharing touches only the sheet's
 grid, the pin when one is given, and the current schema, so a later release knows which migrations a saved copy needs.
 With a pin, the policy names both the site's roots and the pinned ones, so a saved copy keeps the same policy.
 
@@ -128,7 +105,56 @@ const html = characterSheetDocument({
 ```
 
 `pin` is optional: when given, a saved copy has every `href` and `src` under `from` rewritten to `to`.
+`preloads` is optional: files of `libRoot` the scripts load only after others, linked as `rel="modulepreload"`, or for a
+`.wasm` as `rel="preload" as="fetch" crossorigin`, matching the formula engine's own fetch. The build passes
+`libPreloads()` of `pack/sheets.ts`: every chunk the two scripts import statically, however deep, and the wasm.
 Type: `CharacterSheetDocumentOptions`.
+
+## Character-sheet symbol libraries
+
+A game's `sheet.json` may declare `"symbolManifest": "symbols.json"`. The manifest has `version: 1`, a stable
+`library` ID, and a `symbols` array. Each symbol has `id`, `label`, `shortcodes` (without colons), and `src`, the SVG
+path relative to the manifest. For example:
+
+```json
+{
+    "version": 1,
+    "library": "my-symbols",
+    "symbols": [{ "id": "spark", "label": "Spark", "shortcodes": ["spark"], "src": "assets/spark.svg" }]
+}
+```
+
+`buildSymbolLibrary(manifestFile)` of `pack/symbols.ts` reads the manifest (`readSymbolManifest(file)`) and each
+symbol's SVG, removes authoring metadata, normalizes namespaces, drops a traced drawing's specks (paths whose points
+span at most 2 square units, which draw nothing at text size) and joins each run of paths painted alike into one,
+then validates the library with `validateSymbolLibrary` of `@mmr/text-symbols`. `characterSheetDocument` embeds the
+`ValidSymbolLibrary` it returns as its optional `symbols` option, in the `application/mmr+json` config, so saved
+files need no manifest fetch. `renderSheetSymbols(markup, library?)` renders the static `span[data-mmr-symbol]`
+placeholders of the fragments through the same symbol renderer:
+
+```ts
+import { buildSymbolLibrary, renderSheetSymbols } from '#pack/symbols'
+
+const symbols = await buildSymbolLibrary('samples/docs/rpg/Mutant-Chronicles-III/symbols.json')
+const html = characterSheetDocument({ ...options, symbols, content: renderSheetSymbols(content, symbols) })
+```
+
+Eon III and Eon V share one manifest, `samples/docs/rpg/assets/images/helmgast/aspekter/symbols.json` (library
+`eon-aspects`); each document carries its own copy of all 24 aspects.
+Mutant Chronicles declares only `dark-symmetry-die`, typed as `:ds:`. Its WOFF2 continues to supply ordinary lettering.
+The extracted U+0101 glyph and the migration's embedded copy can be regenerated with:
+
+```sh
+uv run --with fonttools==4.67.0 --with brotli==1.2.1 python pack/extract-mutant-symbol.py
+```
+
+The extraction uses outline bounds as well as font ascent/descent to preserve the full die. Old Mutant Chronicles
+files migrate only explicitly labelled legacy `ā` icon spans when their stylesheet identifies the game; ordinary
+text and formula spans remain. Keep the game's and Helmgast's asset attribution with redistributed drawings.
+
+Shortcodes convert in the F2 ProseMirror window. Direct typing on the sheet remains plain text. See the
+[text-editor contract](../mmr/packages/text-editor/README.md#document-specific-symbols) for copy/paste, fallback,
+validation, and editing behavior.
 
 ## Upgrade
 
@@ -219,4 +245,8 @@ bundle does not take in the WebRTC transport. A test checks that the two agree.
 ## Build and checks
 
 The build (`npm run build`, `build-samples`, `validate`, `dev`) is in `pack/`; its usage is in the
-[README](../README.md). Formula syntax is in [LANGUAGE.md](../mmr/packages/data-formula/docs/LANGUAGE.md).
+[README](../README.md). `pack/sheets.ts` builds against the site it is given: `siteConfig(env?)` reads `SITE_BASE` and
+`SITE_PIN` (or the latest tagged release), and `buildSheet(sheet, config, samplesRoot?)` and
+`buildUpgradePage(config)` take that `SiteConfig { siteBase, sitePin? }`. `pack/dev.ts` and the storybook middleware
+serve a sheet the same way, at `/samples/docs/rpg/<game>/character-sheet.html` built against their own origin
+(`sheetResponse` and `sharedHeaders` of `pack/dev-server.ts`). Formula syntax is in [LANGUAGE.md](../mmr/packages/data-formula/docs/LANGUAGE.md).
