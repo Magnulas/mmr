@@ -45,7 +45,7 @@ describe("checkFormulas", () => {
 
     test("reports a selector without its expression", () => {
         const findings = checkFormulas("game", sheet('<input id="a"><input data-fx-sel-value="#a">'))
-        expect(messages(findings)).toEqual(['game: <input> has data-fx-sel-value but no data-fx-expr-value'])
+        expect(messages(findings)).toEqual(['game: <input> value: has data-fx-sel-value but no data-fx-expr-value, so the formula never runs'])
     })
 
     test("reports an id no element has", () => {
@@ -97,7 +97,7 @@ describe("checkFormulas", () => {
 
     test("reports a half pair the definition does not complete", () => {
         const findings = checkFormulas("game", sheet('<input id="a"><template id="shared" data-fx-sel-value="#a"></template><input data-fx-use="shared">'))
-        expect(messages(findings)).toEqual(['game: <input> has data-fx-sel-value but no data-fx-expr-value'])
+        expect(messages(findings)).toEqual(['game: <input> value: has data-fx-sel-value but no data-fx-expr-value, so the formula never runs'])
     })
 
     test("reports a reference that names no definition, and one that names several", () => {
