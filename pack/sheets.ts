@@ -13,6 +13,7 @@ import { characterSheetDocument, type CharacterSheetDocumentOptions } from '@mmr
 import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-sheet-content'
 import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
 import { openDocument } from '@mmr/site/src/samples/open/open-document'
+import { joinDocument } from '@mmr/site/src/samples/join/join-document'
 import { defaultStyleSheets, mmrDir } from './mmr-paths.js'
 import { buildSymbolLibrary, renderSheetSymbols } from '#pack/symbols'
 
@@ -141,6 +142,7 @@ export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, { 
         ],
         content: symbols == null ? content : renderSheetSymbols(content, symbols),
         pin: sitePin == null ? undefined : { from: siteBase, to: sitePin },
+        joinPage: `${siteBase}samples/join.html`,
         preloads: await libPreloads(),
     })
 }
@@ -157,6 +159,13 @@ export const openPagePath = path.join(repoRoot, 'samples/open.html')
 /**samples/open.html, which opens a saved sheet of `siteBase` or of a release of sitePin's repository in a sandboxed frame*/
 export function buildOpenPage({ siteBase, sitePin }: SiteConfig): string {
     return openDocument({ siteBase, release: sitePin ?? null })
+}
+
+export const joinPagePath = path.join(repoRoot, 'samples/join.html')
+
+/**samples/join.html, which asks a shared sheet's room for the sheet and frames it as the open page does*/
+export function buildJoinPage({ siteBase, sitePin }: SiteConfig): string {
+    return joinDocument({ siteBase, release: sitePin ?? null })
 }
 
 /**Where the site publishes its copy of the web components' stylesheets, beside rpg.css for the sheets to load*/

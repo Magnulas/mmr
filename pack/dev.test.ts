@@ -7,7 +7,8 @@ import fs from "fs/promises"
 import path from "path"
 import type { AddressInfo } from "net"
 import http, { type Server } from "http"
-import { createDevServer, forbidden } from "./dev-server"
+import { scriptJson } from "@mmr/common/markup"
+import { createDevServer, forbidden, pageResponse } from "./dev-server"
 import { tempFolder, writeFiles } from "./temp-files"
 
 let server: Server | undefined
@@ -69,5 +70,16 @@ describe("forbidden", () => {
         expect(forbidden(winRoot, path.win32.join(winRoot, "..\\other\\file"), path.win32)).toBe(true)
         expect(forbidden(winRoot, path.win32.join(winRoot, "samples\\index.html"), path.win32)).toBe(false)
         expect(forbidden("/repo", path.posix.join("/repo", "/"), path.posix)).toBe(false)
+    })
+})
+
+describe("pageResponse", () => {
+    test("builds the upgrade, open and join pages against the host they are asked from, and nothing for another page", async () => {
+        const config = { siteBase: "http://storybook.test/", sitePin: "https://cdn.test/gh/owner/repo@1/" }
+        for (const page of ["upgrade", "open", "join"]) {
+            const html = String((await pageResponse(`/samples/${page}.html`, config))!.body)
+            expect(html).toContain(scriptJson({ siteBase: config.siteBase, release: config.sitePin }))
+        }
+        expect(await pageResponse("/samples/index.html", config)).toBeUndefined()
     })
 })

@@ -79,12 +79,14 @@ describe("characterSheetDocument", () => {
         expect(head.querySelector('link[rel="preload"] ~ script[type="application/mmr+json"]')).not.toBeNull()
     })
 
-    test("declares the sheet as the one shared element, the schema it is built at, and the pin when given one", () => {
+    test("declares the sheet as the one shared element, the schema it is built at, and the pin and join page when given them", () => {
         const pin = { from: "https://example.org/site/", to: "https://cdn.example/site@v1.0.0/" }
         const configOf = (html: string) => JSON.parse(parse(html).head.querySelector('script[type="application/mmr+json"]')!.textContent!)
         const share = [{ root: "#character-sheet" }]
         expect(configOf(characterSheetDocument({ ...options, pin }))).toEqual({ share, pin, schema: CURRENT_SCHEMA })
         expect(configOf(characterSheetDocument(options))).toEqual({ share, schema: CURRENT_SCHEMA })
+        const joinPage = "https://example.org/site/samples/join.html"
+        expect(configOf(characterSheetDocument({ ...options, joinPage }))).toEqual({ share, joinPage, schema: CURRENT_SCHEMA })
     })
 
     test("declares a Content-Security-Policy before any script, running scripts from the lib root and the pin's", () => {

@@ -1,12 +1,12 @@
 /*
-The server of pack/dev.ts, and the sheet route and shared headers the storybook middleware mounts too, so a sheet is
-served the same way by both.
+The server of pack/dev.ts, and the page route and shared headers the storybook middleware mounts too, so a sheet and
+the upgrade, open and join pages are served the same way by both.
 */
 import http from 'http'
 import path from 'path'
 import fs from 'fs/promises'
 
-import { buildOpenPage, buildSheet, discoverSheets, samplesPath, type SiteConfig } from './sheets'
+import { buildJoinPage, buildOpenPage, buildSheet, buildUpgradePage, discoverSheets, samplesPath, type SiteConfig } from './sheets'
 
 const contentTypes: Record<string, string> = {
     '.html': 'text/html; charset=utf-8',
@@ -42,6 +42,19 @@ export async function sheetResponse(urlPath: string, config: SiteConfig): Promis
     }
 }
 
+/*Each names the site it is built for, in its policy or its embedded site, so the committed copy would refuse or misname this server*/
+const sitePages: Record<string, (config: SiteConfig) => string> = {
+    '/samples/upgrade.html': buildUpgradePage,
+    '/samples/open.html': buildOpenPage,
+    '/samples/join.html': buildJoinPage,
+}
+
+/**A sheet as `sheetResponse` builds it, or the upgrade, open or join page, built against `config`; undefined for any other path*/
+export async function pageResponse(urlPath: string, config: SiteConfig): Promise<Result | undefined> {
+    const page = sitePages[urlPath]
+    return page == null ? sheetResponse(urlPath, config) : { status: 200, type: contentTypes['.html'], body: page(config) }
+}
+
 /**
  * As GitHub Pages does for what a sheet saved and opened from disk loads from here, and no more: any page the
  * developer visits meanwhile could otherwise read the whole working tree
@@ -63,10 +76,8 @@ export function createDevServer({ repoRoot, devBundles, config }: { repoRoot: st
     const devLib = path.join(repoRoot, '.cache/lib-dev')
 
     async function respond(urlPath: string): Promise<Result> {
-        const sheet = await sheetResponse(urlPath, config)
-        if (sheet != null) return sheet
-        //Its policy names the site it is built for, so the committed copy would refuse this server's script
-        if (urlPath === '/samples/open.html') return { status: 200, type: contentTypes['.html'], body: buildOpenPage(config) }
+        const page = await pageResponse(urlPath, config)
+        if (page != null) return page
 
         let file = path.join(repoRoot, urlPath)
         if (forbidden(repoRoot, file)) return refused

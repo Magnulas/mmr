@@ -33,6 +33,8 @@ export interface CharacterSheetDocumentOptions {
      * under `from` rewritten to `to`, the release it keeps loading. The live page is not rewritten.
      */
     pin?: { from: string, to: string }
+    /** Declared to @mmr/document as its `joinPage` config: the site's join page, which the sharing key links to. */
+    joinPage?: string
     /**
      * Files of `libRoot` the scripts load only after others: the chunks they import, however deep, as modules, and a
      * `.wasm` as the fetch that instantiates it. Preloaded so their requests start with the scripts' own.
@@ -52,6 +54,7 @@ export function characterSheetDocument({
     styleSheets,
     content,
     pin,
+    joinPage,
     symbols,
     preloads = [],
 }: CharacterSheetDocumentOptions): string {
@@ -63,7 +66,7 @@ export function characterSheetDocument({
     scripts and preloads, so the browser finds their URLs before a large symbol library has arrived; module scripts run
     once the page is parsed, the config in it.
     */
-    const config = `\n    <script type="${CONFIG_SCRIPT_TYPE}">${scriptJson({ share, ...(pin == null ? {} : { pin }), schema: CURRENT_SCHEMA, ...(symbols == null ? {} : { symbols }) })}</script>`
+    const config = `\n    <script type="${CONFIG_SCRIPT_TYPE}">${scriptJson({ share, ...(pin == null ? {} : { pin }), ...(joinPage == null ? {} : { joinPage }), schema: CURRENT_SCHEMA, ...(symbols == null ? {} : { symbols }) })}</script>`
     /*The live page loads from the roots and a saved copy from the pin's, so the policy names both and a save leaves it as it is*/
     const pinned = (root: string) => pin == null || !root.startsWith(pin.from) ? [root] : [root, pin.to + root.slice(pin.from.length)]
     const csp = sheetPolicy({ libRoots: pinned(libRoot), samplesRoots: pinned(samplesRoot) })

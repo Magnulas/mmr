@@ -6,7 +6,7 @@
 import { describe, expect, test } from "vitest"
 import fs from "fs/promises"
 import path from "path"
-import { buildOpenPage, buildSheet, buildUpgradePage, discoverSheets, fileNames, jsDelivrRelease, libPreloads, repoRoot, root, openPagePath, siteConfig, upgradePagePath } from "./sheets"
+import { buildJoinPage, buildOpenPage, buildSheet, buildUpgradePage, discoverSheets, fileNames, joinPagePath, jsDelivrRelease, libPreloads, repoRoot, root, openPagePath, siteConfig, upgradePagePath } from "./sheets"
 import { checkAssets, markupUrls } from "./checks"
 import { tempFolder, writeFiles } from "./temp-files"
 
@@ -123,6 +123,13 @@ describe("buildUpgradePage", () => {
 describe("buildOpenPage", () => {
     test("links only files that exist", async () => {
         const source = { file: "samples/open.html", base: path.dirname(openPagePath), urls: markupUrls(buildOpenPage(site)) }
+        expect(await checkAssets([source], [], { siteBase, repoRoot })).toEqual([])
+    })
+})
+
+describe("buildJoinPage", () => {
+    test("links only files that exist", async () => {
+        const source = { file: "samples/join.html", base: path.dirname(joinPagePath), urls: markupUrls(buildJoinPage(site)) }
         expect(await checkAssets([source], [], { siteBase, repoRoot })).toEqual([])
     })
 })

@@ -18,12 +18,17 @@ export interface OpenSite {
  */
 const releasesRoot = (release: string | null) => release?.slice(0, release.lastIndexOf('/', release.lastIndexOf('@')) + 1) || null
 
-export function openDocument(site: OpenSite): string {
+/** The policy of a page framing the sheets of `site`: `openPagePolicy` with the site's roots and every release's. */
+export function framingPolicy(site: OpenSite): string {
     const releases = releasesRoot(site.release)
-    const policy = openPagePolicy({
+    return openPagePolicy({
         libRoots: [`${site.siteBase}lib/`, ...(releases == null ? [] : [releases])],
         samplesRoots: [`${site.siteBase}samples/`, ...(releases == null ? [] : [releases])],
     })
+}
+
+export function openDocument(site: OpenSite): string {
+    const policy = framingPolicy(site)
 
     return `<!DOCTYPE html>
 <html lang="en">

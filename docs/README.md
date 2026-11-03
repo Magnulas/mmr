@@ -1,7 +1,7 @@
 # mmr.github.io: public interface
 
 The site has no published package API. Its public interface is the small set of functions in `src/samples/` that
-`pack/` calls to build the character sheets, the upgrade page and the open page, plus the browser scripts of those two pages.
+`pack/` calls to build the character sheets, the upgrade page, the open page and the join page, plus the browser scripts of those three pages.
 
 Source files of the public interface:
 
@@ -12,6 +12,9 @@ Source files of the public interface:
 - [upgrade-page.ts](../src/samples/upgrade/upgrade-page.ts)
 - [open-document.ts](../src/samples/open/open-document.ts)
 - [open-page.ts](../src/samples/open/open-page.ts)
+- [sheet-frame.ts](../src/samples/open/sheet-frame.ts)
+- [join-document.ts](../src/samples/join/join-document.ts)
+- [join-page.ts](../src/samples/join/join-page.ts)
 - [content-security-policy.ts](../src/samples/content-security-policy.ts)
 - [pack/symbols.ts](../pack/symbols.ts), the symbol libraries the sheets embed
 - [pack/sheets.ts](../pack/sheets.ts), the build that ties them together
@@ -88,7 +91,8 @@ Returns the whole html document of a sheet: head with the title (filled from the
 description, stylesheets, the sheet's Content-Security-Policy (`sheetPolicy`), the `mmr.bundle.js` and
 `mmr.documents.js` module scripts, the preloads and, last, the `application/mmr+json` config, so the browser finds the
 scripts before a large symbol library has arrived. The config declares that sharing touches only the sheet's
-grid, the pin when one is given, and the current schema, so a later release knows which migrations a saved copy needs.
+grid, the pin and the join page (`joinPage`) when given, and the current schema, so a later release knows which
+migrations a saved copy needs.
 With a pin, the policy names both the site's roots and the pinned ones, so a saved copy keeps the same policy.
 
 ```ts
@@ -252,10 +256,44 @@ import { openDocument } from '@mmr/site/src/samples/open/open-document'
 const page = openDocument({ siteBase, release: sitePin ?? null })
 ```
 
+### `framingPolicy(site)`
+
+The policy of a page framing the sheets of `site`: `openPagePolicy` with the roots `openDocument` names. The join page
+declares it too.
+
 ### `open-page.ts`
 
 No exports. Built into `lib/open.bundle.js`: a file chosen in `#sheet` or dropped on the page is checked with
-`sheetSource` and framed in `#frame`, replacing the one before. `#status` reports it or the reason it was refused.
+`sheetSource` and framed in `#frame` (`sheetFrame`), replacing the one before. `#status` reports it or the reason it
+was refused.
+
+### `sheetFrame(container)`
+
+Returns `show(html, title)`, which frames a sheet in `container` from a `blob:` URL, sandboxed as above, replacing the
+frame before and revoking its URL. The open and join pages frame sheets with it.
+
+## Join
+
+`samples/join.html` lets someone without a copy of a shared sheet join it. A shared sheet built by the site declares
+`joinPage` (`characterSheetDocument`'s option, `${siteBase}samples/join.html`), so its "Show the sharing key…" shows
+a link here with the sheet's first room and its pin's release as the scope in the fragment, and the link's QR code.
+The page asks the room for the sheet with dom-shared-page's `requestPage`. Whoever is sharing it answers with the
+file a shared save writes, so somebody must have the sheet open. The sheet runs framed as on the open page and joins
+the room itself, as a saved copy does. A peer may send any page, so only files `sheetSource` takes are framed, and
+the frame is the boundary, as for an opened file.
+
+### `joinDocument(site)`
+
+Returns the html of `samples/join.html`, with `site` (`OpenSite`) embedded as JSON for the page script, a form
+(`#join`, its `#key` field) for a pasted key or link, `#status` and `#frame`. Its policy is `framingPolicy(site)`.
+
+### `join-page.ts`
+
+No exports. Built into `lib/join.bundle.js`: reads an invitation from the address's fragment on load, or from `#key`
+when the form is sent, with `readInvitation` of `@mmr/document/features/sharing/keys`. A bare key is taken under
+`site.release`, the scope of a sheet opened from the site. `#status` follows the request (looking for the room, waiting
+for a player to send the sheet, the signalling server unreachable, offline), then says the sheet is open, or why it
+was not. A new invitation abandons the request before it.
 
 ## Content-Security-Policy
 
@@ -304,6 +342,9 @@ bundle does not take in the WebRTC transport. A test checks that the two agree.
 The build (`npm run build`, `build-samples`, `validate`, `dev`) is in `pack/`; its usage is in the
 [README](../README.md). `pack/sheets.ts` builds against the site it is given: `siteConfig(env?)` reads `SITE_BASE` and
 `SITE_PIN` (or the latest tagged release), and `buildSheet(sheet, config, samplesRoot?)` and
-`buildUpgradePage(config)` take that `SiteConfig { siteBase, sitePin? }`. `pack/dev.ts` and the storybook middleware
-serve a sheet the same way, at `/samples/docs/rpg/<game>/character-sheet.html` built against their own origin
-(`sheetResponse` and `sharedHeaders` of `pack/dev-server.ts`). Formula syntax is in [LANGUAGE.md](../mmr/packages/data-formula/docs/LANGUAGE.md).
+`buildUpgradePage(config)`, `buildOpenPage(config)` and `buildJoinPage(config)` take that `SiteConfig { siteBase,
+sitePin? }`. `pack/dev.ts` and the storybook middleware serve a sheet the same way, at
+`/samples/docs/rpg/<game>/character-sheet.html`, and the upgrade, open and join pages at `/samples/<page>.html`, each
+built against their own origin rather than the committed copy built for the published site (`pageResponse`, which
+falls back to `sheetResponse`, and `sharedHeaders` of `pack/dev-server.ts`). The storybook takes the pin from
+`SITE_PIN` alone, so without it the upgrade page says there is no release to upgrade to. Formula syntax is in [LANGUAGE.md](../mmr/packages/data-formula/docs/LANGUAGE.md).

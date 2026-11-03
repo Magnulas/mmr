@@ -47,14 +47,15 @@ const expressMiddleWare = router => {
         serveWindow(router, editorWindow.name, path.join(__dirname, '..', mmrDir, editorWindow.entry))
 
     /*
-    A game's character-sheet.html at the path pack/dev.ts serves it at, built from its fragments on each request
-    against the host it was asked from: its links and image URLs point at the samples/ and lib/ that main.ts serves here.
+    A game's character-sheet.html, and the upgrade, open and join pages, at the paths pack/dev.ts serves them at, built
+    on each request against the host they were asked from: their links, policies and image URLs point at the samples/
+    and lib/ that main.ts serves here, which would otherwise serve the committed pages built for the published site.
     */
     router.use(async (req, res, next) => {
-        const { sheetResponse, send } = await devServer()
+        const { pageResponse, send } = await devServer()
         //A tagged release pins only a GitHub Pages site, never this host, so the pin is SITE_PIN's alone as in siteConfig
         const config = { siteBase: `http://${req.headers.host}/`, sitePin: process.env.SITE_PIN }
-        const result = await sheetResponse(new URL(req.url ?? '/', 'http://localhost/').pathname, config)
+        const result = await pageResponse(new URL(req.url ?? '/', 'http://localhost/').pathname, config)
         if (result == null) return next()
         send(res, result)
     });
