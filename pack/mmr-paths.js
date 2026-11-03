@@ -9,10 +9,13 @@ JavaScript rather than TypeScript, so the storybook middleware, which node loads
 
 import path from 'path'
 
-import { libEntries, libFileOf } from '@mmr/document/build/lib-entries.js'
+import { componentsFile, libEntries, libFileOf, loaderFile } from '@mmr/document/build/lib-entries.js'
 
 /**The file in lib/ an entry is built to*/
 export { libFileOf }
+
+/**The two scripts a sheet loads: the components, and the loader it imports its hooks through*/
+export { componentsFile, loaderFile }
 
 /**The submodule's folder, relative to the repo root*/
 export const mmrDir = 'mmr'

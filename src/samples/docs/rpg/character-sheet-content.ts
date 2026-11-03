@@ -9,6 +9,7 @@
  * Called by mmr.github.io's `pack/sheets.ts`, which the storybook builds its sheets through too.
  */
 import { formulaProperties } from '@mmr/data-formula/attributes'
+import { rewriteUrls } from '@mmr/common/serialize'
 
 export interface CharacterSheetFragmentFile {
     /**The file's name within `html/`, ex "003 attribut.html"*/
@@ -53,7 +54,7 @@ export function characterSheetContent(files: readonly CharacterSheetFragmentFile
     markDerived(sheet)
 
     if (baseUrl != null) {
-        for (const { element, name, url } of pinnableUrls(sheet)) element.setAttribute(name, new URL(url, baseUrl).href)
+        for (const root of fileRoots.flat()) rewriteUrls(root, url => url.startsWith("#") ? url : new URL(url, baseUrl).href)
     }
 
     return fileRoots.map((roots, index) => {

@@ -14,7 +14,7 @@ import { characterSheetContent } from '@mmr/site/src/samples/docs/rpg/character-
 import { upgradeDocument } from '@mmr/site/src/samples/upgrade/upgrade-document'
 import { openDocument } from '@mmr/site/src/samples/open/open-document'
 import { joinDocument } from '@mmr/site/src/samples/join/join-document'
-import { defaultStyleSheets, mmrDir } from './mmr-paths.js'
+import { componentsFile, defaultStyleSheets, loaderFile, mmrDir } from './mmr-paths.js'
 import { buildSymbolLibrary, renderSheetSymbols } from '#pack/symbols'
 
 /*`characterSheetContent` is written for the browser the sheets run in. Here it is handed a dom to parse the fragments with, and the NodeFilter the symbols walk them with: the module's only side effect*/
@@ -115,7 +115,7 @@ export async function libPreloads(dir = libDir): Promise<string[]> {
         imported.forEach(chunk => chunks.add(chunk))
         await Promise.all(imported.map(visit))
     }
-    await Promise.all(['mmr.bundle.js', 'mmr.documents.js'].map(visit))
+    await Promise.all([componentsFile, loaderFile].map(visit))
     return [...[...chunks].sort(), ...wasm]
 }
 
