@@ -8,7 +8,7 @@ async function run() {
     await fs.writeFile(defaultStyleSheetPath, await defaultStyleSheetCopy())
 
     for (const sheet of await discoverSheets()) {
-        await fs.writeFile(path.join(root, sheet.dir, 'character-sheet.html'), await buildSheet(sheet, config))
+        await fs.writeFile(path.join(root, sheet.dir, `${sheet.variant ?? 'character'}-sheet.html`), await buildSheet(sheet, config))
     }
     await fs.writeFile(upgradePagePath, buildUpgradePage(config))
     await fs.writeFile(openPagePath, buildOpenPage(config))

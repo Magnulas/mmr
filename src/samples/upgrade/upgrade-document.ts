@@ -10,7 +10,7 @@ export function upgradeDocument(release: Release | null): string {
     const form = release == null
         ? `<p>There is no release to upgrade to yet.</p>`
         : `<p><label>Saved sheet: <input type="file" id="sheet" accept=".html,text/html"></label> or drop it on this page.</p>
-    <p id="status" role="status"></p>`
+        <p id="status" role="status"></p>`
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -21,14 +21,23 @@ export function upgradeDocument(release: Release | null): string {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Moves a saved character sheet to the latest release of the site.">
     <link rel="icon" href="docs/rpg/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/samples.css">
     <script type="application/json" id="release">${scriptJson(release)}</script>
     <script src="../lib/upgrade.bundle.js" type="module"></script>
 </head>
 <body>
-    <h1>Upgrade a saved sheet</h1>
-    <p>A saved sheet keeps running on the release it was saved with, so later fixes do not reach it. Upgrading moves a copy to the latest release; the upgraded copy is downloaded under the same name.</p>
-    <p>The upgraded copy no longer shares with copies on the old release. To play together again, send it to your fellow players.</p>
-    ${form}
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="docs/rpg/index.html">RPG sheets</a>
+        <a href="open.html">Open</a>
+        <a href="join.html">Join</a>
+        <a href="upgrade.html" aria-current="page">Upgrade</a>
+    </nav>
+    <main>
+        <h1>Upgrade a saved sheet</h1>
+        <p>A saved sheet keeps running on the release it was saved with, so later fixes do not reach it. Upgrading moves a copy to the latest release; the upgraded copy is downloaded under the same name.</p>
+        <p>The upgraded copy no longer shares with copies on the old release. To play together again, send it to your fellow players.</p>
+        ${form}
+    </main>
 </body>
 </html>
 `

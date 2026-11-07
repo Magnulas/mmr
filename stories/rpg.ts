@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
-import type { Meta, StoryObj } from '@storybook/web-components';
+import type { Meta } from '@storybook/web-components';
 
 import { bootDocument, cloneWithState, CURRENT_SCHEMA, saveAsHook, saveBlob, serializeDocument, serializeEpub, type DocumentHandle, type EpubExportOptions, type FileExtension, type SaveHandle } from '@mmr/document';
 import { storyInstance } from '@mmr/story-tools/story-instance';
@@ -8,6 +8,7 @@ import { readDeclared } from '@mmr/document/config';
 
 type StoryArgs = {
     path: string
+    sheet: string
 }
 
 const sheetDocument = storyInstance<DocumentHandle>()
@@ -48,31 +49,32 @@ const meta = {
                 epub: false,
                 persistence: false,
             }, { saveKey: false }))
-            bindSaveCharacterSheet(booted, context.canvasElement, context.args.path, context.loaded.sheet)
+            bindSaveCharacterSheet(booted, context.canvasElement, `${context.args.path}-${context.args.sheet}-sheet`, context.loaded.sheet)
         }
     ],
     loaders: [
         // Built by pack/sheets.ts, served from .storybook/middleware.js
         async (context) => {
-            const response = await fetch(`/samples/docs/rpg/${context.args.path}/character-sheet.html`)
+            const response = await fetch(`/samples/docs/rpg/${context.args.path}/${context.args.sheet}-sheet.html`)
             const body = await response.text()
             if (!response.ok) throw new Error(`Failed to load ${response.url} (${response.status}): ${body}`)
             return { sheet: new DOMParser().parseFromString(body, 'text/html') }
         },
     ],
     args: {
-        path: ''
+        path: '',
+        sheet: 'character'
     }
 } satisfies Meta<StoryArgs>;
 
-function bindSaveCharacterSheet({ keymap, notifier }: DocumentHandle, canvasElement: HTMLElement, path: string, sheetPage: Document) {
+function bindSaveCharacterSheet({ keymap, notifier }: DocumentHandle, canvasElement: HTMLElement, fileName: string, sheetPage: Document) {
     const characterSheet = () => {
         const page = sheetPage.cloneNode(true) as Document
-        page.getElementById("character-sheet")!.innerHTML = cloneWithState(canvasElement.querySelector("#character-sheet")!).innerHTML
+        page.getElementById("character-sheet")!.replaceWith(cloneWithState(canvasElement.querySelector("#character-sheet")!))
         return page
     }
     const saver = (extension: FileExtension, serialize: (page: Document, options?: EpubExportOptions) => Promise<Blob>): Pick<SaveHandle, "save"> => ({
-        save: async (target, options) => saveBlob(await serialize(characterSheet(), options), `${path}-character-sheet.${extension}`, target),
+        save: async (target, options) => saveBlob(await serialize(characterSheet(), options), `${fileName}.${extension}`, target),
     })
     const html = saver("html", async page => new Blob([serializeDocument(page)], { type: "text/html" }))
     // The page is built for saving and never shown: the colours and the components' rendering are read from the canvas
@@ -81,9 +83,3 @@ function bindSaveCharacterSheet({ keymap, notifier }: DocumentHandle, canvasElem
 }
 
 export default meta
-
-type Story = StoryObj<StoryArgs>;
-
-export const EonIII: Story = { args: { path: 'Eon-III'} };
-export const EonV: Story = { args: { path: 'Eon-V'} };
-export const MutantChroniclesIII: Story = { args: { path: 'Mutant-Chronicles-III'} };

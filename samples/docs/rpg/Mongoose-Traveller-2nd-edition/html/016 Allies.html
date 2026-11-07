@@ -1,0 +1,40 @@
+<details class="section panel relationship" open="" draggable="true">
+    <summary><h2>Allies</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col">Name</th><th scope="col">Notes</th></tr></thead>
+                <tbody>
+                    <!-- An initial paragraph keeps Chromium line breaks inside the rich-text field. -->
+                    <tr draggable="true">
+                        <td>
+                            <details class="relationship-person">
+                                <summary aria-label="Ally 1: portrait"><input type="text" aria-label="Allies 1: Name"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Ally 1 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom right><mmr-textarea aria-label="Allies 1: Notes" style="--rows: 2;"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td>
+                            <details class="relationship-person">
+                                <summary aria-label="Ally 2: portrait"><input type="text" aria-label="Allies 2: Name"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Ally 2 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom right><mmr-textarea aria-label="Allies 2: Notes" style="--rows: 2;"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td>
+                            <details class="relationship-person">
+                                <summary aria-label="Ally 3: portrait"><input type="text" aria-label="Allies 3: Name"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Ally 3 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom right><mmr-textarea aria-label="Allies 3: Notes" style="--rows: 2;"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>

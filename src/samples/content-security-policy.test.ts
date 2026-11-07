@@ -40,16 +40,16 @@ describe('upgradePagePolicy', () => {
 
         expect(policy.get('default-src')).toEqual(["'none'"])
         expect(policy.get('script-src')).toEqual(["'self'"])
+        expect(policy.get('style-src')).toEqual(["'self'"])
     })
 })
 
 describe('openPagePolicy', () => {
-    test("is a sheet's policy that frames blob: documents too", () => {
+    test("is a sheet's policy without embedded documents", () => {
         const policy = directives(openPagePolicy(roots))
         const sheet = directives(sheetPolicy(roots))
 
-        expect(policy.get('frame-src')).toEqual(['blob:'])
-        policy.delete('frame-src')
+        expect(policy.has('frame-src')).toBe(false)
         expect(policy).toEqual(sheet)
     })
 })

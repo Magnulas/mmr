@@ -21,5 +21,3 @@ type Story = StoryObj<StoryArgs>;
 export const Open: Story = { args: { page: 'open.html' } };
 export const Join: Story = { args: { page: 'join.html' } };
 export const Upgrade: Story = { args: { page: 'upgrade.html' } };
-export const MmrEmbed: Story = { args: { page: 'components/mmr-embed.html' } };
-export const MmrSvgCanvas: Story = { args: { page: 'components/mmr-svg-canvas.html' } };

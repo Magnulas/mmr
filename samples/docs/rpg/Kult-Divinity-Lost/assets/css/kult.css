@@ -1,0 +1,155 @@
+@font-face {
+    font-family: "Courier Prime";
+    src: url("../fonts/CourierPrime-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Courier Prime";
+    src: url("../fonts/CourierPrime-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Metal Mania";
+    src: url("../fonts/MetalMania-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@layer game-theme {
+    :root {
+        color-scheme: dark;
+        --kult-red: #690707;
+        --kult-accent: #e04545;
+        --kult-paper: #161414;
+        --kult-ink: #d8d1cb;
+        --kult-muted: #b5b5b5;
+        --kult-rule: #514442;
+        --rpg-field-line-height: 26px;
+        --rpg-field-line-color: #514442;
+        --rpg-control-fg: #f4eeea;
+        --rpg-control-bg: #690707;
+        --rpg-control-border: #9e3d38;
+        --rpg-control-radius: 0;
+        --rpg-control-hover-bg: #952323;
+        --rpg-control-focus: #e04545;
+        --rpg-control-pressed-fg: #fff;
+        --rpg-control-pressed-bg: #463331;
+        --rpg-control-pressed-hover-bg: #62433f;
+        --rpg-control-highlight: #e04545;
+        --rpg-control-highlight-opacity: .12;
+    }
+
+    body {
+        margin: 0;
+        padding: 24px;
+        color: var(--kult-ink);
+        background: #0a0909;
+        font: 14px/1.5 "Courier Prime", "Courier New", monospace;
+    }
+}
+
+@layer game-sheet {
+    * { box-sizing: border-box; }
+    #character-sheet { width: 100%; max-width: 1480px; margin: 0 auto; --cell-padding: 0px; }
+    #character-sheet::part(grid) { gap: 20px; }
+    #character-sheet::part(cell) {
+        flex: 1 1 360px;
+        min-width: 0;
+        max-width: 100%;
+        padding: 0;
+        border: 0;
+        align-self: flex-start;
+    }
+
+    .panel { width: 100%; min-width: 0; border: 1px solid var(--kult-rule); border-top: 3px solid var(--kult-red); background: var(--kult-paper); }
+    .panel-body { padding: 18px; }
+    .kult-heading { padding: 24px 18px 20px; text-align: center; border-bottom: 1px solid var(--kult-rule); background: #100e0e; }
+    .kult-heading h1 { margin: 0; color: #f4eeea; font: 400 96px/.95 "Metal Mania", Georgia, serif; letter-spacing: .04em; }
+    .subtitle { margin: 12px 0 0; color: #d4b7ae; font: 400 24px/1.2 "Metal Mania", Georgia, serif; letter-spacing: .16em; }
+    .identity-fields { display: grid; gap: 12px; }
+    .field { display: grid; gap: 3px; min-width: 0; white-space: normal; }
+    .field > span { color: var(--kult-muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    input, mmr-textarea { color: inherit; font-family: inherit; font-size: inherit; border: 0; border-radius: 0; background-color: transparent; }
+    input[type="text"] { width: 100%; min-width: 0; height: 30px; border-bottom: 1px solid var(--kult-rule); }
+    #name { height: 38px; color: #fff; font-size: 24px; }
+    mmr-textarea { display: block; width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+    input:focus-visible, mmr-textarea:focus-visible { outline: 1px solid var(--kult-accent); outline-offset: 3px; }
+    input:is([type="checkbox"], [type="radio"]) { accent-color: var(--kult-accent); width: 16px; height: 16px; margin: 0; flex-shrink: 0; cursor: pointer; }
+    details.section > summary { align-items: center; padding: 12px 18px; color: #eee7e2; border-bottom: 1px solid var(--kult-rule); background: #211717; white-space: normal; }
+    summary::-webkit-details-marker { display: none; }
+    h2 { margin: 0; font: 400 28px/1.15 "Metal Mania", Georgia, serif; letter-spacing: .035em; }
+    h2::before { content: "◇"; display: inline-block; margin-right: 9px; color: var(--kult-accent); font: 16px "Courier Prime", monospace; vertical-align: middle; }
+    details.section > summary::after { opacity: 1; margin-left: auto; padding-left: 10px; color: var(--kult-muted); }
+    h3 { margin: 0 0 8px; color: #eee7e2; font-size: 14px; }
+    h3 > span { color: var(--kult-muted); font-size: 12px; font-weight: 400; }
+
+    .attribute-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); gap: 10px 0; }
+    .attribute-sigil { position: absolute; top: 34px; left: 12%; width: 76%; height: calc(100% - 100px); color: #82342d; opacity: .45; pointer-events: none; }
+    .attribute { z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; text-align: center; white-space: normal; }
+    .attribute > input { flex: none; width: 48px; height: 48px; padding: 0; border: 2px solid #9c7168; border-radius: 50%; background: var(--kult-paper); font-size: 23px; }
+    .attribute.defense > input { width: 54px; height: 54px; border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M27 2 52 27 27 52 2 27Z' fill='%23161414' stroke='%239c7168' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .attribute > span { color: #eee7e2; font-weight: 700; font-size: 12px; }
+    .attribute > small { max-width: 110px; color: var(--kult-muted); font-size: 10px; line-height: 1.25; }
+    .willpower { grid-area: 1 / 2; }
+    .fortitude { grid-area: 2 / 1; }
+    .reflexes { grid-area: 2 / 3; }
+    .reason { grid-area: 3 / 1; }
+    .intuition { grid-area: 3 / 3; }
+    .perception { grid-area: 3 / 2; padding-top: 30px; }
+    .coolness { grid-area: 4 / 1; }
+    .violence { grid-area: 4 / 3; }
+    .charisma { grid-area: 4 / 2; padding-top: 30px; }
+    .soul { grid-area: 5 / 2; }
+
+    .wounds table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    .wounds th { color: var(--kult-muted); font-size: 10px; font-weight: 400; text-align: left; }
+    .wounds th:last-child { width: 80px; text-align: center; }
+    .wounds td { padding: 0 0 5px; }
+    .wounds td:last-child { text-align: center; vertical-align: middle; }
+    .wounds td input[type="checkbox"] { min-width: 16px; }
+    .wounds table + h3 { margin-top: 20px; }
+    .stability fieldset { min-width: 0; margin: 0; border: 0; }
+    .stability legend { padding: 14px 0 0; color: var(--kult-muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .stress-band { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--kult-rule); }
+    .stress-band:first-of-type { padding-top: 0; }
+    .stress-band:last-child { border-bottom: 0; padding-bottom: 0; }
+    .stress-band label { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: 13px; cursor: pointer; }
+    .stress-band label:has(:checked) { color: #f2c9c1; }
+    .stress-band p { margin: 3px 0 0; color: var(--kult-muted); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+    .stress-band strong { color: #e4c1b9; }
+
+    @media (max-width: 600px) {
+        body { padding: 12px 8px; }
+        #character-sheet::part(grid) { gap: 14px; }
+        #character-sheet::part(cell) { flex-basis: 100%; }
+        .panel-body { padding: 14px; }
+        .stress-band { grid-template-columns: 120px minmax(0, 1fr); }
+    }
+}
+
+@media print {
+    :root {
+        color-scheme: light;
+        --kult-paper: #fff;
+        --kult-ink: #191515;
+        --kult-muted: #4e4542;
+        --kult-rule: #a39791;
+        --rpg-field-line-color: #b7aca6;
+    }
+    body { padding: 0; color: #191515; font-size: 11px; }
+    #character-sheet::part(grid) { gap: 12px; }
+    #character-sheet::part(cell) { flex-basis: 300px; }
+    .panel { background: #fff; break-inside: avoid; }
+    .panel-body { padding: 12px; }
+    .kult-heading { background: #fff; padding: 16px 12px; }
+    .kult-heading h1, #name, .subtitle { color: #191515; }
+    details.section > summary { color: #191515; background: #eee9e5; padding: 8px 12px; }
+    h2 { font-size: 25px; }
+    h3, .attribute > span, .stress-band strong, .stress-band label:has(:checked) { color: #191515; }
+    .attribute.defense > input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M27 2 52 27 27 52 2 27Z' fill='white' stroke='%236f5148' stroke-width='2'/%3E%3C/svg%3E"); }
+    .attribute-sigil { opacity: .25; }
+    input:focus-visible, mmr-textarea:focus-visible { outline: none; }
+}

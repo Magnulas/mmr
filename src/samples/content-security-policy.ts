@@ -44,16 +44,16 @@ function sheetDirectives({ libRoots, samplesRoots }: SheetRoots): Record<string,
 }
 
 /**
- * The open page's policy: a sheet's, for roots that cover every release a sheet may be saved on, and `blob:` frames.
- * The `blob:` document of a sheet opened there inherits this policy beside its own, so a file that drops or widens
- * its own `<meta>` still runs within it.
+ * The open and join pages' policy covers every release a sheet may be saved on.
+ * A sheet opened in a `blob:` tab inherits this policy beside its own.
  */
-export const openPagePolicy = (roots: SheetRoots): string => policy({ ...sheetDirectives(roots), 'frame-src': ['blob:'] })
+export const openPagePolicy = (roots: SheetRoots): string => sheetPolicy(roots)
 
-/**The upgrade page's policy: its own script and icon, from where it is served*/
+/**The upgrade page's policy: its own script, stylesheet and icon, from where it is served*/
 export const upgradePagePolicy = policy({
     'default-src': ["'none'"],
     'script-src': ["'self'"],
+    'style-src': ["'self'"],
     'img-src': ["'self'"],
     'base-uri': ["'none'"],
     'form-action': ["'none'"],

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-fx-sel-text="#name" data-fx-expr-text="If(name.value = &quot;&quot;, &quot;Mongoose Traveller 2nd edition – character sheet&quot;, name.value)">Mongoose Traveller 2nd edition – character sheet</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; style-src https://magnulas.github.io/mmr/samples/ 'unsafe-inline'; font-src https://magnulas.github.io/mmr/samples/; img-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; media-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; object-src https://magnulas.github.io/mmr/samples/ https: data: file:; connect-src https://magnulas.github.io/mmr/lib/ https://magnulas.github.io/mmr/samples/ https: wss://y-webrtc-eu.fly.dev; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="An editable Traveller character sheet with personal data, skills, equipment, carried mass, careers and connections.">
+    <link rel="icon" href="https://magnulas.github.io/mmr/samples/docs/rpg/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/mmr.default.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/fonts.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Mongoose-Traveller-2nd-edition/assets/css/traveller.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/print.css" media="print">
+    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="module"></script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.documents.js" type="module"></script>
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/codec-N0RX7zRl.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/collections-Bm5jDZdt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/command-Cr4u3eTw.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/commit-BO6Uxk0_.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/config-DEF-GOFe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/context-menu-B91NHWGM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/contracts-BK3JSAh5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/css-CcARDpx1.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/dom-change-BQHSrwI6.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/download-CauH2c2f.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-Cd8ehl3-.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-DNkqbSmq.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/events-LrliRz9h.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/feature-BhQS_NCe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/fetch-gD335XMN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/form-state-DPlhXTKb.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/format-DpC2e5DA.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/guards-lLSkaELM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/highlights-CSSqkNEQ.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/item-menu-CkSm97jh.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/language-BRkRqwaf.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/manifest-CbpoEGDY.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/markup-vocabulary-BTfrjjtG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/notifier-Dv0dkjV0.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/object-CWvLZMGs.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/open-key-CUAFdoIc.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/policy-CfsF8ljd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/preload-helper-BaNbYf_w.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/random-CdwbsDvd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/recent-ddtH9tXG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/records-CA_d_Sy5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/rolldown-runtime-Dd_uD5pT.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/scan-BlwUyf5i.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CFkWZXk7.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CSM_ZwjN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/src-9WePBNlv.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/store-B1JeUy2Z.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/svg-canvas-BEGUqUpD.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/tree-CVzrJbQt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/trigger-ThzNcGlh.js">
+    <link rel="preload" href="https://magnulas.github.io/mmr/lib/formula_wasm_bg-QdNrl5lO.wasm" as="fetch" type="application/wasm" crossorigin>
+    <script type="application/mmr+json">{"share":[{"root":"#character-sheet"}],"joinPage":"https://magnulas.github.io/mmr/samples/join.html","schema":1}</script>
+</head>
+<body spellcheck="false">
+    <mmr-dynamic-grid id="character-sheet">
+        <header class="traveller-heading" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot1">
+    <h1>TRAVELLER<span aria-hidden="true">»</span></h1>
+    <div><span>MONGOOSE · SECOND EDITION</span><span>CHARACTER SHEET</span></div>
+</header>
+<mmr-svg-canvas draggable="true" class="character-sheet-header traveller-portrait" style="grid-area: 2 / 1 / span 1 / span 1;" resize-mode="scale" label="Character portrait" snapx="20" snapy="20" snaprotate="10" slot="slot1">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" aria-label="Character portrait">
+        <defs>
+            <clipPath id="traveller-character-portrait-clip">
+                <path d="M16 0H296L312 16V296L296 312H16L0 296V16Z"></path>
+            </clipPath>
+        </defs>
+        <foreignObject width="312" height="312" transform="translate(24 24)" clip-path="url(#traveller-character-portrait-clip)">
+            <mmr-embed xmlns="http://www.w3.org/1999/xhtml" accept="image/*" fit="contain" label="Character portrait" style="width: 312px; height: 312px;"></mmr-embed>
+        </foreignObject>
+        <image href="https://magnulas.github.io/mmr/samples/docs/rpg/Mongoose-Traveller-2nd-edition/assets/images/portrait-frame.svg" width="360" height="360" style="pointer-events: none;"></image>
+    </svg>
+</mmr-svg-canvas>
+<details class="section panel" open="" draggable="true" slot="slot2">
+    <summary><h2>Personal data file</h2></summary>
+    <div class="panel-body">
+        <div class="identity-grid">
+            <label class="field wide"><span>Name</span><input type="text" id="name"></label>
+            <label class="field "><span>Title</span><input type="text"></label>
+            <label class="field "><span>Age</span><input type="number"></label>
+            <label class="field "><span>Species</span><input type="text"></label>
+            <label class="field "><span>Homeworld</span><input type="text"></label>
+            <label class="field note"><span>Species traits</span><mmr-textarea style="--rows: 2" aria-label="Species traits"></mmr-textarea></label>
+            <label class="field note"><span>Distinguishing features</span><mmr-textarea style="--rows: 2" aria-label="Distinguishing features"></mmr-textarea></label>
+        </div>
+    </div>
+</details>
+<details class="section panel characteristics" open="" draggable="true" slot="slot3">
+    <summary><h2>Characteristics</h2></summary>
+    <div class="panel-body">
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-code">STR</span>
+                <input type="number" aria-label="Strength score">
+                <label><span>DM</span><input type="number" aria-label="Strength DM"></label>
+            </div>
+            <div class="stat">
+                <span class="stat-code">DEX</span>
+                <input type="number" aria-label="Dexterity score">
+                <label><span>DM</span><input type="number" aria-label="Dexterity DM"></label>
+            </div>
+            <div class="stat">
+                <span class="stat-code">END</span>
+                <input type="number" aria-label="Endurance score">
+                <label><span>DM</span><input type="number" aria-label="Endurance DM"></label>
+            </div>
+            <div class="stat">
+                <span class="stat-code">INT</span>
+                <input type="number" aria-label="Intellect score">
+                <label><span>DM</span><input type="number" aria-label="Intellect DM"></label>
+            </div>
+            <div class="stat">
+                <span class="stat-code">EDU</span>
+                <input type="number" aria-label="Education score">
+                <label><span>DM</span><input type="number" aria-label="Education DM"></label>
+            </div>
+            <div class="stat">
+                <span class="stat-code">SOC</span>
+                <input type="number" aria-label="Social standing score">
+                <label><span>DM</span><input type="number" aria-label="Social standing DM"></label>
+            </div>
+            <div class="stat">
+                <span class="stat-code">PSI</span>
+                <input type="number" aria-label="Psionics score">
+                <label><span>DM</span><input type="number" aria-label="Psionics DM"></label>
+            </div>
+            <div class="stat">
+                <input class="stat-name" aria-label="Other characteristic name" placeholder="OTHER">
+                <input type="number" aria-label="Other score">
+                <label><span>DM</span><input type="number" aria-label="Other DM"></label>
+            </div>
+        </div>
+        <div class="status-row">
+            <label class="field "><span>Rads</span><input type="number"></label>
+            <label class="field "><span>Current STR</span><input type="number"></label>
+            <label class="field "><span>Current DEX</span><input type="number"></label>
+            <label class="field "><span>Current END</span><input type="number"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel skills-panel" open="" draggable="true" slot="slot4">
+    <summary><h2>Skills / A–C</h2></summary>
+    <div class="panel-body">
+        <div class="skill"><span>Admin</span><input class="skill-level" type="number" aria-label="Admin level"></div>
+        <div class="skill"><span>Advocate</span><input class="skill-level" type="number" aria-label="Advocate level"></div>
+        <div class="skill">
+            <span>Animals</span>
+            <input class="speciality" aria-label="Animals speciality 1">
+            <input class="skill-level" type="number" aria-label="Animals speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Animals</span>
+            <input class="speciality" aria-label="Animals speciality 2">
+            <input class="skill-level" type="number" aria-label="Animals speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Animals</span>
+            <input class="speciality" aria-label="Animals speciality 3">
+            <input class="skill-level" type="number" aria-label="Animals speciality 3 level">
+        </div>
+        <div class="skill">
+            <span>Art</span>
+            <input class="speciality" aria-label="Art speciality 1">
+            <input class="skill-level" type="number" aria-label="Art speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Art</span>
+            <input class="speciality" aria-label="Art speciality 2">
+            <input class="skill-level" type="number" aria-label="Art speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Art</span>
+            <input class="speciality" aria-label="Art speciality 3">
+            <input class="skill-level" type="number" aria-label="Art speciality 3 level">
+        </div>
+        <div class="skill"><span>Astrogation</span><input class="skill-level" type="number" aria-label="Astrogation level"></div>
+        <div class="skill">
+            <span>Athletics</span>
+            <input class="speciality" aria-label="Athletics speciality 1">
+            <input class="skill-level" type="number" aria-label="Athletics speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Athletics</span>
+            <input class="speciality" aria-label="Athletics speciality 2">
+            <input class="skill-level" type="number" aria-label="Athletics speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Athletics</span>
+            <input class="speciality" aria-label="Athletics speciality 3">
+            <input class="skill-level" type="number" aria-label="Athletics speciality 3 level">
+        </div>
+        <div class="skill"><span>Broker</span><input class="skill-level" type="number" aria-label="Broker level"></div>
+        <div class="skill"><span>Carouse</span><input class="skill-level" type="number" aria-label="Carouse level"></div>
+    </div>
+</details>
+<details class="section panel skills-panel" open="" draggable="true" slot="slot5">
+    <summary><h2>Skills / D</h2></summary>
+    <div class="panel-body">
+        <div class="skill"><span>Deception</span><input class="skill-level" type="number" aria-label="Deception level"></div>
+        <div class="skill"><span>Diplomat</span><input class="skill-level" type="number" aria-label="Diplomat level"></div>
+        <div class="skill">
+            <span>Drive</span>
+            <input class="speciality" aria-label="Drive speciality 1">
+            <input class="skill-level" type="number" aria-label="Drive speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Drive</span>
+            <input class="speciality" aria-label="Drive speciality 2">
+            <input class="skill-level" type="number" aria-label="Drive speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Drive</span>
+            <input class="speciality" aria-label="Drive speciality 3">
+            <input class="skill-level" type="number" aria-label="Drive speciality 3 level">
+        </div>
+    </div>
+</details>
+<details class="section panel skills-panel" open="" draggable="true" slot="slot6">
+    <summary><h2>Skills / F–J</h2></summary>
+    <div class="panel-body">
+        <div class="skill">
+            <span>Flyer</span>
+            <input class="speciality" aria-label="Flyer speciality 1">
+            <input class="skill-level" type="number" aria-label="Flyer speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Flyer</span>
+            <input class="speciality" aria-label="Flyer speciality 2">
+            <input class="skill-level" type="number" aria-label="Flyer speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Flyer</span>
+            <input class="speciality" aria-label="Flyer speciality 3">
+            <input class="skill-level" type="number" aria-label="Flyer speciality 3 level">
+        </div>
+        <div class="skill"><span>Gambler</span><input class="skill-level" type="number" aria-label="Gambler level"></div>
+        <div class="skill">
+            <span>Gunner</span>
+            <input class="speciality" aria-label="Gunner speciality 1">
+            <input class="skill-level" type="number" aria-label="Gunner speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Gunner</span>
+            <input class="speciality" aria-label="Gunner speciality 2">
+            <input class="skill-level" type="number" aria-label="Gunner speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Gunner</span>
+            <input class="speciality" aria-label="Gunner speciality 3">
+            <input class="skill-level" type="number" aria-label="Gunner speciality 3 level">
+        </div>
+        <div class="skill">
+            <span>Gun Combat</span>
+            <input class="speciality" aria-label="Gun Combat speciality 1">
+            <input class="skill-level" type="number" aria-label="Gun Combat speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Gun Combat</span>
+            <input class="speciality" aria-label="Gun Combat speciality 2">
+            <input class="skill-level" type="number" aria-label="Gun Combat speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Gun Combat</span>
+            <input class="speciality" aria-label="Gun Combat speciality 3">
+            <input class="skill-level" type="number" aria-label="Gun Combat speciality 3 level">
+        </div>
+        <div class="skill">
+            <span>Heavy Weapons</span>
+            <input class="speciality" aria-label="Heavy Weapons speciality 1">
+            <input class="skill-level" type="number" aria-label="Heavy Weapons speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Heavy Weapons</span>
+            <input class="speciality" aria-label="Heavy Weapons speciality 2">
+            <input class="skill-level" type="number" aria-label="Heavy Weapons speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Heavy Weapons</span>
+            <input class="speciality" aria-label="Heavy Weapons speciality 3">
+            <input class="skill-level" type="number" aria-label="Heavy Weapons speciality 3 level">
+        </div>
+        <div class="skill"><span>Investigate</span><input class="skill-level" type="number" aria-label="Investigate level"></div>
+        <div class="skill"><span>Jack-of-All-Trades</span><input class="skill-level" type="number" aria-label="Jack-of-All-Trades level"></div>
+    </div>
+</details>
+<details class="section panel skills-panel" open="" draggable="true" slot="slot7">
+    <summary><h2>Skills / L–P</h2></summary>
+    <div class="panel-body">
+        <div class="skill">
+            <span>Language</span>
+            <input class="speciality" aria-label="Language speciality 1">
+            <input class="skill-level" type="number" aria-label="Language speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Language</span>
+            <input class="speciality" aria-label="Language speciality 2">
+            <input class="skill-level" type="number" aria-label="Language speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Language</span>
+            <input class="speciality" aria-label="Language speciality 3">
+            <input class="skill-level" type="number" aria-label="Language speciality 3 level">
+        </div>
+        <div class="skill"><span>Leadership</span><input class="skill-level" type="number" aria-label="Leadership level"></div>
+        <div class="skill"><span>Mechanic</span><input class="skill-level" type="number" aria-label="Mechanic level"></div>
+        <div class="skill"><span>Medic</span><input class="skill-level" type="number" aria-label="Medic level"></div>
+        <div class="skill">
+            <span>Melee</span>
+            <input class="speciality" aria-label="Melee speciality 1">
+            <input class="skill-level" type="number" aria-label="Melee speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Melee</span>
+            <input class="speciality" aria-label="Melee speciality 2">
+            <input class="skill-level" type="number" aria-label="Melee speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Melee</span>
+            <input class="speciality" aria-label="Melee speciality 3">
+            <input class="skill-level" type="number" aria-label="Melee speciality 3 level">
+        </div>
+        <div class="skill"><span>Navigation</span><input class="skill-level" type="number" aria-label="Navigation level"></div>
+        <div class="skill"><span>Persuade</span><input class="skill-level" type="number" aria-label="Persuade level"></div>
+        <div class="skill">
+            <span>Pilot</span>
+            <input class="speciality" aria-label="Pilot speciality 1">
+            <input class="skill-level" type="number" aria-label="Pilot speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Pilot</span>
+            <input class="speciality" aria-label="Pilot speciality 2">
+            <input class="skill-level" type="number" aria-label="Pilot speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Pilot</span>
+            <input class="speciality" aria-label="Pilot speciality 3">
+            <input class="skill-level" type="number" aria-label="Pilot speciality 3 level">
+        </div>
+        <div class="skill">
+            <span>Profession</span>
+            <input class="speciality" aria-label="Profession speciality 1">
+            <input class="skill-level" type="number" aria-label="Profession speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Profession</span>
+            <input class="speciality" aria-label="Profession speciality 2">
+            <input class="skill-level" type="number" aria-label="Profession speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Profession</span>
+            <input class="speciality" aria-label="Profession speciality 3">
+            <input class="skill-level" type="number" aria-label="Profession speciality 3 level">
+        </div>
+    </div>
+</details>
+<details class="section panel skills-panel" open="" draggable="true" slot="slot8">
+    <summary><h2>Skills / R–V</h2></summary>
+    <div class="panel-body">
+        <div class="skill"><span>Recon</span><input class="skill-level" type="number" aria-label="Recon level"></div>
+        <div class="skill">
+            <span>Science</span>
+            <input class="speciality" aria-label="Science speciality 1">
+            <input class="skill-level" type="number" aria-label="Science speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Science</span>
+            <input class="speciality" aria-label="Science speciality 2">
+            <input class="skill-level" type="number" aria-label="Science speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Science</span>
+            <input class="speciality" aria-label="Science speciality 3">
+            <input class="skill-level" type="number" aria-label="Science speciality 3 level">
+        </div>
+        <div class="skill">
+            <span>Seafarer</span>
+            <input class="speciality" aria-label="Seafarer speciality 1">
+            <input class="skill-level" type="number" aria-label="Seafarer speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Seafarer</span>
+            <input class="speciality" aria-label="Seafarer speciality 2">
+            <input class="skill-level" type="number" aria-label="Seafarer speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Seafarer</span>
+            <input class="speciality" aria-label="Seafarer speciality 3">
+            <input class="skill-level" type="number" aria-label="Seafarer speciality 3 level">
+        </div>
+        <div class="skill"><span>Stealth</span><input class="skill-level" type="number" aria-label="Stealth level"></div>
+        <div class="skill"><span>Steward</span><input class="skill-level" type="number" aria-label="Steward level"></div>
+        <div class="skill"><span>Streetwise</span><input class="skill-level" type="number" aria-label="Streetwise level"></div>
+        <div class="skill"><span>Survival</span><input class="skill-level" type="number" aria-label="Survival level"></div>
+        <div class="skill">
+            <span>Tactics</span>
+            <input class="speciality" aria-label="Tactics speciality 1">
+            <input class="skill-level" type="number" aria-label="Tactics speciality 1 level">
+        </div>
+        <div class="skill">
+            <span>Tactics</span>
+            <input class="speciality" aria-label="Tactics speciality 2">
+            <input class="skill-level" type="number" aria-label="Tactics speciality 2 level">
+        </div>
+        <div class="skill">
+            <span>Tactics</span>
+            <input class="speciality" aria-label="Tactics speciality 3">
+            <input class="skill-level" type="number" aria-label="Tactics speciality 3 level">
+        </div>
+        <div class="skill"><span>Vacc Suit</span><input class="skill-level" type="number" aria-label="Vacc Suit level"></div>
+    </div>
+</details>
+<details class="section panel skills-panel" open="" draggable="true" slot="slot9">
+    <summary><h2>Skills / Other</h2></summary>
+    <div class="panel-body">
+        <div class="skill">
+            <input class="speciality" aria-label="Additional skill 1">
+            <input class="skill-level" type="number" aria-label="Additional skill 1 level">
+        </div>
+        <div class="skill">
+            <input class="speciality" aria-label="Additional skill 2">
+            <input class="skill-level" type="number" aria-label="Additional skill 2 level">
+        </div>
+        <div class="skill">
+            <input class="speciality" aria-label="Additional skill 3">
+            <input class="skill-level" type="number" aria-label="Additional skill 3 level">
+        </div>
+        <div class="skill">
+            <input class="speciality" aria-label="Additional skill 4">
+            <input class="skill-level" type="number" aria-label="Additional skill 4 level">
+        </div>
+        <div class="skill">
+            <input class="speciality" aria-label="Additional skill 5">
+            <input class="skill-level" type="number" aria-label="Additional skill 5 level">
+        </div>
+        <div class="skill">
+            <input class="speciality" aria-label="Additional skill 6">
+            <input class="skill-level" type="number" aria-label="Additional skill 6 level">
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot10">
+    <summary><h2>Training / study period</h2></summary>
+    <div class="panel-body">
+        <div class="training-grid">
+            <label class="field "><span>Skill / speciality</span><input type="text"></label>
+            <label class="field "><span>Completed weeks</span><input type="number"></label>
+            <label class="field "><span>Weeks required</span><input type="number"></label>
+            <label class="field "><span>Completed study periods</span><input type="number"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel augments" open="" draggable="true" slot="slot11">
+    <summary><h2>Augments</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-1">Type</th><th scope="col" id="rpg-label-3">TL</th><th scope="col" id="rpg-label-4">Traits / improvement</th></tr></thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-2"><input type="text" aria-label="Augments 1: Type" aria-labelledby="rpg-label-1"></td>
+                        <td><input type="number" aria-label="Augments 1: TL" min="0" step="any" aria-labelledby="rpg-label-2 rpg-label-3"></td>
+                        <td><input type="text" aria-label="Augments 1: Traits / improvement" aria-labelledby="rpg-label-2 rpg-label-4"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-5"><input type="text" aria-label="Augments 2: Type" aria-labelledby="rpg-label-1"></td>
+                        <td><input type="number" aria-label="Augments 2: TL" min="0" step="any" aria-labelledby="rpg-label-5 rpg-label-3"></td>
+                        <td><input type="text" aria-label="Augments 2: Traits / improvement" aria-labelledby="rpg-label-5 rpg-label-4"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-6"><input type="text" aria-label="Augments 3: Type" aria-labelledby="rpg-label-1"></td>
+                        <td><input type="number" aria-label="Augments 3: TL" min="0" step="any" aria-labelledby="rpg-label-6 rpg-label-3"></td>
+                        <td><input type="text" aria-label="Augments 3: Traits / improvement" aria-labelledby="rpg-label-6 rpg-label-4"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-7"><input type="text" aria-label="Augments 4: Type" aria-labelledby="rpg-label-1"></td>
+                        <td><input type="number" aria-label="Augments 4: TL" min="0" step="any" aria-labelledby="rpg-label-7 rpg-label-3"></td>
+                        <td><input type="text" aria-label="Augments 4: Traits / improvement" aria-labelledby="rpg-label-7 rpg-label-4"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel armour" open="" draggable="true" slot="slot12">
+    <summary><h2>Armour</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" class="carried-column" id="rpg-label-8">Carried</th>
+                        <th scope="col" id="rpg-label-10">Type</th>
+                        <th scope="col" id="rpg-label-11">Rad.</th>
+                        <th scope="col" id="rpg-label-12">Protection</th>
+                        <th scope="col" id="rpg-label-13">kg</th>
+                        <th scope="col" id="rpg-label-14">Options</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-9"><input type="checkbox" class="carried" checked="" aria-label="Armour 1: carried" aria-labelledby="rpg-label-8"></td>
+                        <td><input type="text" aria-label="Armour 1: Type" aria-labelledby="rpg-label-9 rpg-label-10"></td>
+                        <td><input type="number" aria-label="Armour 1: Rad." min="0" step="any" aria-labelledby="rpg-label-9 rpg-label-11"></td>
+                        <td><input type="text" aria-label="Armour 1: Protection" aria-labelledby="rpg-label-9 rpg-label-12"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Armour 1: kg" min="0" step="any" aria-labelledby="rpg-label-9 rpg-label-13"></td>
+                        <td><input type="text" aria-label="Armour 1: Options" aria-labelledby="rpg-label-9 rpg-label-14"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-15"><input type="checkbox" class="carried" checked="" aria-label="Armour 2: carried" aria-labelledby="rpg-label-8"></td>
+                        <td><input type="text" aria-label="Armour 2: Type" aria-labelledby="rpg-label-15 rpg-label-10"></td>
+                        <td><input type="number" aria-label="Armour 2: Rad." min="0" step="any" aria-labelledby="rpg-label-15 rpg-label-11"></td>
+                        <td><input type="text" aria-label="Armour 2: Protection" aria-labelledby="rpg-label-15 rpg-label-12"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Armour 2: kg" min="0" step="any" aria-labelledby="rpg-label-15 rpg-label-13"></td>
+                        <td><input type="text" aria-label="Armour 2: Options" aria-labelledby="rpg-label-15 rpg-label-14"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-16"><input type="checkbox" class="carried" checked="" aria-label="Armour 3: carried" aria-labelledby="rpg-label-8"></td>
+                        <td><input type="text" aria-label="Armour 3: Type" aria-labelledby="rpg-label-16 rpg-label-10"></td>
+                        <td><input type="number" aria-label="Armour 3: Rad." min="0" step="any" aria-labelledby="rpg-label-16 rpg-label-11"></td>
+                        <td><input type="text" aria-label="Armour 3: Protection" aria-labelledby="rpg-label-16 rpg-label-12"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Armour 3: kg" min="0" step="any" aria-labelledby="rpg-label-16 rpg-label-13"></td>
+                        <td><input type="text" aria-label="Armour 3: Options" aria-labelledby="rpg-label-16 rpg-label-14"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-17"><input type="checkbox" class="carried" checked="" aria-label="Armour 4: carried" aria-labelledby="rpg-label-8"></td>
+                        <td><input type="text" aria-label="Armour 4: Type" aria-labelledby="rpg-label-17 rpg-label-10"></td>
+                        <td><input type="number" aria-label="Armour 4: Rad." min="0" step="any" aria-labelledby="rpg-label-17 rpg-label-11"></td>
+                        <td><input type="text" aria-label="Armour 4: Protection" aria-labelledby="rpg-label-17 rpg-label-12"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Armour 4: kg" min="0" step="any" aria-labelledby="rpg-label-17 rpg-label-13"></td>
+                        <td><input type="text" aria-label="Armour 4: Options" aria-labelledby="rpg-label-17 rpg-label-14"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel weapons" open="" draggable="true" slot="slot13">
+    <summary><h2>Weapons</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" class="carried-column" id="rpg-label-18">Carried</th>
+                        <th scope="col" id="rpg-label-20">Type</th>
+                        <th scope="col" id="rpg-label-21">TL</th>
+                        <th scope="col" id="rpg-label-22">Range</th>
+                        <th scope="col" id="rpg-label-23">Damage</th>
+                        <th scope="col" id="rpg-label-24">kg</th>
+                        <th scope="col" id="rpg-label-25">Mag.</th>
+                        <th scope="col" id="rpg-label-26">Traits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-19"><input type="checkbox" class="carried" checked="" aria-label="Weapons 1: carried" aria-labelledby="rpg-label-18"></td>
+                        <td><input type="text" aria-label="Weapons 1: Type" aria-labelledby="rpg-label-19 rpg-label-20"></td>
+                        <td><input type="number" aria-label="Weapons 1: TL" min="0" step="any" aria-labelledby="rpg-label-19 rpg-label-21"></td>
+                        <td><input type="text" aria-label="Weapons 1: Range" aria-labelledby="rpg-label-19 rpg-label-22"></td>
+                        <td><input type="text" aria-label="Weapons 1: Damage" aria-labelledby="rpg-label-19 rpg-label-23"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Weapons 1: kg" min="0" step="any" aria-labelledby="rpg-label-19 rpg-label-24"></td>
+                        <td><input type="text" aria-label="Weapons 1: Mag." aria-labelledby="rpg-label-19 rpg-label-25"></td>
+                        <td><input type="text" aria-label="Weapons 1: Traits" aria-labelledby="rpg-label-19 rpg-label-26"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-27"><input type="checkbox" class="carried" checked="" aria-label="Weapons 2: carried" aria-labelledby="rpg-label-18"></td>
+                        <td><input type="text" aria-label="Weapons 2: Type" aria-labelledby="rpg-label-27 rpg-label-20"></td>
+                        <td><input type="number" aria-label="Weapons 2: TL" min="0" step="any" aria-labelledby="rpg-label-27 rpg-label-21"></td>
+                        <td><input type="text" aria-label="Weapons 2: Range" aria-labelledby="rpg-label-27 rpg-label-22"></td>
+                        <td><input type="text" aria-label="Weapons 2: Damage" aria-labelledby="rpg-label-27 rpg-label-23"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Weapons 2: kg" min="0" step="any" aria-labelledby="rpg-label-27 rpg-label-24"></td>
+                        <td><input type="text" aria-label="Weapons 2: Mag." aria-labelledby="rpg-label-27 rpg-label-25"></td>
+                        <td><input type="text" aria-label="Weapons 2: Traits" aria-labelledby="rpg-label-27 rpg-label-26"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-28"><input type="checkbox" class="carried" checked="" aria-label="Weapons 3: carried" aria-labelledby="rpg-label-18"></td>
+                        <td><input type="text" aria-label="Weapons 3: Type" aria-labelledby="rpg-label-28 rpg-label-20"></td>
+                        <td><input type="number" aria-label="Weapons 3: TL" min="0" step="any" aria-labelledby="rpg-label-28 rpg-label-21"></td>
+                        <td><input type="text" aria-label="Weapons 3: Range" aria-labelledby="rpg-label-28 rpg-label-22"></td>
+                        <td><input type="text" aria-label="Weapons 3: Damage" aria-labelledby="rpg-label-28 rpg-label-23"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Weapons 3: kg" min="0" step="any" aria-labelledby="rpg-label-28 rpg-label-24"></td>
+                        <td><input type="text" aria-label="Weapons 3: Mag." aria-labelledby="rpg-label-28 rpg-label-25"></td>
+                        <td><input type="text" aria-label="Weapons 3: Traits" aria-labelledby="rpg-label-28 rpg-label-26"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-29"><input type="checkbox" class="carried" checked="" aria-label="Weapons 4: carried" aria-labelledby="rpg-label-18"></td>
+                        <td><input type="text" aria-label="Weapons 4: Type" aria-labelledby="rpg-label-29 rpg-label-20"></td>
+                        <td><input type="number" aria-label="Weapons 4: TL" min="0" step="any" aria-labelledby="rpg-label-29 rpg-label-21"></td>
+                        <td><input type="text" aria-label="Weapons 4: Range" aria-labelledby="rpg-label-29 rpg-label-22"></td>
+                        <td><input type="text" aria-label="Weapons 4: Damage" aria-labelledby="rpg-label-29 rpg-label-23"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Weapons 4: kg" min="0" step="any" aria-labelledby="rpg-label-29 rpg-label-24"></td>
+                        <td><input type="text" aria-label="Weapons 4: Mag." aria-labelledby="rpg-label-29 rpg-label-25"></td>
+                        <td><input type="text" aria-label="Weapons 4: Traits" aria-labelledby="rpg-label-29 rpg-label-26"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-30"><input type="checkbox" class="carried" checked="" aria-label="Weapons 5: carried" aria-labelledby="rpg-label-18"></td>
+                        <td><input type="text" aria-label="Weapons 5: Type" aria-labelledby="rpg-label-30 rpg-label-20"></td>
+                        <td><input type="number" aria-label="Weapons 5: TL" min="0" step="any" aria-labelledby="rpg-label-30 rpg-label-21"></td>
+                        <td><input type="text" aria-label="Weapons 5: Range" aria-labelledby="rpg-label-30 rpg-label-22"></td>
+                        <td><input type="text" aria-label="Weapons 5: Damage" aria-labelledby="rpg-label-30 rpg-label-23"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Weapons 5: kg" min="0" step="any" aria-labelledby="rpg-label-30 rpg-label-24"></td>
+                        <td><input type="text" aria-label="Weapons 5: Mag." aria-labelledby="rpg-label-30 rpg-label-25"></td>
+                        <td><input type="text" aria-label="Weapons 5: Traits" aria-labelledby="rpg-label-30 rpg-label-26"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-31"><input type="checkbox" class="carried" checked="" aria-label="Weapons 6: carried" aria-labelledby="rpg-label-18"></td>
+                        <td><input type="text" aria-label="Weapons 6: Type" aria-labelledby="rpg-label-31 rpg-label-20"></td>
+                        <td><input type="number" aria-label="Weapons 6: TL" min="0" step="any" aria-labelledby="rpg-label-31 rpg-label-21"></td>
+                        <td><input type="text" aria-label="Weapons 6: Range" aria-labelledby="rpg-label-31 rpg-label-22"></td>
+                        <td><input type="text" aria-label="Weapons 6: Damage" aria-labelledby="rpg-label-31 rpg-label-23"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Weapons 6: kg" min="0" step="any" aria-labelledby="rpg-label-31 rpg-label-24"></td>
+                        <td><input type="text" aria-label="Weapons 6: Mag." aria-labelledby="rpg-label-31 rpg-label-25"></td>
+                        <td><input type="text" aria-label="Weapons 6: Traits" aria-labelledby="rpg-label-31 rpg-label-26"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel equipment" open="" draggable="true" slot="slot14">
+    <summary><h2>Equipment</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" class="carried-column" id="rpg-label-32">Carried</th><th scope="col" id="rpg-label-34">Type</th><th scope="col" id="rpg-label-35">TL</th><th scope="col" id="rpg-label-36">kg</th><th scope="col" id="rpg-label-37">Notes</th></tr></thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-33"><input type="checkbox" class="carried" checked="" aria-label="Equipment 1: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 1: Type" aria-labelledby="rpg-label-33 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 1: TL" min="0" step="any" aria-labelledby="rpg-label-33 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 1: kg" min="0" step="any" aria-labelledby="rpg-label-33 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 1: Notes" aria-labelledby="rpg-label-33 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-38"><input type="checkbox" class="carried" checked="" aria-label="Equipment 2: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 2: Type" aria-labelledby="rpg-label-38 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 2: TL" min="0" step="any" aria-labelledby="rpg-label-38 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 2: kg" min="0" step="any" aria-labelledby="rpg-label-38 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 2: Notes" aria-labelledby="rpg-label-38 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-39"><input type="checkbox" class="carried" checked="" aria-label="Equipment 3: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 3: Type" aria-labelledby="rpg-label-39 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 3: TL" min="0" step="any" aria-labelledby="rpg-label-39 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 3: kg" min="0" step="any" aria-labelledby="rpg-label-39 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 3: Notes" aria-labelledby="rpg-label-39 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-40"><input type="checkbox" class="carried" checked="" aria-label="Equipment 4: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 4: Type" aria-labelledby="rpg-label-40 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 4: TL" min="0" step="any" aria-labelledby="rpg-label-40 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 4: kg" min="0" step="any" aria-labelledby="rpg-label-40 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 4: Notes" aria-labelledby="rpg-label-40 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-41"><input type="checkbox" class="carried" checked="" aria-label="Equipment 5: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 5: Type" aria-labelledby="rpg-label-41 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 5: TL" min="0" step="any" aria-labelledby="rpg-label-41 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 5: kg" min="0" step="any" aria-labelledby="rpg-label-41 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 5: Notes" aria-labelledby="rpg-label-41 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-42"><input type="checkbox" class="carried" checked="" aria-label="Equipment 6: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 6: Type" aria-labelledby="rpg-label-42 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 6: TL" min="0" step="any" aria-labelledby="rpg-label-42 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 6: kg" min="0" step="any" aria-labelledby="rpg-label-42 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 6: Notes" aria-labelledby="rpg-label-42 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-43"><input type="checkbox" class="carried" checked="" aria-label="Equipment 7: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 7: Type" aria-labelledby="rpg-label-43 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 7: TL" min="0" step="any" aria-labelledby="rpg-label-43 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 7: kg" min="0" step="any" aria-labelledby="rpg-label-43 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 7: Notes" aria-labelledby="rpg-label-43 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-44"><input type="checkbox" class="carried" checked="" aria-label="Equipment 8: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 8: Type" aria-labelledby="rpg-label-44 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 8: TL" min="0" step="any" aria-labelledby="rpg-label-44 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 8: kg" min="0" step="any" aria-labelledby="rpg-label-44 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 8: Notes" aria-labelledby="rpg-label-44 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-45"><input type="checkbox" class="carried" checked="" aria-label="Equipment 9: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 9: Type" aria-labelledby="rpg-label-45 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 9: TL" min="0" step="any" aria-labelledby="rpg-label-45 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 9: kg" min="0" step="any" aria-labelledby="rpg-label-45 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 9: Notes" aria-labelledby="rpg-label-45 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-46"><input type="checkbox" class="carried" checked="" aria-label="Equipment 10: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 10: Type" aria-labelledby="rpg-label-46 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 10: TL" min="0" step="any" aria-labelledby="rpg-label-46 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 10: kg" min="0" step="any" aria-labelledby="rpg-label-46 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 10: Notes" aria-labelledby="rpg-label-46 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-47"><input type="checkbox" class="carried" checked="" aria-label="Equipment 11: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 11: Type" aria-labelledby="rpg-label-47 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 11: TL" min="0" step="any" aria-labelledby="rpg-label-47 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 11: kg" min="0" step="any" aria-labelledby="rpg-label-47 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 11: Notes" aria-labelledby="rpg-label-47 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td class="carried-cell" id="rpg-label-48"><input type="checkbox" class="carried" checked="" aria-label="Equipment 12: carried" aria-labelledby="rpg-label-32"></td>
+                        <td><input type="text" aria-label="Equipment 12: Type" aria-labelledby="rpg-label-48 rpg-label-34"></td>
+                        <td><input type="number" aria-label="Equipment 12: TL" min="0" step="any" aria-labelledby="rpg-label-48 rpg-label-35"></td>
+                        <td><input type="number" class="mass-kg" aria-label="Equipment 12: kg" min="0" step="any" aria-labelledby="rpg-label-48 rpg-label-36"></td>
+                        <td><input type="text" aria-label="Equipment 12: Notes" aria-labelledby="rpg-label-48 rpg-label-37"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot15">
+    <summary><h2>Carried load</h2></summary>
+    <div class="panel-body">
+        <div class="load-grid">
+            <label class="field ">
+                <span>Total carried mass (kg)</span>
+                <input type="number" id="total-carried-mass" readonly="" step="any" data-fx-sel-value=".equipment tr:has(input.carried:checked) .mass-kg -> masses, .armour tr:has(input.carried:checked) .mass-kg -> masses, .weapons tr:has(input.carried:checked) .mass-kg -> masses" data-fx-expr-value="Sum(masses.value)" class="rpg-derived" placeholder="—">
+            </label>
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot16">
+    <summary><h2>Finances</h2></summary>
+    <div class="panel-body">
+        <div class="finance-grid">
+            <label class="field "><span>Cash on hand (Cr)</span><input type="number"></label>
+            <label class="field "><span>Monthly cash flow (Cr)</span><input type="number"></label>
+            <label class="field "><span>Ship shares</span><input type="number"></label>
+            <label class="field "><span>Income (Cr)</span><input type="number"></label>
+            <label class="field "><span>Annual pension (Cr)</span><input type="number"></label>
+            <label class="field "><span>Debt (Cr)</span><input type="number"></label>
+            <label class="field "><span>Living costs / month (Cr)</span><input type="number"></label>
+            <label class="field "><span>Ship payments / month (Cr)</span><input type="number"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel wounds" open="" draggable="true" slot="slot17">
+    <summary><h2>Wounds</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-49">Type</th><th scope="col" id="rpg-label-51">Location</th><th scope="col" id="rpg-label-52">Recovery period</th><th scope="col" id="rpg-label-53">Notes</th></tr></thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-50"><input type="text" aria-label="Wounds 1: Type" aria-labelledby="rpg-label-49"></td>
+                        <td><input type="text" aria-label="Wounds 1: Location" aria-labelledby="rpg-label-50 rpg-label-51"></td>
+                        <td><input type="text" aria-label="Wounds 1: Recovery period" aria-labelledby="rpg-label-50 rpg-label-52"></td>
+                        <td><input type="text" aria-label="Wounds 1: Notes" aria-labelledby="rpg-label-50 rpg-label-53"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-54"><input type="text" aria-label="Wounds 2: Type" aria-labelledby="rpg-label-49"></td>
+                        <td><input type="text" aria-label="Wounds 2: Location" aria-labelledby="rpg-label-54 rpg-label-51"></td>
+                        <td><input type="text" aria-label="Wounds 2: Recovery period" aria-labelledby="rpg-label-54 rpg-label-52"></td>
+                        <td><input type="text" aria-label="Wounds 2: Notes" aria-labelledby="rpg-label-54 rpg-label-53"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-55"><input type="text" aria-label="Wounds 3: Type" aria-labelledby="rpg-label-49"></td>
+                        <td><input type="text" aria-label="Wounds 3: Location" aria-labelledby="rpg-label-55 rpg-label-51"></td>
+                        <td><input type="text" aria-label="Wounds 3: Recovery period" aria-labelledby="rpg-label-55 rpg-label-52"></td>
+                        <td><input type="text" aria-label="Wounds 3: Notes" aria-labelledby="rpg-label-55 rpg-label-53"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel careers" open="" draggable="true" slot="slot18">
+    <summary><h2>Careers</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" id="rpg-label-56">Term</th>
+                        <th scope="col" id="rpg-label-58">Career</th>
+                        <th scope="col" id="rpg-label-59">Surv.</th>
+                        <th scope="col" id="rpg-label-60">Adv.</th>
+                        <th scope="col" id="rpg-label-61">Rank</th>
+                        <th scope="col" id="rpg-label-62">Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-57"><input type="text" aria-label="Careers 1: Term" aria-labelledby="rpg-label-56"></td>
+                        <td><input type="text" aria-label="Careers 1: Career" aria-labelledby="rpg-label-57 rpg-label-58"></td>
+                        <td><input type="text" aria-label="Careers 1: Surv." aria-labelledby="rpg-label-57 rpg-label-59"></td>
+                        <td><input type="text" aria-label="Careers 1: Adv." aria-labelledby="rpg-label-57 rpg-label-60"></td>
+                        <td><input type="text" aria-label="Careers 1: Rank" aria-labelledby="rpg-label-57 rpg-label-61"></td>
+                        <td><input type="text" aria-label="Careers 1: Notes" aria-labelledby="rpg-label-57 rpg-label-62"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-63"><input type="text" aria-label="Careers 2: Term" aria-labelledby="rpg-label-56"></td>
+                        <td><input type="text" aria-label="Careers 2: Career" aria-labelledby="rpg-label-63 rpg-label-58"></td>
+                        <td><input type="text" aria-label="Careers 2: Surv." aria-labelledby="rpg-label-63 rpg-label-59"></td>
+                        <td><input type="text" aria-label="Careers 2: Adv." aria-labelledby="rpg-label-63 rpg-label-60"></td>
+                        <td><input type="text" aria-label="Careers 2: Rank" aria-labelledby="rpg-label-63 rpg-label-61"></td>
+                        <td><input type="text" aria-label="Careers 2: Notes" aria-labelledby="rpg-label-63 rpg-label-62"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-64"><input type="text" aria-label="Careers 3: Term" aria-labelledby="rpg-label-56"></td>
+                        <td><input type="text" aria-label="Careers 3: Career" aria-labelledby="rpg-label-64 rpg-label-58"></td>
+                        <td><input type="text" aria-label="Careers 3: Surv." aria-labelledby="rpg-label-64 rpg-label-59"></td>
+                        <td><input type="text" aria-label="Careers 3: Adv." aria-labelledby="rpg-label-64 rpg-label-60"></td>
+                        <td><input type="text" aria-label="Careers 3: Rank" aria-labelledby="rpg-label-64 rpg-label-61"></td>
+                        <td><input type="text" aria-label="Careers 3: Notes" aria-labelledby="rpg-label-64 rpg-label-62"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-65"><input type="text" aria-label="Careers 4: Term" aria-labelledby="rpg-label-56"></td>
+                        <td><input type="text" aria-label="Careers 4: Career" aria-labelledby="rpg-label-65 rpg-label-58"></td>
+                        <td><input type="text" aria-label="Careers 4: Surv." aria-labelledby="rpg-label-65 rpg-label-59"></td>
+                        <td><input type="text" aria-label="Careers 4: Adv." aria-labelledby="rpg-label-65 rpg-label-60"></td>
+                        <td><input type="text" aria-label="Careers 4: Rank" aria-labelledby="rpg-label-65 rpg-label-61"></td>
+                        <td><input type="text" aria-label="Careers 4: Notes" aria-labelledby="rpg-label-65 rpg-label-62"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-66"><input type="text" aria-label="Careers 5: Term" aria-labelledby="rpg-label-56"></td>
+                        <td><input type="text" aria-label="Careers 5: Career" aria-labelledby="rpg-label-66 rpg-label-58"></td>
+                        <td><input type="text" aria-label="Careers 5: Surv." aria-labelledby="rpg-label-66 rpg-label-59"></td>
+                        <td><input type="text" aria-label="Careers 5: Adv." aria-labelledby="rpg-label-66 rpg-label-60"></td>
+                        <td><input type="text" aria-label="Careers 5: Rank" aria-labelledby="rpg-label-66 rpg-label-61"></td>
+                        <td><input type="text" aria-label="Careers 5: Notes" aria-labelledby="rpg-label-66 rpg-label-62"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-67"><input type="text" aria-label="Careers 6: Term" aria-labelledby="rpg-label-56"></td>
+                        <td><input type="text" aria-label="Careers 6: Career" aria-labelledby="rpg-label-67 rpg-label-58"></td>
+                        <td><input type="text" aria-label="Careers 6: Surv." aria-labelledby="rpg-label-67 rpg-label-59"></td>
+                        <td><input type="text" aria-label="Careers 6: Adv." aria-labelledby="rpg-label-67 rpg-label-60"></td>
+                        <td><input type="text" aria-label="Careers 6: Rank" aria-labelledby="rpg-label-67 rpg-label-61"></td>
+                        <td><input type="text" aria-label="Careers 6: Notes" aria-labelledby="rpg-label-67 rpg-label-62"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel relationship" open="" draggable="true" slot="slot19">
+    <summary><h2>Allies</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-68">Name</th><th scope="col" id="rpg-label-70">Notes</th></tr></thead>
+                <tbody>
+                    <!-- An initial paragraph keeps Chromium line breaks inside the rich-text field. -->
+                    <tr draggable="true">
+                        <td id="rpg-label-69">
+                            <details class="relationship-person">
+                                <summary aria-label="Ally 1: portrait"><input type="text" aria-label="Allies 1: Name" aria-labelledby="rpg-label-68"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Ally 1 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Allies 1: Notes" style="--rows: 2;" aria-labelledby="rpg-label-69 rpg-label-70"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-71">
+                            <details class="relationship-person">
+                                <summary aria-label="Ally 2: portrait"><input type="text" aria-label="Allies 2: Name" aria-labelledby="rpg-label-68"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Ally 2 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Allies 2: Notes" style="--rows: 2;" aria-labelledby="rpg-label-71 rpg-label-70"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-72">
+                            <details class="relationship-person">
+                                <summary aria-label="Ally 3: portrait"><input type="text" aria-label="Allies 3: Name" aria-labelledby="rpg-label-68"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Ally 3 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Allies 3: Notes" style="--rows: 2;" aria-labelledby="rpg-label-72 rpg-label-70"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel relationship" open="" draggable="true" slot="slot20">
+    <summary><h2>Contacts</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-73">Name</th><th scope="col" id="rpg-label-75">Notes</th></tr></thead>
+                <tbody>
+                    <!-- An initial paragraph keeps Chromium line breaks inside the rich-text field. -->
+                    <tr draggable="true">
+                        <td id="rpg-label-74">
+                            <details class="relationship-person">
+                                <summary aria-label="Contact 1: portrait"><input type="text" aria-label="Contacts 1: Name" aria-labelledby="rpg-label-73"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Contact 1 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Contacts 1: Notes" style="--rows: 2;" aria-labelledby="rpg-label-74 rpg-label-75"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-76">
+                            <details class="relationship-person">
+                                <summary aria-label="Contact 2: portrait"><input type="text" aria-label="Contacts 2: Name" aria-labelledby="rpg-label-73"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Contact 2 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Contacts 2: Notes" style="--rows: 2;" aria-labelledby="rpg-label-76 rpg-label-75"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-77">
+                            <details class="relationship-person">
+                                <summary aria-label="Contact 3: portrait"><input type="text" aria-label="Contacts 3: Name" aria-labelledby="rpg-label-73"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Contact 3 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Contacts 3: Notes" style="--rows: 2;" aria-labelledby="rpg-label-77 rpg-label-75"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel relationship" open="" draggable="true" slot="slot21">
+    <summary><h2>Rivals</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-78">Name</th><th scope="col" id="rpg-label-80">Notes</th></tr></thead>
+                <tbody>
+                    <!-- An initial paragraph keeps Chromium line breaks inside the rich-text field. -->
+                    <tr draggable="true">
+                        <td id="rpg-label-79">
+                            <details class="relationship-person">
+                                <summary aria-label="Rival 1: portrait"><input type="text" aria-label="Rivals 1: Name" aria-labelledby="rpg-label-78"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Rival 1 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Rivals 1: Notes" style="--rows: 2;" aria-labelledby="rpg-label-79 rpg-label-80"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-81">
+                            <details class="relationship-person">
+                                <summary aria-label="Rival 2: portrait"><input type="text" aria-label="Rivals 2: Name" aria-labelledby="rpg-label-78"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Rival 2 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Rivals 2: Notes" style="--rows: 2;" aria-labelledby="rpg-label-81 rpg-label-80"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-82">
+                            <details class="relationship-person">
+                                <summary aria-label="Rival 3: portrait"><input type="text" aria-label="Rivals 3: Name" aria-labelledby="rpg-label-78"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Rival 3 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Rivals 3: Notes" style="--rows: 2;" aria-labelledby="rpg-label-82 rpg-label-80"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel relationship" open="" draggable="true" slot="slot22">
+    <summary><h2>Enemies</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-83">Name</th><th scope="col" id="rpg-label-85">Notes</th></tr></thead>
+                <tbody>
+                    <!-- An initial paragraph keeps Chromium line breaks inside the rich-text field. -->
+                    <tr draggable="true">
+                        <td id="rpg-label-84">
+                            <details class="relationship-person">
+                                <summary aria-label="Enemy 1: portrait"><input type="text" aria-label="Enemies 1: Name" aria-labelledby="rpg-label-83"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Enemy 1 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Enemies 1: Notes" style="--rows: 2;" aria-labelledby="rpg-label-84 rpg-label-85"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-86">
+                            <details class="relationship-person">
+                                <summary aria-label="Enemy 2: portrait"><input type="text" aria-label="Enemies 2: Name" aria-labelledby="rpg-label-83"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Enemy 2 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Enemies 2: Notes" style="--rows: 2;" aria-labelledby="rpg-label-86 rpg-label-85"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-87">
+                            <details class="relationship-person">
+                                <summary aria-label="Enemy 3: portrait"><input type="text" aria-label="Enemies 3: Name" aria-labelledby="rpg-label-83"></summary>
+                                <mmr-embed accept="image/*" fit="contain" label="Enemy 3 portrait"></mmr-embed>
+                            </details>
+                        </td>
+                        <td><mmr-resize-handle bottom="" right=""><mmr-textarea aria-label="Enemies 3: Notes" style="--rows: 2;" aria-labelledby="rpg-label-87 rpg-label-85"><p><br></p></mmr-textarea></mmr-resize-handle></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot23">
+    <summary><h2 id="rpg-label-88">History &amp; background</h2></summary>
+    <div class="panel-body"><mmr-textarea aria-label="History and background" style="--rows: 5" aria-labelledby="rpg-label-88"></mmr-textarea></div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot24">
+    <summary><h2>Equipment &amp; loadout notes</h2></summary>
+    <div class="panel-body">
+        <label class="field note">
+            <span>Equipment &amp; loadout notes</span>
+            <mmr-textarea style="--rows: 3" aria-label="Equipment &amp; loadout notes"></mmr-textarea>
+        </label>
+    </div>
+</details>
+    </mmr-dynamic-grid>
+</body>
+</html>

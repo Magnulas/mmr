@@ -1,0 +1,161 @@
+@layer game-theme {
+    :root {
+        color-scheme: light;
+        --rpg-ink: #263d4b;
+        --rpg-line-color: #8999a2;
+        --rpg-field-line-color: #a4b0b7;
+        --rpg-field-line-height: 24px;
+        --rpg-control-fg: #fff;
+        --rpg-control-bg: #263d4b;
+        --rpg-control-border: #263d4b;
+        --rpg-control-hover-bg: #47616f;
+        --rpg-control-focus: #263d4b;
+        --rpg-control-pressed-fg: #263d4b;
+        --rpg-control-pressed-bg: #e2e8eb;
+        --rpg-control-highlight: #263d4b;
+        --rpg-control-highlight-opacity: .1;
+    }
+
+    body {
+        margin: 0;
+        padding: 16px;
+        color: var(--rpg-ink);
+        background-color: #e3e8eb;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='60' viewBox='0 0 104 60'%3E%3Cpath d='M17 0h35l17 30-17 30H17L0 30Zm52-30h35l17 30-17 30H69L52 0Zm0 60h35l17 30-17 30H69L52 60Z' fill='none' stroke='%238a9aa4' stroke-opacity='.15' stroke-width='1.5'/%3E%3C/svg%3E");
+        font-family: "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif;
+        font-size: 14px;
+    }
+}
+
+@layer game-sheet {
+    * { box-sizing: border-box; }
+    #character-sheet { width: 100%; max-width: none; --cell-padding: 0px; }
+    #character-sheet::part(grid) { gap: 14px; }
+    #character-sheet::part(cell) {
+        min-width: 0;
+        max-width: 100%;
+        align-self: flex-start;
+        padding: 0;
+        border: 0;
+    }
+
+    .traveller-heading { width: 100%; padding: 0 16px 8px; border-bottom: 1px solid #8999a2; }
+    .traveller-heading h1 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; font: 700 28px/1.1 Impact, "Arial Narrow", "Liberation Sans Narrow", sans-serif; letter-spacing: 1px; }
+    .traveller-heading h1 > span { color: #8999a2; }
+    .traveller-heading > div { display: flex; justify-content: space-between; gap: 8px; font: 7px Arial, sans-serif; letter-spacing: 1.2px; }
+    .traveller-portrait {
+        --rpg-header-width: 360;
+        --rpg-header-height: 360;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+    .traveller-portrait mmr-embed { background: #f9fafb; }
+    .panel { width: max-content; min-width: 0; border: 1px solid #8999a2; background: #f9fafbee; box-shadow: 0 2px 6px #263d4b12; }
+    .panel .panel { width: auto; min-width: max-content; }
+    details.section > summary {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        color: #f4f6f7;
+        background: var(--rpg-ink);
+        white-space: normal;
+        cursor: pointer;
+        list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    h2 { margin: 0; font-size: 16px; line-height: 1.15; text-transform: uppercase; letter-spacing: .04em; }
+    h2::before { content: "»"; margin-right: 8px; color: #a3b2bc; }
+    details.section > summary::after { content: '▾'; opacity: 1; margin-left: auto; }
+    details.section:not([open]) > summary::after { content: '▸'; }
+    .panel-body { padding: 12px; }
+    .field { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: normal; }
+    .field > span { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+    .field > input { flex: 1 0 auto; }
+    input, mmr-textarea { color: #1b303d; background-color: #ffffffb3; border: 0; border-bottom: 1px solid #8999a2; border-radius: 0; font: inherit; }
+    input { height: 28px; min-width: 16ch; field-sizing: content; padding: 3px 5px; }
+    input[type="number"] { min-width: 4ch; appearance: textfield; }
+    input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; }
+    input:focus-visible, mmr-textarea:focus-visible { outline: 2px solid #416e85; outline-offset: 1px; background-color: #fff; }
+    input[type="checkbox"] { appearance: auto; width: 16px; height: 16px; margin: 0; padding: 0; flex: none; accent-color: var(--rpg-ink); }
+    .note { display: grid; gap: 4px; }
+    mmr-textarea { display: block; width: 100%; padding: 0 5px; line-height: var(--rpg-field-line-height); }
+    .identity-grid, .training-grid, .finance-grid, .record-fields, .record-columns, .load-grid { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 10px 14px; }
+    .wide, .identity-grid > .note { grid-column: 1 / -1; }
+    .identity-grid .field, .training-grid .field, .finance-grid .field, .record-fields .field, .load-grid .field { display: grid; gap: 3px; }
+    #name { font-size: 18px; font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 10px; }
+    .stat { display: grid; gap: 4px; text-align: center; }
+    .stat-code, .stat-name { font-size: 12px; font-weight: 700; height: 20px; letter-spacing: .1em; }
+    .stat-name { min-width: 4ch; padding: 0; background: transparent; text-align: center; }
+    .stat > input:not(.stat-name) {
+        height: 42px;
+        font-size: 23px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50' preserveAspectRatio='none'%3E%3Cpath d='M15 1h70l14 24-14 24H15L1 25Z' fill='white' stroke='%238999a2' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+        border: 0;
+    }
+    .stat > label { display: flex; align-items: center; gap: 5px; font-size: 9px; }
+    .stat > label input { flex: 1 0 auto; height: 23px; }
+    .status-row { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); gap: 10px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #a4b0b7; }
+    .skill { display: flex; gap: 5px; height: 28px; align-items: center; border-bottom: 1px solid #a4b0b7; }
+    .skill > span { flex-shrink: 0; }
+    .skill input { height: 26px; border: 0; background: #ffffff90; }
+    .skill .speciality { flex: 1 0 auto; border-bottom: 1px dotted #8999a2; }
+    .skill .skill-level { width: 40px; margin-left: auto; border-left: 1px solid #8999a2; flex-shrink: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th { font-size: 10px; text-align: left; letter-spacing: .04em; text-transform: uppercase; padding: 5px 4px; white-space: normal; border-bottom: 1px solid #687f8c; }
+    td { padding: 0; border-right: 1px solid #a4b0b7; white-space: normal; }
+    td:last-child { border-right: 0; }
+    td > input { height: 30px; background: #ffffff80; }
+    tbody tr:nth-child(even) { background: #b7c4cc33; }
+    mmr-table { display: block; min-width: 0; max-width: 100%; overflow-x: auto; }
+    .weapons table, .wide-record-table table { min-width: 500px; }
+    .careers table { min-width: 430px; }
+    .augments th:nth-child(1) { width: 34%; }
+    .augments th:nth-child(2) { width: 12%; }
+    .carried-column { width: 46px; }
+    .carried-cell { text-align: center; vertical-align: middle; }
+    .armour th:nth-child(2) { width: 25%; }
+    .armour th:nth-child(3), .armour th:nth-child(5) { width: 12%; }
+    .armour th:nth-child(4) { width: 20%; }
+    .equipment th:nth-child(2) { width: 34%; }
+    .equipment th:nth-child(3), .equipment th:nth-child(4) { width: 9%; }
+    .relationship th:first-child { width: 40%; }
+    .relationship mmr-textarea > p { margin: 0; }
+    .relationship-person > summary { align-items: center; gap: 5px; cursor: pointer; }
+    .relationship-person > summary > input { flex: 1 0 auto; }
+    .relationship-person > mmr-embed { display: block; width: 100%; height: 160px; margin-top: 8px; background: #e3e8eb; }
+    .load-grid .field:first-child { font-weight: 700; }
+    .stack-fields { display: grid; gap: 10px; }
+    .stack-fields .field { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(max-content, .65fr); }
+    .panel-body > .record-fields + .record-columns, .panel-body > .field + .record-fields, .panel-body > .field + .stack-fields, .panel-body > .record-fields + .note { margin-top: 10px; }
+    .panel-body > .field + mmr-table { margin-top: 6px; }
+    .squadron-section > .panel-body { display: grid; gap: 10px; }
+    .squadron-section > .panel-body > .field { display: grid; gap: 3px; }
+    .roster-table .panel-body { padding: 0; }
+    .roster-table h2 { font-size: 11px; }
+    .roster-table h2::before { content: none; }
+    .roster-table th { display: none; }
+    .threshold-fields { display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 9px; }
+    .threshold-fields .field { display: grid; gap: 3px; }
+    .record-caption { margin: 10px 0 6px; font-size: 10px; line-height: 1.4; }
+    .fighter-counter { width: 100%; gap: 6px 2px; color: var(--rpg-ink); }
+    .critical-tracks { display: grid; gap: 7px; }
+    .critical-track { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .critical-track > span { font-size: 10px; text-transform: uppercase; }
+    .critical-counter { width: 176px; max-width: 100%; flex-shrink: 0; gap: 4px; color: var(--rpg-ink); }
+    mmr-svg-canvas { display: block; width: 100%; }
+    mmr-svg-canvas svg { display: block; width: 100%; height: auto; }
+
+    @media (max-width: 600px) {
+        body { padding: 8px 0; }
+        .record-columns { grid-template-columns: 1fr; }
+    }
+}
+
+@media print {
+    body { padding: 0; }
+    .panel { box-shadow: none; }
+    input:focus-visible, mmr-textarea:focus-visible { outline: none; }
+}

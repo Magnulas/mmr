@@ -187,7 +187,7 @@
         <input type="number" id="melee-damage"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span>
     </div>
 </div>
-<details open="" draggable="true" slot="slot2">
+<details open="" class="section" draggable="true" slot="slot2">
     <summary>
         <h2>Relationships</h2>
     </summary>
@@ -291,7 +291,7 @@
         </div>
     </div>
 </details>
-<details open="" draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;" slot="slot3">
+<details open="" class="section" draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;" slot="slot3">
     <summary>
         <h2>Conditions</h2>
     </summary>
@@ -334,10 +334,10 @@
                 </div>
             </div>
         </div>
-        <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-fx-sel-max="closest(mmr-dynamic-grid > *) [name=mental-wounds]! -> wounds" data-fx-expr-max="wounds.max" states="mental-states" aria-labelledby="rpg-label-24"></mmr-state-counter>
+        <mmr-state-counter max="20" class="corruption-counter" xmlns="http://www.w3.org/1999/xhtml" data-fx-sel-max="closest(mmr-dynamic-grid &gt; *) [name=mental-wounds]! -&gt; wounds" data-fx-expr-max="wounds.max" states="mental-states" aria-labelledby="rpg-label-24"></mmr-state-counter>
     </div>
 </details>
-<details open="" draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;" slot="slot3">
+<details open="" class="section" draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;" slot="slot3">
     <summary>
         <h2 id="rpg-label-25">Wounds</h2>
     </summary>
@@ -507,7 +507,7 @@
                     <th scope="col" id="rpg-label-27">Sig.</th>
                     <th scope="col" id="rpg-label-28">Exp.</th>
                     <th scope="col" id="rpg-label-29">Focus</th>
-                    <th scope="col" id="rpg-label-30">Totalt</th>
+                    <th scope="col" id="rpg-label-30">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -516,28 +516,28 @@
                     <td><input type="checkbox" aria-labelledby="rpg-label-26 rpg-label-27"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-26 rpg-label-28"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-26 rpg-label-29"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-26 rpg-label-30" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-26 rpg-label-30" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-31">Close Combat</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-31 rpg-label-27"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-31 rpg-label-28"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-31 rpg-label-29"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-31 rpg-label-30" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-31 rpg-label-30" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-32">- Unarmed Combat</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-32 rpg-label-27"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-32 rpg-label-28"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-32 rpg-label-29"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-32 rpg-label-30" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-32 rpg-label-30" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-33">Stealth</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-33 rpg-label-27"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-33 rpg-label-28"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-33 rpg-label-29"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-33 rpg-label-30" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-33 rpg-label-30" class="rpg-derived" placeholder="—"></td>
                 </tr>
             </tbody>
         </table>
@@ -552,7 +552,7 @@
                     <th scope="col" id="rpg-label-35">Sig.</th>
                     <th scope="col" id="rpg-label-36">Exp.</th>
                     <th scope="col" id="rpg-label-37">Focus</th>
-                    <th scope="col" id="rpg-label-38">Totalt</th>
+                    <th scope="col" id="rpg-label-38">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -561,21 +561,21 @@
                     <td><input type="checkbox" aria-labelledby="rpg-label-34 rpg-label-35"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-34 rpg-label-36"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-34 rpg-label-37"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-34 rpg-label-38" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-34 rpg-label-38" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-39">- Insight</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-39 rpg-label-35"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-39 rpg-label-36"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-39 rpg-label-37"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-39 rpg-label-38" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-39 rpg-label-38" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-40">Thievery</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-40 rpg-label-35"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-40 rpg-label-36"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-40 rpg-label-37"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-40 rpg-label-38" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-40 rpg-label-38" class="rpg-derived" placeholder="—"></td>
                 </tr>
             </tbody>
         </table>
@@ -590,7 +590,7 @@
                     <th scope="col" id="rpg-label-42">Sig.</th>
                     <th scope="col" id="rpg-label-43">Exp.</th>
                     <th scope="col" id="rpg-label-44">Focus</th>
-                    <th scope="col" id="rpg-label-45">Totalt</th>
+                    <th scope="col" id="rpg-label-45">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -599,35 +599,35 @@
                     <td><input type="checkbox" aria-labelledby="rpg-label-41 rpg-label-42"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-41 rpg-label-43"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-41 rpg-label-44"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-41 rpg-label-45" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-41 rpg-label-45" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-46">- Heavy Weapons</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-46 rpg-label-42"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-46 rpg-label-43"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-46 rpg-label-44"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-46 rpg-label-45" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-46 rpg-label-45" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-47">- Gunnery</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-47 rpg-label-42"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-47 rpg-label-43"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-47 rpg-label-44"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-47 rpg-label-45" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-47 rpg-label-45" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-48">Pilot</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-48 rpg-label-42"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-48 rpg-label-43"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-48 rpg-label-44"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-48 rpg-label-45" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-48 rpg-label-45" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-49">- Space</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-49 rpg-label-42"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-49 rpg-label-43"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-49 rpg-label-44"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-49 rpg-label-45" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-49 rpg-label-45" class="rpg-derived" placeholder="—"></td>
                 </tr>
             </tbody>
         </table>
@@ -642,7 +642,7 @@
                     <th scope="col" id="rpg-label-51">Sig.</th>
                     <th scope="col" id="rpg-label-52">Exp.</th>
                     <th scope="col" id="rpg-label-53">Focus</th>
-                    <th scope="col" id="rpg-label-54">Totalt</th>
+                    <th scope="col" id="rpg-label-54">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -651,63 +651,63 @@
                     <td><input type="checkbox" aria-labelledby="rpg-label-50 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-50 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-50 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-50 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-50 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-55">- Linguistics</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-55 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-55 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-55 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-55 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-55 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-56">- Science</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-56 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-56 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-56 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-56 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-56 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-57">Mechanics</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-57 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-57 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-57 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-57 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-57 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-58">Survival</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-58 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-58 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-58 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-58 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-58 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-59">- Vacuum</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-59 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-59 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-59 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-59 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-59 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-60">Treatment</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-60 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-60 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-60 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-60 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-60 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-61">- Medicine</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-61 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-61 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-61 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-61 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-61 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-62">- Psychotherapy</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-62 rpg-label-51"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-62 rpg-label-52"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-62 rpg-label-53"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-62 rpg-label-54" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-62 rpg-label-54" class="rpg-derived" placeholder="—"></td>
                 </tr>
             </tbody>
         </table>
@@ -721,7 +721,7 @@
                     <th scope="col" id="rpg-label-64">Sig.</th>
                     <th scope="col" id="rpg-label-65">Exp.</th>
                     <th scope="col" id="rpg-label-66">Focus</th>
-                    <th scope="col" id="rpg-label-67">Totalt</th>
+                    <th scope="col" id="rpg-label-67">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -730,14 +730,14 @@
                     <td><input type="checkbox" aria-labelledby="rpg-label-63 rpg-label-64"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-63 rpg-label-65"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-63 rpg-label-66"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-63 rpg-label-67" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-63 rpg-label-67" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-68">- Mysticism</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-68 rpg-label-64"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-68 rpg-label-65"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-68 rpg-label-66"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-68 rpg-label-67" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-68 rpg-label-67" class="rpg-derived" placeholder="—"></td>
                 </tr>
             </tbody>
         </table>
@@ -752,7 +752,7 @@
                     <th scope="col" id="rpg-label-70">Sig.</th>
                     <th scope="col" id="rpg-label-71">Exp.</th>
                     <th scope="col" id="rpg-label-72">Focus</th>
-                    <th scope="col" id="rpg-label-73">Totalt</th>
+                    <th scope="col" id="rpg-label-73">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -761,28 +761,28 @@
                     <td><input type="checkbox" aria-labelledby="rpg-label-69 rpg-label-70"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-69 rpg-label-71"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-69 rpg-label-72"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-69 rpg-label-73" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-69 rpg-label-73" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-74">Lifestyle</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-74 rpg-label-70"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-74 rpg-label-71"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-74 rpg-label-72"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-74 rpg-label-73" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-74 rpg-label-73" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-75">Persuade</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-75 rpg-label-70"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-75 rpg-label-71"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-75 rpg-label-72"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-75 rpg-label-73" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-75 rpg-label-73" class="rpg-derived" placeholder="—"></td>
                 </tr>
                 <tr>
                     <td id="rpg-label-76">- Command</td>
                     <td><input type="checkbox" aria-labelledby="rpg-label-76 rpg-label-70"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-76 rpg-label-71"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-76 rpg-label-72"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-76 rpg-label-73" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-76 rpg-label-73" class="rpg-derived" placeholder="—"></td>
                 </tr>
             </tbody>
         </table>
@@ -797,7 +797,7 @@
                     <th scope="col" id="rpg-label-78">Sig.</th>
                     <th scope="col" id="rpg-label-79">Exp.</th>
                     <th scope="col" id="rpg-label-80">Focus</th>
-                    <th scope="col" id="rpg-label-81">Totalt</th>
+                    <th scope="col" id="rpg-label-81">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -806,7 +806,7 @@
                     <td><input type="checkbox" aria-labelledby="rpg-label-77 rpg-label-78"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-77 rpg-label-79"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-77 rpg-label-80"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-77 rpg-label-81" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-77 rpg-label-81" class="rpg-derived" placeholder="—"></td>
                 </tr>
             </tbody>
         </table>
@@ -821,7 +821,7 @@
                     <th scope="col" id="rpg-label-83">Sig.</th>
                     <th scope="col" id="rpg-label-84">Exp.</th>
                     <th scope="col" id="rpg-label-85">Focus</th>
-                    <th scope="col" id="rpg-label-86">Totalt</th>
+                    <th scope="col" id="rpg-label-86">Total</th>
                 </tr>
             </thead>
             <tbody>
@@ -830,13 +830,13 @@
                     <td><input type="checkbox" aria-labelledby="rpg-label-82 rpg-label-83"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-82 rpg-label-84"></td>
                     <td><input type="number" max="5" aria-labelledby="rpg-label-82 rpg-label-85"></td>
-                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -> attribute, closest(tr) td:nth-of-type(3) input! -> expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-82 rpg-label-86" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" data-fx-sel-value="closest(details) h3.attribute input! -&gt; attribute, closest(tr) td:nth-of-type(3) input! -&gt; expertise" data-fx-expr-value="Sum([attribute.value, expertise.value])" aria-labelledby="rpg-label-82 rpg-label-86" class="rpg-derived" placeholder="—"></td>
                 </tr>
             </tbody>
         </table>
     </details>
 </details>
-<details open="" draggable="true" slot="slot5">
+<details open="" class="section" draggable="true" slot="slot5">
     <summary>
         <h2>Talents</h2>
     </summary>
@@ -963,7 +963,7 @@
         </div>
     </mmr-block>
 </details>
-<details open="" draggable="true" slot="slot6">
+<details open="" class="section" draggable="true" slot="slot6">
     <summary>
         <h2>Spells</h2>
     </summary>
@@ -1149,7 +1149,7 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-fx-sel-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage -> ranged, #melee-damage -> melee" data-fx-expr-value="If(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;, Sum(ranged.value), rng.value = &quot;-&quot;, Sum(melee.value), 0)" aria-labelledby="rpg-label-147 rpg-label-148" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-147 rpg-label-148"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span></td>
+                        <td><input type="number" data-fx-sel-value="closest(tr) td:first-of-type select! -&gt; rng, #ranged-damage -&gt; ranged, #melee-damage -&gt; melee" data-fx-expr-value="If(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;, Sum(ranged.value), rng.value = &quot;-&quot;, Sum(melee.value), 0)" aria-labelledby="rpg-label-147 rpg-label-148" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-147 rpg-label-148"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span></td>
                         <td><input style="width: 10ch" aria-labelledby="rpg-label-147 rpg-label-149"></td>
                         <td><input type="number" aria-labelledby="rpg-label-147 rpg-label-150"></td>
                         <td>
@@ -1162,7 +1162,7 @@
                         </td>
                         <td><input type="number" aria-labelledby="rpg-label-147 rpg-label-152"></td>
                         <td>
-                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-147 rpg-label-153"></mmr-state-counter>
+                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -&gt; rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-147 rpg-label-153"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>
@@ -1201,7 +1201,7 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-fx-sel-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage -> ranged, #melee-damage -> melee" data-fx-expr-value="If(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;, Sum(ranged.value), rng.value = &quot;-&quot;, Sum(melee.value), 0)" aria-labelledby="rpg-label-155 rpg-label-156" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-155 rpg-label-156"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span></td>
+                        <td><input type="number" data-fx-sel-value="closest(tr) td:first-of-type select! -&gt; rng, #ranged-damage -&gt; ranged, #melee-damage -&gt; melee" data-fx-expr-value="If(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;, Sum(ranged.value), rng.value = &quot;-&quot;, Sum(melee.value), 0)" aria-labelledby="rpg-label-155 rpg-label-156" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-155 rpg-label-156"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span></td>
                         <td><input style="width: 10ch" aria-labelledby="rpg-label-155 rpg-label-157"></td>
                         <td><input type="number" aria-labelledby="rpg-label-155 rpg-label-158"></td>
                         <td>
@@ -1214,7 +1214,7 @@
                         </td>
                         <td><input type="number" aria-labelledby="rpg-label-155 rpg-label-160"></td>
                         <td>
-                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-155 rpg-label-161"></mmr-state-counter>
+                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -&gt; rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-155 rpg-label-161"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>
@@ -1253,7 +1253,7 @@
                                 <option value="L">L</option>
                             </select>
                         </td>
-                        <td><input type="number" data-fx-sel-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage -> ranged, #melee-damage -> melee" data-fx-expr-value="If(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;, Sum(ranged.value), rng.value = &quot;-&quot;, Sum(melee.value), 0)" aria-labelledby="rpg-label-163 rpg-label-164" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-163 rpg-label-164"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span></td>
+                        <td><input type="number" data-fx-sel-value="closest(tr) td:first-of-type select! -&gt; rng, #ranged-damage -&gt; ranged, #melee-damage -&gt; melee" data-fx-expr-value="If(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;, Sum(ranged.value), rng.value = &quot;-&quot;, Sum(melee.value), 0)" aria-labelledby="rpg-label-163 rpg-label-164" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-163 rpg-label-164"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span></td>
                         <td><input style="width: 10ch" aria-labelledby="rpg-label-163 rpg-label-165"></td>
                         <td><input type="number" aria-labelledby="rpg-label-163 rpg-label-166"></td>
                         <td>
@@ -1266,7 +1266,7 @@
                         </td>
                         <td><input type="number" aria-labelledby="rpg-label-163 rpg-label-168"></td>
                         <td>
-                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-163 rpg-label-169"></mmr-state-counter>
+                            <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -&gt; rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" states="weapons-states" aria-labelledby="rpg-label-163 rpg-label-169"></mmr-state-counter>
                         </td>
                     </tr>
                 </tbody>
@@ -1278,7 +1278,7 @@
         </div>
     </mmr-block>
 </details>
-<details open="" draggable="true" slot="slot8">
+<details open="" class="section" draggable="true" slot="slot8">
     <summary>
         <h2>Belongings</h2>
     </summary>
@@ -1379,13 +1379,13 @@
             <tbody>
                 <tr>
                     <td id="rpg-label-192">Sum</td>
-                    <td><input type="number" readonly="" id="load" data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:first-of-type:has(input:checked) ~ td:nth-of-type(2) > input -> loads" data-fx-expr-value="Sum(loads.value)" aria-labelledby="rpg-label-192 rpg-label-178" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" readonly="" id="load" data-fx-sel-value="closest(mmr-dynamic-grid &gt; *) .belongings tbody:first-of-type td:first-of-type:has(input:checked) ~ td:nth-of-type(2) &gt; input -&gt; loads" data-fx-expr-value="Sum(loads.value)" aria-labelledby="rpg-label-192 rpg-label-178" class="rpg-derived" placeholder="—"></td>
                     <!--The weapons carry an encumbrance but no load, so they weigh in here and nowhere else-->
-                    <td><input type="number" readonly="" data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:first-of-type:has(input:checked) ~ td:nth-of-type(3) > input -> enc, #weapons td:first-of-type:has(input:checked) ~ td:nth-of-type(4) > input -> enc, #load" data-fx-expr-value="Max(0,Sum(enc.value) - load.value)" aria-labelledby="rpg-label-192 rpg-label-179" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" readonly="" data-fx-sel-value="closest(mmr-dynamic-grid &gt; *) .belongings tbody:first-of-type td:first-of-type:has(input:checked) ~ td:nth-of-type(3) &gt; input -&gt; enc, #weapons td:first-of-type:has(input:checked) ~ td:nth-of-type(4) &gt; input -&gt; enc, #load" data-fx-expr-value="Max(0,Sum(enc.value) - load.value)" aria-labelledby="rpg-label-192 rpg-label-179" class="rpg-derived" placeholder="—"></td>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td><input type="number" readonly="" data-fx-sel-value="closest(mmr-dynamic-grid > *) .belongings tbody:first-of-type td:nth-of-type(7) > input -> maint, #vehicles .maintenance -> maint, #earnings -> earnings" data-fx-expr-value="Sum(maint, Max([0, Sum(Value) - Sum(earnings)]))" aria-labelledby="rpg-label-192 rpg-label-183" class="rpg-derived" placeholder="—"></td>
+                    <td><input type="number" readonly="" data-fx-sel-value="closest(mmr-dynamic-grid &gt; *) .belongings tbody:first-of-type td:nth-of-type(7) &gt; input -&gt; maint, #vehicles .maintenance -&gt; maint, #earnings -&gt; earnings" data-fx-expr-value="Sum(maint, Max([0, Sum(Value) - Sum(earnings)]))" aria-labelledby="rpg-label-192 rpg-label-183" class="rpg-derived" placeholder="—"></td>
                     <td></td>
                     <td></td>
                 </tr>
@@ -1530,11 +1530,11 @@
                                             <option value="L">L</option>
                                         </select>
                                     </td>
-                                    <td><input type="number" data-fx-sel-value="closest(tr) td:first-of-type select! -> rng, #ranged-damage -> ranged" data-fx-expr-value="If(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;, Sum(ranged.value), 0)" aria-labelledby="rpg-label-204 rpg-label-205" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-204 rpg-label-205"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span></td>
+                                    <td><input type="number" data-fx-sel-value="closest(tr) td:first-of-type select! -&gt; rng, #ranged-damage -&gt; ranged" data-fx-expr-value="If(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;, Sum(ranged.value), 0)" aria-labelledby="rpg-label-204 rpg-label-205" class="rpg-derived" placeholder="—">+<input type="number" aria-labelledby="rpg-label-204 rpg-label-205"><span data-mmr-symbol-library="mutant-chronicles-iii" data-mmr-symbol="dark-symmetry-die" data-mmr-symbol-shortcode="ds" contenteditable="false" title=":ds:"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -924 1000 1168" role="img" aria-label="Dark Symmetry dice" width="17.123287671232877" height="20" style="height:1em;width:auto;vertical-align:-0.15em"><path fill="#644423" transform="scale(1 -1)" d="M974 670Q982 651 982 632Q982 576 930.0 534.0Q878 492 820 492Q841 496 853.5 517.5Q866 539 866 562V579Q860 595 834 606Q825 573 791.0 549.0Q757 525 722 525Q737 528 745.5 542.5Q754 557 754 573Q754 582 752 586Q748 602 720.0 609.0Q692 616 666 616Q646 616 604.5 618.5Q563 621 542 621H442Q370 621 322 615Q253 605 248 586Q246 582 246 573Q246 557 254.5 542.5Q263 528 278 525Q243 525 209.0 549.0Q175 573 166 606Q142 596 136 579Q136 577 135.0 571.0Q134 565 134 562Q134 539 146.5 517.5Q159 496 180 492Q122 492 70.0 534.0Q18 576 18 632Q18 650 26 670Q39 707 110 707Q123 707 146.0 705.5Q169 704 176 704Q230 704 338.5 693.0Q447 682 500.0 682.0Q553 682 661.5 693.0Q770 704 824 704Q831 704 854.0 705.5Q877 707 890 707Q961 707 974 670ZM500 859Q550 859 588 844Q588 819 592.0 771.0Q596 723 596 699Q580 699 548.0 697.0Q516 695 500.0 695.0Q484 695 452.0 697.0Q420 699 404 699Q404 723 408.0 771.0Q412 819 412 844Q456 859 500 859ZM304 766Q304 720 380 699Q351 699 319.5 702.0Q288 705 248.0 711.0Q208 717 188 719Q184 728 184 736Q184 746 188 757Q198 790 238 829Q336 924 500 924Q629 924 728 858Q770 830 800 786Q816 758 816 736Q816 733 815.0 728.5Q814 724 814 722Q812 719 812 719Q780 719 716.0 709.0Q652 699 620 699Q649 707 673.5 724.0Q698 741 698 765Q698 772 690 791Q672 826 618 851Q564 875 506 875H500Q384 875 326 811Q304 787 304 766ZM312 227Q392 426 392 609H404Q419 609 445.0 609.5Q471 610 484 610Q484 470 482.0 188.5Q480 -93 480 -234Q465 -210 434.0 -160.0Q403 -110 379.5 -71.0Q356 -32 336 5Q355 93 366 175Q330 209 312 227ZM516 610Q531 610 562.5 609.0Q594 608 608 608Q608 427 688 227Q670 209 634 175Q646 87 664 5Q643 -32 619.5 -71.0Q596 -110 565.0 -160.0Q534 -210 520 -234Q520 -93 518.0 188.5Q516 470 516 610Z"></path></svg></span></td>
                                     <td><input style="width: 10ch" aria-labelledby="rpg-label-204 rpg-label-206"></td>
                                     <td><input type="number" aria-labelledby="rpg-label-204 rpg-label-207"></td>
                                     <td>
-                                        <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -> rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" aria-labelledby="rpg-label-204 rpg-label-208">
+                                        <mmr-state-counter max="5" data-fx-sel-hidden="closest(tr) td:first-of-type select! -&gt; rng" data-fx-expr-hidden="!(rng.value = &quot;C&quot; || rng.value = &quot;M&quot; || rng.value = &quot;L&quot;)" aria-labelledby="rpg-label-204 rpg-label-208">
                                             <template>
                                                 <svg width="24" height="24">
                                                     <circle cx="12" cy="12" r="11" stroke="#644423" fill="transparent" stroke-width="1"></circle>

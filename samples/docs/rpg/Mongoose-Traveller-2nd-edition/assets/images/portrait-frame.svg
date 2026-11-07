@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+    <title>Traveller portrait frame</title>
+    <path d="M28 4H332L356 28V332L332 356H28L4 332V28ZM40 24 24 40V320L40 336H320L336 320V40L320 24Z"
+        fill="#dce2e5" fill-rule="evenodd" stroke="#263d4b" stroke-width="2"/>
+    <path d="M28 4H332L344 16H34L16 34V344L4 332V28Z" fill="#263d4b"/>
+    <path d="M344 24 356 36V332L332 356H36L24 344H326L344 326Z" fill="#8999a2"/>
+    <path d="M40 24H320L336 40V320L320 336H40L24 320V40Z" fill="none" stroke="#526d7d"/>
+    <path d="M44 30H316L330 44M330 316 316 330H44L30 316M30 44V82M330 82V44"
+        fill="none" stroke="#a4b0b7" stroke-width="1"/>
+    <g fill="#8999a2">
+        <path d="M64 6H74L82 14H72ZM80 6H90L98 14H88ZM96 6H106L114 14H104Z"/>
+        <path d="M246 346H256L264 354H254ZM262 346H272L280 354H270ZM278 346H288L296 354H286Z" fill="#263d4b"/>
+    </g>
+    <g fill="none" stroke="#526d7d" stroke-width="1">
+        <path d="M12 78H20M12 94H17M12 110H20M12 126H17M12 142H20M12 158H17M12 174H20"/>
+        <path d="M340 186H348M343 202H348M340 218H348M343 234H348M340 250H348M343 266H348M340 282H348"/>
+        <path d="M130 16H288M72 344H230"/>
+    </g>
+    <g fill="#f0f3f5" stroke="#526d7d" stroke-width="1.5">
+        <circle cx="19" cy="29" r="3"/>
+        <circle cx="331" cy="19" r="3"/>
+        <circle cx="341" cy="331" r="3"/>
+        <circle cx="29" cy="341" r="3"/>
+    </g>
+    <path d="M19 27V31M329 19H333M341 329V333M27 341H31" stroke="#526d7d"/>
+</svg>

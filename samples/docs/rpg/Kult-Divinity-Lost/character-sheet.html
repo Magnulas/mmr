@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-fx-sel-text="#name" data-fx-expr-text="If(name.value = &quot;&quot;, &quot;KULT: Divinity Lost – character sheet&quot;, name.value)">KULT: Divinity Lost – character sheet</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; style-src https://magnulas.github.io/mmr/samples/ 'unsafe-inline'; font-src https://magnulas.github.io/mmr/samples/; img-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; media-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; object-src https://magnulas.github.io/mmr/samples/ https: data: file:; connect-src https://magnulas.github.io/mmr/lib/ https://magnulas.github.io/mmr/samples/ https: wss://y-webrtc-eu.fly.dev; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="An editable KULT: Divinity Lost general character sheet with attributes, dark secrets, advantages, disadvantages, relations, wounds, stability and notes.">
+    <link rel="icon" href="https://magnulas.github.io/mmr/samples/docs/rpg/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/mmr.default.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/fonts.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Kult-Divinity-Lost/assets/css/kult.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/print.css" media="print">
+    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="module"></script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.documents.js" type="module"></script>
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/codec-N0RX7zRl.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/collections-Bm5jDZdt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/command-Cr4u3eTw.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/commit-BO6Uxk0_.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/config-DEF-GOFe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/context-menu-B91NHWGM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/contracts-BK3JSAh5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/css-CcARDpx1.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/dom-change-BQHSrwI6.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/download-CauH2c2f.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-Cd8ehl3-.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-DNkqbSmq.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/events-LrliRz9h.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/feature-BhQS_NCe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/fetch-gD335XMN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/form-state-DPlhXTKb.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/format-DpC2e5DA.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/guards-lLSkaELM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/highlights-CSSqkNEQ.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/item-menu-CkSm97jh.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/language-BRkRqwaf.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/manifest-CbpoEGDY.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/markup-vocabulary-BTfrjjtG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/notifier-Dv0dkjV0.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/object-CWvLZMGs.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/open-key-CUAFdoIc.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/policy-CfsF8ljd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/preload-helper-BaNbYf_w.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/random-CdwbsDvd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/recent-ddtH9tXG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/records-CA_d_Sy5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/rolldown-runtime-Dd_uD5pT.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/scan-BlwUyf5i.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CFkWZXk7.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CSM_ZwjN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/src-9WePBNlv.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/store-B1JeUy2Z.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/svg-canvas-BEGUqUpD.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/tree-CVzrJbQt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/trigger-ThzNcGlh.js">
+    <link rel="preload" href="https://magnulas.github.io/mmr/lib/formula_wasm_bg-QdNrl5lO.wasm" as="fetch" type="application/wasm" crossorigin>
+    <script type="application/mmr+json">{"share":[{"root":"#character-sheet"}],"joinPage":"https://magnulas.github.io/mmr/samples/join.html","schema":1}</script>
+</head>
+<body spellcheck="false">
+    <mmr-dynamic-grid id="character-sheet">
+        <section class="identity panel" draggable="true" aria-label="Character identity" slot="slot1">
+    <header class="kult-heading">
+        <h1>KULT</h1>
+        <p class="subtitle">◇ Divinity Lost ◇</p>
+    </header>
+    <div class="panel-body identity-fields">
+        <label class="field"><span>Name</span><input type="text" id="name" autocomplete="off"></label>
+        <label class="field"><span>Archetype</span><input type="text"></label>
+        <label class="field"><span>Occupation</span><input type="text"></label>
+        <label class="field"><span>Appearance</span><mmr-textarea style="--rows: 4" aria-label="Appearance"></mmr-textarea></label>
+    </div>
+</section>
+<details class="section panel attributes" open="" draggable="true" slot="slot2">
+    <summary><h2>Attributes</h2></summary>
+    <div class="panel-body attribute-grid">
+        <svg class="attribute-sigil" viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M150 25 45 112 255 112Z M45 112 255 200 45 290 150 380 255 290 45 200 255 112 M150 25V380 M45 200H255 M45 290H255" fill="none" stroke="currentColor" stroke-width="1"></path>
+            <circle cx="150" cy="236" r="106" fill="none" stroke="currentColor" stroke-width="1"></circle>
+        </svg>
+        <label class="attribute willpower defense"><input type="number" step="1" aria-label="Willpower"><span>Willpower</span><small>Keep it Together</small></label>
+        <label class="attribute fortitude defense"><input type="number" step="1" aria-label="Fortitude"><span>Fortitude</span><small>Endure Injury</small></label>
+        <label class="attribute reflexes defense"><input type="number" step="1" aria-label="Reflexes"><span>Reflexes</span><small>Avoid Harm</small></label>
+        <label class="attribute reason"><input type="number" step="1" aria-label="Reason"><span>Reason</span><small>Investigate</small></label>
+        <label class="attribute intuition"><input type="number" step="1" aria-label="Intuition"><span>Intuition</span><small>Read a Person</small></label>
+        <label class="attribute perception"><input type="number" step="1" aria-label="Perception"><span>Perception</span><small>Observe a Situation</small></label>
+        <label class="attribute coolness"><input type="number" step="1" aria-label="Coolness"><span>Coolness</span><small>Act Under Pressure</small></label>
+        <label class="attribute violence"><input type="number" step="1" aria-label="Violence"><span>Violence</span><small>Engage in Combat</small></label>
+        <label class="attribute charisma"><input type="number" step="1" aria-label="Charisma"><span>Charisma</span><small>Influence Other</small></label>
+        <label class="attribute soul"><input type="number" step="1" aria-label="Soul"><span>Soul</span><small>See Through the Illusion</small></label>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot3">
+    <summary><h2 id="rpg-label-1">Dark Secrets</h2></summary>
+    <div class="panel-body"><mmr-textarea style="--rows: 8" aria-label="Dark Secrets" aria-labelledby="rpg-label-1"></mmr-textarea></div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot4">
+    <summary><h2 id="rpg-label-2">Disadvantages</h2></summary>
+    <div class="panel-body"><mmr-textarea style="--rows: 8" aria-label="Disadvantages" aria-labelledby="rpg-label-2"></mmr-textarea></div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot5">
+    <summary><h2 id="rpg-label-3">Advantages</h2></summary>
+    <div class="panel-body"><mmr-textarea style="--rows: 8" aria-label="Advantages" aria-labelledby="rpg-label-3"></mmr-textarea></div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot6">
+    <summary><h2 id="rpg-label-4">Relations</h2></summary>
+    <div class="panel-body"><mmr-textarea style="--rows: 8" aria-label="Relations" aria-labelledby="rpg-label-4"></mmr-textarea></div>
+</details>
+<details class="section panel wounds" open="" draggable="true" slot="slot7">
+    <summary><h2>Wounds</h2></summary>
+    <div class="panel-body">
+        <h3>Serious Wounds <span>(−1 ongoing)</span></h3>
+        <table>
+            <thead><tr><th scope="col">Wound</th><th scope="col">Stabilized</th></tr></thead>
+            <tbody>
+                <tr><td><label><input type="text" aria-label="Serious wound 1"></label></td><td><label><input type="checkbox" aria-label="Serious wound 1 stabilized"></label></td></tr>
+                <tr><td><label><input type="text" aria-label="Serious wound 2"></label></td><td><label><input type="checkbox" aria-label="Serious wound 2 stabilized"></label></td></tr>
+                <tr><td><label><input type="text" aria-label="Serious wound 3"></label></td><td><label><input type="checkbox" aria-label="Serious wound 3 stabilized"></label></td></tr>
+                <tr><td><label><input type="text" aria-label="Serious wound 4"></label></td><td><label><input type="checkbox" aria-label="Serious wound 4 stabilized"></label></td></tr>
+            </tbody>
+        </table>
+        <h3>Critical Wound <span>(−1 ongoing)</span></h3>
+        <table>
+            <thead><tr><th scope="col">Wound</th><th scope="col">Stabilized</th></tr></thead>
+            <tbody><tr><td><label><input type="text" aria-label="Critical wound"></label></td><td><label><input type="checkbox" aria-label="Critical wound stabilized"></label></td></tr></tbody>
+        </table>
+    </div>
+</details>
+<details class="section panel stability" open="" draggable="true" slot="slot8">
+    <summary><h2>Stability</h2></summary>
+    <fieldset class="panel-body">
+        <legend>Current stability</legend>
+        <div class="stress-band">
+            <div><label><input type="radio" name="kult-stability" value="composed" checked=""><span>Composed</span></label></div>
+        </div>
+        <div class="stress-band">
+            <div>
+                <label><input type="radio" name="kult-stability" value="uneasy"><span>Uneasy</span></label>
+                <label><input type="radio" name="kult-stability" value="unfocused"><span>Unfocused</span></label>
+            </div>
+            <p><strong>Moderate stress</strong><br>−1 to Disadvantage rolls</p>
+        </div>
+        <div class="stress-band">
+            <div>
+                <label><input type="radio" name="kult-stability" value="shaken"><span>Shaken</span></label>
+                <label><input type="radio" name="kult-stability" value="distressed"><span>Distressed</span></label>
+                <label><input type="radio" name="kult-stability" value="neurotic"><span>Neurotic</span></label>
+            </div>
+            <p><strong>Serious stress</strong><br>−1 Keep it Together<br>−2 to Disadvantage rolls</p>
+        </div>
+        <div class="stress-band">
+            <div>
+                <label><input type="radio" name="kult-stability" value="anxious"><span>Anxious</span></label>
+                <label><input type="radio" name="kult-stability" value="irrational"><span>Irrational</span></label>
+                <label><input type="radio" name="kult-stability" value="unhinged"><span>Unhinged</span></label>
+            </div>
+            <p><strong>Critical stress</strong><br>−2 Keep it Together<br>−3 to Disadvantage rolls<br>+1 See Through the Illusion</p>
+        </div>
+        <div class="stress-band">
+            <div><label><input type="radio" name="kult-stability" value="broken"><span>Broken</span></label></div>
+            <p>The GM makes a Move</p>
+        </div>
+    </fieldset>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot9">
+    <summary><h2 id="rpg-label-5">Dramatic Hooks</h2></summary>
+    <div class="panel-body"><mmr-textarea style="--rows: 10" aria-label="Dramatic Hooks" aria-labelledby="rpg-label-5"></mmr-textarea></div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot10">
+    <summary><h2 id="rpg-label-6">Gear</h2></summary>
+    <div class="panel-body"><mmr-textarea style="--rows: 8" aria-label="Gear" aria-labelledby="rpg-label-6"></mmr-textarea></div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot11">
+    <summary><h2 id="rpg-label-7">Weapons</h2></summary>
+    <div class="panel-body"><mmr-textarea style="--rows: 8" aria-label="Weapons" aria-labelledby="rpg-label-7"></mmr-textarea></div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot12">
+    <summary><h2 id="rpg-label-8">Notes</h2></summary>
+    <div class="panel-body"><mmr-textarea style="--rows: 10" aria-label="Notes" aria-labelledby="rpg-label-8"></mmr-textarea></div>
+</details>
+    </mmr-dynamic-grid>
+</body>
+</html>

@@ -14,6 +14,8 @@
         color: var(--rpg-ink);
         --rpg-ink: rgb(100, 68, 35);
         --secondary-color: rgb(255, 255, 255);
+        --label-background: #7a5936;
+        --section-accent: #b98b4b;
         /*The printed sheet rules its lines and cell borders thinner and lighter than the filled banners*/
         /*0.7 keeps the rules at 3:1 against the panel, the contrast WCAG asks of a field's boundary*/
         --rpg-line-color: rgba(100, 68, 35, 0.7);
@@ -48,8 +50,6 @@
         align-items: stretch;
     }
 
-    label,
-    th,
     .primary-background,
     .attribute {
         background-color: var(--rpg-ink);
@@ -77,7 +77,9 @@
     /*Banner tabs are cut off diagonally at their right edge*/
     label {
         align-self: start;
-        border: 1px solid var(--rpg-ink);
+        background-color: var(--label-background);
+        color: var(--secondary-color);
+        border: 1px solid var(--label-background);
         padding-right: 14px;
         clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
     }
@@ -268,6 +270,34 @@
         gap: 4px;
     }
 
+    details.section {
+        border-top: 3px solid var(--section-accent);
+    }
+
+    details.section > summary {
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        color: var(--secondary-color);
+        background: var(--rpg-ink);
+        white-space: normal;
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    details.section > summary > h2 {
+        padding: 0;
+        color: inherit;
+    }
+
+    details.section > summary::after {
+        opacity: 1;
+        margin-left: auto;
+    }
+
     h2,
     h3 {
         margin: 0px;
@@ -311,7 +341,7 @@
 
     thead,
     th {
-        background: var(--rpg-ink);
+        background: var(--label-background);
         color: var(--secondary-color);
     }
 

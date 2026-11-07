@@ -1,25 +1,26 @@
 /**
  * The open page's script, built into lib/ as open.bundle.js: a saved sheet of this site chosen or dropped on the page
- * runs in a sandboxed frame (`sheet-frame.ts`).
+ * opens in a new tab.
  */
 import { NotASheetError, sheetSource } from '@mmr/site/src/samples/upgrade/upgrade-sheet'
 import type { OpenSite } from '@mmr/site/src/samples/open/open-document'
-import { sheetFrame } from '@mmr/site/src/samples/open/sheet-frame'
+import { sheetTab } from '#src/samples/open/sheet-tab'
 
 const site = JSON.parse(document.getElementById('site')?.textContent ?? 'null') as OpenSite
 const input = document.querySelector<HTMLInputElement>('#sheet')
 const status = document.querySelector('#status')
-const container = document.querySelector('#frame')
-const show = container == null ? undefined : sheetFrame(container)
 
 async function open(file: File) {
-    if (status == null || show == null) return
+    if (status == null) return
+    const tab = sheetTab()
     try {
         const html = await file.text()
         sheetSource(html, site)
-        show(html, file.name)
-        status.textContent = `${file.name} is open below.`
+        const link = tab.show(html)
+        status.textContent = link == null ? `${file.name} is open in a new tab.` : `${file.name} is ready. `
+        if (link != null) status.append(link)
     } catch (error) {
+        tab.close()
         status.textContent = error instanceof NotASheetError ? error.message : `${file.name} could not be read.`
     }
 }

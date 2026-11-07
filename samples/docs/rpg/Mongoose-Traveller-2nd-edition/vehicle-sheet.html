@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-fx-sel-text="#name" data-fx-expr-text="If(name.value = &quot;&quot;, &quot;Mongoose Traveller 2nd edition – vehicle sheet&quot;, name.value)">Mongoose Traveller 2nd edition – vehicle sheet</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; style-src https://magnulas.github.io/mmr/samples/ 'unsafe-inline'; font-src https://magnulas.github.io/mmr/samples/; img-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; media-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; object-src https://magnulas.github.io/mmr/samples/ https: data: file:; connect-src https://magnulas.github.io/mmr/lib/ https://magnulas.github.io/mmr/samples/ https: wss://y-webrtc-eu.fly.dev; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Traveller vehicle characteristics, armour, sensors, weapons, traits, equipment, description and sketch.">
+    <link rel="icon" href="https://magnulas.github.io/mmr/samples/docs/rpg/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/mmr.default.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/fonts.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Mongoose-Traveller-2nd-edition/assets/css/traveller.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/print.css" media="print">
+    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="module"></script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.documents.js" type="module"></script>
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/codec-N0RX7zRl.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/collections-Bm5jDZdt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/command-Cr4u3eTw.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/commit-BO6Uxk0_.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/config-DEF-GOFe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/context-menu-B91NHWGM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/contracts-BK3JSAh5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/css-CcARDpx1.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/dom-change-BQHSrwI6.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/download-CauH2c2f.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-Cd8ehl3-.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-DNkqbSmq.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/events-LrliRz9h.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/feature-BhQS_NCe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/fetch-gD335XMN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/form-state-DPlhXTKb.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/format-DpC2e5DA.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/guards-lLSkaELM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/highlights-CSSqkNEQ.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/item-menu-CkSm97jh.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/language-BRkRqwaf.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/manifest-CbpoEGDY.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/markup-vocabulary-BTfrjjtG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/notifier-Dv0dkjV0.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/object-CWvLZMGs.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/open-key-CUAFdoIc.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/policy-CfsF8ljd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/preload-helper-BaNbYf_w.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/random-CdwbsDvd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/recent-ddtH9tXG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/records-CA_d_Sy5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/rolldown-runtime-Dd_uD5pT.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/scan-BlwUyf5i.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CFkWZXk7.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CSM_ZwjN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/src-9WePBNlv.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/store-B1JeUy2Z.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/svg-canvas-BEGUqUpD.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/tree-CVzrJbQt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/trigger-ThzNcGlh.js">
+    <link rel="preload" href="https://magnulas.github.io/mmr/lib/formula_wasm_bg-QdNrl5lO.wasm" as="fetch" type="application/wasm" crossorigin>
+    <script type="application/mmr+json">{"share":[{"root":"#character-sheet"}],"joinPage":"https://magnulas.github.io/mmr/samples/join.html","schema":1}</script>
+</head>
+<body spellcheck="false">
+    <mmr-dynamic-grid id="character-sheet">
+        <header class="traveller-heading" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot1">
+    <h1>TRAVELLER<span aria-hidden="true">»</span></h1>
+    <div><span>MONGOOSE · SECOND EDITION</span><span>VEHICLE SHEET</span></div>
+</header>
+<mmr-svg-canvas draggable="true" class="character-sheet-header traveller-portrait" style="grid-area: 2 / 1 / span 1 / span 1;" resize-mode="scale" label="Vehicle image" snapx="20" snapy="20" snaprotate="10" slot="slot1">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" aria-label="Vehicle image">
+        <defs>
+            <clipPath id="traveller-vehicle-portrait-clip">
+                <path d="M16 0H296L312 16V296L296 312H16L0 296V16Z"></path>
+            </clipPath>
+        </defs>
+        <foreignObject width="312" height="312" transform="translate(24 24)" clip-path="url(#traveller-vehicle-portrait-clip)">
+            <mmr-embed xmlns="http://www.w3.org/1999/xhtml" accept="image/*" fit="contain" label="Vehicle image" style="width: 312px; height: 312px;"></mmr-embed>
+        </foreignObject>
+        <image href="https://magnulas.github.io/mmr/samples/docs/rpg/Mongoose-Traveller-2nd-edition/assets/images/portrait-frame.svg" width="360" height="360" style="pointer-events: none;"></image>
+    </svg>
+</mmr-svg-canvas>
+<details class="section panel" open="" draggable="true" slot="slot2">
+    <summary><h2>Vehicle data file</h2></summary>
+    <div class="panel-body">
+        <label class="field"><span>Vehicle’s name</span><input type="text" id="name"></label>
+        <div class="record-fields">
+            <label class="field"><span>TL</span><input type="number"></label>
+            <label class="field"><span>Skill</span><input type="text"></label>
+            <label class="field"><span>Agility</span><input type="number"></label>
+            <label class="field"><span>Speed</span><input type="text"></label>
+            <label class="field"><span>Speed (cruise)</span><input type="text"></label>
+            <label class="field"><span>Range</span><input type="text"></label>
+            <label class="field"><span>Range (cruise)</span><input type="text"></label>
+            <label class="field"><span>Crew</span><input type="number"></label>
+            <label class="field"><span>Passengers</span><input type="number"></label>
+            <label class="field"><span>Cargo</span><input type="text"></label>
+            <label class="field"><span>Hull</span><input type="number"></label>
+            <label class="field"><span>Shipping</span><input type="text"></label>
+            <label class="field"><span>Cost (Cr)</span><input type="number"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot3">
+    <summary><h2>Armour</h2></summary>
+    <div class="panel-body">
+        <div class="stack-fields">
+            <label class="field"><span>Front</span><input type="number"></label>
+            <label class="field"><span>Rear</span><input type="number"></label>
+            <label class="field"><span>Sides</span><input type="number"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot4">
+    <summary><h2>Vehicle systems</h2></summary>
+    <div class="panel-body">
+        <div class="stack-fields">
+            <label class="field"><span>Autopilot (skill level)</span><input type="number"></label>
+            <label class="field"><span>Communications range (km)</span><input type="text"></label>
+            <label class="field"><span>Navigation DM</span><input type="number"></label>
+            <label class="field"><span>Sensors / Electronics DM</span><input type="number"></label>
+            <label class="field"><span>Camouflage / Recon DM</span><input type="number"></label>
+            <label class="field"><span>Stealth / Electronics DM</span><input type="number"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel wide-record-table" open="" draggable="true" slot="slot5">
+    <summary><h2>Weapons</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" id="rpg-label-1">Weapon</th>
+                        <th scope="col" id="rpg-label-3">Range</th>
+                        <th scope="col" id="rpg-label-4">Damage</th>
+                        <th scope="col" id="rpg-label-5">Magazine</th>
+                        <th scope="col" id="rpg-label-6">Magazine cost</th>
+                        <th scope="col" id="rpg-label-7">Traits</th>
+                        <th scope="col" id="rpg-label-8">Fire control</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-2"><input aria-label="Weapons 1: Weapon" aria-labelledby="rpg-label-1"></td>
+                        <td><input aria-label="Weapons 1: Range" aria-labelledby="rpg-label-2 rpg-label-3"></td>
+                        <td><input aria-label="Weapons 1: Damage" aria-labelledby="rpg-label-2 rpg-label-4"></td>
+                        <td><input aria-label="Weapons 1: Magazine" aria-labelledby="rpg-label-2 rpg-label-5"></td>
+                        <td><input aria-label="Weapons 1: Magazine cost" aria-labelledby="rpg-label-2 rpg-label-6"></td>
+                        <td><input aria-label="Weapons 1: Traits" aria-labelledby="rpg-label-2 rpg-label-7"></td>
+                        <td><input aria-label="Weapons 1: Fire control" aria-labelledby="rpg-label-2 rpg-label-8"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-9"><input aria-label="Weapons 2: Weapon" aria-labelledby="rpg-label-1"></td>
+                        <td><input aria-label="Weapons 2: Range" aria-labelledby="rpg-label-9 rpg-label-3"></td>
+                        <td><input aria-label="Weapons 2: Damage" aria-labelledby="rpg-label-9 rpg-label-4"></td>
+                        <td><input aria-label="Weapons 2: Magazine" aria-labelledby="rpg-label-9 rpg-label-5"></td>
+                        <td><input aria-label="Weapons 2: Magazine cost" aria-labelledby="rpg-label-9 rpg-label-6"></td>
+                        <td><input aria-label="Weapons 2: Traits" aria-labelledby="rpg-label-9 rpg-label-7"></td>
+                        <td><input aria-label="Weapons 2: Fire control" aria-labelledby="rpg-label-9 rpg-label-8"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-10"><input aria-label="Weapons 3: Weapon" aria-labelledby="rpg-label-1"></td>
+                        <td><input aria-label="Weapons 3: Range" aria-labelledby="rpg-label-10 rpg-label-3"></td>
+                        <td><input aria-label="Weapons 3: Damage" aria-labelledby="rpg-label-10 rpg-label-4"></td>
+                        <td><input aria-label="Weapons 3: Magazine" aria-labelledby="rpg-label-10 rpg-label-5"></td>
+                        <td><input aria-label="Weapons 3: Magazine cost" aria-labelledby="rpg-label-10 rpg-label-6"></td>
+                        <td><input aria-label="Weapons 3: Traits" aria-labelledby="rpg-label-10 rpg-label-7"></td>
+                        <td><input aria-label="Weapons 3: Fire control" aria-labelledby="rpg-label-10 rpg-label-8"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-11"><input aria-label="Weapons 4: Weapon" aria-labelledby="rpg-label-1"></td>
+                        <td><input aria-label="Weapons 4: Range" aria-labelledby="rpg-label-11 rpg-label-3"></td>
+                        <td><input aria-label="Weapons 4: Damage" aria-labelledby="rpg-label-11 rpg-label-4"></td>
+                        <td><input aria-label="Weapons 4: Magazine" aria-labelledby="rpg-label-11 rpg-label-5"></td>
+                        <td><input aria-label="Weapons 4: Magazine cost" aria-labelledby="rpg-label-11 rpg-label-6"></td>
+                        <td><input aria-label="Weapons 4: Traits" aria-labelledby="rpg-label-11 rpg-label-7"></td>
+                        <td><input aria-label="Weapons 4: Fire control" aria-labelledby="rpg-label-11 rpg-label-8"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot6">
+    <summary><h2>Traits</h2></summary>
+    <div class="panel-body">
+        <label class="field note"><span>Vehicle traits</span><mmr-textarea aria-label="Vehicle traits" style="--rows: 3"></mmr-textarea></label>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot7">
+    <summary><h2>Equipment</h2></summary>
+    <div class="panel-body">
+        <label class="field note"><span>Vehicle equipment</span><mmr-textarea aria-label="Vehicle equipment" style="--rows: 3"></mmr-textarea></label>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot8">
+    <summary><h2>Description</h2></summary>
+    <div class="panel-body">
+        <label class="field note"><span>Vehicle description</span><mmr-textarea aria-label="Vehicle description" style="--rows: 6"></mmr-textarea></label>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot9">
+    <summary><h2>Vehicle sketch</h2></summary>
+    <div class="panel-body">
+        <mmr-svg-canvas label="Vehicle sketch" resize-mode="scale">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" width="360" height="150">
+                <defs>
+                    <pattern id="vehicle-grid" width="15" height="15" patternUnits="userSpaceOnUse">
+                        <path d="M15 0H0V15" fill="none" stroke="#a4b0b7" stroke-width="0.5"></path>
+                    </pattern>
+                </defs>
+                <rect width="360" height="150" fill="url(#vehicle-grid)"></rect>
+            </svg>
+        </mmr-svg-canvas>
+    </div>
+</details>
+    </mmr-dynamic-grid>
+</body>
+</html>

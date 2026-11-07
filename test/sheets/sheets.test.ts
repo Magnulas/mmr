@@ -122,7 +122,7 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await browser?.close()
     })
 
-    async function open(game: string): Promise<{ page: Page, errors: string[] }> {
+    async function open(game: string, sheet = "character"): Promise<{ page: Page, errors: string[] }> {
         const page = await browser.newPage({ acceptDownloads: true })
         const errors: string[] = []
         page.on("console", message => { if (message.type() == "error") errors.push(message.text()) })
@@ -130,10 +130,224 @@ for (const [engine, launcher] of [["chromium", chromium], ["firefox", firefox]] 
         await page.addInitScript(reportViolations)
         //A test cannot answer a save picker, so Ctrl+S takes the download path every browser has
         await page.addInitScript(() => delete (window as { showSaveFilePicker?: unknown }).showSaveFilePicker)
-        await page.goto(`${origin}samples/docs/rpg/${game}/character-sheet.html`)
+        await page.goto(`${origin}samples/docs/rpg/${game}/${sheet}-sheet.html`)
         await page.waitForFunction(() => (document as { mmr?: { statuses?: unknown } }).mmr?.statuses != null)
         return { page, errors }
     }
+
+    test("Traveller carried mass follows equipment, row inclusion and added rows", async () => {
+        const { page, errors } = await open("Mongoose-Traveller-2nd-edition")
+        const total = page.locator("#total-carried-mass")
+        const equipment = page.locator(".equipment .mass-kg")
+        const armour = page.locator(".armour .mass-kg").first()
+        const weapon = page.locator(".weapons .mass-kg").first()
+        const armourCarried = page.locator(".armour input.carried").first()
+        const weaponCarried = page.locator(".weapons input.carried").first()
+
+        await expect.poll(() => total.inputValue()).toBe("0")
+        await equipment.nth(0).fill("2.5")
+        await equipment.nth(1).fill("1.25")
+        await armour.fill("6")
+        await weapon.fill("3")
+        await expect.poll(() => total.inputValue()).toBe("12.75")
+
+        const equipmentCarried = page.locator(".equipment input.carried").first()
+        await equipmentCarried.uncheck()
+        await expect.poll(() => total.inputValue()).toBe("10.25")
+        await equipment.nth(0).fill("4")
+        await expect.poll(() => total.inputValue()).toBe("10.25")
+        await equipmentCarried.check()
+        await expect.poll(() => total.inputValue()).toBe("14.25")
+        await equipment.nth(0).fill("2.5")
+        await expect.poll(() => total.inputValue()).toBe("12.75")
+
+        await armourCarried.uncheck()
+        await expect.poll(() => total.inputValue()).toBe("6.75")
+        await weaponCarried.uncheck()
+        await expect.poll(() => total.inputValue()).toBe("3.75")
+        await armour.fill("12")
+        await expect.poll(() => total.inputValue()).toBe("3.75")
+        await armourCarried.check()
+        await expect.poll(() => total.inputValue()).toBe("15.75")
+        await weapon.fill("1.5")
+        await weaponCarried.check()
+        await expect.poll(() => total.inputValue()).toBe("17.25")
+        await equipment.nth(0).fill("")
+        await expect.poll(() => total.inputValue()).toBe("14.75")
+
+        await page.locator(".equipment tbody").evaluate(body => {
+            const row = body.querySelector("tr")!.cloneNode(true) as HTMLTableRowElement
+            row.querySelector<HTMLInputElement>(".mass-kg")!.value = "4.5"
+            body.append(row)
+        })
+        await expect.poll(() => total.inputValue()).toBe("19.25")
+        await page.locator(".equipment input.carried").last().uncheck()
+        await expect.poll(() => total.inputValue()).toBe("14.75")
+        await page.locator(".equipment input.carried").last().check()
+        await expect.poll(() => total.inputValue()).toBe("19.25")
+        await page.locator(".equipment tbody tr").last().evaluate(row => row.remove())
+        await expect.poll(() => total.inputValue()).toBe("14.75")
+        expect(errors).toEqual([])
+        await page.close()
+    })
+
+    test("Traveller relationships expand to add portraits without losing their names or notes", async () => {
+        const { page, errors } = await open("Mongoose-Traveller-2nd-edition")
+        for (const title of ["Allies", "Contacts", "Rivals", "Enemies"]) {
+            const name = page.locator(`input[aria-label="${title} 1: Name"]`)
+            const person = page.locator("details.relationship-person").filter({ has: name })
+            await name.fill("Test person")
+            const notes = page.locator(`mmr-textarea[aria-label="${title} 1: Notes"]`)
+            await notes.fill("First line")
+            await notes.press("End")
+            await notes.press("Enter")
+            await notes.pressSequentially("Second line")
+            await notes.press("Enter")
+            await notes.pressSequentially("Third line")
+            expect(await person.getAttribute("open")).toBeNull()
+            await person.locator(":scope > summary").click({ position: { x: 5, y: 14 } })
+            await person.locator("mmr-embed").waitFor({ state: "visible" })
+            const chooser = page.waitForEvent("filechooser")
+            await person.locator("mmr-embed").getByRole("button").click()
+            await (await chooser).setFiles({
+                name: "portrait.svg",
+                mimeType: "image/svg+xml",
+                buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="60"><rect width="40" height="60" fill="#526d7d"/></svg>'),
+            })
+            await person.locator("mmr-embed img").waitFor()
+            await expect.poll(() => person.locator("mmr-embed img").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+            await person.locator(":scope > summary").click({ position: { x: 5, y: 14 } })
+            expect(await person.getAttribute("open")).toBeNull()
+            expect(await name.inputValue()).toBe("Test person")
+            expect(await notes.innerText()).toMatch(/^First line\n+Second line\n+Third line$/)
+        }
+        await page.setViewportSize({ width: 390, height: 844 })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+        const download = page.waitForEvent("download")
+        await page.locator('mmr-textarea[aria-label="Enemies 1: Notes"]').press("Control+s")
+        await page.getByRole("button", { name: /web page/i }).click()
+        const folder = await fs.mkdtemp(path.join(os.tmpdir(), "mmr-notes-"))
+        const saved = path.join(folder, "saved.html")
+        await (await download).saveAs(saved)
+        const reopened = await browser.newPage()
+        await reopened.goto(pathToFileURL(saved).href)
+        await reopened.waitForFunction(() => (document as { mmr?: { statuses?: unknown } }).mmr?.statuses != null)
+        for (const title of ["Allies", "Contacts", "Rivals", "Enemies"]) {
+            expect(await reopened.locator(`mmr-textarea[aria-label="${title} 1: Notes"]`).innerText()).toMatch(/^First line\n+Second line\n+Third line$/)
+        }
+        expect(errors).toEqual([])
+        await reopened.close()
+        await page.close()
+        await fs.rm(folder, { recursive: true })
+    })
+
+    for (const sheet of ["character", "fleet", "ship", "vehicle"]) test(`Traveller ${sheet} sections follow their fields' content widths`, async () => {
+        const { page, errors } = await open("Mongoose-Traveller-2nd-edition", sheet)
+        await page.setViewportSize({ width: 1600, height: 1000 })
+        expect(await page.locator("mmr-dynamic-grid-cell").evaluateAll(cells => cells.every(cell => {
+            const style = getComputedStyle(cell)
+            return style.flexGrow === "0" && style.flexBasis === "auto"
+        }))).toBe(true)
+
+        for (const selector of ["#name", 'mmr-table input:not([type]), mmr-table input[type="text"]']) {
+            const field = page.locator(selector).first()
+            const section = field.locator('xpath=ancestor::details[parent::mmr-dynamic-grid]')
+            const originalWidth = await section.evaluate(item => item.getBoundingClientRect().width)
+            expect(await field.evaluate(input => input.getBoundingClientRect().width / parseFloat(getComputedStyle(input).fontSize))).toBeGreaterThan(6)
+            await field.fill("Independent expeditionary fleet replenishment and logistics support vessel")
+            await expect.poll(() => section.evaluate(item => item.getBoundingClientRect().width)).toBeGreaterThan(originalWidth + 20)
+            expect(await field.evaluate(input => input.scrollWidth <= input.clientWidth + 1)).toBe(true)
+            await field.fill("")
+            await expect.poll(() => section.evaluate(item => item.getBoundingClientRect().width)).toBeLessThanOrEqual(originalWidth + 1)
+        }
+
+        await page.setViewportSize({ width: 390, height: 844 })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+        expect(errors).toEqual([])
+        await page.close()
+    })
+
+    test("Traveller fleet groups start in readable columns and remain movable", async () => {
+        const { page, errors } = await open("Mongoose-Traveller-2nd-edition", "fleet")
+        await page.setViewportSize({ width: 1600, height: 1000 })
+        await expect.poll(() => page.evaluate(() => {
+            const grid = document.querySelector("#character-sheet")!
+            const sections = Array.from(grid.querySelectorAll<HTMLDetailsElement>(":scope > details"))
+            const slots = [...new Set(sections.map(section => section.slot))]
+            return slots.length > 0 && slots.every(slot => {
+                const items = sections.filter(section => section.slot === slot)
+                const bounds = items.map(item => item.getBoundingClientRect())
+                const cell = grid.shadowRoot!.querySelector(`slot[name="${slot}"]`)!.parentElement!
+                const frame = cell.getBoundingClientRect()
+                const columns = new Set(bounds.map(box => Math.round(box.x))).size
+                const overlap = bounds.some((a, i) => bounds.slice(i + 1).some(b =>
+                    Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1
+                    && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1))
+                return columns >= 2 && !overlap
+                    && bounds.every(box => box.width > 0 && box.right <= frame.left + cell.scrollWidth + 1)
+            })
+        })).toBe(true)
+
+        expect(await page.locator(".fleet-grid-item").evaluateAll(items =>
+            items.every(item => (item as HTMLElement).style.width === ""))).toBe(true)
+        const squadron = page.locator(".squadron-section").first()
+        const originalWidth = await squadron.evaluate(item => item.getBoundingClientRect().width)
+        const shipName = squadron.locator("tbody input").first()
+        await shipName.fill("Independent expeditionary fleet replenishment and logistics support vessel")
+        await expect.poll(() => squadron.evaluate(item => item.getBoundingClientRect().width)).toBeGreaterThan(originalWidth)
+        await shipName.fill("")
+        await expect.poll(() => squadron.evaluate(item => item.getBoundingClientRect().width)).toBeLessThanOrEqual(originalWidth + 1)
+
+        const order = await page.locator("#character-sheet").getAttribute("order")
+        await page.locator(".squadron-section").first().evaluate(section => {
+            const grid = document.querySelector("#character-sheet") as HTMLElement & { focusCell(item: Element): void }
+            grid.focusCell(section)
+        })
+        await page.keyboard.press("Alt+ArrowRight")
+        await expect.poll(() => page.locator("#character-sheet").getAttribute("order")).not.toBe(order)
+        await page.setViewportSize({ width: 390, height: 844 })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+        expect(errors).toEqual([])
+        await page.close()
+    })
+
+    for (const sheet of ["fleet", "ship"]) test(`Traveller ${sheet} state counters respond to clicks and keys and survive saving`, async () => {
+        const { page, errors } = await open("Mongoose-Traveller-2nd-edition", sheet)
+        const counters = page.locator(sheet === "fleet" ? ".fighter-counter" : ".critical-counter")
+        expect(await counters.count()).toBe(sheet === "fleet" ? 4 : 11)
+        const counter = counters.first()
+        expect(await counter.locator("[data-state]").count()).toBe(sheet === "fleet" ? 60 : 6)
+        expect(await page.locator('input[type="checkbox"]').count()).toBe(0)
+        expect(await counter.locator('[data-state="1"]').count()).toBe(0)
+
+        const third = counter.locator('[data-value="3"]')
+        await third.click()
+        await expect.poll(() => counter.getAttribute("value")).toBe("3")
+        expect(await counter.locator('[data-state="1"]').count()).toBe(3)
+        await third.click()
+        await expect.poll(() => counter.getAttribute("value")).toBe("2")
+        await third.press("Space")
+        await expect.poll(() => counter.getAttribute("value")).toBe("3")
+        await page.setViewportSize({ width: 390, height: 844 })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+
+        const download = page.waitForEvent("download")
+        await third.press("Control+s")
+        await page.getByRole("button", { name: /web page/i }).click()
+        const folder = await fs.mkdtemp(path.join(os.tmpdir(), "mmr-counter-"))
+        const saved = path.join(folder, "saved.html")
+        await (await download).saveAs(saved)
+        const reopened = await browser.newPage()
+        await reopened.goto(pathToFileURL(saved).href)
+        await reopened.waitForFunction(() => (document as { mmr?: { statuses?: unknown } }).mmr?.statuses != null)
+        const restored = reopened.locator(sheet === "fleet" ? ".fighter-counter" : ".critical-counter").first()
+        await expect.poll(() => restored.getAttribute("value")).toBe("3")
+        expect(await restored.locator('[data-state="1"]').count()).toBe(3)
+        expect(errors).toEqual([])
+        await reopened.close()
+        await page.close()
+        await fs.rm(folder, { recursive: true })
+    })
 
     for (const [game, derived] of Object.entries(sheets)) test(`${game} starts, computes and saves`, async () => {
         const { page, errors } = await open(game)

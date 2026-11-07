@@ -1,4 +1,4 @@
-/** joinDocument: the page that asks a shared sheet's room for the sheet and frames it. */
+/** joinDocument: the page that asks a shared sheet's room for the sheet and opens it in a new tab. */
 
 import { describe, expect, test } from 'vitest'
 
@@ -16,10 +16,11 @@ describe('joinDocument', () => {
         const page = parse(joinDocument({ siteBase, release }))
         expect(JSON.parse(page.querySelector('#site')!.textContent!)).toEqual({ siteBase, release })
         expect(page.querySelector('form#join textarea#key')).not.toBeNull()
-        expect(page.querySelector('#frame')).not.toBeNull()
+        expect(page.querySelector('#frame, iframe')).toBeNull()
+        expect(page.body.textContent).toContain('new tab')
     })
 
-    test("frames sheets within the open page's policy, declared before its script", () => {
+    test("opens sheets within the open page's policy, declared before its script", () => {
         expect(policyOf(joinDocument({ siteBase, release }))).toBe(policyOf(openDocument({ siteBase, release })))
         expect(policyOf(joinDocument({ siteBase, release: null }))).toBe(policyOf(openDocument({ siteBase, release: null })))
         expect(parse(joinDocument({ siteBase, release })).querySelector('meta[http-equiv="Content-Security-Policy"], script[src]')?.tagName).toBe('META')

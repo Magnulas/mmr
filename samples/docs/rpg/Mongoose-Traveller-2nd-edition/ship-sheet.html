@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-fx-sel-text="#name" data-fx-expr-text="If(name.value = &quot;&quot;, &quot;Mongoose Traveller 2nd edition – ship sheet&quot;, name.value)">Mongoose Traveller 2nd edition – ship sheet</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; style-src https://magnulas.github.io/mmr/samples/ 'unsafe-inline'; font-src https://magnulas.github.io/mmr/samples/; img-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; media-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; object-src https://magnulas.github.io/mmr/samples/ https: data: file:; connect-src https://magnulas.github.io/mmr/lib/ https://magnulas.github.io/mmr/samples/ https: wss://y-webrtc-eu.fly.dev; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Traveller ship data, engineering, costs, armament, critical hits, systems, crew, cargo and passenger manifests.">
+    <link rel="icon" href="https://magnulas.github.io/mmr/samples/docs/rpg/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/mmr.default.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/fonts.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Mongoose-Traveller-2nd-edition/assets/css/traveller.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/print.css" media="print">
+    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="module"></script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.documents.js" type="module"></script>
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/codec-N0RX7zRl.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/collections-Bm5jDZdt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/command-Cr4u3eTw.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/commit-BO6Uxk0_.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/config-DEF-GOFe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/context-menu-B91NHWGM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/contracts-BK3JSAh5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/css-CcARDpx1.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/dom-change-BQHSrwI6.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/download-CauH2c2f.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-Cd8ehl3-.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-DNkqbSmq.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/events-LrliRz9h.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/feature-BhQS_NCe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/fetch-gD335XMN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/form-state-DPlhXTKb.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/format-DpC2e5DA.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/guards-lLSkaELM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/highlights-CSSqkNEQ.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/item-menu-CkSm97jh.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/language-BRkRqwaf.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/manifest-CbpoEGDY.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/markup-vocabulary-BTfrjjtG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/notifier-Dv0dkjV0.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/object-CWvLZMGs.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/open-key-CUAFdoIc.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/policy-CfsF8ljd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/preload-helper-BaNbYf_w.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/random-CdwbsDvd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/recent-ddtH9tXG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/records-CA_d_Sy5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/rolldown-runtime-Dd_uD5pT.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/scan-BlwUyf5i.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CFkWZXk7.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CSM_ZwjN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/src-9WePBNlv.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/store-B1JeUy2Z.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/svg-canvas-BEGUqUpD.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/tree-CVzrJbQt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/trigger-ThzNcGlh.js">
+    <link rel="preload" href="https://magnulas.github.io/mmr/lib/formula_wasm_bg-QdNrl5lO.wasm" as="fetch" type="application/wasm" crossorigin>
+    <script type="application/mmr+json">{"share":[{"root":"#character-sheet"}],"joinPage":"https://magnulas.github.io/mmr/samples/join.html","schema":1}</script>
+</head>
+<body spellcheck="false">
+    <mmr-dynamic-grid id="character-sheet">
+        <header class="traveller-heading" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot1">
+    <h1>TRAVELLER<span aria-hidden="true">»</span></h1>
+    <div><span>MONGOOSE · SECOND EDITION</span><span>SHIP SHEET</span></div>
+</header>
+<mmr-svg-canvas draggable="true" class="character-sheet-header traveller-portrait" style="grid-area: 2 / 1 / span 1 / span 1;" resize-mode="scale" label="Ship image" snapx="20" snapy="20" snaprotate="10" slot="slot1">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" aria-label="Ship image">
+        <defs>
+            <clipPath id="traveller-ship-portrait-clip">
+                <path d="M16 0H296L312 16V296L296 312H16L0 296V16Z"></path>
+            </clipPath>
+        </defs>
+        <foreignObject width="312" height="312" transform="translate(24 24)" clip-path="url(#traveller-ship-portrait-clip)">
+            <mmr-embed xmlns="http://www.w3.org/1999/xhtml" accept="image/*" fit="contain" label="Ship image" style="width: 312px; height: 312px;"></mmr-embed>
+        </foreignObject>
+        <image href="https://magnulas.github.io/mmr/samples/docs/rpg/Mongoose-Traveller-2nd-edition/assets/images/portrait-frame.svg" width="360" height="360" style="pointer-events: none;"></image>
+    </svg>
+</mmr-svg-canvas>
+<details class="section panel" open="" draggable="true" slot="slot2">
+    <summary><h2>Ship data file</h2></summary>
+    <div class="panel-body">
+        <div class="record-fields">
+            <label class="field"><span>Name</span><input type="text" id="name"></label>
+            <label class="field"><span>Class</span><input type="text"></label>
+            <label class="field"><span>Configuration</span><input type="text"></label>
+            <label class="field"><span>Size (tons)</span><input type="text"></label>
+            <label class="field"><span>Armour</span><input type="number"></label>
+            <label class="field"><span>Hull points</span><input type="number"></label>
+        </div>
+        <div class="record-columns">
+            <label class="field note"><span>Hull options</span><mmr-textarea aria-label="Hull options" style="--rows: 2"></mmr-textarea></label>
+            <label class="field note"><span>Distinguishing features</span><mmr-textarea aria-label="Distinguishing features" style="--rows: 2"></mmr-textarea></label>
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot3">
+    <summary><h2>Drives</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col">Type</th><th scope="col" id="rpg-label-2">Output</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row" id="rpg-label-1">Reaction</th><td><input aria-label="Drives: Reaction Output" aria-labelledby="rpg-label-1 rpg-label-2"></td></tr>
+                    <tr><th scope="row" id="rpg-label-3">Manoeuvre</th><td><input aria-label="Drives: Manoeuvre Output" aria-labelledby="rpg-label-3 rpg-label-2"></td></tr>
+                    <tr><th scope="row" id="rpg-label-4">Jump</th><td><input aria-label="Drives: Jump Output" aria-labelledby="rpg-label-4 rpg-label-2"></td></tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot4">
+    <summary><h2>Fuel</h2></summary>
+    <div class="panel-body">
+        <label class="field"><span>Fuel capacity (tons)</span><input type="number"></label>
+        <div class="stack-fields">
+            <label class="field"><span>Reaction drive</span><input type="text"></label>
+            <label class="field"><span>Jump drive</span><input type="text"></label>
+            <label class="field"><span>Power plant</span><input type="text"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot5">
+    <summary><h2>Power</h2></summary>
+    <div class="panel-body">
+        <label class="field"><span>Power output</span><input type="number"></label>
+        <div class="stack-fields">
+            <label class="field"><span>Basic ship systems</span><input type="text"></label>
+            <label class="field"><span>Manoeuvre drive</span><input type="text"></label>
+            <label class="field"><span>Jump drive</span><input type="text"></label>
+            <label class="field"><span>Sensors</span><input type="text"></label>
+            <label class="field"><span>Weapons</span><input type="text"></label>
+            <label class="field"><span>Screens</span><input type="text"></label>
+            <label class="field"><span>Fuel processor</span><input type="text"></label>
+            <label class="field"><span>Systems</span><input type="text"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot6">
+    <summary><h2>Purchase &amp; running costs</h2></summary>
+    <div class="panel-body">
+        <div class="record-fields">
+            <label class="field"><span>Purchase cost (MCr)</span><input type="number"></label>
+            <label class="field"><span>Mortgage (Cr)</span><input type="number"></label>
+            <label class="field"><span>Maintenance (Cr)</span><input type="number"></label>
+            <label class="field"><span>Fuel, full tank (Cr)</span><input type="number"></label>
+            <label class="field"><span>Life support (Cr)</span><input type="number"></label>
+            <label class="field"><span>Salaries (Cr)</span><input type="number"></label>
+            <label class="field"><span>Running cost (Cr)</span><input type="number"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot7">
+    <summary><h2>Quirks</h2></summary>
+    <div class="panel-body">
+        <label class="field note"><span>Ship quirks</span><mmr-textarea aria-label="Ship quirks" style="--rows: 3"></mmr-textarea></label>
+    </div>
+</details>
+<details class="section panel wide-record-table" open="" draggable="true" slot="slot8">
+    <summary><h2>Turret weapons</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" id="rpg-label-5">Turret</th>
+                        <th scope="col" id="rpg-label-7">Weapon</th>
+                        <th scope="col" id="rpg-label-8">TL</th>
+                        <th scope="col" id="rpg-label-9">Range</th>
+                        <th scope="col" id="rpg-label-10">Damage</th>
+                        <th scope="col" id="rpg-label-11">Traits</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-6"><input aria-label="Turret weapons 1: Turret" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Turret weapons 1: Weapon" aria-labelledby="rpg-label-6 rpg-label-7"></td>
+                        <td><input aria-label="Turret weapons 1: TL" aria-labelledby="rpg-label-6 rpg-label-8"></td>
+                        <td><input aria-label="Turret weapons 1: Range" aria-labelledby="rpg-label-6 rpg-label-9"></td>
+                        <td><input aria-label="Turret weapons 1: Damage" aria-labelledby="rpg-label-6 rpg-label-10"></td>
+                        <td><input aria-label="Turret weapons 1: Traits" aria-labelledby="rpg-label-6 rpg-label-11"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-12"><input aria-label="Turret weapons 2: Turret" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Turret weapons 2: Weapon" aria-labelledby="rpg-label-12 rpg-label-7"></td>
+                        <td><input aria-label="Turret weapons 2: TL" aria-labelledby="rpg-label-12 rpg-label-8"></td>
+                        <td><input aria-label="Turret weapons 2: Range" aria-labelledby="rpg-label-12 rpg-label-9"></td>
+                        <td><input aria-label="Turret weapons 2: Damage" aria-labelledby="rpg-label-12 rpg-label-10"></td>
+                        <td><input aria-label="Turret weapons 2: Traits" aria-labelledby="rpg-label-12 rpg-label-11"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-13"><input aria-label="Turret weapons 3: Turret" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Turret weapons 3: Weapon" aria-labelledby="rpg-label-13 rpg-label-7"></td>
+                        <td><input aria-label="Turret weapons 3: TL" aria-labelledby="rpg-label-13 rpg-label-8"></td>
+                        <td><input aria-label="Turret weapons 3: Range" aria-labelledby="rpg-label-13 rpg-label-9"></td>
+                        <td><input aria-label="Turret weapons 3: Damage" aria-labelledby="rpg-label-13 rpg-label-10"></td>
+                        <td><input aria-label="Turret weapons 3: Traits" aria-labelledby="rpg-label-13 rpg-label-11"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-14"><input aria-label="Turret weapons 4: Turret" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Turret weapons 4: Weapon" aria-labelledby="rpg-label-14 rpg-label-7"></td>
+                        <td><input aria-label="Turret weapons 4: TL" aria-labelledby="rpg-label-14 rpg-label-8"></td>
+                        <td><input aria-label="Turret weapons 4: Range" aria-labelledby="rpg-label-14 rpg-label-9"></td>
+                        <td><input aria-label="Turret weapons 4: Damage" aria-labelledby="rpg-label-14 rpg-label-10"></td>
+                        <td><input aria-label="Turret weapons 4: Traits" aria-labelledby="rpg-label-14 rpg-label-11"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-15"><input aria-label="Turret weapons 5: Turret" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Turret weapons 5: Weapon" aria-labelledby="rpg-label-15 rpg-label-7"></td>
+                        <td><input aria-label="Turret weapons 5: TL" aria-labelledby="rpg-label-15 rpg-label-8"></td>
+                        <td><input aria-label="Turret weapons 5: Range" aria-labelledby="rpg-label-15 rpg-label-9"></td>
+                        <td><input aria-label="Turret weapons 5: Damage" aria-labelledby="rpg-label-15 rpg-label-10"></td>
+                        <td><input aria-label="Turret weapons 5: Traits" aria-labelledby="rpg-label-15 rpg-label-11"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-16"><input aria-label="Turret weapons 6: Turret" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Turret weapons 6: Weapon" aria-labelledby="rpg-label-16 rpg-label-7"></td>
+                        <td><input aria-label="Turret weapons 6: TL" aria-labelledby="rpg-label-16 rpg-label-8"></td>
+                        <td><input aria-label="Turret weapons 6: Range" aria-labelledby="rpg-label-16 rpg-label-9"></td>
+                        <td><input aria-label="Turret weapons 6: Damage" aria-labelledby="rpg-label-16 rpg-label-10"></td>
+                        <td><input aria-label="Turret weapons 6: Traits" aria-labelledby="rpg-label-16 rpg-label-11"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot9">
+    <summary><h2>Other weapons</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-17">Weapon</th><th scope="col" id="rpg-label-19">TL</th><th scope="col" id="rpg-label-20">Range</th><th scope="col" id="rpg-label-21">Damage</th><th scope="col" id="rpg-label-22">Traits</th></tr></thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-18"><input aria-label="Other weapons 1: Weapon" aria-labelledby="rpg-label-17"></td>
+                        <td><input aria-label="Other weapons 1: TL" aria-labelledby="rpg-label-18 rpg-label-19"></td>
+                        <td><input aria-label="Other weapons 1: Range" aria-labelledby="rpg-label-18 rpg-label-20"></td>
+                        <td><input aria-label="Other weapons 1: Damage" aria-labelledby="rpg-label-18 rpg-label-21"></td>
+                        <td><input aria-label="Other weapons 1: Traits" aria-labelledby="rpg-label-18 rpg-label-22"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-23"><input aria-label="Other weapons 2: Weapon" aria-labelledby="rpg-label-17"></td>
+                        <td><input aria-label="Other weapons 2: TL" aria-labelledby="rpg-label-23 rpg-label-19"></td>
+                        <td><input aria-label="Other weapons 2: Range" aria-labelledby="rpg-label-23 rpg-label-20"></td>
+                        <td><input aria-label="Other weapons 2: Damage" aria-labelledby="rpg-label-23 rpg-label-21"></td>
+                        <td><input aria-label="Other weapons 2: Traits" aria-labelledby="rpg-label-23 rpg-label-22"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-24"><input aria-label="Other weapons 3: Weapon" aria-labelledby="rpg-label-17"></td>
+                        <td><input aria-label="Other weapons 3: TL" aria-labelledby="rpg-label-24 rpg-label-19"></td>
+                        <td><input aria-label="Other weapons 3: Range" aria-labelledby="rpg-label-24 rpg-label-20"></td>
+                        <td><input aria-label="Other weapons 3: Damage" aria-labelledby="rpg-label-24 rpg-label-21"></td>
+                        <td><input aria-label="Other weapons 3: Traits" aria-labelledby="rpg-label-24 rpg-label-22"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot10">
+    <summary><h2>Ammunition</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr><th scope="col" id="rpg-label-25">Type</th><th scope="col" id="rpg-label-27">On hand</th><th scope="col" id="rpg-label-28">Tons / attack</th><th scope="col" id="rpg-label-29">Cost / attack</th><th scope="col" id="rpg-label-30">Traits</th></tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-26"><input aria-label="Ammunition 1: Type" aria-labelledby="rpg-label-25"></td>
+                        <td><input aria-label="Ammunition 1: On hand" aria-labelledby="rpg-label-26 rpg-label-27"></td>
+                        <td><input aria-label="Ammunition 1: Tons / attack" aria-labelledby="rpg-label-26 rpg-label-28"></td>
+                        <td><input aria-label="Ammunition 1: Cost / attack" aria-labelledby="rpg-label-26 rpg-label-29"></td>
+                        <td><input aria-label="Ammunition 1: Traits" aria-labelledby="rpg-label-26 rpg-label-30"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-31"><input aria-label="Ammunition 2: Type" aria-labelledby="rpg-label-25"></td>
+                        <td><input aria-label="Ammunition 2: On hand" aria-labelledby="rpg-label-31 rpg-label-27"></td>
+                        <td><input aria-label="Ammunition 2: Tons / attack" aria-labelledby="rpg-label-31 rpg-label-28"></td>
+                        <td><input aria-label="Ammunition 2: Cost / attack" aria-labelledby="rpg-label-31 rpg-label-29"></td>
+                        <td><input aria-label="Ammunition 2: Traits" aria-labelledby="rpg-label-31 rpg-label-30"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-32"><input aria-label="Ammunition 3: Type" aria-labelledby="rpg-label-25"></td>
+                        <td><input aria-label="Ammunition 3: On hand" aria-labelledby="rpg-label-32 rpg-label-27"></td>
+                        <td><input aria-label="Ammunition 3: Tons / attack" aria-labelledby="rpg-label-32 rpg-label-28"></td>
+                        <td><input aria-label="Ammunition 3: Cost / attack" aria-labelledby="rpg-label-32 rpg-label-29"></td>
+                        <td><input aria-label="Ammunition 3: Traits" aria-labelledby="rpg-label-32 rpg-label-30"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-33"><input aria-label="Ammunition 4: Type" aria-labelledby="rpg-label-25"></td>
+                        <td><input aria-label="Ammunition 4: On hand" aria-labelledby="rpg-label-33 rpg-label-27"></td>
+                        <td><input aria-label="Ammunition 4: Tons / attack" aria-labelledby="rpg-label-33 rpg-label-28"></td>
+                        <td><input aria-label="Ammunition 4: Cost / attack" aria-labelledby="rpg-label-33 rpg-label-29"></td>
+                        <td><input aria-label="Ammunition 4: Traits" aria-labelledby="rpg-label-33 rpg-label-30"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot11">
+    <summary><h2>Screens &amp; point defence batteries</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-34">Type</th><th scope="col" id="rpg-label-36">Damage reduction</th><th scope="col" id="rpg-label-37">Thrust &amp; sensor DM</th></tr></thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-35"><input aria-label="Screens &amp; point defence batteries 1: Type" aria-labelledby="rpg-label-34"></td>
+                        <td><input aria-label="Screens &amp; point defence batteries 1: Damage reduction" aria-labelledby="rpg-label-35 rpg-label-36"></td>
+                        <td><input aria-label="Screens &amp; point defence batteries 1: Thrust &amp; sensor DM" aria-labelledby="rpg-label-35 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-38"><input aria-label="Screens &amp; point defence batteries 2: Type" aria-labelledby="rpg-label-34"></td>
+                        <td><input aria-label="Screens &amp; point defence batteries 2: Damage reduction" aria-labelledby="rpg-label-38 rpg-label-36"></td>
+                        <td><input aria-label="Screens &amp; point defence batteries 2: Thrust &amp; sensor DM" aria-labelledby="rpg-label-38 rpg-label-37"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-39"><input aria-label="Screens &amp; point defence batteries 3: Type" aria-labelledby="rpg-label-34"></td>
+                        <td><input aria-label="Screens &amp; point defence batteries 3: Damage reduction" aria-labelledby="rpg-label-39 rpg-label-36"></td>
+                        <td><input aria-label="Screens &amp; point defence batteries 3: Thrust &amp; sensor DM" aria-labelledby="rpg-label-39 rpg-label-37"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot12">
+    <summary><h2>Critical hits</h2></summary>
+    <div class="panel-body">
+        <div class="critical-tracks">
+            <div class="critical-track">
+                <span id="ship-critical-armour">Armour</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Armour critical hits" aria-labelledby="ship-critical-armour">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-bridge">Bridge</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Bridge critical hits" aria-labelledby="ship-critical-bridge">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-cargo">Cargo</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Cargo critical hits" aria-labelledby="ship-critical-cargo">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-crew">Crew</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Crew critical hits" aria-labelledby="ship-critical-crew">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-fuel">Fuel</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Fuel critical hits" aria-labelledby="ship-critical-fuel">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-hull">Hull</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Hull critical hits" aria-labelledby="ship-critical-hull">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-j-drive">J-drive</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="J-drive critical hits" aria-labelledby="ship-critical-j-drive">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-m-drive">M-drive</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="M-drive critical hits" aria-labelledby="ship-critical-m-drive">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-power-plant">Power plant</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Power plant critical hits" aria-labelledby="ship-critical-power-plant">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-sensors">Sensors</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Sensors critical hits" aria-labelledby="ship-critical-sensors">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+            <div class="critical-track">
+                <span id="ship-critical-weapons">Weapons</span>
+                <mmr-state-counter class="critical-counter" max="6" columns="6" value="0" label="Weapons critical hits" aria-labelledby="ship-critical-weapons">
+                    <template label="Clear">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+                        </svg>
+                    </template>
+                    <template label="Critical hit">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 28 28" aria-hidden="true" style="pointer-events: none;">
+                            <path d="M7 2H21L27 14 21 26H7L1 14Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5"></path>
+                            <path d="M8 8 20 20M20 8 8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                        </svg>
+                    </template>
+                </mmr-state-counter>
+            </div>
+        </div>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot13">
+    <summary><h2>Sensors</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-40">Type</th><th scope="col" id="rpg-label-42">DM</th></tr></thead>
+                <tbody>
+                    <tr draggable="true"><td id="rpg-label-41"><input aria-label="Sensors 1: Type" aria-labelledby="rpg-label-40"></td><td><input aria-label="Sensors 1: DM" aria-labelledby="rpg-label-41 rpg-label-42"></td></tr>
+                    <tr draggable="true"><td id="rpg-label-43"><input aria-label="Sensors 2: Type" aria-labelledby="rpg-label-40"></td><td><input aria-label="Sensors 2: DM" aria-labelledby="rpg-label-43 rpg-label-42"></td></tr>
+                    <tr draggable="true"><td id="rpg-label-44"><input aria-label="Sensors 3: Type" aria-labelledby="rpg-label-40"></td><td><input aria-label="Sensors 3: DM" aria-labelledby="rpg-label-44 rpg-label-42"></td></tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot14">
+    <summary><h2>Ship’s computer</h2></summary>
+    <div class="panel-body">
+        <label class="field"><span>Bandwidth</span><input type="number"></label>
+        <label class="field note"><span>Software</span><mmr-textarea aria-label="Software" style="--rows: 3"></mmr-textarea></label>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot15">
+    <summary><h2>Accommodation</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-45">Type</th><th scope="col" id="rpg-label-47">Number</th></tr></thead>
+                <tbody>
+                    <tr draggable="true"><td id="rpg-label-46"><input aria-label="Accommodation 1: Type" aria-labelledby="rpg-label-45"></td><td><input aria-label="Accommodation 1: Number" aria-labelledby="rpg-label-46 rpg-label-47"></td></tr>
+                    <tr draggable="true"><td id="rpg-label-48"><input aria-label="Accommodation 2: Type" aria-labelledby="rpg-label-45"></td><td><input aria-label="Accommodation 2: Number" aria-labelledby="rpg-label-48 rpg-label-47"></td></tr>
+                    <tr draggable="true"><td id="rpg-label-49"><input aria-label="Accommodation 3: Type" aria-labelledby="rpg-label-45"></td><td><input aria-label="Accommodation 3: Number" aria-labelledby="rpg-label-49 rpg-label-47"></td></tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot16">
+    <summary><h2>Crew</h2></summary>
+    <div class="panel-body">
+        <label class="field note"><span>Crew roster / duties</span><mmr-textarea aria-label="Crew roster / duties" style="--rows: 4"></mmr-textarea></label>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot17">
+    <summary><h2>Systems</h2></summary>
+    <div class="panel-body">
+        <label class="field note"><span>Installed systems</span><mmr-textarea aria-label="Installed systems" style="--rows: 2"></mmr-textarea></label>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot18">
+    <summary><h2>Cargo hold contents</h2></summary>
+    <div class="panel-body">
+        <label class="field"><span>Cargo capacity (tons)</span><input type="number"></label>
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-50">Type</th><th scope="col" id="rpg-label-52">Tons</th><th scope="col" id="rpg-label-53">Notes</th></tr></thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-51"><input aria-label="Cargo hold contents 1: Type" aria-labelledby="rpg-label-50"></td>
+                        <td><input aria-label="Cargo hold contents 1: Tons" aria-labelledby="rpg-label-51 rpg-label-52"></td>
+                        <td><input aria-label="Cargo hold contents 1: Notes" aria-labelledby="rpg-label-51 rpg-label-53"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-54"><input aria-label="Cargo hold contents 2: Type" aria-labelledby="rpg-label-50"></td>
+                        <td><input aria-label="Cargo hold contents 2: Tons" aria-labelledby="rpg-label-54 rpg-label-52"></td>
+                        <td><input aria-label="Cargo hold contents 2: Notes" aria-labelledby="rpg-label-54 rpg-label-53"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-55"><input aria-label="Cargo hold contents 3: Type" aria-labelledby="rpg-label-50"></td>
+                        <td><input aria-label="Cargo hold contents 3: Tons" aria-labelledby="rpg-label-55 rpg-label-52"></td>
+                        <td><input aria-label="Cargo hold contents 3: Notes" aria-labelledby="rpg-label-55 rpg-label-53"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-56"><input aria-label="Cargo hold contents 4: Type" aria-labelledby="rpg-label-50"></td>
+                        <td><input aria-label="Cargo hold contents 4: Tons" aria-labelledby="rpg-label-56 rpg-label-52"></td>
+                        <td><input aria-label="Cargo hold contents 4: Notes" aria-labelledby="rpg-label-56 rpg-label-53"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-57"><input aria-label="Cargo hold contents 5: Type" aria-labelledby="rpg-label-50"></td>
+                        <td><input aria-label="Cargo hold contents 5: Tons" aria-labelledby="rpg-label-57 rpg-label-52"></td>
+                        <td><input aria-label="Cargo hold contents 5: Notes" aria-labelledby="rpg-label-57 rpg-label-53"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-58"><input aria-label="Cargo hold contents 6: Type" aria-labelledby="rpg-label-50"></td>
+                        <td><input aria-label="Cargo hold contents 6: Tons" aria-labelledby="rpg-label-58 rpg-label-52"></td>
+                        <td><input aria-label="Cargo hold contents 6: Notes" aria-labelledby="rpg-label-58 rpg-label-53"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot19">
+    <summary><h2>Passengers</h2></summary>
+    <div class="panel-body">
+        <label class="field"><span>Passenger capacity</span><input type="number"></label>
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-59">Name</th><th scope="col" id="rpg-label-61">Passage</th><th scope="col" id="rpg-label-62">Notes</th></tr></thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-60"><input aria-label="Passengers 1: Name" aria-labelledby="rpg-label-59"></td>
+                        <td><input aria-label="Passengers 1: Passage" aria-labelledby="rpg-label-60 rpg-label-61"></td>
+                        <td><input aria-label="Passengers 1: Notes" aria-labelledby="rpg-label-60 rpg-label-62"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-63"><input aria-label="Passengers 2: Name" aria-labelledby="rpg-label-59"></td>
+                        <td><input aria-label="Passengers 2: Passage" aria-labelledby="rpg-label-63 rpg-label-61"></td>
+                        <td><input aria-label="Passengers 2: Notes" aria-labelledby="rpg-label-63 rpg-label-62"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-64"><input aria-label="Passengers 3: Name" aria-labelledby="rpg-label-59"></td>
+                        <td><input aria-label="Passengers 3: Passage" aria-labelledby="rpg-label-64 rpg-label-61"></td>
+                        <td><input aria-label="Passengers 3: Notes" aria-labelledby="rpg-label-64 rpg-label-62"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-65"><input aria-label="Passengers 4: Name" aria-labelledby="rpg-label-59"></td>
+                        <td><input aria-label="Passengers 4: Passage" aria-labelledby="rpg-label-65 rpg-label-61"></td>
+                        <td><input aria-label="Passengers 4: Notes" aria-labelledby="rpg-label-65 rpg-label-62"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel" open="" draggable="true" slot="slot20">
+    <summary><h2>Notes</h2></summary>
+    <div class="panel-body"><label class="field note"><span>Ship notes</span><mmr-textarea aria-label="Ship notes" style="--rows: 2"></mmr-textarea></label></div>
+</details>
+    </mmr-dynamic-grid>
+</body>
+</html>

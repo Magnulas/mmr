@@ -33,6 +33,30 @@ describe("discoverSheets", () => {
     })
 })
 
+describe("additional sheets", () => {
+    test("discovers separate fragments and metadata while sharing the game's assets", async () => {
+        const root = await tempFolder("sheets-")
+        const dir = await gameFolder(root, "Game", { "001 a.html": '<p>Primary record</p>' }, ["game.css"])
+        await writeFiles(dir, {
+            "asset-sheet.json": JSON.stringify({ lang: "en", title: "Asset record", description: "An independent sheet" }),
+            "html/asset/001 a.html": '<label>Name<input id="name"></label><img src="assets/icon.svg"><p>Asset details</p>',
+            "assets/icon.svg": '<svg xmlns="http://www.w3.org/2000/svg"/>',
+        })
+
+        const sheets = await discoverSheets(root)
+        expect(sheets.map(sheet => sheet.variant ?? "character")).toEqual(["character", "asset"])
+        const primary = await buildSheet(sheets[0]!, site, root)
+        const asset = await buildSheet(sheets[1]!, site, root)
+        expect(primary).toContain("Primary record")
+        expect(primary).not.toContain("Asset details")
+        expect(asset).toContain("Asset record</title>")
+        expect(asset).toContain("Asset details")
+        expect(asset).not.toContain("Primary record")
+        expect(asset).toContain(`href="${siteBase}samples/docs/rpg/Game/assets/css/game.css"`)
+        expect(asset).toContain(`src="${siteBase}samples/docs/rpg/Game/assets/icon.svg"`)
+    })
+})
+
 describe("fileNames", () => {
     test("takes only the files of the extension, sorted by code point", async () => {
         const dir = await tempFolder("names-", Object.fromEntries(["010 b.html", "009 a.html", "002 ä.html", "001 z.css", "003 c.html.bak"].map(name => [name, ""])))

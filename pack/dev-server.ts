@@ -28,10 +28,10 @@ type Result = { status: number, type: string, body: string | Buffer }
 
 const refused: Result = { status: 403, type: 'text/plain', body: 'Forbidden' }
 
-/**A game's character-sheet.html built from its fragments against `config`, or undefined for any other path*/
+/**A discovered sheet built from its fragments against `config`, or undefined for any other path.*/
 export async function sheetResponse(urlPath: string, config: SiteConfig): Promise<Result | undefined> {
-    const sheetDir = urlPath.match(new RegExp(`^/${samplesPath}([^/]+)/character-sheet\\.html$`))?.[1]
-    const sheet = sheetDir == null ? undefined : (await discoverSheets()).find(s => s.dir === sheetDir)
+    const match = urlPath.match(new RegExp(`^/${samplesPath}([^/]+)/([^/]+)-sheet\\.html$`))
+    const sheet = match == null ? undefined : (await discoverSheets()).find(s => s.dir === match[1] && (s.variant ?? 'character') === match[2])
     if (sheet == null) return undefined
     try {
         return { status: 200, type: contentTypes['.html'], body: await buildSheet(sheet, config) }

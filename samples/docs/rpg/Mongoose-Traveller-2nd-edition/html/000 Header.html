@@ -1,0 +1,17 @@
+<header class="traveller-heading" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;">
+    <h1>TRAVELLER<span aria-hidden="true">»</span></h1>
+    <div><span>MONGOOSE · SECOND EDITION</span><span>CHARACTER SHEET</span></div>
+</header>
+<mmr-svg-canvas draggable="true" class="character-sheet-header traveller-portrait" style="grid-area: 2 / 1 / span 1 / span 1;" resize-mode="scale" label="Character portrait" snapx="20" snapy="20" snaprotate="10">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" aria-label="Character portrait">
+        <defs>
+            <clipPath id="traveller-character-portrait-clip">
+                <path d="M16 0H296L312 16V296L296 312H16L0 296V16Z"></path>
+            </clipPath>
+        </defs>
+        <foreignObject width="312" height="312" transform="translate(24 24)" clip-path="url(#traveller-character-portrait-clip)">
+            <mmr-embed xmlns="http://www.w3.org/1999/xhtml" accept="image/*" fit="contain" label="Character portrait" style="width: 312px; height: 312px;"></mmr-embed>
+        </foreignObject>
+        <image href="assets/images/portrait-frame.svg" width="360" height="360" style="pointer-events: none;"></image>
+    </svg>
+</mmr-svg-canvas>

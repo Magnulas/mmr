@@ -70,19 +70,25 @@ export const root = path.join(repoRoot, samplesPath)
 export interface Sheet {
     /**The game's folder name within samples/docs/rpg/, ex "Eon-V"*/
     dir: string
+    /**An additional sheet, with <variant>-sheet.json and fragments in html/<variant>/.*/
+    variant?: string
     htmlFileNames: string[]
     cssFileNames: string[]
 }
 
-/*A game is a folder with an html/ folder of fragments; anything else in samples/docs/rpg/ is not one*/
+/*Additional sheets share the game's assets, with their own manifest and fragment subfolder.*/
 export async function discoverSheets(samplesRoot = root): Promise<Sheet[]> {
     const sheets: Sheet[] = []
     for (const entry of await fs.readdir(samplesRoot, { withFileTypes: true })) {
         if (!entry.isDirectory()) continue
         const dirPath = path.join(samplesRoot, entry.name)
-        const htmlFileNames = await fileNames(path.join(dirPath, 'html'), '.html')
-        if (htmlFileNames.length === 0) continue
-        sheets.push({ dir: entry.name, htmlFileNames, cssFileNames: await fileNames(path.join(dirPath, 'assets/css'), '.css') })
+        const variants = (await fileNames(dirPath, '-sheet.json')).map(file => file.slice(0, -'-sheet.json'.length))
+        const cssFileNames = await fileNames(path.join(dirPath, 'assets/css'), '.css')
+        for (const variant of [undefined, ...variants]) {
+            const htmlFileNames = await fileNames(path.join(dirPath, 'html', variant ?? ''), '.html')
+            if (htmlFileNames.length === 0) continue
+            sheets.push({ dir: entry.name, ...(variant == null ? {} : { variant }), htmlFileNames, cssFileNames })
+        }
     }
     return sheets
 }
@@ -93,9 +99,9 @@ export async function fileNames(dirPath: string, extension: string): Promise<str
     return entries.filter(e => e.isFile() && e.name.endsWith(extension)).map(e => e.name).sort()
 }
 
-/**A game's sheet.json, its symbol manifest's path resolved against the game's folder*/
-export async function readSheetConfig(dirPath: string): Promise<{ metadata: Pick<CharacterSheetDocumentOptions, 'lang' | 'title' | 'description'> & { styleSheets?: string[] }, symbolManifest?: string }> {
-    const { symbolManifest, ...metadata } = JSON.parse(await fs.readFile(path.join(dirPath, 'sheet.json'), 'utf8'))
+/**A sheet's metadata, its symbol manifest's path resolved against the game's folder.*/
+export async function readSheetConfig(dirPath: string, variant?: string): Promise<{ metadata: Pick<CharacterSheetDocumentOptions, 'lang' | 'title' | 'description'> & { styleSheets?: string[] }, symbolManifest?: string }> {
+    const { symbolManifest, ...metadata } = JSON.parse(await fs.readFile(path.join(dirPath, variant == null ? 'sheet.json' : `${variant}-sheet.json`), 'utf8'))
     return { metadata, symbolManifest: symbolManifest == null ? undefined : path.resolve(dirPath, symbolManifest) }
 }
 
@@ -119,16 +125,16 @@ export async function libPreloads(dir = libDir): Promise<string[]> {
     return [...[...chunks].sort(), ...wasm]
 }
 
-/**The character-sheet.html of a game*/
-export async function buildSheet({ dir, htmlFileNames, cssFileNames }: Sheet, { siteBase, sitePin }: SiteConfig, samplesRoot = root): Promise<string> {
+/**A complete sheet document, sharing the game's styles and runtime.*/
+export async function buildSheet({ dir, variant, htmlFileNames, cssFileNames }: Sheet, { siteBase, sitePin }: SiteConfig, samplesRoot = root): Promise<string> {
     const dirPath = path.join(samplesRoot, dir)
     const sheetUrl = `${siteBase}${samplesPath}${dir}/`
-    const { metadata: { styleSheets = [], ...metadata }, symbolManifest } = await readSheetConfig(dirPath)
+    const { metadata: { styleSheets = [], ...metadata }, symbolManifest } = await readSheetConfig(dirPath, variant)
     const symbols = symbolManifest == null ? undefined : await buildSymbolLibrary(symbolManifest)
 
     const content = characterSheetContent(await Promise.all(htmlFileNames.map(async name => ({
         name,
-        html: await fs.readFile(path.join(dirPath, 'html', name), 'utf8'),
+        html: await fs.readFile(path.join(dirPath, 'html', variant ?? '', name), 'utf8'),
     }))), { baseUrl: sheetUrl })
 
     return characterSheetDocument({
@@ -156,14 +162,14 @@ export function buildUpgradePage({ siteBase, sitePin }: SiteConfig): string {
 
 export const openPagePath = path.join(repoRoot, 'samples/open.html')
 
-/**samples/open.html, which opens a saved sheet of `siteBase` or of a release of sitePin's repository in a sandboxed frame*/
+/**samples/open.html, which opens a saved sheet of `siteBase` or of a release of sitePin's repository in a new tab*/
 export function buildOpenPage({ siteBase, sitePin }: SiteConfig): string {
     return openDocument({ siteBase, release: sitePin ?? null })
 }
 
 export const joinPagePath = path.join(repoRoot, 'samples/join.html')
 
-/**samples/join.html, which asks a shared sheet's room for the sheet and frames it as the open page does*/
+/**samples/join.html, which asks a shared sheet's room for the sheet and opens it in a new tab as the open page does*/
 export function buildJoinPage({ siteBase, sitePin }: SiteConfig): string {
     return joinDocument({ siteBase, release: sitePin ?? null })
 }

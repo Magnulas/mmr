@@ -1,0 +1,11 @@
+<details class="section panel" open="" draggable="true">
+    <summary><h2>Carried load</h2></summary>
+    <div class="panel-body">
+        <div class="load-grid">
+            <label class="field ">
+                <span>Total carried mass (kg)</span>
+                <input type="number" id="total-carried-mass" readonly="" step="any" data-fx-sel-value=".equipment tr:has(input.carried:checked) .mass-kg -> masses, .armour tr:has(input.carried:checked) .mass-kg -> masses, .weapons tr:has(input.carried:checked) .mass-kg -> masses" data-fx-expr-value="Sum(masses.value)">
+            </label>
+        </div>
+    </div>
+</details>

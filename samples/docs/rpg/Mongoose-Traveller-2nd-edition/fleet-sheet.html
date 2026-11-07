@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-fx-sel-text="#name" data-fx-expr-text="If(name.value = &quot;&quot;, &quot;Mongoose Traveller 2nd edition – fleet sheet&quot;, name.value)">Mongoose Traveller 2nd edition – fleet sheet</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://magnulas.github.io/mmr/lib/ 'wasm-unsafe-eval'; style-src https://magnulas.github.io/mmr/samples/ 'unsafe-inline'; font-src https://magnulas.github.io/mmr/samples/; img-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; media-src https://magnulas.github.io/mmr/samples/ https: data: blob: file:; object-src https://magnulas.github.io/mmr/samples/ https: data: file:; connect-src https://magnulas.github.io/mmr/lib/ https://magnulas.github.io/mmr/samples/ https: wss://y-webrtc-eu.fly.dev; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Traveller fleet organisation, fleet ship combat records and four fighter squadron trackers.">
+    <link rel="icon" href="https://magnulas.github.io/mmr/samples/docs/rpg/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/mmr.default.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/fonts.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/rpg.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/docs/rpg/Mongoose-Traveller-2nd-edition/assets/css/traveller.css">
+    <link rel="stylesheet" href="https://magnulas.github.io/mmr/samples/assets/css/print.css" media="print">
+    <script src="https://magnulas.github.io/mmr/lib/mmr.bundle.js" type="module"></script>
+    <script src="https://magnulas.github.io/mmr/lib/mmr.documents.js" type="module"></script>
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/codec-N0RX7zRl.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/collections-Bm5jDZdt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/command-Cr4u3eTw.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/commit-BO6Uxk0_.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/config-DEF-GOFe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/context-menu-B91NHWGM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/contracts-BK3JSAh5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/css-CcARDpx1.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/dom-change-BQHSrwI6.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/download-CauH2c2f.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-Cd8ehl3-.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/editor-DNkqbSmq.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/events-LrliRz9h.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/feature-BhQS_NCe.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/fetch-gD335XMN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/form-state-DPlhXTKb.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/format-DpC2e5DA.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/guards-lLSkaELM.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/highlights-CSSqkNEQ.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/item-menu-CkSm97jh.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/language-BRkRqwaf.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/manifest-CbpoEGDY.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/markup-vocabulary-BTfrjjtG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/notifier-Dv0dkjV0.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/object-CWvLZMGs.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/open-key-CUAFdoIc.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/policy-CfsF8ljd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/preload-helper-BaNbYf_w.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/random-CdwbsDvd.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/recent-ddtH9tXG.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/records-CA_d_Sy5.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/rolldown-runtime-Dd_uD5pT.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/scan-BlwUyf5i.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CFkWZXk7.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/serialize-CSM_ZwjN.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/src-9WePBNlv.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/store-B1JeUy2Z.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/svg-canvas-BEGUqUpD.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/tree-CVzrJbQt.js">
+    <link rel="modulepreload" href="https://magnulas.github.io/mmr/lib/trigger-ThzNcGlh.js">
+    <link rel="preload" href="https://magnulas.github.io/mmr/lib/formula_wasm_bg-QdNrl5lO.wasm" as="fetch" type="application/wasm" crossorigin>
+    <script type="application/mmr+json">{"share":[{"root":"#character-sheet"}],"joinPage":"https://magnulas.github.io/mmr/samples/join.html","schema":1}</script>
+</head>
+<body spellcheck="false">
+    <mmr-dynamic-grid id="character-sheet">
+        <details class="section panel fleet-grid-item" open="" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot1">
+    <summary><h2>Fleet organisation</h2></summary>
+    <div class="panel-body">
+        <div class="record-fields">
+            <label class="field"><span>Fleet name</span><input type="text" id="name"></label>
+            <label class="field"><span>Fleet flagship</span><input type="text"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel squadron-section fleet-grid-item" open="" draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;" slot="slot1">
+    <summary><h2>Fleet / Squadron</h2></summary>
+    <div class="panel-body">
+        <label class="field"><span>Squadron name</span><input type="text"></label>
+        <details class="section panel roster-table" open="">
+            <summary><h2>Front-line ships</h2></summary>
+            <div class="panel-body">
+                <mmr-table>
+                    <table>
+                        <thead><tr><th scope="col" id="rpg-label-1">Ship</th></tr></thead>
+                        <tbody>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 1: Ship" aria-labelledby="rpg-label-1"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 2: Ship" aria-labelledby="rpg-label-1"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 3: Ship" aria-labelledby="rpg-label-1"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 4: Ship" aria-labelledby="rpg-label-1"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 5: Ship" aria-labelledby="rpg-label-1"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 6: Ship" aria-labelledby="rpg-label-1"></td></tr>
+                        </tbody>
+                    </table>
+                </mmr-table>
+            </div>
+        </details>
+        <details class="section panel roster-table" open="">
+            <summary><h2>Reserve</h2></summary>
+            <div class="panel-body">
+                <mmr-table>
+                    <table>
+                        <thead><tr><th scope="col" id="rpg-label-2">Ship</th></tr></thead>
+                        <tbody>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Reserve 1: Ship" aria-labelledby="rpg-label-2"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Reserve 2: Ship" aria-labelledby="rpg-label-2"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Reserve 3: Ship" aria-labelledby="rpg-label-2"></td></tr>
+                        </tbody>
+                    </table>
+                </mmr-table>
+            </div>
+        </details>
+    </div>
+</details>
+<details class="section panel squadron-section fleet-grid-item" open="" draggable="true" style="grid-area: 2 / 2 / span 1 / span 1;" slot="slot1">
+    <summary><h2>Fleet / Squadron</h2></summary>
+    <div class="panel-body">
+        <label class="field"><span>Squadron name</span><input type="text"></label>
+        <details class="section panel roster-table" open="">
+            <summary><h2>Front-line ships</h2></summary>
+            <div class="panel-body">
+                <mmr-table>
+                    <table>
+                        <thead><tr><th scope="col" id="rpg-label-3">Ship</th></tr></thead>
+                        <tbody>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 1: Ship" aria-labelledby="rpg-label-3"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 2: Ship" aria-labelledby="rpg-label-3"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 3: Ship" aria-labelledby="rpg-label-3"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 4: Ship" aria-labelledby="rpg-label-3"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 5: Ship" aria-labelledby="rpg-label-3"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Front-line ships 6: Ship" aria-labelledby="rpg-label-3"></td></tr>
+                        </tbody>
+                    </table>
+                </mmr-table>
+            </div>
+        </details>
+        <details class="section panel roster-table" open="">
+            <summary><h2>Reserve</h2></summary>
+            <div class="panel-body">
+                <mmr-table>
+                    <table>
+                        <thead><tr><th scope="col" id="rpg-label-4">Ship</th></tr></thead>
+                        <tbody>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Reserve 1: Ship" aria-labelledby="rpg-label-4"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Reserve 2: Ship" aria-labelledby="rpg-label-4"></td></tr>
+                            <tr draggable="true"><td><input aria-label="Fleet 1, squadron 1: Reserve 3: Ship" aria-labelledby="rpg-label-4"></td></tr>
+                        </tbody>
+                    </table>
+                </mmr-table>
+            </div>
+        </details>
+    </div>
+</details>
+<details class="section panel fleet-grid-item" open="" draggable="true" style="grid-area: 1 / 1 / span 1 / span 1;" slot="slot2">
+    <summary><h2>Fleet ship data</h2></summary>
+    <div class="panel-body">
+        <div class="record-fields" style="grid-template-columns: repeat(5, minmax(max-content, 1fr));">
+            <label class="field"><span>Ship name</span><input type="text"></label>
+            <label class="field"><span>Class</span><input type="text"></label>
+            <label class="field"><span>Crew skill</span><input type="number"></label>
+            <label class="field"><span>Offensive DM</span><input type="number"></label>
+            <label class="field"><span>Thrust</span><input type="number"></label>
+            <label class="field"><span>Jump</span><input type="number"></label>
+            <label class="field"><span>Armour</span><input type="number"></label>
+            <label class="field"><span>Defensive DM</span><input type="number"></label>
+            <label class="field"><span>Auto-repair</span><input type="number"></label>
+            <label class="field"><span>Adjusted hull points</span><input type="number"></label>
+        </div>
+        <label class="field note"><span>Traits</span><mmr-textarea aria-label="Traits" style="--rows: 2"></mmr-textarea></label>
+    </div>
+</details>
+<details class="section panel fleet-grid-item" open="" draggable="true" style="grid-area: 1 / 2 / span 1 / span 1;" slot="slot2">
+    <summary><h2>Critical hit thresholds</h2></summary>
+    <div class="panel-body">
+        <div class="threshold-fields">
+            <label class="field"><span>10%</span><input type="number"></label>
+            <label class="field"><span>20%</span><input type="number"></label>
+            <label class="field"><span>30%</span><input type="number"></label>
+            <label class="field"><span>40%</span><input type="number"></label>
+            <label class="field"><span>50%</span><input type="number"></label>
+            <label class="field"><span>60%</span><input type="number"></label>
+            <label class="field"><span>70%</span><input type="number"></label>
+            <label class="field"><span>80%</span><input type="number"></label>
+            <label class="field"><span>90%</span><input type="number"></label>
+        </div>
+    </div>
+</details>
+<details class="section panel fleet-grid-item" open="" draggable="true" style="grid-area: 1 / 3 / span 1 / span 1;" slot="slot2">
+    <summary><h2>Salvo defence</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr><th scope="col" id="rpg-label-5">Point defence</th><th scope="col" id="rpg-label-7">Lasers</th><th scope="col" id="rpg-label-8">Repulsors</th><th scope="col" id="rpg-label-9">EW</th><th scope="col" id="rpg-label-10">Total</th></tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-6"><input aria-label="Salvo defence 1: Point defence" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Salvo defence 1: Lasers" aria-labelledby="rpg-label-6 rpg-label-7"></td>
+                        <td><input aria-label="Salvo defence 1: Repulsors" aria-labelledby="rpg-label-6 rpg-label-8"></td>
+                        <td><input aria-label="Salvo defence 1: EW" aria-labelledby="rpg-label-6 rpg-label-9"></td>
+                        <td><input aria-label="Salvo defence 1: Total" aria-labelledby="rpg-label-6 rpg-label-10"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-11"><input aria-label="Salvo defence 1: Point defence" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Salvo defence 1: Lasers" aria-labelledby="rpg-label-11 rpg-label-7"></td>
+                        <td><input aria-label="Salvo defence 1: Repulsors" aria-labelledby="rpg-label-11 rpg-label-8"></td>
+                        <td><input aria-label="Salvo defence 1: EW" aria-labelledby="rpg-label-11 rpg-label-9"></td>
+                        <td><input aria-label="Salvo defence 1: Total" aria-labelledby="rpg-label-11 rpg-label-10"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-12"><input aria-label="Salvo defence 1: Point defence" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Salvo defence 1: Lasers" aria-labelledby="rpg-label-12 rpg-label-7"></td>
+                        <td><input aria-label="Salvo defence 1: Repulsors" aria-labelledby="rpg-label-12 rpg-label-8"></td>
+                        <td><input aria-label="Salvo defence 1: EW" aria-labelledby="rpg-label-12 rpg-label-9"></td>
+                        <td><input aria-label="Salvo defence 1: Total" aria-labelledby="rpg-label-12 rpg-label-10"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-13"><input aria-label="Salvo defence 1: Point defence" aria-labelledby="rpg-label-5"></td>
+                        <td><input aria-label="Salvo defence 1: Lasers" aria-labelledby="rpg-label-13 rpg-label-7"></td>
+                        <td><input aria-label="Salvo defence 1: Repulsors" aria-labelledby="rpg-label-13 rpg-label-8"></td>
+                        <td><input aria-label="Salvo defence 1: EW" aria-labelledby="rpg-label-13 rpg-label-9"></td>
+                        <td><input aria-label="Salvo defence 1: Total" aria-labelledby="rpg-label-13 rpg-label-10"></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel wide-record-table fleet-grid-item" open="" draggable="true" style="grid-area: 2 / 1 / span 1 / span 1;" slot="slot2">
+    <summary><h2>Squadrons</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr><th scope="col" id="rpg-label-14">Squadron</th><th scope="col" id="rpg-label-16">Number</th><th scope="col" id="rpg-label-17">Weapons</th><th scope="col" id="rpg-label-18">Damage</th><th scope="col" id="rpg-label-19">Deployment</th></tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-15"><input aria-label="Squadrons 1: Squadron" aria-labelledby="rpg-label-14"></td>
+                        <td><input aria-label="Squadrons 1: Number" aria-labelledby="rpg-label-15 rpg-label-16"></td>
+                        <td><input aria-label="Squadrons 1: Weapons" aria-labelledby="rpg-label-15 rpg-label-17"></td>
+                        <td><input aria-label="Squadrons 1: Damage" aria-labelledby="rpg-label-15 rpg-label-18"></td>
+                        <td><input aria-label="Squadrons 1: Deployment" aria-labelledby="rpg-label-15 rpg-label-19"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-20"><input aria-label="Squadrons 2: Squadron" aria-labelledby="rpg-label-14"></td>
+                        <td><input aria-label="Squadrons 2: Number" aria-labelledby="rpg-label-20 rpg-label-16"></td>
+                        <td><input aria-label="Squadrons 2: Weapons" aria-labelledby="rpg-label-20 rpg-label-17"></td>
+                        <td><input aria-label="Squadrons 2: Damage" aria-labelledby="rpg-label-20 rpg-label-18"></td>
+                        <td><input aria-label="Squadrons 2: Deployment" aria-labelledby="rpg-label-20 rpg-label-19"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-21"><input aria-label="Squadrons 3: Squadron" aria-labelledby="rpg-label-14"></td>
+                        <td><input aria-label="Squadrons 3: Number" aria-labelledby="rpg-label-21 rpg-label-16"></td>
+                        <td><input aria-label="Squadrons 3: Weapons" aria-labelledby="rpg-label-21 rpg-label-17"></td>
+                        <td><input aria-label="Squadrons 3: Damage" aria-labelledby="rpg-label-21 rpg-label-18"></td>
+                        <td><input aria-label="Squadrons 3: Deployment" aria-labelledby="rpg-label-21 rpg-label-19"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel fleet-grid-item" open="" draggable="true" style="grid-area: 2 / 3 / span 1 / span 1;" slot="slot2">
+    <summary><h2>Screens</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-22">Screen</th><th scope="col" id="rpg-label-24">Number</th><th scope="col" id="rpg-label-25">Rating</th></tr></thead>
+                <tbody>
+                    <tr draggable="true"><td id="rpg-label-23"><input aria-label="Screens 1: Screen" aria-labelledby="rpg-label-22"></td><td><input type="number" aria-label="Screens 1: Number" aria-labelledby="rpg-label-23 rpg-label-24"></td><td><input aria-label="Screens 1: Rating" aria-labelledby="rpg-label-23 rpg-label-25"></td></tr>
+                    <tr draggable="true"><td id="rpg-label-26"><input aria-label="Screens 2: Screen" aria-labelledby="rpg-label-22"></td><td><input type="number" aria-label="Screens 2: Number" aria-labelledby="rpg-label-26 rpg-label-24"></td><td><input aria-label="Screens 2: Rating" aria-labelledby="rpg-label-26 rpg-label-25"></td></tr>
+                    <tr draggable="true"><td id="rpg-label-27"><input aria-label="Screens 3: Screen" aria-labelledby="rpg-label-22"></td><td><input type="number" aria-label="Screens 3: Number" aria-labelledby="rpg-label-27 rpg-label-24"></td><td><input aria-label="Screens 3: Rating" aria-labelledby="rpg-label-27 rpg-label-25"></td></tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel fighter-card fleet-grid-item" open="" draggable="true" style="grid-area: 3 / 1 / span 1 / span 1;" slot="slot2">
+    <summary><h2 id="rpg-label-52">Fighter squadron</h2></summary>
+    <div class="panel-body">
+        <div class="record-fields">
+            <label class="field"><span>Squadron name</span><input type="text"></label>
+            <label class="field"><span>Fighter class</span><input type="text"></label>
+            <label class="field"><span>Crew skill</span><input type="number"></label>
+            <label class="field"><span>Weapons</span><input type="text"></label>
+            <label class="field"><span>Offensive DM</span><input type="number"></label>
+            <label class="field"><span>Defensive DM</span><input type="number"></label>
+            <label class="field"><span>Armour</span><input type="number"></label>
+            <label class="field"><span>Hull points</span><input type="number"></label>
+        </div>
+        <p class="record-caption">Outline: available · crossed out: casualty</p>
+        <mmr-state-counter class="fighter-counter" max="60" columns="10" value="0" label="Fighter squadron 01 casualties" aria-labelledby="rpg-label-52">
+            <template label="Available fighter">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 32 28" aria-hidden="true" style="pointer-events: none;">
+                    <path d="M16 2 19 11 29 18 29 21 20 18 19 25H13L12 18 3 21V18L13 11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                </svg>
+            </template>
+            <template label="Casualty">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 32 28" aria-hidden="true" style="pointer-events: none;">
+                    <path d="M16 2 19 11 29 18 29 21 20 18 19 25H13L12 18 3 21V18L13 11Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                    <path d="M4 3 28 25M28 3 4 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+</details>
+<details class="section panel fighter-card fleet-grid-item" open="" draggable="true" style="grid-area: 3 / 1 / span 1 / span 1;" slot="slot2">
+    <summary><h2 id="rpg-label-53">Fighter squadron</h2></summary>
+    <div class="panel-body">
+        <div class="record-fields">
+            <label class="field"><span>Squadron name</span><input type="text"></label>
+            <label class="field"><span>Fighter class</span><input type="text"></label>
+            <label class="field"><span>Crew skill</span><input type="number"></label>
+            <label class="field"><span>Weapons</span><input type="text"></label>
+            <label class="field"><span>Offensive DM</span><input type="number"></label>
+            <label class="field"><span>Defensive DM</span><input type="number"></label>
+            <label class="field"><span>Armour</span><input type="number"></label>
+            <label class="field"><span>Hull points</span><input type="number"></label>
+        </div>
+        <p class="record-caption">Outline: available · crossed out: casualty</p>
+        <mmr-state-counter class="fighter-counter" max="60" columns="10" value="0" label="Fighter squadron 02 casualties" aria-labelledby="rpg-label-53">
+            <template label="Available fighter">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 32 28" aria-hidden="true" style="pointer-events: none;">
+                    <path d="M16 2 19 11 29 18 29 21 20 18 19 25H13L12 18 3 21V18L13 11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                </svg>
+            </template>
+            <template label="Casualty">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 32 28" aria-hidden="true" style="pointer-events: none;">
+                    <path d="M16 2 19 11 29 18 29 21 20 18 19 25H13L12 18 3 21V18L13 11Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                    <path d="M4 3 28 25M28 3 4 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+</details>
+<details class="section panel fighter-card fleet-grid-item" open="" draggable="true" style="grid-area: 3 / 1 / span 1 / span 1;" slot="slot2">
+    <summary><h2 id="rpg-label-54">Fighter squadron</h2></summary>
+    <div class="panel-body">
+        <div class="record-fields">
+            <label class="field"><span>Squadron name</span><input type="text"></label>
+            <label class="field"><span>Fighter class</span><input type="text"></label>
+            <label class="field"><span>Crew skill</span><input type="number"></label>
+            <label class="field"><span>Weapons</span><input type="text"></label>
+            <label class="field"><span>Offensive DM</span><input type="number"></label>
+            <label class="field"><span>Defensive DM</span><input type="number"></label>
+            <label class="field"><span>Armour</span><input type="number"></label>
+            <label class="field"><span>Hull points</span><input type="number"></label>
+        </div>
+        <p class="record-caption">Outline: available · crossed out: casualty</p>
+        <mmr-state-counter class="fighter-counter" max="60" columns="10" value="0" label="Fighter squadron 03 casualties" aria-labelledby="rpg-label-54">
+            <template label="Available fighter">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 32 28" aria-hidden="true" style="pointer-events: none;">
+                    <path d="M16 2 19 11 29 18 29 21 20 18 19 25H13L12 18 3 21V18L13 11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                </svg>
+            </template>
+            <template label="Casualty">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 32 28" aria-hidden="true" style="pointer-events: none;">
+                    <path d="M16 2 19 11 29 18 29 21 20 18 19 25H13L12 18 3 21V18L13 11Z" fill="#dce2e5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                    <path d="M4 3 28 25M28 3 4 25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+            </template>
+        </mmr-state-counter>
+    </div>
+</details>
+<details class="section panel wide-record-table fleet-grid-item" open="" draggable="true" style="grid-area: 3 / 3 / span 1 / span 1;" slot="slot2">
+    <summary><h2>Weapons</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" id="rpg-label-28">Weapon</th>
+                        <th scope="col" id="rpg-label-30">Damage / multiple</th>
+                        <th scope="col" id="rpg-label-31">Traits</th>
+                        <th scope="col" id="rpg-label-32">Short</th>
+                        <th scope="col" id="rpg-label-33">Medium</th>
+                        <th scope="col" id="rpg-label-34">Long</th>
+                        <th scope="col" id="rpg-label-35">Very long</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-29"><input aria-label="Weapons 1: Weapon" aria-labelledby="rpg-label-28"></td>
+                        <td><input aria-label="Weapons 1: Damage / multiple" aria-labelledby="rpg-label-29 rpg-label-30"></td>
+                        <td><input aria-label="Weapons 1: Traits" aria-labelledby="rpg-label-29 rpg-label-31"></td>
+                        <td><input aria-label="Weapons 1: Short" aria-labelledby="rpg-label-29 rpg-label-32"></td>
+                        <td><input aria-label="Weapons 1: Medium" aria-labelledby="rpg-label-29 rpg-label-33"></td>
+                        <td><input aria-label="Weapons 1: Long" aria-labelledby="rpg-label-29 rpg-label-34"></td>
+                        <td><input aria-label="Weapons 1: Very long" aria-labelledby="rpg-label-29 rpg-label-35"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-36"><input aria-label="Weapons 2: Weapon" aria-labelledby="rpg-label-28"></td>
+                        <td><input aria-label="Weapons 2: Damage / multiple" aria-labelledby="rpg-label-36 rpg-label-30"></td>
+                        <td><input aria-label="Weapons 2: Traits" aria-labelledby="rpg-label-36 rpg-label-31"></td>
+                        <td><input aria-label="Weapons 2: Short" aria-labelledby="rpg-label-36 rpg-label-32"></td>
+                        <td><input aria-label="Weapons 2: Medium" aria-labelledby="rpg-label-36 rpg-label-33"></td>
+                        <td><input aria-label="Weapons 2: Long" aria-labelledby="rpg-label-36 rpg-label-34"></td>
+                        <td><input aria-label="Weapons 2: Very long" aria-labelledby="rpg-label-36 rpg-label-35"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-37"><input aria-label="Weapons 3: Weapon" aria-labelledby="rpg-label-28"></td>
+                        <td><input aria-label="Weapons 3: Damage / multiple" aria-labelledby="rpg-label-37 rpg-label-30"></td>
+                        <td><input aria-label="Weapons 3: Traits" aria-labelledby="rpg-label-37 rpg-label-31"></td>
+                        <td><input aria-label="Weapons 3: Short" aria-labelledby="rpg-label-37 rpg-label-32"></td>
+                        <td><input aria-label="Weapons 3: Medium" aria-labelledby="rpg-label-37 rpg-label-33"></td>
+                        <td><input aria-label="Weapons 3: Long" aria-labelledby="rpg-label-37 rpg-label-34"></td>
+                        <td><input aria-label="Weapons 3: Very long" aria-labelledby="rpg-label-37 rpg-label-35"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-38"><input aria-label="Weapons 4: Weapon" aria-labelledby="rpg-label-28"></td>
+                        <td><input aria-label="Weapons 4: Damage / multiple" aria-labelledby="rpg-label-38 rpg-label-30"></td>
+                        <td><input aria-label="Weapons 4: Traits" aria-labelledby="rpg-label-38 rpg-label-31"></td>
+                        <td><input aria-label="Weapons 4: Short" aria-labelledby="rpg-label-38 rpg-label-32"></td>
+                        <td><input aria-label="Weapons 4: Medium" aria-labelledby="rpg-label-38 rpg-label-33"></td>
+                        <td><input aria-label="Weapons 4: Long" aria-labelledby="rpg-label-38 rpg-label-34"></td>
+                        <td><input aria-label="Weapons 4: Very long" aria-labelledby="rpg-label-38 rpg-label-35"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-39"><input aria-label="Weapons 5: Weapon" aria-labelledby="rpg-label-28"></td>
+                        <td><input aria-label="Weapons 5: Damage / multiple" aria-labelledby="rpg-label-39 rpg-label-30"></td>
+                        <td><input aria-label="Weapons 5: Traits" aria-labelledby="rpg-label-39 rpg-label-31"></td>
+                        <td><input aria-label="Weapons 5: Short" aria-labelledby="rpg-label-39 rpg-label-32"></td>
+                        <td><input aria-label="Weapons 5: Medium" aria-labelledby="rpg-label-39 rpg-label-33"></td>
+                        <td><input aria-label="Weapons 5: Long" aria-labelledby="rpg-label-39 rpg-label-34"></td>
+                        <td><input aria-label="Weapons 5: Very long" aria-labelledby="rpg-label-39 rpg-label-35"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel fleet-grid-item" open="" draggable="true" style="grid-area: 7 / 3 / span 1 / span 1;" slot="slot2">
+    <summary><h2>Missile &amp; torpedo salvoes</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-40">Salvo</th><th scope="col" id="rpg-label-42">Number</th><th scope="col" id="rpg-label-43">Type</th><th scope="col" id="rpg-label-44">Damage</th></tr></thead>
+                <tbody>
+                    <tr draggable="true">
+                        <td id="rpg-label-41"><input aria-label="Missile &amp; torpedo salvoes 1: Salvo" aria-labelledby="rpg-label-40"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 1: Number" aria-labelledby="rpg-label-41 rpg-label-42"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 1: Type" aria-labelledby="rpg-label-41 rpg-label-43"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 1: Damage" aria-labelledby="rpg-label-41 rpg-label-44"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-45"><input aria-label="Missile &amp; torpedo salvoes 2: Salvo" aria-labelledby="rpg-label-40"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 2: Number" aria-labelledby="rpg-label-45 rpg-label-42"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 2: Type" aria-labelledby="rpg-label-45 rpg-label-43"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 2: Damage" aria-labelledby="rpg-label-45 rpg-label-44"></td>
+                    </tr>
+                    <tr draggable="true">
+                        <td id="rpg-label-46"><input aria-label="Missile &amp; torpedo salvoes 3: Salvo" aria-labelledby="rpg-label-40"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 3: Number" aria-labelledby="rpg-label-46 rpg-label-42"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 3: Type" aria-labelledby="rpg-label-46 rpg-label-43"></td>
+                        <td><input aria-label="Missile &amp; torpedo salvoes 3: Damage" aria-labelledby="rpg-label-46 rpg-label-44"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+<details class="section panel fleet-grid-item" open="" draggable="true" style="grid-area: 2 / 3 / span 1 / span 1;" slot="slot2">
+    <summary><h2>Sandcasters</h2></summary>
+    <div class="panel-body">
+        <mmr-table>
+            <table>
+                <thead><tr><th scope="col" id="rpg-label-47">Type</th><th scope="col" id="rpg-label-49">Rating</th></tr></thead>
+                <tbody>
+                    <tr draggable="true"><td id="rpg-label-48"><input aria-label="Sandcasters 1: Type" aria-labelledby="rpg-label-47"></td><td><input aria-label="Sandcasters 1: Rating" aria-labelledby="rpg-label-48 rpg-label-49"></td></tr>
+                    <tr draggable="true"><td id="rpg-label-50"><input aria-label="Sandcasters 2: Type" aria-labelledby="rpg-label-47"></td><td><input aria-label="Sandcasters 2: Rating" aria-labelledby="rpg-label-50 rpg-label-49"></td></tr>
+                    <tr draggable="true"><td id="rpg-label-51"><input aria-label="Sandcasters 3: Type" aria-labelledby="rpg-label-47"></td><td><input aria-label="Sandcasters 3: Rating" aria-labelledby="rpg-label-51 rpg-label-49"></td></tr>
+                </tbody>
+            </table>
+        </mmr-table>
+    </div>
+</details>
+    </mmr-dynamic-grid>
+</body>
+</html>

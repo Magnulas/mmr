@@ -1,4 +1,4 @@
-/** openDocument: the page that opens a saved sheet in a sandboxed frame. */
+/** openDocument: the page that opens a saved sheet in a new tab. */
 
 import { describe, expect, test } from 'vitest'
 
@@ -19,13 +19,14 @@ describe('openDocument', () => {
         const page = parse(openDocument({ siteBase, release }))
         expect(JSON.parse(page.querySelector('#site')!.textContent!)).toEqual({ siteBase, release })
         expect(page.querySelector('#sheet')).not.toBeNull()
-        expect(page.querySelector('#frame')).not.toBeNull()
+        expect(page.querySelector('#frame, iframe')).toBeNull()
+        expect(page.body.textContent).toContain('new tab')
     })
 
     test("runs scripts from the site's lib and every release of its owner, no inline script and nothing by 'self'", () => {
         const policy = policyOf(parse(openDocument({ siteBase, release })))
         expect(policy.get('script-src')).toEqual([`${siteBase}lib/`, 'https://cdn.example/gh/owner/', "'wasm-unsafe-eval'"])
-        expect(policy.get('frame-src')).toEqual(['blob:'])
+        expect(policy.has('frame-src')).toBe(false)
         expect([...policy.values()].flat()).not.toContain("'self'")
     })
 

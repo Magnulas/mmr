@@ -39,7 +39,7 @@ test("builds each sheet at the dev server's path, against the host asked, under 
                 writeHead(code) { status = code; return this },
                 end(html) { body = html },
             }
-            const request = { url: '/samples/docs/rpg/' + encodeURIComponent(sheet.dir) + '/character-sheet.html', headers: { host: '127.0.0.1:6006' } }
+            const request = { url: '/samples/docs/rpg/' + encodeURIComponent(sheet.dir) + '/' + (sheet.variant ?? 'character') + '-sheet.html', headers: { host: '127.0.0.1:6006' } }
             let passed = false
             for (const handler of handlers) {
                 passed = false

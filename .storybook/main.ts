@@ -1,9 +1,11 @@
 import type { StorybookConfig } from '@storybook/web-components-vite';
 import { storybookVite } from '@mmr/story-tools/vite-final';
+import { rpgStories } from '#pack/storybook-stories';
 
 const config: StorybookConfig = {
-  "stories": [
-    "../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+  stories: async () => [
+    '../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)',
+    ...await rpgStories(),
   ],
   "framework": {
     "name": "@storybook/web-components-vite",

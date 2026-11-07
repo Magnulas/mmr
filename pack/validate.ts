@@ -57,7 +57,7 @@ async function run() {
     const builtSheets: Document[] = []
     for (const sheet of await discoverSheets()) {
         const dirPath = path.join(root, sheet.dir)
-        for (const { file, text } of await readSources(path.join(dirPath, 'html'), '.html')) {
+        for (const { file, text } of await readSources(path.join(dirPath, 'html', sheet.variant ?? ''), '.html')) {
             findings.push(...checkTags(relative(file), text), ...noProductionOrigin(relative(file), text))
             //Fragments are written relative to the sheet's folder, see characterSheetContent's baseUrl
             urlSources.push({ file: relative(file), base: dirPath, urls: markupUrls(text) })
@@ -78,7 +78,7 @@ async function run() {
             findings.push(error(`${sheet.dir}: ${(e as Error).message}`))
             continue
         }
-        const { symbolManifest } = await readSheetConfig(dirPath)
+        const { symbolManifest } = await readSheetConfig(dirPath, sheet.variant)
         if (symbolManifest != null) {
             const { symbols } = await readSymbolManifest(symbolManifest)
             urlSources.push({ file: relative(symbolManifest), base: path.dirname(symbolManifest), urls: symbols.map(symbol => symbol.src as string) })
@@ -88,7 +88,7 @@ async function run() {
         const document = parseSheet(built)
         builtSheets.push(document)
         for (const { file, text } of gameCss) findings.push(...checkStylesheet(relative(file), text, [document]))
-        findings.push(...await stale(path.join(dirPath, 'character-sheet.html'), built))
+        findings.push(...await stale(path.join(dirPath, `${sheet.variant ?? 'character'}-sheet.html`), built))
     }
     for (const { file, text } of sharedCss) findings.push(...checkStylesheet(relative(file), text, builtSheets))
     const upgradePage = buildUpgradePage(config)
