@@ -204,28 +204,19 @@ mmr-dynamic-grid::part(cell):state(locked) {
 }
 
 /*Rows are inside the slotted table, so its host's shadow styles cannot reach their focus outline. */
-mmr-table tr:focus-visible,
-mmr-block:focus-visible,
-mmr-table:focus-visible,
-mmr-dynamic-grid:focus-visible {
-    outline: var(--mmr-focus-ring, 2px solid Highlight);
+mmr-table tr:focus-visible {
+    outline: var(--mmr-focus-ring, 2px solid var(--mmr-accent, light-dark(#2f57c9, #8fa8ff)));
     outline-offset: -2px;
 }
 
 @media (forced-colors: active) {
-    mmr-table tr:focus-visible,
-    mmr-block:focus-visible,
-    mmr-table:focus-visible,
-    mmr-dynamic-grid:focus-visible {
+    mmr-table tr:focus-visible {
         outline-color: Highlight;
     }
 }
 
 @media print {
-    mmr-table tr:focus-visible,
-    mmr-block:focus-visible,
-    mmr-table:focus-visible,
-    mmr-dynamic-grid:focus-visible {
+    mmr-table tr:focus-visible {
         outline: none !important;
     }
 }
